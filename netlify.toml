@@ -1,0 +1,4 @@
+# The site is prebuilt by build.py into dist/ and committed, so Netlify only publishes it.
+[build]
+  publish = "dist"
+  command = "echo 'Using prebuilt dist/'"

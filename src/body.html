@@ -1,0 +1,173 @@
+<header>
+  <div class="brand"><span data-t="brand">Real sky</span> <i class="g">✶&#xFE0E;</i></div>
+  <label class="langsel"><span class="sr" data-t="langL">Language</span><select id="langSel" aria-label="Language"></select></label>
+</header>
+
+<section class="band hero"><div class="wrap">
+  <h1 id="headline">&nbsp;</h1>
+  <div class="whorow"><p class="who" id="who"></p><button class="btn ghost sm" type="button" data-story="sky" data-t="stBtn">Share as story</button><button class="btn ghost sm" type="button" id="exBtn" data-t="exBtn">Save chart image</button></div>
+  <form id="f" novalidate>
+    <label><span data-t="fDate">Date of birth</span><input type="date" id="date" min="1800-01-01" max="2100-12-31" required></label>
+    <label><span data-t="fTime">Time of birth (local)</span><input type="time" id="time"></label>
+    <label><span data-t="fPlace">Place of birth</span><input id="place" autocomplete="off" spellcheck="false" data-ph="fPlaceHint"></label>
+    <button class="btn" type="submit" data-t="fGo">Show my sky</button>
+    <div id="custom">
+      <label><span data-t="fLat">Latitude °N</span><input id="lat" type="number" step="0.01" min="-90" max="90"></label>
+      <label><span data-t="fLon">Longitude °E</span><input id="lon" type="number" step="0.01" min="-180" max="180"></label>
+      <label><span data-t="fTz">Time zone</span><select id="tz"></select></label>
+    </div>
+    <div class="opts">
+      <label class="chk"><input type="checkbox" id="unk"><span data-t="fUnk">I don’t know my birth time</span></label>
+      <label class="chk"><input type="checkbox" id="cust"><span data-t="fCust">Place not listed: enter coordinates</span></label>
+      <span class="note" id="tzinfo"></span>
+    </div>
+    <p class="err" id="err" hidden></p>
+  </form>
+</div></section>
+
+<nav class="tabs" aria-label="Sections"><div class="wrap" role="tablist">
+  <a href="#sky" role="tab" data-tab="sky" data-t="tabSky">Chart</a>
+  <a href="#dome" role="tab" data-tab="dome" data-t="tabDome">Sky view</a>
+  <a href="#reading" role="tab" data-tab="reading" data-t="tabRead">Reading</a>
+  <a href="#today" role="tab" data-tab="today" data-t="tabToday">Today</a>
+  <a href="#events" role="tab" data-tab="events" data-t="tabEvents">Sky events</a>
+  <a href="#match" role="tab" data-tab="match" data-t="tabMatch">Match</a>
+  <a href="#learn" role="tab" data-tab="learn" data-t="tabLearn">Learn</a>
+</div></nav>
+
+<section class="band panel" id="p-sky" role="tabpanel"><div class="wrap sky">
+  <div>
+    <div class="fig spin"><svg id="wheel" role="img" aria-label="Sky wheel"></svg></div>
+    <div class="legend"><span class="lo" data-t="lgOld">Tropical signs, equal 30°</span><span class="lr" data-t="lgReal">IAU constellations, true widths</span><span class="ls" data-t="lgSun">The Sun’s constellation</span></div>
+  </div>
+  <div>
+    <h2 data-t="tblTitle">The whole sky at your birth</h2>
+    <table class="stack"><thead><tr><th data-t="thBody">Object</th><th data-t="thOld">Tropical sign</th><th data-t="thReal">Constellation</th><th data-t="thSky">In your sky</th></tr></thead><tbody id="tb"></tbody></table>
+    <p class="note" style="margin-top:10px" data-t="tblNote">Constellation as seen from your birthplace, using official IAU boundaries.</p>
+  </div>
+</div></section>
+
+<section class="band panel" id="p-reading" role="tabpanel" hidden><div class="wrap">
+  <div class="cards" id="cards"></div>
+  <div class="dd" id="dd"></div>
+  <section class="enc" id="encBirth"></section>
+  <h2 data-t="plTitle">Your planets</h2>
+  <div class="pl" id="pl"></div>
+  <div class="actions"><button class="btn" type="button" data-story="sky" data-t="stBtn">Share as story</button><button class="btn ghost" type="button" id="copy" data-t="copy">Copy my reading</button><span class="note" id="copied" aria-live="polite"></span></div>
+</div></section>
+
+
+
+<section class="band panel" id="p-dome" role="tabpanel" hidden><div class="wrap domewrap">
+  <div class="domefig"><canvas id="domeCv" role="img" aria-label="Sky above the birthplace"></canvas></div>
+  <div>
+    <h2 data-t="domeTitle">The sky above you</h2>
+    <p class="mut" id="domeWhen"></p>
+    <label class="slider"><span id="domeOffLbl"></span><input type="range" id="domeOff" min="-720" max="720" step="5" value="0"></label>
+    <button type="button" class="btn ghost" id="domeReset" data-t="domeReset">Back to birth time</button>
+    <ul class="vis" id="domeVis"></ul>
+    <p class="note" style="margin-top:18px" data-t="domeNote"></p>
+  </div>
+</div></section>
+
+<section class="band panel" id="p-today" role="tabpanel" hidden><div class="wrap">
+  <div class="daybar"><button type="button" class="btn ghost" id="dPrev" aria-label="Previous day">‹</button><input type="date" id="dDate" aria-label="Day"><button type="button" class="btn ghost" id="dNext" aria-label="Next day">›</button><button type="button" class="btn ghost" id="dNowBtn" data-t="dToday">Today</button></div>
+  <h2 id="dHead">&nbsp;</h2>
+  <p class="mut" id="dSub"></p>
+  <p class="lead" id="dMood"></p>
+  <div class="tonight"><div id="dMoonFig"></div><div><h3 data-t="dMoonT">Tonight’s Moon</h3><p id="dMoonTxt"></p><p class="note" data-t="dMoonNote"></p></div></div>
+  <div class="cst">
+    <h2 id="cHead">&nbsp;</h2>
+    <div class="cloc"><label><span data-t="cFrom">Seen from</span><input id="cPlace" autocomplete="off" spellcheck="false" data-ph="fPlaceHint"></label><button type="button" class="btn ghost" id="cGeo" data-t="cGeo">Use my location</button></div>
+    <p class="note" id="cLocNote"></p>
+    <div class="cgrid">
+      <div class="cfig" id="cFigWrap"><canvas id="cCv" role="img" aria-label="Sky at the best time"></canvas></div>
+      <div class="ctxt">
+        <p class="lead" id="cTxt"></p>
+        <p id="cDet"></p>
+        <p class="small mut" id="cAltLbl" data-t="cAlt">Height through the night</p>
+        <div class="cbars" id="cBars"></div>
+        <div class="blab"><span id="cDusk"></span><span id="cDawn"></span></div>
+        <p class="note" id="cMoon" style="margin-top:8px"></p>
+      </div>
+    </div>
+    <div class="plug"><h3 data-t="cPlugT">Can’t see it?</h3><p id="cPlugTxt"></p><div class="actions" id="cLinks" style="margin-top:8px"></div></div>
+  </div>
+  <div class="today">
+    <div><h3 data-t="dTransits">Your transits</h3><div class="tr" id="dTr"></div><p class="note" style="margin-top:12px" data-t="dNote"></p></div>
+    <div><h3 data-t="dSkyNow">Where everything is</h3><ul class="now" id="dNow"></ul></div>
+  </div>
+  <div class="dd" id="dDD"></div>
+</div></section>
+
+<section class="band panel" id="p-events" role="tabpanel" hidden><div class="wrap">
+  <h2 data-t="evPlT">Planets tonight</h2>
+  <p class="mut" id="evPlSub"></p>
+  <div class="plan" id="evPl"></div>
+  <h2 data-t="enT" style="margin-top:48px">Close encounters</h2>
+  <p class="mut" data-t="enSub"></p>
+  <div id="evEnc"></div>
+  <h2 data-t="ecT" style="margin-top:48px">Eclipses</h2>
+  <p class="mut" data-t="ecSub"></p>
+  <ul class="ecl" id="evEcl"></ul>
+  <p class="note warn" data-t="ecWarn"></p>
+  <h3 data-t="ecBirthT" style="margin-top:28px">Your birth eclipse</h3>
+  <p id="evBirthEcl"></p>
+</div></section>
+
+<section class="band panel" id="p-match" role="tabpanel" hidden><div class="wrap">
+  <h2 data-t="mTitle">Real-sky compatibility</h2>
+  <form id="mf" class="mform" novalidate>
+    <label><span data-t="mName">Their name (optional)</span><input id="mName" maxlength="40" autocomplete="off"></label>
+    <label><span data-t="fDate">Date of birth</span><input type="date" id="mDate" min="1800-01-01" max="2100-12-31"></label>
+    <label><span data-t="fTime">Time of birth (local)</span><input type="time" id="mTime"></label>
+    <label><span data-t="fPlace">Place of birth</span><input id="mPlace" autocomplete="off" spellcheck="false" data-ph="fPlaceHint"></label>
+    <button class="btn" type="submit" data-t="mGo">Compare</button>
+    <div class="opts"><label class="chk"><input type="checkbox" id="mUnk"><span data-t="fUnk">I don’t know the birth time</span></label></div>
+    <p class="err" id="mErr" hidden></p>
+  </form>
+  <div id="mRes"></div>
+</div></section>
+
+<section class="band panel" id="p-learn" role="tabpanel" hidden><div class="wrap">
+  <h2 data-t="pTitle">Your birthday across 7000 years</h2>
+  <p class="mut" data-t="pSub"></p>
+  <div class="prec">
+    <div class="pread"><span class="g pglyph" id="pGlyph"></span><div><p class="pyear" id="pYearTxt"></p><p class="phead" id="pHead"></p><p class="note" id="pNote"></p></div></div>
+    <div class="pstrip" id="pStrip"></div>
+    <input type="range" id="pYear" min="-3000" max="4000" step="10" aria-label="Year">
+    <div class="pmarks" id="pMarks"></div>
+    <div class="ppre"><button type="button" class="btn ghost sm" data-y="-500" data-t="pM1">500 BCE</button><button type="button" class="btn ghost sm" data-y="now" data-t="pM2">Now</button><button type="button" class="btn ghost sm" data-y="2600" data-t="pM3">2600 CE</button></div>
+    <p class="note" style="margin-top:12px" data-t="pCal"></p>
+  </div>
+
+
+  <h2 data-t="pgLink">Constellation guides</h2>
+  <p class="mut" data-t="pgLinkSub"></p>
+  <div class="guides" id="guides"></div>
+  <div style="height:40px"></div>
+  <h2 id="calTitle">&nbsp;</h2>
+  <p class="mut" data-t="calSub">When the Sun was in each constellation that year, above the equal-sign calendar. The red line is your birthday.</p>
+  <div class="bars">
+    <div class="blab"><span data-t="calTrop">Tropical signs</span><span data-t="calSpan">Jan → Dec</span></div>
+    <div class="bar trop" id="btrop"></div>
+    <div class="blab"><span data-t="calReal">Constellations</span></div>
+    <div class="bar real" id="breal"></div>
+  </div>
+  <ul class="dates" id="dates"></ul>
+
+  <div style="height:48px"></div>
+  <h2 data-t="whyTitle">The sky behind the signs</h2>
+  <div class="why" id="why"></div>
+  <h2 data-t="howTitle">How it’s calculated</h2>
+  <div id="how"></div>
+  <ol class="refs" id="refs"></ol>
+</div></section>
+
+<footer class="band"><div class="wrap"><p data-t="foot">For entertainment. The positions are computed; the readings are just for fun.</p></div></footer>
+
+<div class="modal" id="story" hidden role="dialog" aria-modal="true" aria-label="Story image"><div class="mbox">
+  <img id="stImg" alt="">
+  <div class="mact"><button type="button" class="btn" id="stShare" data-t="stShare">Share</button><a class="btn ghost" id="stDl" href="#" download="real-sky.png" data-t="stDl">Download</a><button type="button" class="btn ghost" id="stClose" data-t="stClose">Close</button></div>
+  <p class="note" data-t="stNote"></p>
+</div></div>
