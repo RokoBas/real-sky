@@ -1,6 +1,3 @@
-new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
-
-// Real-sky chart core. Works with the astronomy-engine module (node) or global Astronomy (browser).
 function makeCore(A) {
   const BODIES = ['Sun', 'Moon', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto'];
   const mod = (x, m) => ((x % m) + m) % m;
@@ -99,184 +96,2282 @@ function makeCore(A) {
   return { chart, sunYear, BODIES };
 }
 
-{
-const $ = id => document.getElementById(id);
+// Language-neutral data: glyphs, constellation stats, deep-sky objects and image credits.
 const VS = '︎';
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SIGNS = ['Ari', 'Tau', 'Gem', 'Cnc', 'Leo', 'Vir', 'Lib', 'Sco', 'Sgr', 'Cap', 'Aqr', 'Psc'];
+const ZOD = ['Ari', 'Tau', 'Gem', 'Cnc', 'Leo', 'Vir', 'Lib', 'Sco', 'Oph', 'Sgr', 'Cap', 'Aqr', 'Psc'];
+const GLY = { Ari: '♈', Tau: '♉', Gem: '♊', Cnc: '♋', Leo: '♌', Vir: '♍', Lib: '♎', Sco: '♏', Oph: '⛎', Sgr: '♐', Cap: '♑', Aqr: '♒', Psc: '♓' };
+const PLG = { Sun: '☉', Moon: '☽', Mercury: '☿', Venus: '♀', Mars: '♂', Jupiter: '♃', Saturn: '♄', Uranus: '♅', Neptune: '♆', Pluto: '♇' };
+const LANGS = [['en', 'English', 'en-GB'], ['hr', 'Hrvatski', 'hr-HR'], ['de', 'Deutsch', 'de-DE'], ['it', 'Italiano', 'it-IT'], ['es', 'Español', 'es-ES'], ['fr', 'Français', 'fr-FR']];
+const I18N = {};
 
-// ---------- Constellations ----------
-// sym: [EN, HR, glyph, essence EN, essence HR, moon EN, moon HR, rising EN, rising HR, fact EN, fact HR]
-const Z = {
- Ari:['Aries','Ovan','♈','starting things and finishing roughly 40% of them','započinješ stvari, a završiš otprilike 40 % njih','impulse, plus a strong opinion about that impulse','impulsu i čvrstom mišljenju o tom impulsu','already halfway out the door','kao da si već na pola puta prema izlazu','Small and faint. The zodiac “starts” here because the March equinox sat in Aries about 2000 years ago. It has since drifted into Pisces.','Malo i slabo zviježđe. Zodijak „počinje” ovdje jer je proljetna ravnodnevnica prije oko 2000 godina bila u Ovnu. Otad je otklizala u Ribe.'],
- Tau:['Taurus','Bik','♉','patience, comfort and a snack in every bag','komfor, strpljenje i grickalica u svakoj torbi','routine, soft blankets and not being rushed','rutini, mekanim dekama i tome da te nitko ne požuruje','calm, solid, possibly immovable','smireno, čvrsto, možda nepomično','Home of the Pleiades and Hyades clusters, and red giant Aldebaran, the Bull’s eye.','Dom skupova Plejade i Hijade te crvenog diva Aldebarana, Bikova oka.'],
- Gem:['Gemini','Blizanci','♊','two tabs open in your head at all times','uvijek dvije kartice otvorene u glavi','conversation; silence makes you itchy','razgovoru; tišina te svrbi','fast talker, faster subject changer','brzo pričaš, još brže mijenjaš temu','Castor and Pollux mark the twins’ heads. Pluto was discovered here in 1930.','Kastor i Poluks su glave blizanaca. Pluton je otkriven upravo ovdje 1930.'],
- Cnc:['Cancer','Rak','♋','quietly protective, loudly nostalgic','tiho zaštitnički, glasno nostalgično','home, memories and the family group chat','domu, sjećanjima i obiteljskoj grupi na WhatsAppu','soft, but with a shell','mekano, ali s oklopom','The faintest zodiac constellation. Its jewel is the Beehive Cluster, M44, visible to the naked eye.','Najslabije zodijačko zviježđe. Njegov dragulj je skup Jaslice (M44), vidljiv golim okom.'],
- Leo:['Leo','Lav','♌','warmth with a spotlight attached','toplina s ugrađenim reflektorom','being appreciated, out loud','tome da te netko cijeni, naglas','you enter rooms; rooms notice','uđeš u sobu i soba to primijeti','Regulus lies almost exactly on the ecliptic, so the Moon regularly passes in front of it.','Regul leži gotovo točno na ekliptici, pa ga Mjesec redovito prekriva.'],
- Vir:['Virgo','Djevica','♍','a big piece of sky and an even bigger to-do list','velik komad neba i još veći popis obveza','order; a tidy desk is your love language','redu; uredan stol je tvoj jezik ljubavi','composed, observant, already spotted the typo','sabrano, pažljivo, tipfeler je već uočen','The largest zodiac constellation: the Sun spends about 45 days here. Behind Spica lies the Virgo Cluster of galaxies.','Najveće zodijačko zviježđe: Sunce ovdje provede oko 45 dana. Iza Spike leži Virgin skup galaktika.'],
- Lib:['Libra','Vaga','♎','balance, after weighing it for three business days','ravnoteža, nakon tri radna dana vaganja','harmony; conflict drains your battery','skladu; sukobi ti prazne bateriju','charming, diplomatic, hard to read','šarmantno, diplomatski, teško te pročitati','Its stars were once the Scorpion’s claws: Zubenelgenubi means “the southern claw”.','Njegove zvijezde nekoć su bile Škorpionova kliješta: Zubenelgenubi znači „južno kliješte”.'],
- Sco:['Scorpius','Škorpion','♏','intensity in a compact format','intenzitet u kompaktnom pakiranju','depth or nothing','dubini ili ničemu','a calm surface over a very deep lake','mirna površina iznad vrlo dubokog jezera','The Sun crosses it in about a week. Its heart is Antares, a red supergiant hundreds of times wider than the Sun.','Sunce ga prijeđe za otprilike tjedan dana. Srce mu je Antares, crveni superdiv stotinama puta širi od Sunca.'],
- Oph:['Ophiuchus','Zmijonosac','⛎','healer energy, rule-breaker vibes; you were always the 13th guest','energija iscjelitelja, duh buntovnika; oduvijek si 13. gost za stolom','fixing things, and people, whether they asked or not','popravljanju stvari, i ljudi, tražili oni to ili ne','mysterious; nobody can find you in their horoscope app','misteriozno; nitko te ne može naći u svojoj aplikaciji za horoskop','The Serpent-bearer, linked to the healer Asclepius. Kepler’s supernova of 1604 and Barnard’s Star are both here.','Nositelj zmije, povezan s iscjeliteljem Asklepijem. Ovdje su Keplerova supernova iz 1604. i Barnardova zvijezda.'],
- Sgr:['Sagittarius','Strijelac','♐','aiming at the centre of the galaxy, literally','ciljaš u središte galaksije, doslovno','freedom and a plane ticket','slobodi i avionskoj karti','optimistic, loud, already planning the next trip','optimistično, glasno, već planiraš sljedeće putovanje','The Archer points toward the centre of the Milky Way and Sgr A*, the black hole imaged by the EHT in 2022.','Strijelac cilja prema središtu Mliječne staze i Sgr A*, crnoj rupi koju je EHT snimio 2022.'],
- Cap:['Capricornus','Jarac','♑','climbing slowly, steadily, in good shoes','penješ se polako, sigurno, u dobrim cipelama','goals; feelings are scheduled for Thursday','ciljevima; osjećaji su na rasporedu u četvrtak','serious at first, funny once they know you','ozbiljno na prvu, duhovito kad te upoznaju','A sea-goat inherited from Babylonian sky lore, and the second-faintest zodiac constellation after Cancer.','Morski jarac naslijeđen iz babilonske astronomije i drugo najslabije zodijačko zviježđe, odmah iza Raka.'],
- Aqr:['Aquarius','Vodenjak','♒','original ideas, delivered slightly too early','originalne ideje, isporučene malo prerano','independence; you love humanity, people are harder','neovisnosti; čovječanstvo voliš, ljude malo teže','friendly, a bit alien','prijateljski, malo vanzemaljski','Contains the Helix Nebula, one of the closest planetary nebulae. The “Age of Aquarius” starts when the equinox gets here, around 2600 CE.','Sadrži maglicu Helix, jednu od najbližih planetarnih maglica. „Doba Vodenjaka” počinje kad ravnodnevnica stigne ovamo, oko 2600. godine.'],
- Psc:['Pisces','Ribe','♓','dreaming in watercolour; the equinox lives here now','sanjaš u akvarelu; ravnodnevnica danas živi ovdje','intuition, music and long showers','intuiciji, glazbi i dugim tuševima','gentle, elusive, a little bit elsewhere','nježno, neuhvatljivo, pomalo negdje drugdje','The March equinox point, where the “sign of Aries” begins, actually sits in Pisces today.','Točka proljetne ravnodnevnice, gdje počinje „znak Ovna”, danas je zapravo u Ribama.']
+// IAU area (square degrees), brightest stars, notable objects, URL slug
+const ZINFO = {
+  Ari: { slug: 'aries', area: 441, stars: ['Hamal', 'Sheratan', 'Mesarthim'], objs: ['Teegarden’s Star', 'NGC 772'] },
+  Tau: { slug: 'taurus', area: 797, stars: ['Aldebaran', 'Elnath', 'Alcyone'], objs: ['M45 Pleiades', 'Hyades', 'M1 Crab Nebula'] },
+  Gem: { slug: 'gemini', area: 514, stars: ['Pollux', 'Castor', 'Alhena'], objs: ['M35', 'NGC 2392 Eskimo Nebula', 'Geminids radiant'] },
+  Cnc: { slug: 'cancer', area: 506, stars: ['Tarf', 'Asellus Australis', 'Acubens'], objs: ['M44 Beehive', 'M67', '55 Cancri'] },
+  Leo: { slug: 'leo', area: 947, stars: ['Regulus', 'Denebola', 'Algieba'], objs: ['Leo Triplet (M65, M66, NGC 3628)', 'M95, M96, M105', 'Leonids radiant'] },
+  Vir: { slug: 'virgo', area: 1294, stars: ['Spica', 'Porrima', 'Vindemiatrix'], objs: ['Virgo Cluster', 'M87', 'M104 Sombrero', '3C 273'] },
+  Lib: { slug: 'libra', area: 538, stars: ['Zubeneschamali', 'Zubenelgenubi', 'Brachium'], objs: ['Gliese 581', 'NGC 5897'] },
+  Sco: { slug: 'scorpius', area: 497, stars: ['Antares', 'Shaula', 'Sargas'], objs: ['M4', 'M6 Butterfly Cluster', 'M7 Ptolemy Cluster'] },
+  Oph: { slug: 'ophiuchus', area: 948, stars: ['Rasalhague', 'Sabik', 'Han'], objs: ['Barnard’s Star', 'Kepler’s Supernova (SN 1604)', 'M10, M12', 'Pipe Nebula'] },
+  Sgr: { slug: 'sagittarius', area: 867, stars: ['Kaus Australis', 'Nunki', 'Ascella'], objs: ['M8 Lagoon', 'M20 Trifid', 'M22', 'Sgr A*'] },
+  Cap: { slug: 'capricornus', area: 414, stars: ['Deneb Algedi', 'Dabih', 'Algedi'], objs: ['M30', 'Algedi double star'] },
+  Aqr: { slug: 'aquarius', area: 980, stars: ['Sadalsuud', 'Sadalmelik', 'Skat'], objs: ['NGC 7293 Helix', 'NGC 7009 Saturn Nebula', 'M2', 'TRAPPIST-1'] },
+  Psc: { slug: 'pisces', area: 889, stars: ['Alpherg', 'Alrescha', 'Fumalsamakah'], objs: ['M74 Phantom Galaxy', 'Van Maanen’s Star'] }
 };
-const OTHER = {Cet:['Cetus','Kit'],Ori:['Orion','Orion'],Sex:['Sextans','Sekstant'],Aur:['Auriga','Kočijaš'],Peg:['Pegasus','Pegaz'],Sct:['Scutum','Štit'],Crv:['Corvus','Gavran'],Crt:['Crater','Pehar'],Hya:['Hydra','Vodena zmija'],Ser:['Serpens','Zmija'],Her:['Hercules','Herkul'],Boo:['Boötes','Volar'],CMi:['Canis Minor','Mali pas'],Aql:['Aquila','Orao'],Eri:['Eridanus','Eridan'],Mon:['Monoceros','Jednorog'],PsA:['Piscis Austrinus','Južna riba'],Lup:['Lupus','Vuk'],CrA:['Corona Australis','Južna kruna'],Com:['Coma Berenices','Berenikina kosa'],LMi:['Leo Minor','Mali lav'],Lyn:['Lynx','Ris'],Tri:['Triangulum','Trokut'],And:['Andromeda','Andromeda'],Per:['Perseus','Perzej'],Cen:['Centaurus','Kentaur'],Mic:['Microscopium','Mikroskop'],Sge:['Sagitta','Strijela'],Equ:['Equuleus','Ždrijebe'],Del:['Delphinus','Dupin'],Vul:['Vulpecula','Lisica'],CrB:['Corona Borealis','Sjeverna kruna'],Lyr:['Lyra','Lira'],Cyg:['Cygnus','Labud'],Lac:['Lacerta','Gušter'],Cnc:['Cancer','Rak']};
-const SIGNS = ['Ari','Tau','Gem','Cnc','Leo','Vir','Lib','Sco','Sgr','Cap','Aqr','Psc'];
-const PL = {Sun:['Sun','Sunce','☉','core self','srž'],Moon:['Moon','Mjesec','☽','emotions','emocije'],Mercury:['Mercury','Merkur','☿','mind','um'],Venus:['Venus','Venera','♀','love','ljubav'],Mars:['Mars','Mars','♂','drive','pokretač'],Jupiter:['Jupiter','Jupiter','♃','luck','sreća'],Saturn:['Saturn','Saturn','♄','discipline','disciplina'],Uranus:['Uranus','Uran','♅','rebellion','bunt'],Neptune:['Neptune','Neptun','♆','dreams','snovi'],Pluto:['Pluto','Pluton','♇','transformation','transformacija']};
 
+// Deep-sky "close encounter" targets. ra/de J2000 degrees, r = encounter radius (deg),
+// sz = apparent half-size (deg) used for Moon occultations, img = ESO / ESA-Hubble image (CC BY 4.0)
+const ESO = id => `https://cdn.eso.org/images/screen/${id}.jpg`, ESAH = id => `https://cdn.esahubble.org/archives/images/screen/${id}.jpg`;
+const DSO = [
+  { id: 'pleiades', ra: 56.75, de: 24.12, r: 4.5, sz: 1.0, img: [ESAH('opo0420a'), 'NASA, ESA and AURA/Caltech', 'https://esahubble.org/images/opo0420a/'] },
+  { id: 'hyades', ra: 67.40, de: 16.20, r: 6.5, sz: 2.5, img: null },
+  { id: 'crab', ra: 83.63, de: 22.01, r: 3, sz: 0.1, img: [ESAH('heic0515a'), 'NASA, ESA, A. Loll/J. Hester (ASU), D. De Martin (ESA/Hubble)', 'https://esahubble.org/images/heic0515a/'] },
+  { id: 'm35', ra: 92.25, de: 24.33, r: 3, sz: 0.2, img: null },
+  { id: 'beehive', ra: 130.10, de: 19.67, r: 3, sz: 0.6, img: null },
+  { id: 'regulus', ra: 152.09, de: 11.97, r: 3, sz: 0.01, img: null },
+  { id: 'leo1', ra: 161.69, de: 11.82, r: 5, sz: 0.4, img: null },
+  { id: 'leotrio', ra: 170.06, de: 13.00, r: 9, sz: 0.4, img: [ESO('eso1126a'), 'ESO/INAF-VST/OmegaCAM, OmegaCen/Astro-WISE/Kapteyn Institute', 'https://www.eso.org/public/images/eso1126a/'] },
+  { id: 'virgo', ra: 187.71, de: 12.39, r: 16, sz: 4, img: [ESO('eso1907a'), 'EHT Collaboration', 'https://www.eso.org/public/images/eso1907a/'] },
+  { id: 'sombrero', ra: 190.00, de: -11.62, r: 7.5, sz: 0.1, img: [ESAH('heic2506a'), 'ESA/Hubble & NASA, K. Noll', 'https://esahubble.org/images/heic2506a/'] },
+  { id: 'spica', ra: 201.30, de: -11.16, r: 3, sz: 0.01, img: null },
+  { id: 'antares', ra: 246.80, de: -24.80, r: 5.5, sz: 2, img: [ESO('eso1604d'), 'ESO/Digitized Sky Survey 2, D. De Martin', 'https://www.eso.org/public/images/eso1604d/'] },
+  { id: 'lagoon', ra: 270.92, de: -24.38, r: 3, sz: 0.5, img: [ESO('eso1403a'), 'ESO/VPHAS+ team', 'https://www.eso.org/public/images/eso1403a/'] },
+  { id: 'trifid', ra: 270.60, de: -23.03, r: 3, sz: 0.2, img: [ESO('eso0930a'), 'ESO', 'https://www.eso.org/public/images/eso0930a/'] },
+  { id: 'gc', ra: 266.42, de: -29.01, r: 6.5, sz: 0.5, img: [ESO('eso2208-eht-mwa'), 'EHT Collaboration', 'https://www.eso.org/public/images/eso2208-eht-mwa/'] },
+  { id: 'm22', ra: 279.10, de: -23.90, r: 3, sz: 0.25, img: null },
+  { id: 'saturnneb', ra: 316.04, de: -11.36, r: 6, sz: 0.02, img: [ESO('eso1731a'), 'ESO/J. Walsh', 'https://www.eso.org/public/images/eso1731a/'] },
+  { id: 'helix', ra: 337.41, de: -20.84, r: 11.5, sz: 0.2, img: [ESO('eso1205a'), 'ESO/VISTA/J. Emerson, Cambridge Astronomical Survey Unit', 'https://www.eso.org/public/images/eso1205a/'] },
+  { id: 'phantom', ra: 24.17, de: 15.78, r: 6.5, sz: 0.1, img: [ESAH('potw2235b'), 'ESA/Webb, NASA & CSA, J. Lee & PHANGS-JWST; ESA/Hubble & NASA, R. Chandar', 'https://esahubble.org/images/potw2235b/'] }
+];
 
+const REFS = ['Delporte, E. (1930), <i>Délimitation scientifique des constellations</i>, Cambridge University Press.','Roman, N. G. (1987), “Identification of a Constellation from a Position”, <i>PASP</i> 99, 695. <a href="https://ui.adsabs.harvard.edu/abs/1987PASP...99..695R" target="_blank" rel="noopener">ADS</a>','Capitaine, N., Wallace, P. T. &amp; Chapront, J. (2003), “Expressions for IAU 2000 precession quantities”, <i>A&amp;A</i> 412, 567. <a href="https://ui.adsabs.harvard.edu/abs/2003A%26A...412..567C" target="_blank" rel="noopener">ADS</a>','Frohn, O., <i>d3-celestial</i>: star and constellation data from the Yale Bright Star and Hipparcos catalogues (BSD-3-Clause). <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">GitHub</a>','Cross, D., <i>Astronomy Engine</i>, open-source astronomy library. <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">GitHub</a>','Meeus, J. (1998), <i>Astronomical Algorithms</i>, 2nd ed., Willmann-Bell (Moon bright-limb and parallactic angles, ch. 14 and 48).','Images: ESO and ESA/Hubble (NASA/ESA), CC BY 4.0, credited on each object. Place search: Photon by Komoot (OpenStreetMap data, ODbL). Time zones: tz-lookup (CC0).'];
 
-// Reading data: [styleEN, styleHR, doEN[2], doHR[2], dontEN[2], dontHR[2]]
-const RD = {
- Ari:['head-first, before anyone else has finished thinking','glavom naprijed, prije nego što su drugi stigli razmisliti',['Start the thing','Take the stairs two at a time'],['Započni tu stvar','Penji se stubama po dvije'],['Send the angry text','Leave twelve projects at 40%'],['Slati ljutu poruku','Ostavljati dvanaest projekata na 40 %']],
- Tau:['slowly, thoroughly and with snacks','polako, temeljito i uz grickalice',['Buy the good olive oil','Take a long lunch'],['Kupi dobro maslinovo ulje','Uzmi dugu pauzu za ručak'],['Let anyone rush you','Skip dessert'],['Dopustiti da te itko požuruje','Preskočiti desert']],
- Gem:['in two directions at once','u dva smjera odjednom',['Text back','Learn one weird fact'],['Odgovori na poruku','Nauči jednu čudnu činjenicu'],['Open a 47th tab','Finish other people’s sentences'],['Otvoriti 47. karticu','Dovršavati tuđe rečenice']],
- Cnc:['from inside a very cosy shell','iz unutrašnjosti vrlo udobnog oklopa',['Call your mum','Make soup'],['Nazovi mamu','Skuhaj juhu'],['Reread old messages at 2 a.m.','Hide in your shell all week'],['Čitati stare poruke u 2 ujutro','Skrivati se u oklopu cijeli tjedan']],
- Leo:['loudly, warmly and with an audience','glasno, toplo i pred publikom',['Wear the shiny thing','Compliment someone out loud'],['Odjeni ono sjajno','Glasno nekoga pohvali'],['Wait for applause','Hog the aux cable'],['Čekati pljesak','Prisvajati glazbu na zabavi']],
- Vir:['with a checklist and a backup checklist','s popisom i rezervnim popisom',['Clean one drawer','Make the spreadsheet'],['Očisti jednu ladicu','Napravi tablicu'],['Fix other people’s typos','Re-plan the plan'],['Ispravljati tuđe tipfelere','Planirati plan iznova']],
- Lib:['after weighing both sides, twice','nakon vaganja obje strane, dvaput',['Pick the restaurant','Buy flowers'],['Odaberi restoran','Kupi cvijeće'],['Ask five people for their opinion','Agree just to keep the peace'],['Pitati pet ljudi za mišljenje','Slagati se samo radi mira']],
- Sco:['intensely, in a very short time window','intenzivno, u vrlo kratkom vremenskom prozoru',['Say the honest thing','Go deep on one topic'],['Reci iskrenu stvar','Zaroni duboko u jednu temu'],['Keep score','Check your ex’s profile'],['Voditi evidenciju tuđih grešaka','Provjeravati profil bivše osobe']],
- Oph:['off-script, like the thirteenth guest who brought the best gift','izvan scenarija, kao trinaesti gost koji je donio najbolji poklon',['Help someone who didn’t ask','Break one small rule'],['Pomozi nekome tko nije tražio','Prekrši jedno malo pravilo'],['Explain your sign at every party','Try to fix everyone'],['Objašnjavati svoj znak na svakoj zabavi','Pokušavati popraviti sve']],
- Sgr:['aiming far, often at the centre of the galaxy','ciljajući daleko, često u središte galaksije',['Book the trip','Find the Milky Way tonight'],['Rezerviraj putovanje','Večeras pronađi Mliječnu stazu'],['Promise what you can’t deliver','Narrate the whole itinerary'],['Obećavati što ne možeš ispuniti','Prepričavati cijeli plan puta']],
- Cap:['step by step, uphill, never skipping leg day','korak po korak, uzbrdo, bez preskakanja treninga nogu',['Do the boring task first','Buy good shoes'],['Prvo napravi dosadan zadatak','Kupi dobre cipele'],['Schedule your feelings','Answer work email on Sunday'],['Zakazivati osjećaje','Odgovarati na poslovne mailove nedjeljom']],
- Aqr:['in ways people will understand in about ten years','na načine koje će ljudi shvatiti za desetak godina',['Share the weird idea','Join a club'],['Podijeli čudnu ideju','Učlani se u neki klub'],['Explain it as if they’re behind','Disappear for a week'],['Objašnjavati kao da drugi kasne','Nestati na tjedan dana']],
- Psc:['in watercolour, following the current','u akvarelu, prateći struju',['Listen to an album start to finish','Go for a swim'],['Preslušaj album od početka do kraja','Idi plivati'],['Ignore the alarm clock','Absorb everyone’s mood'],['Ignorirati budilicu','Upijati tuđa raspoloženja']]
-};
-const RS = {
- Ari:[['like the first domino','at full volume, no warm-up'],['kao prva domina','punom snagom, bez zagrijavanja']],
- Tau:[['with the patience of a glacier','only on a full stomach'],['sa strpljenjem ledenjaka','samo punog želuca']],
- Gem:[['with a running commentary','via three group chats at once'],['uz neprestani komentar','preko tri grupna chata odjednom']],
- Cnc:[['like it’s a family recipe','with a very long memory'],['kao da je obiteljski recept','s vrlo dugim pamćenjem']],
- Leo:[['as if a camera were rolling','with a big golden heart'],['kao da kamera snima','s velikim zlatnim srcem']],
- Vir:[['with colour-coded precision','after reading the manual, twice'],['s preciznošću označenom bojama','nakon što pročitaš upute, dvaput']],
- Lib:[['with impeccable manners','only once everything is aesthetically aligned'],['besprijekorno pristojno','tek kad je sve estetski usklađeno']],
- Sco:[['with a poker face','all in or not at all'],['s pokeraškim licem','sve ili ništa']],
- Oph:[['with a healer’s hands and a rebel’s timing','calmly, like a snake charmer'],['rukama iscjelitelja i tajmingom buntovnika','mirno, poput krotitelja zmija']],
- Sgr:[['with a backpack always half-packed','optimistically, with arrows to spare'],['s ruksakom uvijek dopola spakiranim','optimistično, s rezervnim strijelama']],
- Cap:[['like a long-term investment','with a five-year plan'],['kao dugoročna investicija','s petogodišnjim planom']],
- Aqr:[['on your own frequency','for the good of humanity, mostly'],['na vlastitoj frekvenciji','za dobrobit čovječanstva, uglavnom']],
- Psc:[['by feel, not by map','like a song you can’t stop humming'],['po osjećaju, ne po karti','kao pjesma koju ne možeš prestati pjevušiti']]
-};
-const OS = {Cet:['like a whale: rarely, but enormously','poput kita: rijetko, ali golemo'],Ori:['like a hunter with excellent posture','poput lovca savršenog držanja'],Sex:['precisely, with measuring instruments','precizno, s mjernim instrumentima'],Aur:['from the driver’s seat','s vozačkog mjesta'],Peg:['on wings, occasionally overshooting','na krilima, ponekad preletiš cilj'],Sct:['from behind a very good shield','iza vrlo dobrog štita'],Crv:['cleverly, like a crow with a plan','lukavo, kao vrana s planom'],Crt:['from a cup that is always half full','iz pehara koji je uvijek dopola pun'],Hya:['persistently; cut off one problem and two grow back','uporno; odsiječeš jedan problem, izrastu dva'],Ser:['smoothly, around every obstacle','glatko, oko svake prepreke'],Her:['as if it were one of twelve labours','kao da je jedan od dvanaest junačkih zadataka'],Aql:['from great altitude','s velike visine'],Boo:['steadily, herding everything toward the goal','postojano, tjerajući sve prema cilju'],CMi:['loyally, like a small dog','odano, poput malog psa']};
-const LEAD = {Mercury:['You think and talk','Misliš i pričaš'],Venus:['You love','Voliš'],Mars:['You go after what you want,','Ideš za onim što želiš,'],Jupiter:['You grow','Rasteš'],Saturn:['You carry responsibility','Odgovornost nosiš'],Uranus:['You break rules','Kršiš pravila'],Neptune:['You daydream','Maštaš'],Pluto:['You reinvent yourself','Mijenjaš se iz temelja']};
-const GEN_DO = [['Look up tonight'],['Pogledaj večeras u nebo']], GEN_DONT = [['Forget to look up'],['Zaboraviti pogledati gore']];
-const PHASES = [['New Moon','Mlađak'],['Waxing crescent','Rastući srp'],['First quarter','Prva četvrt'],['Waxing gibbous','Rastući Mjesec'],['Full Moon','Uštap'],['Waning gibbous','Padajući Mjesec'],['Last quarter','Zadnja četvrt'],['Waning crescent','Padajući srp']];
+// Famous astronomy moments used as the default example chart (the one closest to today's date)
+const MOMENTS = [
+  { d: '1610-01-07', tm: '18:00', place: 'Padova', lat: 45.408, lon: 11.886, tz: 'Europe/Rome', l: { en: 'Galileo first sees Jupiter’s moons', hr: 'Galileo prvi put vidi Jupiterove mjesece', de: 'Galilei sieht zum ersten Mal Jupitermonde', it: 'Galileo vede per la prima volta le lune di Giove', es: 'Galileo ve por primera vez las lunas de Júpiter', fr: 'Galilée voit pour la première fois les lunes de Jupiter' } },
+  { d: '1929-01-17', unk: true, place: 'Pasadena', lat: 34.148, lon: -118.144, tz: 'America/Los_Angeles', l: { en: 'Hubble submits his paper on the expanding universe', hr: 'Hubble predaje rad o širenju svemira', de: 'Hubble reicht seine Arbeit über das expandierende Universum ein', it: 'Hubble invia il suo articolo sull’universo in espansione', es: 'Hubble envía su artículo sobre la expansión del universo', fr: 'Hubble soumet son article sur l’expansion de l’Univers' } },
+  { d: '1930-02-18', tm: '16:00', place: 'Flagstaff', lat: 35.203, lon: -111.665, tz: 'America/Phoenix', l: { en: 'Clyde Tombaugh discovers Pluto', hr: 'Clyde Tombaugh otkriva Pluton', de: 'Clyde Tombaugh entdeckt Pluto', it: 'Clyde Tombaugh scopre Plutone', es: 'Clyde Tombaugh descubre Plutón', fr: 'Clyde Tombaugh découvre Pluton' } },
+  { d: '1781-03-13', tm: '22:30', place: 'Bath', lat: 51.381, lon: -2.359, tz: 'Europe/London', l: { en: 'William Herschel discovers Uranus', hr: 'William Herschel otkriva Uran', de: 'William Herschel entdeckt Uranus', it: 'William Herschel scopre Urano', es: 'William Herschel descubre Urano', fr: 'William Herschel découvre Uranus' } },
+  { d: '2019-04-10', tm: '15:07', place: 'Brussels', lat: 50.850, lon: 4.352, tz: 'Europe/Brussels', l: { en: 'The first image of a black hole is revealed', hr: 'Objavljena prva slika crne rupe', de: 'Das erste Bild eines Schwarzen Lochs wird enthüllt', it: 'Viene svelata la prima immagine di un buco nero', es: 'Se presenta la primera imagen de un agujero negro', fr: 'La première image d’un trou noir est dévoilée' } },
+  { d: '1961-04-12', tm: '09:07', place: 'Baikonur', lat: 45.920, lon: 63.342, tz: 'Europe/Moscow', l: { en: 'Yuri Gagarin launches into orbit', hr: 'Jurij Gagarin polijeće u orbitu', de: 'Juri Gagarin startet in die Umlaufbahn', it: 'Jurij Gagarin parte per l’orbita', es: 'Yuri Gagarin despega hacia la órbita', fr: 'Youri Gagarine s’envole en orbite' } },
+  { d: '1990-04-24', tm: '08:33', place: 'Cape Canaveral', lat: 28.573, lon: -80.649, tz: 'America/New_York', l: { en: 'The Hubble Space Telescope launches', hr: 'Lansiran svemirski teleskop Hubble', de: 'Das Hubble-Weltraumteleskop startet', it: 'Viene lanciato il telescopio spaziale Hubble', es: 'Despega el telescopio espacial Hubble', fr: 'Lancement du télescope spatial Hubble' } },
+  { d: '1919-05-29', tm: '14:00', place: 'Príncipe', lat: 1.613, lon: 7.405, tz: 'Africa/Sao_Tome', l: { en: 'Eddington’s eclipse tests Einstein’s gravity', hr: 'Eddingtonova pomrčina provjerava Einsteinovu gravitaciju', de: 'Eddingtons Finsternis prüft Einsteins Gravitation', it: 'L’eclissi di Eddington mette alla prova la gravità di Einstein', es: 'El eclipse de Eddington pone a prueba la gravedad de Einstein', fr: 'L’éclipse d’Eddington met à l’épreuve la gravité d’Einstein' } },
+  { d: '1969-07-20', tm: '15:17', place: 'Houston', lat: 29.760, lon: -95.370, tz: 'America/Chicago', l: { en: 'Apollo 11 lands on the Moon', hr: 'Apollo 11 slijeće na Mjesec', de: 'Apollo 11 landet auf dem Mond', it: 'L’Apollo 11 atterra sulla Luna', es: 'El Apolo 11 aterriza en la Luna', fr: 'Apollo 11 se pose sur la Lune' } },
+  { d: '2015-09-14', tm: '04:50', place: 'Livingston, Louisiana', lat: 30.563, lon: -90.774, tz: 'America/Chicago', l: { en: 'LIGO detects gravitational waves for the first time', hr: 'LIGO prvi put detektira gravitacijske valove', de: 'LIGO weist erstmals Gravitationswellen nach', it: 'LIGO rileva per la prima volta le onde gravitazionali', es: 'LIGO detecta ondas gravitacionales por primera vez', fr: 'LIGO détecte pour la première fois des ondes gravitationnelles' } },
+  { d: '1957-10-04', tm: '22:28', place: 'Baikonur', lat: 45.920, lon: 63.342, tz: 'Europe/Moscow', l: { en: 'Sputnik 1 launches', hr: 'Lansiran Sputnik 1', de: 'Sputnik 1 startet', it: 'Viene lanciato lo Sputnik 1', es: 'Despega el Sputnik 1', fr: 'Lancement de Spoutnik 1' } },
+  { d: '1915-11-25', unk: true, place: 'Berlin', lat: 52.520, lon: 13.405, tz: 'Europe/Berlin', l: { en: 'Einstein presents general relativity', hr: 'Einstein predstavlja opću teoriju relativnosti', de: 'Einstein stellt die Allgemeine Relativitätstheorie vor', it: 'Einstein presenta la relatività generale', es: 'Einstein presenta la relatividad general', fr: 'Einstein présente la relativité générale' } },
+  { d: '2021-12-25', tm: '09:20', place: 'Kourou', lat: 5.160, lon: -52.650, tz: 'America/Cayenne', l: { en: 'The James Webb Space Telescope launches', hr: 'Lansiran svemirski teleskop James Webb', de: 'Das James-Webb-Weltraumteleskop startet', it: 'Viene lanciato il telescopio spaziale James Webb', es: 'Despega el telescopio espacial James Webb', fr: 'Lancement du télescope spatial James-Webb' } }
+];
 
-// ---------- Text ----------
-const T = {
- en:{brand:'Real sky',lgOld:'Tropical signs, equal 30°',lgReal:'IAU constellations, true widths',lgSun:'The Sun’s constellation',fDate:'Date of birth',fTime:'Time of birth (local)',fUnk:'I don’t know my birth time',fPlace:'Place of birth',fCust:'Place not listed: enter coordinates',fLat:'Latitude °N',fLon:'Longitude °E',fTz:'Time zone',fGo:'Show my sky',
-  tabSky:'Chart',tabDome:'Sky view',tabRead:'Reading',tabToday:'Today',tabMatch:'Match',tabLearn:'Learn',
-  domeTitle:'The sky above you',domeNote:'Looking straight up: north at the top, east on the left. The dashed line is the ecliptic, the Sun’s path. Your Sun’s constellation is highlighted.',domeReset:'Back to birth time',
-  sDay:'Daytime: the stars were there, just outshone by the Sun.',sTwi:'Twilight.',sNight:'Night.',sBirth:'At your birth',sAfter:x=>`${x} after birth`,sBefore:x=>`${x} before birth`,sUp:'Above the horizon',
-  dHead:(d,m)=>`${d}. The Moon is in ${m}.`,dSun:(c,i,n)=>`The Sun is in ${c}, day ${i} of ${n}.`,dMood:x=>`Today runs on ${x}.`,dMood2:x=>`Today moves ${x}.`,dQuiet:'A quiet sky for you today: no close aspects to your Sun, Moon or rising point.',dTransits:'Your transits',dSkyNow:'Where everything is',dToday:'Today',dNote:'Transits are angles between today’s planets and your birth chart.',
-  mTitle:'Real-sky compatibility',mName:'Their name (optional)',mGo:'Compare',mEmpty:'Enter someone’s birth details to compare your skies.',mThem:'Them',mYou:'You',mNone:'Few close links between your charts: plenty of room to surprise each other.',mHow:'Score from the angles between your Suns, Moons, Mercuries, Venuses and Marses. For entertainment.',errCity:'Pick a place from the list.',
-  cHead:c=>`Where is ${c} tonight?`,cFrom:'Seen from',cGeo:'Use my location',cGeoOk:'Using your location',cGeoErr:'Location isn’t available here. Pick a city instead.',cAlt:'Height through the night',
-  cBest:(tm,dir,h)=>`Best around ${tm}: face ${dir}, ${h}.`,cHeight:a=>a >= 70 ? 'almost straight overhead' : `about ${Math.max(1, Math.round(a / 10))} fist${Math.round(a / 10) > 1 ? 's' : ''} (${a}°) above the horizon`,
-  cRise:x=>`Rises around ${x}.`,cSet:x=>`Sets around ${x}.`,cUpDusk:'Already up when it gets dark.',cUpDawn:'Still up at dawn.',cDark:(a,b)=>`Dark sky from ${a} to ${b}.`,
-  cPartly:'Part of the figure stays below the horizon.',cLow:'It stays low, so you need a clear view of the horizon.',cTwi:'No full darkness tonight at this latitude; times use twilight.',
-  cHide:c=>`${c} is hiding tonight.`,cNear:'It is up during the day, too close to the Sun to see.',cMonths:m=>`Best seen in ${m}.`,cNoNight:'The Sun doesn’t set here tonight, so there are no stars to see.',cNever:'From here it never climbs high enough to see well. Try a trip south, or a planetarium.',cLowAll:'Even then it stays low, so find a clear, open horizon.',
-  cMoonNear:(p,s)=>`The Moon (${p}% lit) is ${s}° away and will wash out the fainter stars.`,
-  cPlugT:'Can’t see it?',cPlug:c=>`Clouds, city lights or the wrong season: visit your local planetarium, observatory or astronomy club. They can show you ${c} under a dome or through a telescope, and they love this question.`,
-  cL1:'Planetariums near me',cL2:'Observatories near me',cL3:'Astronomy clubs near me',
-  dMoonT:'Tonight’s Moon',dMoonNote:'Drawn as it looks from your place, tilt included.',dMoonHi:(tm,a,dn,c)=>`Highest at ${tm}, ${a}° above the ${dn ? 'northern' : 'southern'} horizon, in ${c}.`,dMoonLow:'It stays below the horizon from here that day.',
-  pTitle:'Your birthday across 7000 years',pSub:'Same calendar date, same season. Drag through time and watch the Sun slide past the constellations.',pM1:'500 BCE',pM2:'Now',pM3:'2600 CE',
-  pHead:(dm,c,ts)=>[`On ${dm} the Sun stood in ${c}.`,`On ${dm} the Sun stands in ${c}.`,`On ${dm} the Sun will stand in ${c}.`][ts],pSign:s=>`Horoscope sign for that date: ${s}.`,
-  pN1:'Around this time Babylonian astronomers were laying out the twelve equal signs.',pN3:'Around now the March equinox crosses from Pisces into Aquarius.',pCal:'Dates use the proleptic Gregorian calendar, so your birthday stays in the same season.',
-  stBtn:'Share as story',stShare:'Share',stDl:'Download',stClose:'Close',stNote:'On a phone: Share, then pick Instagram and Story. On a computer: download it and send it to your phone.',
-  stOld:o=>`Not ${/^[AEIOU]/.test(o) ? 'an' : 'a'} ${o}.`,stWas:'The Sun was in',stSame:'The sky agrees.',stCta:'Find your real sign at',stMatch:n=>`Me × ${n}`,
-  tblTitle:'The whole sky at your birth',thBody:'Object',thOld:'Tropical sign',thReal:'Constellation',thSky:'In your sky',tblNote:'Constellation as seen from your birthplace, using official IAU boundaries.',
-  plTitle:'Your planets',copy:'Copy my reading',copied:'Copied.',copyFail:'Couldn’t copy here.',
-  calSub:'When the Sun was in each constellation that year, above the equal-sign calendar. The red line is your birthday.',calTrop:'Tropical signs',calReal:'Constellations',calSpan:'Jan → Dec',whyTitle:'The sky behind the signs',howTitle:'How it’s calculated',
-  foot:'For entertainment. The positions are computed; the readings are just for fun.',
-  hSame:o=>`Lucky you: the sky agrees. The Sun really was in <span class="real">${o}</span>.`,
-  hDiff:(o,r)=>`You were told <span class="old">${o}</span>. The Sun was in <span class="real">${r}</span>.`,
-  example:'Example chart:',noon:'time unknown, noon used',
-  above:a=>`up, ${a}° high`,below:'below horizon',offZ:'off the zodiac',
-  cSun:'Sun',cMoon:'Moon',cRise:'Rising',core:'Your core',moonL:'Emotionally you run on',riseL:'First impression',
-  riseNA:'Add a birth time to get your rising constellation.',moonUnc:'Without a birth time the Moon could be up to ~7° from here.',
-  phase:(n,p)=>`${n}, ${p}% lit.`,doT:'Do',dontT:'Don’t',
-  styleGen:c=>`like nobody else; nobody has written a horoscope for ${c}`,
-  calTitle:y=>`The Sun’s path through ${y}`,days:n=>`${n} d`,
-  tz:(o,z)=>`${z}, UTC${o} on that date`,errDate:'Please enter a valid date of birth.',errPlace:'Pick a place from the list, or enter coordinates.',
-  share:(r,m,a)=>`My real sky: Sun in ${r}, Moon in ${m}${a ? `, rising ${a}` : ''}.`,
-  riseLbl:'Rising',unkLbl:'time unknown'},
- hr:{brand:'Pravo nebo',lgOld:'Tropski znakovi, jednakih 30°',lgReal:'IAU zviježđa, stvarne širine',lgSun:'Sunčevo zviježđe',fDate:'Datum rođenja',fTime:'Vrijeme rođenja (lokalno)',fUnk:'Ne znam vrijeme rođenja',fPlace:'Mjesto rođenja',fCust:'Mjesto nije na popisu: unesi koordinate',fLat:'Geografska širina °N',fLon:'Geografska dužina °E',fTz:'Vremenska zona',fGo:'Pokaži moje nebo',
-  tabSky:'Karta',tabDome:'Nebo',tabRead:'Čitanje',tabToday:'Danas',tabMatch:'Par',tabLearn:'Saznaj više',
-  domeTitle:'Nebo iznad tebe',domeNote:'Gledaš ravno gore: sjever je gore, istok lijevo. Isprekidana linija je ekliptika, Sunčeva putanja. Zviježđe tvog Sunca je istaknuto.',domeReset:'Natrag na vrijeme rođenja',
-  sDay:'Dan: zvijezde su bile tu, samo ih je Sunce zasjenilo.',sTwi:'Sumrak.',sNight:'Noć.',sBirth:'U trenutku rođenja',sAfter:x=>`${x} nakon rođenja`,sBefore:x=>`${x} prije rođenja`,sUp:'Iznad horizonta',
-  dHead:(d,m)=>`${d}. Mjesec je u zviježđu ${m}.`,dSun:(c,i,n)=>`Sunce je u zviježđu ${c}, ${i}. dan od ${n}.`,dMood:x=>`Danas sve funkcionira na ${x}.`,dMood2:x=>`Danas se sve kreće ${x}.`,dQuiet:'Danas mirno nebo za tebe: nema bliskih aspekata s tvojim Suncem, Mjesecom ni podznakom.',dTransits:'Tvoji tranziti',dSkyNow:'Gdje je što',dToday:'Danas',dNote:'Tranziti su kutovi između današnjih planeta i tvoje karte rođenja.',
-  mTitle:'Kompatibilnost prema pravom nebu',mName:'Ime (neobavezno)',mGo:'Usporedi',mEmpty:'Unesi nečije podatke o rođenju i usporedi vaša neba.',mThem:'Druga osoba',mYou:'Ti',mNone:'Malo bliskih veza između vaših karata: puno prostora za iznenađenja.',mHow:'Rezultat iz kutova između vaših Sunaca, Mjeseca, Merkura, Venera i Marsa. Za zabavu.',errCity:'Odaberi mjesto s popisa.',
-  cHead:c=>`Gdje je ${c} večeras?`,cFrom:'Gledano iz',cGeo:'Koristi moju lokaciju',cGeoOk:'Koristim tvoju lokaciju',cGeoErr:'Lokacija ovdje nije dostupna. Odaberi grad.',cAlt:'Visina tijekom noći',
-  cBest:(tm,dir,h)=>`Najbolje oko ${tm}: okreni se prema ${dir}, ${h}.`,cHeight:a=>{ const n = Math.max(1, Math.round(a / 10)); return a >= 70 ? 'gotovo ravno iznad glave' : `oko ${n} ${n === 1 ? 'šaku' : n < 5 ? 'šake' : 'šaka'} (${a}°) iznad horizonta`; },
-  cRise:x=>`Izlazi oko ${x}.`,cSet:x=>`Zalazi oko ${x}.`,cUpDusk:'Već je gore kad padne mrak.',cUpDawn:'Još je gore u zoru.',cDark:(a,b)=>`Tamno nebo od ${a} do ${b}.`,
-  cPartly:'Dio lika ostaje ispod horizonta.',cLow:'Ostaje nisko, pa ti treba čist pogled na horizont.',cTwi:'Večeras na ovoj širini nema pune tame; vremena su za sumrak.',
-  cHide:c=>`${c} se večeras skriva.`,cNear:'Gore je danju, preblizu Suncu da bi se vidio.',cMonths:m=>`Najbolje se vidi: ${m}.`,cNoNight:'Sunce ovdje večeras ne zalazi, pa nema zvijezda.',cNever:'S ovog mjesta nikad se ne podigne dovoljno visoko. Probaj putovanje na jug ili planetarij.',cLowAll:'I tada ostaje nisko, pa potraži čist, otvoren horizont.',
-  cMoonNear:(p,s)=>`Mjesec (osvijetljen ${p} %) udaljen je ${s}° i zasjenit će slabije zvijezde.`,
-  cPlugT:'Ne vidiš ga?',cPlug:c=>`Oblaci, gradska svjetla ili pogrešno godišnje doba: posjeti najbliži planetarij, zvjezdarnicu ili astronomsko društvo. Pokazat će ti zviježđe ${c} pod kupolom ili kroz teleskop, a ovo pitanje obožavaju.`,
-  cL1:'Planetariji u blizini',cL2:'Zvjezdarnice u blizini',cL3:'Astronomska društva u blizini',
-  dMoonT:'Mjesec večeras',dMoonNote:'Nacrtan kako izgleda s tvog mjesta, s nagibom.',dMoonHi:(tm,a,dn,c)=>`Najviše u ${tm}, ${a}° iznad ${dn ? 'sjevernog' : 'južnog'} horizonta, u zviježđu ${c}.`,dMoonLow:'Taj dan s ovog mjesta ne izlazi iznad horizonta.',
-  pTitle:'Tvoj rođendan kroz 7000 godina',pSub:'Isti datum, isto godišnje doba. Povuci kroz vrijeme i gledaj kako Sunce klizi pokraj zviježđa.',pM1:'500. pr. Kr.',pM2:'Danas',pM3:'2600.',
-  pHead:(dm,c,ts)=>[`Na dan ${dm} Sunce je bilo u zviježđu ${c}.`,`Na dan ${dm} Sunce je u zviježđu ${c}.`,`Na dan ${dm} Sunce će biti u zviježđu ${c}.`][ts],pSign:s=>`Horoskopski znak za taj datum: ${s}.`,
-  pN1:'Otprilike u to vrijeme babilonski astronomi postavljaju dvanaest jednakih znakova.',pN3:'Otprilike tada proljetna ravnodnevnica prelazi iz Riba u Vodenjaka.',pCal:'Datumi koriste proleptički gregorijanski kalendar, pa tvoj rođendan ostaje u istom godišnjem dobu.',
-  stBtn:'Podijeli kao story',stShare:'Podijeli',stDl:'Preuzmi',stClose:'Zatvori',stNote:'Na mobitelu: Podijeli, pa odaberi Instagram i Story. Na računalu: preuzmi sliku i pošalji je na mobitel.',
-  stOld:o=>`Nisam ${o}.`,stWas:'Sunce je bilo u zviježđu',stSame:'Nebo se slaže.',stCta:'Pronađi svoj pravi znak na',stMatch:n=>`Ja × ${n}`,
-  tblTitle:'Cijelo nebo u trenutku rođenja',thBody:'Objekt',thOld:'Tropski znak',thReal:'Zviježđe',thSky:'Na tvom nebu',tblNote:'Zviježđe gledano s mjesta rođenja, prema službenim IAU granicama.',
-  plTitle:'Tvoji planeti',copy:'Kopiraj moje čitanje',copied:'Kopirano.',copyFail:'Kopiranje ovdje ne radi.',
-  calSub:'Kada je Sunce te godine bilo u kojem zviježđu, iznad kalendara jednakih znakova. Crvena crta je tvoj rođendan.',calTrop:'Tropski znakovi',calReal:'Zviježđa',calSpan:'sij → pro',whyTitle:'Nebo iza znakova',howTitle:'Kako se računa',
-  foot:'Za zabavu. Položaji su izračunati; čitanja su samo za zabavu.',
-  hSame:o=>`Imaš sreće: nebo se slaže. Sunce je stvarno bilo u zviježđu <span class="real">${o}</span>.`,
-  hDiff:(o,r)=>`Rekli su ti <span class="old">${o}</span>. Sunce je bilo u zviježđu <span class="real">${r}</span>.`,
-  example:'Primjer:',noon:'vrijeme nepoznato, uzeto podne',
-  above:a=>`gore, ${a}° visoko`,below:'ispod horizonta',offZ:'izvan zodijaka',
-  cSun:'Sunce',cMoon:'Mjesec',cRise:'Podznak',core:'Tvoja srž',moonL:'Emocionalno funkcioniraš na',riseL:'Prvi dojam',
-  riseNA:'Dodaj vrijeme rođenja za podznak.',moonUnc:'Bez vremena rođenja Mjesec može biti i do ~7° dalje.',
-  phase:(n,p)=>`${n}, osvijetljen ${p} %.`,doT:'Da',dontT:'Ne',
-  styleGen:c=>`kao nitko drugi; za zviježđe ${c} još nitko nije napisao horoskop`,
-  calTitle:y=>`Sunčev put kroz ${y}.`,days:n=>`${n} d`,
-  tz:(o,z)=>`${z}, UTC${o} na taj datum`,errDate:'Unesi ispravan datum rođenja.',errPlace:'Odaberi mjesto s popisa ili unesi koordinate.',
-  share:(r,m,a)=>`Moje pravo nebo: Sunce u zviježđu ${r}, Mjesec u zviježđu ${m}${a ? `, podznak ${a}` : ''}.`,
-  riseLbl:'Podznak',unkLbl:'vrijeme nepoznato'}
-};
-const WHY = {
- en:[['Precession','Signs are counted from the March equinox, a convention fixed about two thousand years ago when the equinox Sun stood in Aries. Earth’s axis wobbles like a slowing top, one full circle every ~25 800 years, and that has carried the equinox about 30° along the zodiac into Pisces. The signs moved with the equinox; the stars stayed put.'],
-  ['Unequal constellations','In 1930 the International Astronomical Union adopted official boundaries, drawn by Eugène Delporte, that tile the sky into 88 regions. Along the Sun’s path they vary a lot: Virgo spans about 44° of ecliptic, Scorpius under 7°. The Sun lingers in Virgo for about 45 days and crosses Scorpius in about a week.'],
-  ['Ophiuchus','Between Scorpius and Sagittarius the Sun’s path crosses Ophiuchus, the Serpent-bearer, for about 18 days around 30 November to 18 December. The twelve-sign zodiac, inherited from Babylonian astronomy, needed twelve equal 30° steps to match the months, so a thirteenth never fit.'],
-  ['Off the band','The Moon’s orbit is tilted about 5° to the ecliptic and Pluto’s about 17°, so the Moon regularly passes through Orion and Cetus, and Pluto strays much further. The sky map tags these with “off the zodiac”.']],
- hr:[['Precesija','Znakovi se broje od proljetne ravnodnevnice, dogovora starog oko dvije tisuće godina, kada je Sunce u ravnodnevnici stajalo u Ovnu. Zemljina os njiše se poput zvrka koji usporava, jedan puni krug svakih ~25 800 godina, i to je ravnodnevnicu odnijelo oko 30° duž zodijaka, u Ribe. Znakovi su se pomaknuli s ravnodnevnicom; zvijezde su ostale gdje jesu.'],
-  ['Nejednaka zviježđa','Međunarodna astronomska unija 1930. usvojila je službene granice, koje je iscrtao Eugène Delporte, i podijelila nebo na 88 područja. Duž Sunčeve putanje jako se razlikuju: Djevica obuhvaća oko 44° ekliptike, Škorpion manje od 7°. Sunce se u Djevici zadrži oko 45 dana, a Škorpion prijeđe za tjedan dana.'],
-  ['Zmijonosac','Između Škorpiona i Strijelca Sunčeva putanja prolazi kroz Zmijonosca, otprilike 18 dana, od oko 30. studenog do 18. prosinca. Zodijak s dvanaest znakova, naslijeđen iz babilonske astronomije, trebao je dvanaest jednakih koraka od 30° da se poklopi s mjesecima, pa trinaesti nikad nije stao.'],
-  ['Izvan pojasa','Mjesečeva putanja nagnuta je oko 5° prema ekliptici, a Plutonova oko 17°, pa Mjesec redovito prolazi kroz Orion i Kita, a Pluton zaluta i puno dalje. Karta neba to označava oznakom „izvan zodijaka”.']]
-};
-const HOW = {
- en:['Positions come from Astronomy Engine (Don Cross), an open-source library tested against NOVAS and JPL ephemerides to about an arcminute. Everything runs in your browser; nothing you enter leaves this page.','For each object the app takes its apparent position as seen from your birthplace at that instant, then looks up the official constellation using Roman’s (1987) method: the position is precessed to epoch B1875, the epoch in which Delporte’s boundaries are drawn as lines of constant RA and Dec.','“Astrology says” uses the conventional tropical zodiac: the geocentric ecliptic longitude of date, cut into twelve 30° signs from the equinox. The rising constellation is the constellation of the ecliptic point on the eastern horizon, the astronomical counterpart of the astrological ascendant. Birth time is converted to UTC with your browser’s historical time-zone database, daylight saving included.'],
- hr:['Položaji dolaze iz biblioteke Astronomy Engine (Don Cross), otvorenog koda, provjerene prema NOVAS-u i JPL efemeridama na razini kutne minute. Sve se računa u tvom pregledniku; ništa što uneseš ne napušta ovu stranicu.','Za svaki objekt aplikacija uzima prividni položaj gledan s mjesta rođenja u tom trenutku, a zatim pronalazi službeno zviježđe Romaninom (1987) metodom: položaj se precesijom prenosi na epohu B1875, u kojoj su Delporteove granice zadane kao linije stalne rektascenzije i deklinacije.','„Astrologija kaže” koristi uobičajeni tropski zodijak: geocentričnu ekliptičku dužinu za taj datum, podijeljenu na dvanaest znakova od 30° počevši od ravnodnevnice. Podznak je zviježđe točke ekliptike na istočnom horizontu, astronomski pandan astrološkom ascendentu. Vrijeme rođenja pretvara se u UTC pomoću povijesne baze vremenskih zona tvog preglednika, uključujući ljetno računanje vremena.']
-};
-HOW.en.push('Today and Match use aspects: angles between ecliptic longitudes (0°, 60°, 90°, 120°, 180°). An angle doesn’t depend on where you start counting, so it is the same whichever zodiac you use. The Sky view is a stereographic projection from the zenith with about 1600 stars brighter than magnitude 5; the Milky Way is an approximate glow computed from galactic latitude.');
-HOW.hr.push('Danas i Par koriste aspekte: kutove između ekliptičkih dužina (0°, 60°, 90°, 120°, 180°). Kut ne ovisi o tome odakle počinješ brojati, pa je isti u bilo kojem zodijaku. Pogled na nebo je stereografska projekcija iz zenita s oko 1600 zvijezda sjajnijih od 5. magnitude; Mliječna staza je približni sjaj izračunat iz galaktičke širine.');
-const REFS = ['Delporte, E. (1930), <i>Délimitation scientifique des constellations</i>, Cambridge University Press.','Roman, N. G. (1987), “Identification of a Constellation from a Position”, <i>PASP</i> 99, 695. <a href="https://ui.adsabs.harvard.edu/abs/1987PASP...99..695R" target="_blank" rel="noopener">ADS</a>','Capitaine, N., Wallace, P. T. &amp; Chapront, J. (2003), “Expressions for IAU 2000 precession quantities”, <i>A&amp;A</i> 412, 567. <a href="https://ui.adsabs.harvard.edu/abs/2003A%26A...412..567C" target="_blank" rel="noopener">ADS</a>','Frohn, O., <i>d3-celestial</i>: star and constellation data from the Yale Bright Star and Hipparcos catalogues (BSD-3-Clause). <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">GitHub</a>','Cross, D., <i>Astronomy Engine</i>, open-source astronomy library. <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">GitHub</a>'];
-
-
-// ---------- Cities (name|lat|lon|tz) ----------
 const CITY_RAW = 'Zagreb|45.815|15.982|Europe/Zagreb;Split|43.508|16.440|Europe/Zagreb;Rijeka|45.327|14.442|Europe/Zagreb;Osijek|45.554|18.695|Europe/Zagreb;Zadar|44.119|15.231|Europe/Zagreb;Pula|44.866|13.850|Europe/Zagreb;Dubrovnik|42.650|18.094|Europe/Zagreb;Šibenik|43.735|15.889|Europe/Zagreb;Varaždin|46.304|16.338|Europe/Zagreb;Karlovac|45.487|15.548|Europe/Zagreb;Slavonski Brod|45.160|18.016|Europe/Zagreb;Sisak|45.466|16.378|Europe/Zagreb;Vukovar|45.351|19.002|Europe/Zagreb;Čakovec|46.384|16.434|Europe/Zagreb;Koprivnica|46.163|16.833|Europe/Zagreb;Bjelovar|45.899|16.849|Europe/Zagreb;Požega|45.340|17.685|Europe/Zagreb;Vinkovci|45.288|18.805|Europe/Zagreb;Virovitica|45.832|17.384|Europe/Zagreb;Gospić|44.546|15.375|Europe/Zagreb;Knin|44.041|16.199|Europe/Zagreb;Makarska|43.297|17.018|Europe/Zagreb;Poreč|45.227|13.595|Europe/Zagreb;Rovinj|45.081|13.639|Europe/Zagreb;Velika Gorica|45.713|16.075|Europe/Zagreb;Samobor|45.801|15.711|Europe/Zagreb;Ljubljana|46.056|14.506|Europe/Ljubljana;Maribor|46.554|15.646|Europe/Ljubljana;Sarajevo|43.856|18.413|Europe/Sarajevo;Mostar|43.343|17.808|Europe/Sarajevo;Banja Luka|44.772|17.191|Europe/Sarajevo;Tuzla|44.538|18.676|Europe/Sarajevo;Belgrade|44.787|20.457|Europe/Belgrade;Novi Sad|45.267|19.833|Europe/Belgrade;Podgorica|42.441|19.263|Europe/Podgorica;Skopje|41.997|21.428|Europe/Skopje;Tirana|41.327|19.819|Europe/Tirane;Budapest|47.498|19.040|Europe/Budapest;Vienna|48.208|16.373|Europe/Vienna;Graz|47.071|15.439|Europe/Vienna;Munich|48.137|11.576|Europe/Berlin;Berlin|52.520|13.405|Europe/Berlin;Frankfurt|50.110|8.682|Europe/Berlin;Hamburg|53.551|9.994|Europe/Berlin;Stuttgart|48.776|9.183|Europe/Berlin;Cologne|50.938|6.960|Europe/Berlin;Zurich|47.377|8.541|Europe/Zurich;Geneva|46.204|6.143|Europe/Zurich;Rome|41.903|12.496|Europe/Rome;Milan|45.464|9.190|Europe/Rome;Trieste|45.650|13.777|Europe/Rome;Venice|45.441|12.316|Europe/Rome;Naples|40.852|14.268|Europe/Rome;Paris|48.857|2.352|Europe/Paris;Lyon|45.764|4.836|Europe/Paris;Marseille|43.296|5.370|Europe/Paris;London|51.507|-0.128|Europe/London;Manchester|53.481|-2.243|Europe/London;Edinburgh|55.953|-3.188|Europe/London;Dublin|53.350|-6.260|Europe/Dublin;Madrid|40.417|-3.704|Europe/Madrid;Barcelona|41.385|2.173|Europe/Madrid;Lisbon|38.722|-9.139|Europe/Lisbon;Amsterdam|52.368|4.904|Europe/Amsterdam;Brussels|50.850|4.352|Europe/Brussels;Prague|50.076|14.438|Europe/Prague;Bratislava|48.149|17.107|Europe/Bratislava;Warsaw|52.230|21.012|Europe/Warsaw;Kraków|50.065|19.945|Europe/Warsaw;Copenhagen|55.676|12.568|Europe/Copenhagen;Stockholm|59.329|18.069|Europe/Stockholm;Oslo|59.914|10.752|Europe/Oslo;Helsinki|60.170|24.938|Europe/Helsinki;Reykjavík|64.147|-21.942|Atlantic/Reykjavik;Athens|37.984|23.728|Europe/Athens;Thessaloniki|40.640|22.944|Europe/Athens;Istanbul|41.008|28.978|Europe/Istanbul;Sofia|42.698|23.322|Europe/Sofia;Bucharest|44.426|26.103|Europe/Bucharest;Kyiv|50.450|30.523|Europe/Kyiv;Moscow|55.756|37.617|Europe/Moscow;Tel Aviv|32.085|34.782|Asia/Jerusalem;Cairo|30.044|31.236|Africa/Cairo;Dubai|25.205|55.271|Asia/Dubai;Mumbai|19.076|72.878|Asia/Kolkata;Delhi|28.614|77.209|Asia/Kolkata;Bangkok|13.756|100.502|Asia/Bangkok;Singapore|1.352|103.820|Asia/Singapore;Beijing|39.904|116.407|Asia/Shanghai;Shanghai|31.230|121.474|Asia/Shanghai;Hong Kong|22.320|114.169|Asia/Hong_Kong;Seoul|37.567|126.978|Asia/Seoul;Tokyo|35.676|139.650|Asia/Tokyo;Sydney|-33.869|151.209|Australia/Sydney;Melbourne|-37.814|144.963|Australia/Melbourne;Perth|-31.952|115.861|Australia/Perth;Auckland|-36.848|174.763|Pacific/Auckland;Johannesburg|-26.204|28.047|Africa/Johannesburg;Cape Town|-33.925|18.424|Africa/Johannesburg;Lagos|6.524|3.379|Africa/Lagos;Nairobi|-1.292|36.822|Africa/Nairobi;New York|40.713|-74.006|America/New_York;Boston|42.360|-71.059|America/New_York;Washington DC|38.907|-77.037|America/New_York;Chicago|41.878|-87.630|America/Chicago;Houston|29.760|-95.370|America/Chicago;Denver|39.739|-104.990|America/Denver;Los Angeles|34.052|-118.244|America/Los_Angeles;San Francisco|37.775|-122.419|America/Los_Angeles;Seattle|47.606|-122.332|America/Los_Angeles;Toronto|43.653|-79.383|America/Toronto;Vancouver|49.283|-123.121|America/Vancouver;Montreal|45.502|-73.567|America/Toronto;Mexico City|19.433|-99.133|America/Mexico_City;São Paulo|-23.551|-46.633|America/Sao_Paulo;Rio de Janeiro|-22.907|-43.173|America/Sao_Paulo;Buenos Aires|-34.604|-58.382|America/Argentina/Buenos_Aires;Santiago|-33.449|-70.669|America/Santiago;Lima|-12.046|-77.043|America/Lima;Bogotá|4.711|-74.072|America/Bogota';
 const CITIES = CITY_RAW.split(';').map(s => { const [n, a, o, z] = s.split('|'); return { n, lat: +a, lon: +o, tz: z }; });
 
+I18N.en = {
+  t: {
+    brand: "Real sky",
+    lgOld: "Tropical signs, equal 30°",
+    lgReal: "IAU constellations, true widths",
+    lgSun: "The Sun’s constellation",
+    fDate: "Date of birth",
+    fTime: "Time of birth (local)",
+    fUnk: "I don’t know my birth time",
+    fPlace: "Place of birth",
+    fCust: "Place not listed: enter coordinates",
+    fLat: "Latitude °N",
+    fLon: "Longitude °E",
+    fTz: "Time zone",
+    fGo: "Show my sky",
+    tabSky: "Chart",
+    tabDome: "Sky view",
+    tabRead: "Reading",
+    tabToday: "Today",
+    tabMatch: "Match",
+    tabLearn: "Learn",
+    domeTitle: "The sky above you",
+    domeNote: "Looking straight up: north at the top, east on the left. The dashed line is the ecliptic, the Sun’s path. Your Sun’s constellation is highlighted.",
+    domeReset: "Back to birth time",
+    sDay: "Daytime: the stars were there, just outshone by the Sun.",
+    sTwi: "Twilight.",
+    sNight: "Night.",
+    sBirth: "At your birth",
+    sAfter: x=>`${x} after birth`,
+    sBefore: x=>`${x} before birth`,
+    sUp: "Above the horizon",
+    dHead: (d,m)=>`${d}. The Moon is in ${m}.`,
+    dSun: (c,i,n)=>`The Sun is in ${c}, day ${i} of ${n}.`,
+    dMood: x=>`Today runs on ${x}.`,
+    dMood2: x=>`Today moves ${x}.`,
+    dQuiet: "A quiet sky for you today: no close aspects to your Sun, Moon or rising point.",
+    dTransits: "Your transits",
+    dSkyNow: "Where everything is",
+    dToday: "Today",
+    dNote: "Transits are angles between today’s planets and your birth chart.",
+    mTitle: "Real-sky compatibility",
+    mName: "Their name (optional)",
+    mGo: "Compare",
+    mEmpty: "Enter someone’s birth details to compare your skies.",
+    mThem: "Them",
+    mYou: "You",
+    mNone: "Few close links between your charts: plenty of room to surprise each other.",
+    mHow: "Score from the angles between your Suns, Moons, Mercuries, Venuses and Marses. For entertainment.",
+    errCity: "Pick a place from the list.",
+    cHead: c=>`Where is ${c} tonight?`,
+    cFrom: "Seen from",
+    cGeo: "Use my location",
+    cGeoOk: "Using your location",
+    cGeoErr: "Location isn’t available here. Pick a city instead.",
+    cAlt: "Height through the night",
+    cBest: (tm,dir,h)=>`Best around ${tm}: face ${dir}, ${h}.`,
+    cHeight: a=>a >= 70 ? 'almost straight overhead' : `about ${Math.max(1, Math.round(a / 10))} fist${Math.round(a / 10) > 1 ? 's' : ''} (${a}°) above the horizon`,
+    cRise: "Rising",
+    cSet: x=>`Sets around ${x}.`,
+    cUpDusk: "Already up when it gets dark.",
+    cUpDawn: "Still up at dawn.",
+    cDark: (a,b)=>`Dark sky from ${a} to ${b}.`,
+    cPartly: "Part of the figure stays below the horizon.",
+    cLow: "It stays low, so you need a clear view of the horizon.",
+    cTwi: "No full darkness tonight at this latitude; times use twilight.",
+    cHide: c=>`${c} is hiding tonight.`,
+    cNear: "It is up during the day, too close to the Sun to see.",
+    cMonths: m=>`Best seen in ${m}.`,
+    cNoNight: "The Sun doesn’t set here tonight, so there are no stars to see.",
+    cNever: "From here it never climbs high enough to see well. Try a trip south, or a planetarium.",
+    cLowAll: "Even then it stays low, so find a clear, open horizon.",
+    cMoonNear: (p,s)=>`The Moon (${p}% lit) is ${s}° away and will wash out the fainter stars.`,
+    cPlugT: "Can’t see it?",
+    cPlug: c=>`Clouds, city lights or the wrong season: visit your local planetarium, observatory or astronomy club. They can show you ${c} under a dome or through a telescope, and they love this question.`,
+    cL1: "Planetariums near me",
+    cL2: "Observatories near me",
+    cL3: "Astronomy clubs near me",
+    dMoonT: "Tonight’s Moon",
+    dMoonNote: "Drawn as it looks from your place, tilt included.",
+    dMoonHi: (tm,a,dn,c)=>`Highest at ${tm}, ${a}° above the ${dn ? 'northern' : 'southern'} horizon, in ${c}.`,
+    dMoonLow: "It stays below the horizon from here that day.",
+    pTitle: "Your birthday across 7000 years",
+    pSub: "Same calendar date, same season. Drag through time and watch the Sun slide past the constellations.",
+    pM1: "500 BCE",
+    pM2: "Now",
+    pM3: "2600 CE",
+    pHead: (dm,c,ts)=>[`On ${dm} the Sun stood in ${c}.`,`On ${dm} the Sun stands in ${c}.`,`On ${dm} the Sun will stand in ${c}.`][ts],
+    pSign: s=>`Horoscope sign for that date: ${s}.`,
+    pN1: "Around this time Babylonian astronomers were laying out the twelve equal signs.",
+    pN3: "Around now the March equinox crosses from Pisces into Aquarius.",
+    pCal: "Dates use the proleptic Gregorian calendar, so your birthday stays in the same season.",
+    stBtn: "Share as story",
+    stShare: "Share",
+    stDl: "Download",
+    stClose: "Close",
+    stNote: "On a phone: Share, then pick Instagram and Story. On a computer: download it and send it to your phone.",
+    stOld: o=>`Not ${/^[AEIOU]/.test(o) ? 'an' : 'a'} ${o}.`,
+    stWas: "The Sun was in",
+    stSame: "The sky agrees.",
+    stCta: "Find your real sign at",
+    stMatch: n=>`Me × ${n}`,
+    tblTitle: "The whole sky at your birth",
+    thBody: "Object",
+    thOld: "Tropical sign",
+    thReal: "Constellation",
+    thSky: "In your sky",
+    tblNote: "Constellation as seen from your birthplace, using official IAU boundaries.",
+    plTitle: "Your planets",
+    copy: "Copy my reading",
+    copied: "Copied.",
+    copyFail: "Couldn’t copy here.",
+    calSub: "When the Sun was in each constellation that year, above the equal-sign calendar. The red line is your birthday.",
+    calTrop: "Tropical signs",
+    calReal: "Constellations",
+    calSpan: "Jan → Dec",
+    whyTitle: "The sky behind the signs",
+    howTitle: "How it’s calculated",
+    foot: "For entertainment. The positions are computed; the readings are just for fun.",
+    hSame: o=>`Lucky you: the sky agrees. The Sun really was in <span class="real">${o}</span>.`,
+    hDiff: (o,r)=>`You were told <span class="old">${o}</span>. The Sun was in <span class="real">${r}</span>.`,
+    example: "Example chart:",
+    noon: "time unknown, noon used",
+    above: a=>`up, ${a}° high`,
+    below: "below horizon",
+    offZ: "off the zodiac",
+    cSun: "Sun",
+    cMoon: "Moon",
+    core: "Your core",
+    moonL: "Emotionally you run on",
+    riseL: "First impression",
+    riseNA: "Add a birth time to get your rising constellation.",
+    moonUnc: "Without a birth time the Moon could be up to ~7° from here.",
+    phase: (n,p)=>`${n}, ${p}% lit.`,
+    doT: "Do",
+    dontT: "Don’t",
+    styleGen: c=>`like nobody else; nobody has written a horoscope for ${c}`,
+    calTitle: y=>`The Sun’s path through ${y}`,
+    days: n=>`${n} d`,
+    tz: (o,z)=>`${z}, UTC${o} on that date`,
+    errDate: "Please enter a valid date of birth.",
+    errPlace: "Pick a place from the list, or enter coordinates.",
+    share: (r,m,a)=>`My real sky: Sun in ${r}, Moon in ${m}${a ? `, rising ${a}` : ''}.`,
+    riseLbl: "Rising",
+    unkLbl: "time unknown"
+  },
+  con: {
+    Ari: {
+      n: "Aries",
+      ess: "starting things and finishing roughly 40% of them",
+      moon: "impulse, plus a strong opinion about that impulse",
+      rise: "already halfway out the door",
+      fact: "Small and faint. The zodiac “starts” here because the March equinox sat in Aries about 2000 years ago. It has since drifted into Pisces."
+    },
+    Tau: {
+      n: "Taurus",
+      ess: "patience, comfort and a snack in every bag",
+      moon: "routine, soft blankets and not being rushed",
+      rise: "calm, solid, possibly immovable",
+      fact: "Home of the Pleiades and Hyades clusters, and red giant Aldebaran, the Bull’s eye."
+    },
+    Gem: {
+      n: "Gemini",
+      ess: "two tabs open in your head at all times",
+      moon: "conversation; silence makes you itchy",
+      rise: "fast talker, faster subject changer",
+      fact: "Castor and Pollux mark the twins’ heads. Pluto was discovered here in 1930."
+    },
+    Cnc: {
+      n: "Cancer",
+      ess: "quietly protective, loudly nostalgic",
+      moon: "home, memories and the family group chat",
+      rise: "soft, but with a shell",
+      fact: "The faintest zodiac constellation. Its jewel is the Beehive Cluster, M44, visible to the naked eye."
+    },
+    Leo: {
+      n: "Leo",
+      ess: "warmth with a spotlight attached",
+      moon: "being appreciated, out loud",
+      rise: "you enter rooms; rooms notice",
+      fact: "Regulus lies almost exactly on the ecliptic, so the Moon regularly passes in front of it."
+    },
+    Vir: {
+      n: "Virgo",
+      ess: "a big piece of sky and an even bigger to-do list",
+      moon: "order; a tidy desk is your love language",
+      rise: "composed, observant, already spotted the typo",
+      fact: "The largest zodiac constellation: the Sun spends about 45 days here. Behind Spica lies the Virgo Cluster of galaxies."
+    },
+    Lib: {
+      n: "Libra",
+      ess: "balance, after weighing it for three business days",
+      moon: "harmony; conflict drains your battery",
+      rise: "charming, diplomatic, hard to read",
+      fact: "Its stars were once the Scorpion’s claws: Zubenelgenubi means “the southern claw”."
+    },
+    Sco: {
+      n: "Scorpius",
+      ess: "intensity in a compact format",
+      moon: "depth or nothing",
+      rise: "a calm surface over a very deep lake",
+      fact: "The Sun crosses it in about a week. Its heart is Antares, a red supergiant hundreds of times wider than the Sun."
+    },
+    Oph: {
+      n: "Ophiuchus",
+      ess: "healer energy, rule-breaker vibes; you were always the 13th guest",
+      moon: "fixing things, and people, whether they asked or not",
+      rise: "mysterious; nobody can find you in their horoscope app",
+      fact: "The Serpent-bearer, linked to the healer Asclepius. Kepler’s supernova of 1604 and Barnard’s Star are both here."
+    },
+    Sgr: {
+      n: "Sagittarius",
+      ess: "aiming at the centre of the galaxy, literally",
+      moon: "freedom and a plane ticket",
+      rise: "optimistic, loud, already planning the next trip",
+      fact: "The Archer points toward the centre of the Milky Way and Sgr A*, the black hole imaged by the EHT in 2022."
+    },
+    Cap: {
+      n: "Capricornus",
+      ess: "climbing slowly, steadily, in good shoes",
+      moon: "goals; feelings are scheduled for Thursday",
+      rise: "serious at first, funny once they know you",
+      fact: "A sea-goat inherited from Babylonian sky lore, and the second-faintest zodiac constellation after Cancer."
+    },
+    Aqr: {
+      n: "Aquarius",
+      ess: "original ideas, delivered slightly too early",
+      moon: "independence; you love humanity, people are harder",
+      rise: "friendly, a bit alien",
+      fact: "Contains the Helix Nebula, one of the closest planetary nebulae. The “Age of Aquarius” starts when the equinox gets here, around 2600 CE."
+    },
+    Psc: {
+      n: "Pisces",
+      ess: "dreaming in watercolour; the equinox lives here now",
+      moon: "intuition, music and long showers",
+      rise: "gentle, elusive, a little bit elsewhere",
+      fact: "The March equinox point, where the “sign of Aries” begins, actually sits in Pisces today."
+    }
+  },
+  cn: {
+    Cet: "Cetus",
+    Ori: "Orion",
+    Sex: "Sextans",
+    Aur: "Auriga",
+    Peg: "Pegasus",
+    Sct: "Scutum",
+    Crv: "Corvus",
+    Crt: "Crater",
+    Hya: "Hydra",
+    Ser: "Serpens",
+    Her: "Hercules",
+    Boo: "Boötes",
+    CMi: "Canis Minor",
+    Aql: "Aquila",
+    Eri: "Eridanus",
+    Mon: "Monoceros",
+    PsA: "Piscis Austrinus",
+    Lup: "Lupus",
+    CrA: "Corona Australis",
+    Com: "Coma Berenices",
+    LMi: "Leo Minor",
+    Lyn: "Lynx",
+    Tri: "Triangulum",
+    And: "Andromeda",
+    Per: "Perseus",
+    Cen: "Centaurus",
+    Mic: "Microscopium",
+    Sge: "Sagitta",
+    Equ: "Equuleus",
+    Del: "Delphinus",
+    Vul: "Vulpecula",
+    CrB: "Corona Borealis",
+    Lyr: "Lyra",
+    Cyg: "Cygnus",
+    Lac: "Lacerta"
+  },
+  pl: {
+    Sun: ["Sun", "core self"],
+    Moon: ["Moon", "emotions"],
+    Mercury: ["Mercury", "mind"],
+    Venus: ["Venus", "love"],
+    Mars: ["Mars", "drive"],
+    Jupiter: ["Jupiter", "luck"],
+    Saturn: ["Saturn", "discipline"],
+    Uranus: ["Uranus", "rebellion"],
+    Neptune: ["Neptune", "dreams"],
+    Pluto: ["Pluto", "transformation"]
+  },
+  rd: {
+    Ari: {
+      st: ["head-first, before anyone else has finished thinking", "like the first domino", "at full volume, no warm-up"],
+      do: ["Start the thing", "Take the stairs two at a time"],
+      dont: ["Send the angry text", "Leave twelve projects at 40%"]
+    },
+    Tau: {
+      st: ["slowly, thoroughly and with snacks", "with the patience of a glacier", "only on a full stomach"],
+      do: ["Buy the good olive oil", "Take a long lunch"],
+      dont: ["Let anyone rush you", "Skip dessert"]
+    },
+    Gem: {
+      st: ["in two directions at once", "with a running commentary", "via three group chats at once"],
+      do: ["Text back", "Learn one weird fact"],
+      dont: ["Open a 47th tab", "Finish other people’s sentences"]
+    },
+    Cnc: {
+      st: ["from inside a very cosy shell", "like it’s a family recipe", "with a very long memory"],
+      do: ["Call your mum", "Make soup"],
+      dont: ["Reread old messages at 2 a.m.", "Hide in your shell all week"]
+    },
+    Leo: {
+      st: ["loudly, warmly and with an audience", "as if a camera were rolling", "with a big golden heart"],
+      do: ["Wear the shiny thing", "Compliment someone out loud"],
+      dont: ["Wait for applause", "Hog the aux cable"]
+    },
+    Vir: {
+      st: ["with a checklist and a backup checklist", "with colour-coded precision", "after reading the manual, twice"],
+      do: ["Clean one drawer", "Make the spreadsheet"],
+      dont: ["Fix other people’s typos", "Re-plan the plan"]
+    },
+    Lib: {
+      st: ["after weighing both sides, twice", "with impeccable manners", "only once everything is aesthetically aligned"],
+      do: ["Pick the restaurant", "Buy flowers"],
+      dont: ["Ask five people for their opinion", "Agree just to keep the peace"]
+    },
+    Sco: {
+      st: ["intensely, in a very short time window", "with a poker face", "all in or not at all"],
+      do: ["Say the honest thing", "Go deep on one topic"],
+      dont: ["Keep score", "Check your ex’s profile"]
+    },
+    Oph: {
+      st: ["off-script, like the thirteenth guest who brought the best gift", "with a healer’s hands and a rebel’s timing", "calmly, like a snake charmer"],
+      do: ["Help someone who didn’t ask", "Break one small rule"],
+      dont: ["Explain your sign at every party", "Try to fix everyone"]
+    },
+    Sgr: {
+      st: ["aiming far, often at the centre of the galaxy", "with a backpack always half-packed", "optimistically, with arrows to spare"],
+      do: ["Book the trip", "Find the Milky Way tonight"],
+      dont: ["Promise what you can’t deliver", "Narrate the whole itinerary"]
+    },
+    Cap: {
+      st: ["step by step, uphill, never skipping leg day", "like a long-term investment", "with a five-year plan"],
+      do: ["Do the boring task first", "Buy good shoes"],
+      dont: ["Schedule your feelings", "Answer work email on Sunday"]
+    },
+    Aqr: {
+      st: ["in ways people will understand in about ten years", "on your own frequency", "for the good of humanity, mostly"],
+      do: ["Share the weird idea", "Join a club"],
+      dont: ["Explain it as if they’re behind", "Disappear for a week"]
+    },
+    Psc: {
+      st: ["in watercolour, following the current", "by feel, not by map", "like a song you can’t stop humming"],
+      do: ["Listen to an album start to finish", "Go for a swim"],
+      dont: ["Ignore the alarm clock", "Absorb everyone’s mood"]
+    }
+  },
+  os: {
+    Cet: "like a whale: rarely, but enormously",
+    Ori: "like a hunter with excellent posture",
+    Sex: "precisely, with measuring instruments",
+    Aur: "from the driver’s seat",
+    Peg: "on wings, occasionally overshooting",
+    Sct: "from behind a very good shield",
+    Crv: "cleverly, like a crow with a plan",
+    Crt: "from a cup that is always half full",
+    Hya: "persistently; cut off one problem and two grow back",
+    Ser: "smoothly, around every obstacle",
+    Her: "as if it were one of twelve labours",
+    Aql: "from great altitude",
+    Boo: "steadily, herding everything toward the goal",
+    CMi: "loyally, like a small dog"
+  },
+  lead: {
+    Mercury: "You think and talk",
+    Venus: "You love",
+    Mars: "You go after what you want,",
+    Jupiter: "You grow",
+    Saturn: "You carry responsibility",
+    Uranus: "You break rules",
+    Neptune: "You daydream",
+    Pluto: "You reinvent yourself"
+  },
+  gen: {
+    do: "Look up tonight",
+    dont: "Forget to look up"
+  },
+  phases: ["New Moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full Moon", "Waning gibbous", "Last quarter", "Waning crescent"],
+  why: [["Precession", "Signs are counted from the March equinox, a convention fixed about two thousand years ago when the equinox Sun stood in Aries. Earth’s axis wobbles like a slowing top, one full circle every ~25 800 years, and that has carried the equinox about 30° along the zodiac into Pisces. The signs moved with the equinox; the stars stayed put."], ["Unequal constellations", "In 1930 the International Astronomical Union adopted official boundaries, drawn by Eugène Delporte, that tile the sky into 88 regions. Along the Sun’s path they vary a lot: Virgo spans about 44° of ecliptic, Scorpius under 7°. The Sun lingers in Virgo for about 45 days and crosses Scorpius in about a week."], ["Ophiuchus", "Between Scorpius and Sagittarius the Sun’s path crosses Ophiuchus, the Serpent-bearer, for about 18 days around 30 November to 18 December. The twelve-sign zodiac, inherited from Babylonian astronomy, needed twelve equal 30° steps to match the months, so a thirteenth never fit."], ["Off the band", "The Moon’s orbit is tilted about 5° to the ecliptic and Pluto’s about 17°, so the Moon regularly passes through Orion and Cetus, and Pluto strays much further. The sky map tags these with “off the zodiac”."]],
+  how: ["Positions come from Astronomy Engine (Don Cross), an open-source library tested against NOVAS and JPL ephemerides to about an arcminute. Everything runs in your browser; nothing you enter leaves this page.", "For each object the app takes its apparent position as seen from your birthplace at that instant, then looks up the official constellation using Roman’s (1987) method: the position is precessed to epoch B1875, the epoch in which Delporte’s boundaries are drawn as lines of constant RA and Dec.", "“Astrology says” uses the conventional tropical zodiac: the geocentric ecliptic longitude of date, cut into twelve 30° signs from the equinox. The rising constellation is the constellation of the ecliptic point on the eastern horizon, the astronomical counterpart of the astrological ascendant. Birth time is converted to UTC with your browser’s historical time-zone database, daylight saving included."],
+  dom: {
+    Sun: "attention and energy",
+    Moon: "mood and instincts",
+    Mercury: "messages, plans and conversations",
+    Venus: "love, taste and money",
+    Mars: "drive and temper",
+    Jupiter: "luck and growth",
+    Saturn: "duties and limits"
+  },
+  aspn: ["meets", "is sextile", "squares", "trines", "opposes"],
+  aspv: [d=>`In focus: ${d}.`, d=>`A small opening: ${d}. Take it.`, d=>`Friction: ${d}. Breathe before you reply.`, d=>`Flowing easily: ${d}.`, d=>`Pulled two ways: ${d}. Look for the middle.`],
+  nat: {
+    Sun: "your Sun",
+    Moon: "your Moon",
+    Asc: "your rising point"
+  },
+  pdom: {
+    SunSun: "identity",
+    MoonMoon: "emotional rhythm",
+    SunMoon: "care and comfort",
+    MoonSun: "care and comfort",
+    VenusMars: "chemistry",
+    MarsVenus: "chemistry",
+    VenusVenus: "taste and affection",
+    MercuryMercury: "how you talk"
+  },
+  pvibe: ["fused, same wavelength", "a friendly spark", "friction that keeps it interesting", "easy flow", "opposites attract"],
+  verd: ["Written in the (actual) stars.", "Strong signal, very little noise.", "Interesting. Proceed with curiosity.", "Opposites, with homework."],
+  dir8: ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"]
+};
 
+Object.assign(I18N.en.t, {
+  // "in" phrases now arrive complete (preposition + glyph + name), e.g. "in ⛎ Ophiuchus"
+  hSame: o => `Lucky you: the sky agrees. The Sun really was <span class="real">${o}</span>.`,
+  hDiff: (o, r) => `You were told <span class="old">${o}</span>. The Sun was <span class="real">${r}</span>.`,
+  dHead: (d, m) => `${d}. The Moon is ${m}.`,
+  dSun: (c, i, n) => `The Sun is ${c}, day ${i} of ${n}.`,
+  dMoonHi: (tm, a, dn, c) => `Highest at ${tm}, ${a}° above the ${dn ? 'northern' : 'southern'} horizon, ${c}.`,
+  pHead: (dm, c, ts) => [`On ${dm} the Sun stood ${c}.`, `On ${dm} the Sun stands ${c}.`, `On ${dm} the Sun will stand ${c}.`][ts],
+  share: (r, m, a) => `My real sky: Sun ${r}, Moon ${m}${a ? `, rising ${a}` : ''}.`,
+  cRise: 'Rising',
+  cRiseAt: x => `Rises around ${x}.`,
+  inC: (s, n) => ['in', n],
+  yBCE: n => `${n} BCE`, yCE: y => `${y} CE`,
+  langL: 'Language',
+  fPlaceHint: 'Start typing a town or city…', fSearching: 'Searching…', fNoRes: 'No places found',
+  errPlace: 'Pick a place from the suggestions, or enter coordinates.',
+  tabEvents: 'Sky events',
+  exBtn: 'Save chart image', exTitle: 'My real birth sky',
+  evPlT: 'Planets tonight', evPlSub: p => `Seen from ${p}. Times are for tonight's dark hours.`,
+  evBest: (tm, dir, a) => `Best around ${tm}, ${a}° up in the ${dir}.`,
+  evNot: 'Not visible tonight: too close to the Sun or below the horizon.',
+  evEve: 'Evening sky', evMorn: 'Morning sky', evAll: 'Up most of the night',
+  evEye: 'Naked eye', evBino: 'Binoculars needed', evScope: 'Telescope needed',
+  evMag: m => `magnitude ${m}`, evFact: 'Another fact', evDyk: 'Did you know?',
+  ecT: 'Eclipses', ecSub: 'The next eclipses you can see from your location.',
+  ecName: (body, kind) => `${{ partial: 'Partial', annular: 'Annular', total: 'Total', penumbral: 'Penumbral' }[kind]} ${body === 'sun' ? 'solar' : 'lunar'} eclipse`,
+  ecSol: (p, tm) => `Up to ${p}% of the Sun covered, maximum at ${tm}.`,
+  ecLun: (tm, a) => `Maximum at ${tm}, with the Moon ${a}° above the horizon.`,
+  ecIn: d => d === 0 ? 'today' : d === 1 ? 'tomorrow' : `in ${d} days`,
+  ecWarn: 'Never look at the Sun without certified eclipse glasses, even when it is mostly covered.',
+  ecNone: 'No eclipse visible from here in the next three years.',
+  ecBirthT: 'Your birth eclipse',
+  ecBirth: (name, date, d) => d === 0 ? `There was an eclipse on the very day you were born: ${name}, ${date}.` : `The eclipse closest to your birth: ${name} on ${date}, ${Math.abs(d)} days ${d < 0 ? 'before' : 'after'} you were born.`,
+  ecWhere: (lat, lon) => `Its path centred near ${lat}, ${lon}.`,
+  enT: 'Close encounters', enSub: 'When the Moon, the Sun or a planet passes a deep-sky treasure.',
+  enBirthT: 'At your birth', enNextT: 'Coming up in the next 60 days',
+  enNone: 'No close encounters at your birth: the sky kept a polite distance.', enNoneSoon: 'Nothing passes close in the next 60 days.',
+  enOcc: (b, o) => `${b} covers ${o}`, enNear: (b, o, d) => `${b} passes ${d}° from ${o}`, enTow: (b, o, d) => `${b} points towards ${o}, ${d}° away`,
+  enMeans: 'For you', enImg: 'Image', enChart: 'Sky chart', enOn: d => `on ${d}`,
+  pgLink: 'Constellation guides', pgLinkSub: 'Real dates, facts and the horoscope for all 13 constellations on the Sun’s path.',
+  pgTitle: n => `${n}: real Sun dates, facts and horoscope`,
+  pgDesc: (n, a, b) => `The Sun is really in ${n} from ${a} to ${b}. Real dates from IAU boundaries, myths, stars, deep-sky objects and a recalculated horoscope.`,
+  pgDates: y => `When the Sun is really here (${y})`, pgSign: 'Horoscope sign dates',
+  pgNoSign: 'Not in the horoscope at all: the twelve-sign zodiac skips it.',
+  pgWidth: (w, d) => `${w}° of the Sun’s path, about ${d} days.`, pgArea: a => `${a} square degrees of sky`,
+  pgStars: 'Brightest stars', pgObjs: 'Worth a look', pgMyth: 'The story', pgFact: 'A real fact',
+  pgHoro: 'The horoscope', pgSunL: 'Sun here', pgMoonL: 'Moon here', pgRiseL: 'Rising here', pgStyle: 'Planets here act',
+  pgCta: 'Find your real sign', pgOthers: 'The other constellations', pgHome: 'Calculator'
+});
 
-// ---------- State ----------
+const EN_MYTH = {
+  Ari: 'The golden-fleeced ram that carried Phrixus to safety across the sea. Its fleece became the prize Jason and the Argonauts sailed to find.',
+  Tau: 'Zeus in disguise as a white bull, carrying the princess Europa across the sea to Crete. Only the front half of the bull is drawn in the sky.',
+  Gem: 'The twins Castor and Pollux. When mortal Castor died, immortal Pollux asked to share his immortality, so the brothers alternate between the underworld and Olympus.',
+  Cnc: 'The crab Hera sent to distract Heracles while he fought the Hydra. He crushed it underfoot, and Hera placed it among the stars for its loyalty.',
+  Leo: 'The Nemean lion, whose hide no weapon could pierce. Heracles strangled it as his first labour and wore its skin as armour ever after.',
+  Vir: 'A harvest goddess, often Astraea or Persephone, holding an ear of wheat. The name of her brightest star, Spica, means exactly that: ear of grain.',
+  Lib: 'The only zodiac figure that is an object rather than a creature: the scales of justice, held by Astraea next door in Virgo. Its stars were once the Scorpion’s claws.',
+  Sco: 'The scorpion that killed the great hunter Orion. The gods placed the two on opposite sides of the sky, so Orion sets as Scorpius rises.',
+  Oph: 'Asclepius, a healer so skilled he could bring back the dead. Zeus struck him down to keep mortals mortal, then set him in the sky holding a serpent, still a symbol of medicine.',
+  Sgr: 'A centaur archer, often Crotus, the inventor of archery, aiming at the heart of the Scorpion. For astronomers, his arrow points at the centre of our galaxy.',
+  Cap: 'A sea-goat, half goat and half fish, inherited from Babylonian sky lore. The Greeks told of Pan leaping into the Nile and turning half fish to escape the monster Typhon.',
+  Aqr: 'Ganymede, the Trojan youth Zeus carried to Olympus to pour drinks for the gods. In the sky he tips a jar of water that streams towards the Southern Fish.',
+  Psc: 'Aphrodite and her son Eros, who turned into fish and tied themselves together with a cord so they would not lose each other while fleeing Typhon.'
+};
+for (const s in EN_MYTH) I18N.en.con[s].myth = EN_MYTH[s];
+
+I18N.en.facts = {
+  Mercury: ['A year on Mercury lasts 88 Earth days, but one sunrise-to-sunrise day lasts 176.', 'Temperatures swing from about 430 °C in the day to −180 °C at night.', 'It has no moons and almost no atmosphere.', 'Its iron core reaches out to about 85% of the planet’s radius.', 'It is the closest planet to the Sun but not the hottest: Venus is.', 'Craters near its poles that never see sunlight hold water ice.', 'The slow drift of its orbit was one of the first confirmations of Einstein’s general relativity.', 'It is a little bigger than our Moon and smaller than Jupiter’s moon Ganymede.', 'It never strays more than about 28° from the Sun, so look for it low in twilight.', 'NASA’s MESSENGER orbited it from 2011 to 2015; ESA and JAXA’s BepiColombo is the next visitor.'],
+  Venus: ['A day on Venus (243 Earth days) is longer than its year (225 days).', 'It spins backwards, so the Sun rises in the west there.', 'Its surface is about 465 °C, hot enough to melt lead.', 'Surface pressure is about 92 times Earth’s, like being 900 m under the sea.', 'Its clouds are made of droplets of sulfuric acid.', 'After the Moon, it is the brightest natural object in the night sky.', 'It is almost Earth’s twin in size, at 95% of our diameter.', 'It shows phases like the Moon; Galileo’s sighting of them backed the Sun-centred model.', 'The Soviet lander Venera 13 survived 127 minutes on its surface in 1982.', 'It has no moons and no global magnetic field.'],
+  Mars: ['Olympus Mons rises about 22 km, roughly two and a half times the height of Everest.', 'The canyon Valles Marineris is about 4,000 km long.', 'Its red colour comes from iron oxide, rust, in the dust.', 'A Martian day lasts about 24 hours and 40 minutes.', 'Its two small moons, Phobos and Deimos, may be captured asteroids or debris from an impact.', 'Phobos is slowly spiralling inwards and will break apart within tens of millions of years.', 'Dust storms can cover the whole planet for weeks.', 'Its gravity is about 38% of Earth’s.', 'Water ice lies in its polar caps and beneath the surface.', 'Every 26 months Earth overtakes Mars and it shines at its brightest.'],
+  Jupiter: ['It is more than twice as massive as all the other planets combined.', 'The Great Red Spot is a storm wider than Earth, watched since at least the 1830s.', 'A day lasts under 10 hours, the shortest of any planet.', 'Its four largest moons were discovered by Galileo in 1610.', 'Ganymede is the largest moon in the Solar System, bigger than Mercury.', 'Io is the most volcanically active world known.', 'Europa hides a salty ocean under its icy crust.', 'It has faint rings, discovered by Voyager 1 in 1979.', 'Its magnetic field is the strongest of any planet.', 'Sunlight takes about 43 minutes to reach it.'],
+  Saturn: ['It is less dense than water: it would float in a big enough bathtub.', 'Its rings span more than 270,000 km but are mostly only about 10 m thick.', 'The rings are made mostly of water ice.', 'A hexagon-shaped jet stream circles its north pole.', 'Its moon Titan has a thick atmosphere and lakes of liquid methane.', 'Its moon Enceladus sprays water into space from a hidden ocean.', 'It has more known moons than any other planet.', 'Winds near its equator reach about 1,800 km/h.', 'Galileo saw the rings in 1610 but thought they were “ears”; Huygens explained them decades later.', 'Every 13 to 15 years the rings turn edge-on to us and almost vanish.'],
+  Uranus: ['It is tipped 98° on its side, so it rolls around the Sun.', 'Each pole gets about 42 years of sunlight, then 42 years of darkness.', 'It was the first planet discovered with a telescope, by William Herschel in 1781.', 'Herschel wanted to call it “George’s Star” after King George III.', 'Its blue-green colour comes from methane absorbing red light.', 'It has the coldest planetary atmosphere, down to about −224 °C.', 'Its moons are named after characters from Shakespeare and Alexander Pope.', 'Its 13 known rings were found in 1977 when they blocked the light of a star.', 'Only one spacecraft has visited: Voyager 2, in 1986.', 'At about magnitude 5.7 it is just visible to the naked eye under very dark skies.'],
+  Neptune: ['It was found with mathematics first: predicted by Le Verrier and spotted by Galle in 1846.', 'Galileo probably saw it in 1612 and noted it as a star.', 'It has the fastest winds in the Solar System, over 2,000 km/h.', 'One Neptunian year lasts about 165 Earth years.', 'Its largest moon, Triton, orbits backwards and was probably captured from the Kuiper Belt.', 'Triton has geysers of nitrogen.', 'Only Voyager 2 has visited it, in 1989.', 'It gives off about 2.6 times more energy than it receives from the Sun.', 'Sunlight takes about four hours to reach it.', 'It is too faint for the naked eye; you need binoculars or a telescope.']
+};
+
+I18N.en.dso = {
+  pleiades: { n: 'The Pleiades (M45)', ty: 'Open star cluster · 444 light-years', f: ['The nearest bright star cluster, born about 100 million years ago.', 'Most people see six stars; dark skies reveal more than a dozen. In Japan it is called Subaru.'], hs: 'You draw a crowd: a planet here lights up your social circle and your knack for bringing people together.' },
+  hyades: { n: 'The Hyades & Aldebaran', ty: 'Open star cluster · 153 light-years', f: ['The closest open cluster to Earth, shaping the V of the Bull’s face.', 'Aldebaran is not a member: it sits in front, at less than half the distance.'], hs: 'You belong to your crowd and still stand out from it.' },
+  crab: { n: 'Crab Nebula (M1)', ty: 'Supernova remnant · 6,500 light-years', f: ['The debris of a star whose explosion Chinese astronomers recorded in 1054.', 'At its heart a pulsar spins 30 times a second.'], hs: 'Transformation after a big bang: you rebuild faster and brighter than anyone expects.' },
+  m35: { n: 'M35', ty: 'Open star cluster · 2,800 light-years', f: ['A rich cluster of hundreds of stars at the feet of Gemini.', 'In the same telescope view sits NGC 2158, a far older and more distant cluster.'], hs: 'You see the detail and the big picture in the same glance.' },
+  beehive: { n: 'Beehive Cluster (M44)', ty: 'Open star cluster · 577 light-years', f: ['A misty patch to the naked eye; Galileo’s telescope split it into about 40 stars.', 'Planets have been found orbiting several of its stars.'], hs: 'Busy, productive, sweet: a planet here turns your energy into teamwork.' },
+  regulus: { n: 'Regulus', ty: 'Star · 79 light-years', f: ['“The little king” spins so fast it bulges at the equator.', 'It sits almost on the ecliptic, so the Moon and planets often pass it.'], hs: 'A royal touch: leadership comes naturally when this star is lit up.' },
+  leo1: { n: 'Leo I Group (M95, M96, M105)', ty: 'Galaxy group · 35 million light-years', f: ['Three bright galaxies within a few degrees of each other under the Lion’s belly.', 'A giant ring of hydrogen gas, the Leo Ring, loops around part of the group.'], hs: 'Strength in numbers: your best ideas grow when you share them with a small, trusted group.' },
+  leotrio: { n: 'Leo Triplet', ty: 'Interacting galaxies · 35 million light-years', f: ['M65, M66 and NGC 3628 tug on each other with gravity.', 'NGC 3628, the “Hamburger Galaxy”, trails a tidal tail pulled out by the encounter.'], hs: 'You thrive on lively friendships and a bit of friendly rivalry.' },
+  virgo: { n: 'Virgo Cluster & M87', ty: 'Galaxy cluster · 54 million light-years', f: ['More than a thousand galaxies, the heart of our Local Supercluster.', 'The black hole in M87 was the first ever imaged, by the Event Horizon Telescope in 2019.'], hs: 'You look deep: you sense the larger structure behind everyday chaos.' },
+  sombrero: { n: 'Sombrero Galaxy (M104)', ty: 'Spiral galaxy · 30 million light-years', f: ['Seen almost edge-on, its dust lane looks like the brim of a hat.', 'Its central black hole weighs about a billion Suns.'], hs: 'Style with substance: a calm, elegant surface that hides real depth.' },
+  spica: { n: 'Spica', ty: 'Double star · 250 light-years', f: ['Two hot stars circle each other every four days, so close that both are egg-shaped.', 'Hipparchus discovered precession partly by comparing Spica’s position with older records.'], hs: 'Harvest time: effort you planted earlier is ready to pay off.' },
+  antares: { n: 'Antares & the Rho Ophiuchi clouds', ty: 'Red supergiant · 550 light-years', f: ['Put in place of the Sun, Antares would swallow the orbit of Mars.', 'Next to it, the Rho Ophiuchi clouds are one of the closest star nurseries, about 400 light-years away.'], hs: 'Big heart, big feelings: intensity becomes your fuel instead of your storm.' },
+  lagoon: { n: 'Lagoon Nebula (M8)', ty: 'Star-forming nebula · about 5,000 light-years', f: ['A glowing cloud of hydrogen where new stars are being born right now.', 'From dark sites it is visible to the naked eye as a faint grey patch.'], hs: 'Creative incubation: something new is forming; give it space before you show it.' },
+  trifid: { n: 'Trifid Nebula (M20)', ty: 'Nebula · about 5,000 light-years', f: ['Three kinds of nebula in one: glowing, reflecting and dark.', 'Dark lanes of dust split it into three lobes, hence the name.'], hs: 'Many sides of you: fiery, gentle and mysterious in the same day.' },
+  gc: { n: 'Galactic Centre (Sgr A*)', ty: 'Supermassive black hole · 26,000 light-years', f: ['A black hole of about four million Suns sits at the centre of the Milky Way.', 'Stars orbiting it revealed its mass, work that won the 2020 Nobel Prize in Physics.'], hs: 'Gravity: people orbit you; use that pull wisely.' },
+  m22: { n: 'M22', ty: 'Globular cluster · 10,600 light-years', f: ['One of the first globular clusters ever discovered, in 1665.', 'It even contains a planetary nebula, a rarity in a globular cluster.'], hs: 'Old wisdom: ask someone older; their answer will be better than you expect.' },
+  saturnneb: { n: 'Saturn Nebula (NGC 7009)', ty: 'Planetary nebula', f: ['The glowing shell of a dying Sun-like star, named for its ring-like shape.', 'William Herschel discovered it in 1782.'], hs: 'Graceful endings: letting something old go makes room for your next chapter.' },
+  helix: { n: 'Helix Nebula (NGC 7293)', ty: 'Planetary nebula · 700 light-years', f: ['One of the closest planetary nebulae, nicknamed the “Eye of God”.', 'Its main ring is about two light-years across.'], hs: 'Being seen: someone is paying more attention to you than you think.' },
+  phantom: { n: 'Phantom Galaxy (M74)', ty: 'Spiral galaxy · 32 million light-years', f: ['An almost perfectly face-on “grand design” spiral.', 'It is famously faint for its size, hence the name.'], hs: 'Quiet presence: your influence works best behind the scenes.' }
+};
+Object.assign(I18N.en.t, {
+  stWas: 'The Sun was',
+  card: ['N', 'E', 'S', 'W'],
+  mapQ: ['planetarium', 'observatory', 'astronomy club'],
+  mLabel: (a, b, pa, pb, name) => `Your ${a} and ${name ? name + '’s' : 'their'} ${b}`
+});
+
+I18N.hr = {
+  t: {
+    brand: "Pravo nebo",
+    lgOld: "Tropski znakovi, jednakih 30°",
+    lgReal: "IAU zviježđa, stvarne širine",
+    lgSun: "Sunčevo zviježđe",
+    fDate: "Datum rođenja",
+    fTime: "Vrijeme rođenja (lokalno)",
+    fUnk: "Ne znam vrijeme rođenja",
+    fPlace: "Mjesto rođenja",
+    fCust: "Mjesto nije na popisu: unesi koordinate",
+    fLat: "Geografska širina °N",
+    fLon: "Geografska dužina °E",
+    fTz: "Vremenska zona",
+    fGo: "Pokaži moje nebo",
+    tabSky: "Karta",
+    tabDome: "Nebo",
+    tabRead: "Čitanje",
+    tabToday: "Danas",
+    tabMatch: "Par",
+    tabLearn: "Saznaj više",
+    domeTitle: "Nebo iznad tebe",
+    domeNote: "Gledaš ravno gore: sjever je gore, istok lijevo. Isprekidana linija je ekliptika, Sunčeva putanja. Zviježđe tvog Sunca je istaknuto.",
+    domeReset: "Natrag na vrijeme rođenja",
+    sDay: "Dan: zvijezde su bile tu, samo ih je Sunce zasjenilo.",
+    sTwi: "Sumrak.",
+    sNight: "Noć.",
+    sBirth: "U trenutku rođenja",
+    sAfter: x=>`${x} nakon rođenja`,
+    sBefore: x=>`${x} prije rođenja`,
+    sUp: "Iznad horizonta",
+    dHead: (d,m)=>`${d}. Mjesec je u zviježđu ${m}.`,
+    dSun: (c,i,n)=>`Sunce je u zviježđu ${c}, ${i}. dan od ${n}.`,
+    dMood: x=>`Danas sve funkcionira na ${x}.`,
+    dMood2: x=>`Danas se sve kreće ${x}.`,
+    dQuiet: "Danas mirno nebo za tebe: nema bliskih aspekata s tvojim Suncem, Mjesecom ni podznakom.",
+    dTransits: "Tvoji tranziti",
+    dSkyNow: "Gdje je što",
+    dToday: "Danas",
+    dNote: "Tranziti su kutovi između današnjih planeta i tvoje karte rođenja.",
+    mTitle: "Kompatibilnost prema pravom nebu",
+    mName: "Ime (neobavezno)",
+    mGo: "Usporedi",
+    mEmpty: "Unesi nečije podatke o rođenju i usporedi vaša neba.",
+    mThem: "Druga osoba",
+    mYou: "Ti",
+    mNone: "Malo bliskih veza između vaših karata: puno prostora za iznenađenja.",
+    mHow: "Rezultat iz kutova između vaših Sunaca, Mjeseca, Merkura, Venera i Marsa. Za zabavu.",
+    errCity: "Odaberi mjesto s popisa.",
+    cHead: c=>`Gdje je ${c} večeras?`,
+    cFrom: "Gledano iz",
+    cGeo: "Koristi moju lokaciju",
+    cGeoOk: "Koristim tvoju lokaciju",
+    cGeoErr: "Lokacija ovdje nije dostupna. Odaberi grad.",
+    cAlt: "Visina tijekom noći",
+    cBest: (tm,dir,h)=>`Najbolje oko ${tm}: okreni se prema ${dir}, ${h}.`,
+    cHeight: a=>{ const n = Math.max(1, Math.round(a / 10)); return a >= 70 ? 'gotovo ravno iznad glave' : `oko ${n} ${n === 1 ? 'šaku' : n < 5 ? 'šake' : 'šaka'} (${a}°) iznad horizonta`; },
+    cRise: "Podznak",
+    cSet: x=>`Zalazi oko ${x}.`,
+    cUpDusk: "Već je gore kad padne mrak.",
+    cUpDawn: "Još je gore u zoru.",
+    cDark: (a,b)=>`Tamno nebo od ${a} do ${b}.`,
+    cPartly: "Dio lika ostaje ispod horizonta.",
+    cLow: "Ostaje nisko, pa ti treba čist pogled na horizont.",
+    cTwi: "Večeras na ovoj širini nema pune tame; vremena su za sumrak.",
+    cHide: c=>`${c} se večeras skriva.`,
+    cNear: "Gore je danju, preblizu Suncu da bi se vidio.",
+    cMonths: m=>`Najbolje se vidi: ${m}.`,
+    cNoNight: "Sunce ovdje večeras ne zalazi, pa nema zvijezda.",
+    cNever: "S ovog mjesta nikad se ne podigne dovoljno visoko. Probaj putovanje na jug ili planetarij.",
+    cLowAll: "I tada ostaje nisko, pa potraži čist, otvoren horizont.",
+    cMoonNear: (p,s)=>`Mjesec (osvijetljen ${p} %) udaljen je ${s}° i zasjenit će slabije zvijezde.`,
+    cPlugT: "Ne vidiš ga?",
+    cPlug: c=>`Oblaci, gradska svjetla ili pogrešno godišnje doba: posjeti najbliži planetarij, zvjezdarnicu ili astronomsko društvo. Pokazat će ti zviježđe ${c} pod kupolom ili kroz teleskop, a ovo pitanje obožavaju.`,
+    cL1: "Planetariji u blizini",
+    cL2: "Zvjezdarnice u blizini",
+    cL3: "Astronomska društva u blizini",
+    dMoonT: "Mjesec večeras",
+    dMoonNote: "Nacrtan kako izgleda s tvog mjesta, s nagibom.",
+    dMoonHi: (tm,a,dn,c)=>`Najviše u ${tm}, ${a}° iznad ${dn ? 'sjevernog' : 'južnog'} horizonta, u zviježđu ${c}.`,
+    dMoonLow: "Taj dan s ovog mjesta ne izlazi iznad horizonta.",
+    pTitle: "Tvoj rođendan kroz 7000 godina",
+    pSub: "Isti datum, isto godišnje doba. Povuci kroz vrijeme i gledaj kako Sunce klizi pokraj zviježđa.",
+    pM1: "500. pr. Kr.",
+    pM2: "Danas",
+    pM3: "2600.",
+    pHead: (dm,c,ts)=>[`Na dan ${dm} Sunce je bilo u zviježđu ${c}.`,`Na dan ${dm} Sunce je u zviježđu ${c}.`,`Na dan ${dm} Sunce će biti u zviježđu ${c}.`][ts],
+    pSign: s=>`Horoskopski znak za taj datum: ${s}.`,
+    pN1: "Otprilike u to vrijeme babilonski astronomi postavljaju dvanaest jednakih znakova.",
+    pN3: "Otprilike tada proljetna ravnodnevnica prelazi iz Riba u Vodenjaka.",
+    pCal: "Datumi koriste proleptički gregorijanski kalendar, pa tvoj rođendan ostaje u istom godišnjem dobu.",
+    stBtn: "Podijeli kao story",
+    stShare: "Podijeli",
+    stDl: "Preuzmi",
+    stClose: "Zatvori",
+    stNote: "Na mobitelu: Podijeli, pa odaberi Instagram i Story. Na računalu: preuzmi sliku i pošalji je na mobitel.",
+    stOld: o=>`Nisam ${o}.`,
+    stWas: "Sunce je bilo u zviježđu",
+    stSame: "Nebo se slaže.",
+    stCta: "Pronađi svoj pravi znak na",
+    stMatch: n=>`Ja × ${n}`,
+    tblTitle: "Cijelo nebo u trenutku rođenja",
+    thBody: "Objekt",
+    thOld: "Tropski znak",
+    thReal: "Zviježđe",
+    thSky: "Na tvom nebu",
+    tblNote: "Zviježđe gledano s mjesta rođenja, prema službenim IAU granicama.",
+    plTitle: "Tvoji planeti",
+    copy: "Kopiraj moje čitanje",
+    copied: "Kopirano.",
+    copyFail: "Kopiranje ovdje ne radi.",
+    calSub: "Kada je Sunce te godine bilo u kojem zviježđu, iznad kalendara jednakih znakova. Crvena crta je tvoj rođendan.",
+    calTrop: "Tropski znakovi",
+    calReal: "Zviježđa",
+    calSpan: "sij → pro",
+    whyTitle: "Nebo iza znakova",
+    howTitle: "Kako se računa",
+    foot: "Za zabavu. Položaji su izračunati; čitanja su samo za zabavu.",
+    hSame: o=>`Imaš sreće: nebo se slaže. Sunce je stvarno bilo u zviježđu <span class="real">${o}</span>.`,
+    hDiff: (o,r)=>`Rekli su ti <span class="old">${o}</span>. Sunce je bilo u zviježđu <span class="real">${r}</span>.`,
+    example: "Primjer:",
+    noon: "vrijeme nepoznato, uzeto podne",
+    above: a=>`gore, ${a}° visoko`,
+    below: "ispod horizonta",
+    offZ: "izvan zodijaka",
+    cSun: "Sunce",
+    cMoon: "Mjesec",
+    core: "Tvoja srž",
+    moonL: "Emocionalno funkcioniraš na",
+    riseL: "Prvi dojam",
+    riseNA: "Dodaj vrijeme rođenja za podznak.",
+    moonUnc: "Bez vremena rođenja Mjesec može biti i do ~7° dalje.",
+    phase: (n,p)=>`${n}, osvijetljen ${p} %.`,
+    doT: "Da",
+    dontT: "Ne",
+    styleGen: c=>`kao nitko drugi; za zviježđe ${c} još nitko nije napisao horoskop`,
+    calTitle: y=>`Sunčev put kroz ${y}.`,
+    days: n=>`${n} d`,
+    tz: (o,z)=>`${z}, UTC${o} na taj datum`,
+    errDate: "Unesi ispravan datum rođenja.",
+    errPlace: "Odaberi mjesto s popisa ili unesi koordinate.",
+    share: (r,m,a)=>`Moje pravo nebo: Sunce u zviježđu ${r}, Mjesec u zviježđu ${m}${a ? `, podznak ${a}` : ''}.`,
+    riseLbl: "Podznak",
+    unkLbl: "vrijeme nepoznato"
+  },
+  con: {
+    Ari: {
+      n: "Ovan",
+      ess: "započinješ stvari, a završiš otprilike 40 % njih",
+      moon: "impulsu i čvrstom mišljenju o tom impulsu",
+      rise: "kao da si već na pola puta prema izlazu",
+      fact: "Malo i slabo zviježđe. Zodijak „počinje” ovdje jer je proljetna ravnodnevnica prije oko 2000 godina bila u Ovnu. Otad je otklizala u Ribe."
+    },
+    Tau: {
+      n: "Bik",
+      ess: "komfor, strpljenje i grickalica u svakoj torbi",
+      moon: "rutini, mekanim dekama i tome da te nitko ne požuruje",
+      rise: "smireno, čvrsto, možda nepomično",
+      fact: "Dom skupova Plejade i Hijade te crvenog diva Aldebarana, Bikova oka."
+    },
+    Gem: {
+      n: "Blizanci",
+      ess: "uvijek dvije kartice otvorene u glavi",
+      moon: "razgovoru; tišina te svrbi",
+      rise: "brzo pričaš, još brže mijenjaš temu",
+      fact: "Kastor i Poluks su glave blizanaca. Pluton je otkriven upravo ovdje 1930."
+    },
+    Cnc: {
+      n: "Rak",
+      ess: "tiho zaštitnički, glasno nostalgično",
+      moon: "domu, sjećanjima i obiteljskoj grupi na WhatsAppu",
+      rise: "mekano, ali s oklopom",
+      fact: "Najslabije zodijačko zviježđe. Njegov dragulj je skup Jaslice (M44), vidljiv golim okom."
+    },
+    Leo: {
+      n: "Lav",
+      ess: "toplina s ugrađenim reflektorom",
+      moon: "tome da te netko cijeni, naglas",
+      rise: "uđeš u sobu i soba to primijeti",
+      fact: "Regul leži gotovo točno na ekliptici, pa ga Mjesec redovito prekriva."
+    },
+    Vir: {
+      n: "Djevica",
+      ess: "velik komad neba i još veći popis obveza",
+      moon: "redu; uredan stol je tvoj jezik ljubavi",
+      rise: "sabrano, pažljivo, tipfeler je već uočen",
+      fact: "Najveće zodijačko zviježđe: Sunce ovdje provede oko 45 dana. Iza Spike leži Virgin skup galaktika."
+    },
+    Lib: {
+      n: "Vaga",
+      ess: "ravnoteža, nakon tri radna dana vaganja",
+      moon: "skladu; sukobi ti prazne bateriju",
+      rise: "šarmantno, diplomatski, teško te pročitati",
+      fact: "Njegove zvijezde nekoć su bile Škorpionova kliješta: Zubenelgenubi znači „južno kliješte”."
+    },
+    Sco: {
+      n: "Škorpion",
+      ess: "intenzitet u kompaktnom pakiranju",
+      moon: "dubini ili ničemu",
+      rise: "mirna površina iznad vrlo dubokog jezera",
+      fact: "Sunce ga prijeđe za otprilike tjedan dana. Srce mu je Antares, crveni superdiv stotinama puta širi od Sunca."
+    },
+    Oph: {
+      n: "Zmijonosac",
+      ess: "energija iscjelitelja, duh buntovnika; oduvijek si 13. gost za stolom",
+      moon: "popravljanju stvari, i ljudi, tražili oni to ili ne",
+      rise: "misteriozno; nitko te ne može naći u svojoj aplikaciji za horoskop",
+      fact: "Nositelj zmije, povezan s iscjeliteljem Asklepijem. Ovdje su Keplerova supernova iz 1604. i Barnardova zvijezda."
+    },
+    Sgr: {
+      n: "Strijelac",
+      ess: "ciljaš u središte galaksije, doslovno",
+      moon: "slobodi i avionskoj karti",
+      rise: "optimistično, glasno, već planiraš sljedeće putovanje",
+      fact: "Strijelac cilja prema središtu Mliječne staze i Sgr A*, crnoj rupi koju je EHT snimio 2022."
+    },
+    Cap: {
+      n: "Jarac",
+      ess: "penješ se polako, sigurno, u dobrim cipelama",
+      moon: "ciljevima; osjećaji su na rasporedu u četvrtak",
+      rise: "ozbiljno na prvu, duhovito kad te upoznaju",
+      fact: "Morski jarac naslijeđen iz babilonske astronomije i drugo najslabije zodijačko zviježđe, odmah iza Raka."
+    },
+    Aqr: {
+      n: "Vodenjak",
+      ess: "originalne ideje, isporučene malo prerano",
+      moon: "neovisnosti; čovječanstvo voliš, ljude malo teže",
+      rise: "prijateljski, malo vanzemaljski",
+      fact: "Sadrži maglicu Helix, jednu od najbližih planetarnih maglica. „Doba Vodenjaka” počinje kad ravnodnevnica stigne ovamo, oko 2600. godine."
+    },
+    Psc: {
+      n: "Ribe",
+      ess: "sanjaš u akvarelu; ravnodnevnica danas živi ovdje",
+      moon: "intuiciji, glazbi i dugim tuševima",
+      rise: "nježno, neuhvatljivo, pomalo negdje drugdje",
+      fact: "Točka proljetne ravnodnevnice, gdje počinje „znak Ovna”, danas je zapravo u Ribama."
+    }
+  },
+  cn: {
+    Cet: "Kit",
+    Ori: "Orion",
+    Sex: "Sekstant",
+    Aur: "Kočijaš",
+    Peg: "Pegaz",
+    Sct: "Štit",
+    Crv: "Gavran",
+    Crt: "Pehar",
+    Hya: "Vodena zmija",
+    Ser: "Zmija",
+    Her: "Herkul",
+    Boo: "Volar",
+    CMi: "Mali pas",
+    Aql: "Orao",
+    Eri: "Eridan",
+    Mon: "Jednorog",
+    PsA: "Južna riba",
+    Lup: "Vuk",
+    CrA: "Južna kruna",
+    Com: "Berenikina kosa",
+    LMi: "Mali lav",
+    Lyn: "Ris",
+    Tri: "Trokut",
+    And: "Andromeda",
+    Per: "Perzej",
+    Cen: "Kentaur",
+    Mic: "Mikroskop",
+    Sge: "Strijela",
+    Equ: "Ždrijebe",
+    Del: "Dupin",
+    Vul: "Lisica",
+    CrB: "Sjeverna kruna",
+    Lyr: "Lira",
+    Cyg: "Labud",
+    Lac: "Gušter",
+    UMa: "Veliki medvjed",
+    UMi: "Mali medvjed",
+    Cas: "Kasiopeja",
+    Cep: "Cefej",
+    Dra: "Zmaj",
+    CMa: "Veliki pas",
+    Lep: "Zec",
+    Col: "Golubica",
+    Pup: "Krma",
+    Vel: "Jedra",
+    Car: "Kobilica",
+    Cru: "Južni križ",
+    Gru: "Ždral",
+    Phe: "Feniks",
+    Scl: "Kipar",
+    For: "Peć",
+    Cae: "Dlijeto",
+    Hor: "Ura",
+    CVn: "Lovački psi",
+    Cam: "Žirafa",
+    Ant: "Zračna pumpa",
+    Pyx: "Kompas",
+    Ara: "Žrtvenik",
+    Nor: "Kutomjer",
+    Tel: "Teleskop",
+    Ind: "Indijanac",
+    Pav: "Paun",
+    Tuc: "Tukan",
+    Hyi: "Mala vodena zmija",
+    Oct: "Oktant",
+    Men: "Stolna planina",
+    Cha: "Kameleon",
+    Aps: "Rajska ptica",
+    Mus: "Muha",
+    Cir: "Šestar",
+    TrA: "Južni trokut",
+    Vol: "Leteća riba",
+    Dor: "Zlatna riba",
+    Pic: "Slikar",
+    Ret: "Mreža"
+  },
+  pl: {
+    Sun: ["Sunce", "srž"],
+    Moon: ["Mjesec", "emocije"],
+    Mercury: ["Merkur", "um"],
+    Venus: ["Venera", "ljubav"],
+    Mars: ["Mars", "pokretač"],
+    Jupiter: ["Jupiter", "sreća"],
+    Saturn: ["Saturn", "disciplina"],
+    Uranus: ["Uran", "bunt"],
+    Neptune: ["Neptun", "snovi"],
+    Pluto: ["Pluton", "transformacija"]
+  },
+  rd: {
+    Ari: {
+      st: ["glavom naprijed, prije nego što su drugi stigli razmisliti", "kao prva domina", "punom snagom, bez zagrijavanja"],
+      do: ["Započni tu stvar", "Penji se stubama po dvije"],
+      dont: ["Slati ljutu poruku", "Ostavljati dvanaest projekata na 40 %"]
+    },
+    Tau: {
+      st: ["polako, temeljito i uz grickalice", "sa strpljenjem ledenjaka", "samo punog želuca"],
+      do: ["Kupi dobro maslinovo ulje", "Uzmi dugu pauzu za ručak"],
+      dont: ["Dopustiti da te itko požuruje", "Preskočiti desert"]
+    },
+    Gem: {
+      st: ["u dva smjera odjednom", "uz neprestani komentar", "preko tri grupna chata odjednom"],
+      do: ["Odgovori na poruku", "Nauči jednu čudnu činjenicu"],
+      dont: ["Otvoriti 47. karticu", "Dovršavati tuđe rečenice"]
+    },
+    Cnc: {
+      st: ["iz unutrašnjosti vrlo udobnog oklopa", "kao da je obiteljski recept", "s vrlo dugim pamćenjem"],
+      do: ["Nazovi mamu", "Skuhaj juhu"],
+      dont: ["Čitati stare poruke u 2 ujutro", "Skrivati se u oklopu cijeli tjedan"]
+    },
+    Leo: {
+      st: ["glasno, toplo i pred publikom", "kao da kamera snima", "s velikim zlatnim srcem"],
+      do: ["Odjeni ono sjajno", "Glasno nekoga pohvali"],
+      dont: ["Čekati pljesak", "Prisvajati glazbu na zabavi"]
+    },
+    Vir: {
+      st: ["s popisom i rezervnim popisom", "s preciznošću označenom bojama", "nakon što pročitaš upute, dvaput"],
+      do: ["Očisti jednu ladicu", "Napravi tablicu"],
+      dont: ["Ispravljati tuđe tipfelere", "Planirati plan iznova"]
+    },
+    Lib: {
+      st: ["nakon vaganja obje strane, dvaput", "besprijekorno pristojno", "tek kad je sve estetski usklađeno"],
+      do: ["Odaberi restoran", "Kupi cvijeće"],
+      dont: ["Pitati pet ljudi za mišljenje", "Slagati se samo radi mira"]
+    },
+    Sco: {
+      st: ["intenzivno, u vrlo kratkom vremenskom prozoru", "s pokeraškim licem", "sve ili ništa"],
+      do: ["Reci iskrenu stvar", "Zaroni duboko u jednu temu"],
+      dont: ["Voditi evidenciju tuđih grešaka", "Provjeravati profil bivše osobe"]
+    },
+    Oph: {
+      st: ["izvan scenarija, kao trinaesti gost koji je donio najbolji poklon", "rukama iscjelitelja i tajmingom buntovnika", "mirno, poput krotitelja zmija"],
+      do: ["Pomozi nekome tko nije tražio", "Prekrši jedno malo pravilo"],
+      dont: ["Objašnjavati svoj znak na svakoj zabavi", "Pokušavati popraviti sve"]
+    },
+    Sgr: {
+      st: ["ciljajući daleko, često u središte galaksije", "s ruksakom uvijek dopola spakiranim", "optimistično, s rezervnim strijelama"],
+      do: ["Rezerviraj putovanje", "Večeras pronađi Mliječnu stazu"],
+      dont: ["Obećavati što ne možeš ispuniti", "Prepričavati cijeli plan puta"]
+    },
+    Cap: {
+      st: ["korak po korak, uzbrdo, bez preskakanja treninga nogu", "kao dugoročna investicija", "s petogodišnjim planom"],
+      do: ["Prvo napravi dosadan zadatak", "Kupi dobre cipele"],
+      dont: ["Zakazivati osjećaje", "Odgovarati na poslovne mailove nedjeljom"]
+    },
+    Aqr: {
+      st: ["na načine koje će ljudi shvatiti za desetak godina", "na vlastitoj frekvenciji", "za dobrobit čovječanstva, uglavnom"],
+      do: ["Podijeli čudnu ideju", "Učlani se u neki klub"],
+      dont: ["Objašnjavati kao da drugi kasne", "Nestati na tjedan dana"]
+    },
+    Psc: {
+      st: ["u akvarelu, prateći struju", "po osjećaju, ne po karti", "kao pjesma koju ne možeš prestati pjevušiti"],
+      do: ["Preslušaj album od početka do kraja", "Idi plivati"],
+      dont: ["Ignorirati budilicu", "Upijati tuđa raspoloženja"]
+    }
+  },
+  os: {
+    Cet: "poput kita: rijetko, ali golemo",
+    Ori: "poput lovca savršenog držanja",
+    Sex: "precizno, s mjernim instrumentima",
+    Aur: "s vozačkog mjesta",
+    Peg: "na krilima, ponekad preletiš cilj",
+    Sct: "iza vrlo dobrog štita",
+    Crv: "lukavo, kao vrana s planom",
+    Crt: "iz pehara koji je uvijek dopola pun",
+    Hya: "uporno; odsiječeš jedan problem, izrastu dva",
+    Ser: "glatko, oko svake prepreke",
+    Her: "kao da je jedan od dvanaest junačkih zadataka",
+    Aql: "s velike visine",
+    Boo: "postojano, tjerajući sve prema cilju",
+    CMi: "odano, poput malog psa"
+  },
+  lead: {
+    Mercury: "Misliš i pričaš",
+    Venus: "Voliš",
+    Mars: "Ideš za onim što želiš,",
+    Jupiter: "Rasteš",
+    Saturn: "Odgovornost nosiš",
+    Uranus: "Kršiš pravila",
+    Neptune: "Maštaš",
+    Pluto: "Mijenjaš se iz temelja"
+  },
+  gen: {
+    do: "Pogledaj večeras u nebo",
+    dont: "Zaboraviti pogledati gore"
+  },
+  phases: ["Mlađak", "Rastući srp", "Prva četvrt", "Rastući Mjesec", "Uštap", "Padajući Mjesec", "Zadnja četvrt", "Padajući srp"],
+  why: [["Precesija", "Znakovi se broje od proljetne ravnodnevnice, dogovora starog oko dvije tisuće godina, kada je Sunce u ravnodnevnici stajalo u Ovnu. Zemljina os njiše se poput zvrka koji usporava, jedan puni krug svakih ~25 800 godina, i to je ravnodnevnicu odnijelo oko 30° duž zodijaka, u Ribe. Znakovi su se pomaknuli s ravnodnevnicom; zvijezde su ostale gdje jesu."], ["Nejednaka zviježđa", "Međunarodna astronomska unija 1930. usvojila je službene granice, koje je iscrtao Eugène Delporte, i podijelila nebo na 88 područja. Duž Sunčeve putanje jako se razlikuju: Djevica obuhvaća oko 44° ekliptike, Škorpion manje od 7°. Sunce se u Djevici zadrži oko 45 dana, a Škorpion prijeđe za tjedan dana."], ["Zmijonosac", "Između Škorpiona i Strijelca Sunčeva putanja prolazi kroz Zmijonosca, otprilike 18 dana, od oko 30. studenog do 18. prosinca. Zodijak s dvanaest znakova, naslijeđen iz babilonske astronomije, trebao je dvanaest jednakih koraka od 30° da se poklopi s mjesecima, pa trinaesti nikad nije stao."], ["Izvan pojasa", "Mjesečeva putanja nagnuta je oko 5° prema ekliptici, a Plutonova oko 17°, pa Mjesec redovito prolazi kroz Orion i Kita, a Pluton zaluta i puno dalje. Karta neba to označava oznakom „izvan zodijaka”."]],
+  how: ["Položaji dolaze iz biblioteke Astronomy Engine (Don Cross), otvorenog koda, provjerene prema NOVAS-u i JPL efemeridama na razini kutne minute. Sve se računa u tvom pregledniku; ništa što uneseš ne napušta ovu stranicu.", "Za svaki objekt aplikacija uzima prividni položaj gledan s mjesta rođenja u tom trenutku, a zatim pronalazi službeno zviježđe Romaninom (1987) metodom: položaj se precesijom prenosi na epohu B1875, u kojoj su Delporteove granice zadane kao linije stalne rektascenzije i deklinacije.", "„Astrologija kaže” koristi uobičajeni tropski zodijak: geocentričnu ekliptičku dužinu za taj datum, podijeljenu na dvanaest znakova od 30° počevši od ravnodnevnice. Podznak je zviježđe točke ekliptike na istočnom horizontu, astronomski pandan astrološkom ascendentu. Vrijeme rođenja pretvara se u UTC pomoću povijesne baze vremenskih zona tvog preglednika, uključujući ljetno računanje vremena."],
+  dom: {
+    Sun: "pažnja i energija",
+    Moon: "raspoloženje i instinkti",
+    Mercury: "poruke, planovi i razgovori",
+    Venus: "ljubav, ukus i novac",
+    Mars: "pogon i temperament",
+    Jupiter: "sreća i rast",
+    Saturn: "obveze i granice"
+  },
+  aspn: ["se spaja s", "je u sekstilu s", "je u kvadratu s", "je u trigonu s", "je u opoziciji s"],
+  aspv: [d=>`U fokusu: ${d}.`, d=>`Mala prilika: ${d}. Iskoristi je.`, d=>`Trenje: ${d}. Udahni prije nego odgovoriš.`, d=>`Teče lako: ${d}.`, d=>`Vuče te na dvije strane: ${d}. Traži sredinu.`],
+  nat: {
+    Sun: "tvojim Suncem",
+    Moon: "tvojim Mjesecom",
+    Asc: "tvojim podznakom"
+  },
+  pdom: {
+    SunSun: "identitet",
+    MoonMoon: "emocionalni ritam",
+    SunMoon: "briga i utjeha",
+    MoonSun: "briga i utjeha",
+    VenusMars: "kemija",
+    MarsVenus: "kemija",
+    VenusVenus: "ukus i nježnost",
+    MercuryMercury: "kako razgovarate"
+  },
+  pvibe: ["stopljeni, ista valna duljina", "prijateljska iskra", "trenje koje drži stvari zanimljivima", "lak protok", "suprotnosti se privlače"],
+  verd: ["Zapisano u (pravim) zvijezdama.", "Jak signal, vrlo malo šuma.", "Zanimljivo. Nastavi sa znatiželjom.", "Suprotnosti, uz domaću zadaću."],
+  dir8: ["sjeveru", "sjeveroistoku", "istoku", "jugoistoku", "jugu", "jugozapadu", "zapadu", "sjeverozapadu"]
+};
+
+Object.assign(I18N.hr.t, {
+  hSame: o => `Imaš sreće: nebo se slaže. Sunce je stvarno bilo <span class="real">${o}</span>.`,
+  hDiff: (o, r) => `Rekli su ti <span class="old">${o}</span>. Sunce je bilo <span class="real">${r}</span>.`,
+  dHead: (d, m) => `${d}. Mjesec je ${m}.`,
+  dSun: (c, i, n) => `Sunce je ${c}, ${i}. dan od ${n}.`,
+  dMoonHi: (tm, a, dn, c) => `Najviše u ${tm}, ${a}° iznad ${dn ? 'sjevernog' : 'južnog'} horizonta, ${c}.`,
+  pHead: (dm, c, ts) => [`Na dan ${dm} Sunce je bilo ${c}.`, `Na dan ${dm} Sunce je ${c}.`, `Na dan ${dm} Sunce će biti ${c}.`][ts],
+  share: (r, m, a) => `Moje pravo nebo: Sunce ${r}, Mjesec ${m}${a ? `, podznak ${a}` : ''}.`,
+  cRise: 'Podznak',
+  cRiseAt: x => `Izlazi oko ${x}.`,
+  inC: (s, n) => ['u zviježđu', n],
+  yBCE: n => `${n}. pr. Kr.`, yCE: y => `${y}.`,
+  langL: 'Jezik',
+  fPlaceHint: 'Počni upisivati mjesto ili grad…', fSearching: 'Tražim…', fNoRes: 'Nema pronađenih mjesta',
+  errPlace: 'Odaberi mjesto s popisa prijedloga ili unesi koordinate.',
+  tabEvents: 'Događaji na nebu',
+  exBtn: 'Spremi sliku karte', exTitle: 'Moje pravo nebo rođenja',
+  evPlT: 'Planeti večeras', evPlSub: p => `Gledano iz: ${p}. Vremena vrijede za večerašnje tamne sate.`,
+  evBest: (tm, dir, a) => `Najbolje oko ${tm}, ${a}° iznad horizonta na ${dir}.`,
+  evNot: 'Večeras se ne vidi: preblizu je Suncu ili ispod horizonta.',
+  evEve: 'Večernje nebo', evMorn: 'Jutarnje nebo', evAll: 'Gore većinu noći',
+  evEye: 'Golim okom', evBino: 'Treba dalekozor', evScope: 'Treba teleskop',
+  evMag: m => `magnituda ${m}`, evFact: 'Još jedna činjenica', evDyk: 'Jesi li znao?',
+  ecT: 'Pomrčine', ecSub: 'Sljedeće pomrčine vidljive s tvoje lokacije.',
+  ecName: (body, kind) => body === 'sun' ? `${{ partial: 'Djelomična', annular: 'Prstenasta', total: 'Potpuna' }[kind]} pomrčina Sunca` : `${{ partial: 'Djelomična', total: 'Potpuna', penumbral: 'Polusjena' }[kind] === 'Polusjena' ? 'Polusjena pomrčina Mjeseca' : { partial: 'Djelomična', total: 'Potpuna' }[kind] + ' pomrčina Mjeseca'}`,
+  ecSol: (p, tm) => `Do ${p} % Sunca prekriveno, maksimum u ${tm}.`,
+  ecLun: (tm, a) => `Maksimum u ${tm}, Mjesec ${a}° iznad horizonta.`,
+  ecIn: d => d === 0 ? 'danas' : d === 1 ? 'sutra' : `za ${d} dana`,
+  ecWarn: 'Nikad ne gledaj u Sunce bez certificiranih naočala za pomrčinu, čak ni kad je većinom prekriveno.',
+  ecNone: 'U sljedeće tri godine s ovog mjesta nema vidljive pomrčine.',
+  ecBirthT: 'Tvoja pomrčina rođenja',
+  ecBirth: (name, date, d) => d === 0 ? `Na sam dan tvog rođenja bila je pomrčina: ${name}, ${date}.` : `Pomrčina najbliža tvom rođenju: ${name}, ${date}, ${Math.abs(d)} dana ${d < 0 ? 'prije' : 'nakon'} rođenja.`,
+  ecWhere: (lat, lon) => `Središte njezina puta bilo je blizu ${lat}, ${lon}.`,
+  enT: 'Bliski susreti', enSub: 'Kad Mjesec, Sunce ili planet prolazi pokraj nekog blaga dubokog neba.',
+  enBirthT: 'U trenutku rođenja', enNextT: 'U sljedećih 60 dana',
+  enNone: 'U trenutku tvog rođenja nije bilo bliskih susreta: nebo je držalo pristojnu udaljenost.', enNoneSoon: 'U sljedećih 60 dana ništa ne prolazi blizu.',
+  enOcc: (b, o) => `${b} prekriva: ${o}`, enNear: (b, o, d) => `${b} prolazi ${d}° od objekta ${o}`, enTow: (b, o, d) => `${b} gleda prema objektu ${o}, ${d}° dalje`,
+  enMeans: 'Za tebe', enImg: 'Slika', enChart: 'Karta neba', enOn: d => d,
+  pgLink: 'Vodiči kroz zviježđa', pgLinkSub: 'Pravi datumi, činjenice i horoskop za svih 13 zviježđa na Sunčevoj putanji.',
+  pgTitle: n => `${n}: pravi datumi Sunca, činjenice i horoskop`,
+  pgDesc: (n, a, b) => `Sunce je stvarno u zviježđu ${n} od ${a} do ${b}. Pravi datumi prema IAU granicama, mitovi, zvijezde, objekti dubokog neba i preračunati horoskop.`,
+  pgDates: y => `Kada je Sunce stvarno ovdje (${y}.)`, pgSign: 'Datumi horoskopskog znaka',
+  pgNoSign: 'Uopće ga nema u horoskopu: zodijak s dvanaest znakova ga preskače.',
+  pgWidth: (w, d) => `${w}° Sunčeve putanje, otprilike ${d} dana.`, pgArea: a => `${a} kvadratnih stupnjeva neba`,
+  pgStars: 'Najsjajnije zvijezde', pgObjs: 'Vrijedi pogledati', pgMyth: 'Priča', pgFact: 'Stvarna činjenica',
+  pgHoro: 'Horoskop', pgSunL: 'Sunce ovdje', pgMoonL: 'Mjesec ovdje', pgRiseL: 'Podznak ovdje', pgStyle: 'Planeti ovdje djeluju',
+  pgCta: 'Pronađi svoj pravi znak', pgOthers: 'Ostala zviježđa', pgHome: 'Kalkulator'
+});
+
+const HR_MYTH = {
+  Ari: 'Ovan sa zlatnim runom koji je Friksa prenio preko mora na sigurno. Njegovo runo postalo je nagrada po koju su isplovili Jazon i Argonauti.',
+  Tau: 'Zeus prerušen u bijelog bika, koji je princezu Europu prenio preko mora na Kretu. Na nebu je nacrtana samo prednja polovica bika.',
+  Gem: 'Blizanci Kastor i Poluks. Kad je smrtni Kastor umro, besmrtni Poluks zatražio je da s njim podijeli besmrtnost, pa braća izmjenično borave u podzemlju i na Olimpu.',
+  Cnc: 'Rak kojeg je Hera poslala da ometa Herakla dok se borio s Hidrom. Heraklo ga je zgazio, a Hera ga je zbog odanosti postavila među zvijezde.',
+  Leo: 'Nemejski lav, čiju kožu nije moglo probiti nikakvo oružje. Heraklo ga je zadavio u svom prvom junačkom zadatku i otada nosio njegovu kožu kao oklop.',
+  Vir: 'Božica žetve, najčešće Astreja ili Perzefona, s klasom žita u ruci. Ime njezine najsjajnije zvijezde, Spika, znači upravo to: klas.',
+  Lib: 'Jedini lik u zodijaku koji je predmet, a ne biće: vaga pravde koju drži Astreja iz susjedne Djevice. Njezine su zvijezde nekoć bile Škorpionova kliješta.',
+  Sco: 'Škorpion koji je ubio velikog lovca Oriona. Bogovi su ih postavili na suprotne strane neba, pa Orion zalazi kad Škorpion izlazi.',
+  Oph: 'Asklepije, iscjelitelj toliko vješt da je mogao oživjeti mrtve. Zeus ga je ubio da smrtnici ostanu smrtni, a zatim ga postavio na nebo sa zmijom u rukama, koja je i danas simbol medicine.',
+  Sgr: 'Kentaur strijelac, najčešće Krot, izumitelj streličarstva, koji cilja u srce Škorpiona. Za astronome njegova strijela pokazuje prema središtu naše galaksije.',
+  Cap: 'Morski jarac, pola jarac, pola riba, naslijeđen iz babilonske astronomije. Grci su pričali kako je Pan skočio u Nil i napola se pretvorio u ribu da pobjegne čudovištu Tifonu.',
+  Aqr: 'Ganimed, trojanski mladić kojeg je Zeus odnio na Olimp da bogovima toči piće. Na nebu izlijeva vrč vode koja teče prema Južnoj ribi.',
+  Psc: 'Afrodita i njezin sin Eros, koji su se pretvorili u ribe i povezali uzicom kako se ne bi izgubili dok su bježali od Tifona.'
+};
+for (const s in HR_MYTH) I18N.hr.con[s].myth = HR_MYTH[s];
+
+I18N.hr.facts = {
+  Mercury: ['Godina na Merkuru traje 88 zemaljskih dana, a jedan dan od izlaska do izlaska Sunca traje 176.', 'Temperatura se kreće od oko 430 °C danju do −180 °C noću.', 'Nema mjesece i gotovo nema atmosferu.', 'Njegova željezna jezgra seže do oko 85 % polumjera planeta.', 'Najbliži je Suncu, ali nije najtopliji planet: to je Venera.', 'Krateri blizu polova, u koje Sunce nikad ne dopire, skrivaju vodeni led.', 'Polagano zakretanje njegove putanje bilo je jedna od prvih potvrda Einsteinove opće teorije relativnosti.', 'Malo je veći od našeg Mjeseca i manji od Jupiterova mjeseca Ganimeda.', 'Nikad se ne udalji više od oko 28° od Sunca, pa ga traži nisko u sumraku.', 'NASA-ina letjelica MESSENGER kružila je oko njega od 2011. do 2015.; sljedeći posjetitelj je BepiColombo agencija ESA i JAXA.'],
+  Venus: ['Dan na Veneri (243 zemaljska dana) dulji je od njezine godine (225 dana).', 'Vrti se unatrag, pa tamo Sunce izlazi na zapadu.', 'Površina joj je oko 465 °C, dovoljno vruća da rastali olovo.', 'Tlak na površini oko 92 puta je veći od zemaljskog, kao 900 m ispod mora.', 'Njezini oblaci sastoje se od kapljica sumporne kiseline.', 'Nakon Mjeseca, najsjajniji je prirodni objekt na noćnom nebu.', 'Gotovo je Zemljin blizanac po veličini, s 95 % našeg promjera.', 'Ima mijene kao Mjesec; Galilejevo opažanje mijena poduprlo je heliocentrični model.', 'Sovjetski lender Venera 13 izdržao je 127 minuta na njezinoj površini 1982.', 'Nema mjesece ni globalno magnetsko polje.'],
+  Mars: ['Olympus Mons visok je oko 22 km, otprilike dva i pol puta više od Everesta.', 'Kanjon Valles Marineris dug je oko 4000 km.', 'Crvenu boju daje mu željezni oksid, hrđa, u prašini.', 'Marsovski dan traje oko 24 sata i 40 minuta.', 'Njegova dva mala mjeseca, Fobos i Deimos, možda su uhvaćeni asteroidi ili ostaci nekog sudara.', 'Fobos se polako spiralno približava Marsu i raspast će se za nekoliko desetaka milijuna godina.', 'Prašinske oluje mogu tjednima prekrivati cijeli planet.', 'Gravitacija mu je oko 38 % zemaljske.', 'Vodeni led nalazi se u polarnim kapama i ispod površine.', 'Svakih 26 mjeseci Zemlja prestigne Mars i tada je najsjajniji.'],
+  Jupiter: ['Više je nego dvostruko masivniji od svih ostalih planeta zajedno.', 'Velika crvena pjega je oluja šira od Zemlje, koja se prati barem od 1830-ih.', 'Dan traje manje od 10 sati, najkraće od svih planeta.', 'Njegova četiri najveća mjeseca otkrio je Galileo 1610.', 'Ganimed je najveći mjesec u Sunčevu sustavu, veći od Merkura.', 'Io je vulkanski najaktivniji poznati svijet.', 'Europa ispod ledene kore skriva slani ocean.', 'Ima slabe prstenove, koje je 1979. otkrio Voyager 1.', 'Ima najjače magnetsko polje od svih planeta.', 'Sunčevoj svjetlosti treba oko 43 minute da stigne do njega.'],
+  Saturn: ['Gustoća mu je manja od gustoće vode: plutao bi u dovoljno velikoj kadi.', 'Prstenovi su široki više od 270 000 km, a većinom debeli samo desetak metara.', 'Prstenovi su većinom od vodenog leda.', 'Oko njegova sjevernog pola kruži mlazna struja u obliku šesterokuta.', 'Njegov mjesec Titan ima gustu atmosferu i jezera tekućeg metana.', 'Njegov mjesec Enceladus izbacuje vodu u svemir iz skrivenog oceana.', 'Ima više poznatih mjeseca od bilo kojeg drugog planeta.', 'Vjetrovi blizu ekvatora dosežu oko 1800 km/h.', 'Galileo je prstenove vidio 1610., ali mislio je da su „uši”; Huygens ih je objasnio desetljećima kasnije.', 'Svakih 13 do 15 godina prstenovi su nam okrenuti bridom i gotovo nestanu.'],
+  Uranus: ['Nagnut je 98° na bok, pa se kotrlja oko Sunca.', 'Svaki pol ima oko 42 godine sunčeve svjetlosti, a zatim 42 godine tame.', 'Prvi je planet otkriven teleskopom, a otkrio ga je William Herschel 1781.', 'Herschel ga je htio nazvati „Georgeova zvijezda”, po kralju Georgeu III.', 'Plavozelenu boju daje mu metan koji upija crvenu svjetlost.', 'Ima najhladniju atmosferu od svih planeta, do oko −224 °C.', 'Njegovi mjeseci nose imena likova iz djela Shakespearea i Alexandera Popea.', 'Njegovih 13 poznatih prstenova otkriveno je 1977., kad su zaklonili svjetlost jedne zvijezde.', 'Posjetila ga je samo jedna letjelica: Voyager 2, 1986.', 'S magnitudom oko 5,7 jedva se vidi golim okom pod vrlo tamnim nebom.'],
+  Neptune: ['Najprije je pronađen matematikom: predvidio ga je Le Verrier, a uočio Galle 1846.', 'Galileo ga je vjerojatno vidio 1612. i zabilježio kao zvijezdu.', 'Ima najbrže vjetrove u Sunčevu sustavu, preko 2000 km/h.', 'Jedna neptunska godina traje oko 165 zemaljskih godina.', 'Njegov najveći mjesec, Triton, kruži unatrag i vjerojatno je uhvaćen iz Kuiperova pojasa.', 'Na Tritonu postoje gejziri dušika.', 'Posjetio ga je samo Voyager 2, 1989.', 'Isijava oko 2,6 puta više energije nego što prima od Sunca.', 'Sunčevoj svjetlosti treba oko četiri sata da stigne do njega.', 'Preslab je za golo oko; treba ti dalekozor ili teleskop.']
+};
+
+I18N.hr.dso = {
+  pleiades: { n: 'Plejade (M45)', ty: 'Otvoreni zvjezdani skup · 444 svjetlosne godine', f: ['Najbliži sjajni zvjezdani skup, nastao prije oko 100 milijuna godina.', 'Većina ljudi vidi šest zvijezda, a pod tamnim nebom vidi se više od desetak. U Japanu se zove Subaru.'], hs: 'Privlačiš ljude: planet ovdje osvjetljava tvoje društvo i tvoj dar da okupiš ekipu.' },
+  hyades: { n: 'Hijade i Aldebaran', ty: 'Otvoreni zvjezdani skup · 153 svjetlosne godine', f: ['Najbliži otvoreni skup Zemlji, koji oblikuje slovo V na Bikovoj glavi.', 'Aldebaran nije član skupa: nalazi se ispred njega, na manje od pola udaljenosti.'], hs: 'Pripadaš svojoj ekipi, a opet se ističeš.' },
+  crab: { n: 'Rakovica (M1)', ty: 'Ostatak supernove · 6500 svjetlosnih godina', f: ['Ostaci zvijezde čiju su eksploziju kineski astronomi zabilježili 1054.', 'U njezinu središtu pulsar se okrene 30 puta u sekundi.'], hs: 'Preobrazba nakon velikog praska: obnoviš se brže i sjajnije nego što itko očekuje.' },
+  m35: { n: 'M35', ty: 'Otvoreni zvjezdani skup · 2800 svjetlosnih godina', f: ['Bogat skup od nekoliko stotina zvijezda kod stopala Blizanaca.', 'U istom vidnom polju teleskopa nalazi se NGC 2158, puno stariji i udaljeniji skup.'], hs: 'Istim pogledom vidiš i detalje i širu sliku.' },
+  beehive: { n: 'Jaslice (M44)', ty: 'Otvoreni zvjezdani skup · 577 svjetlosnih godina', f: ['Golim okom maglovita mrlja; Galilejev teleskop razlučio ju je na četrdesetak zvijezda.', 'Oko nekoliko njegovih zvijezda pronađeni su planeti.'], hs: 'Užurbano, produktivno, slatko: planet ovdje pretvara tvoju energiju u timski rad.' },
+  regulus: { n: 'Regul', ty: 'Zvijezda · 79 svjetlosnih godina', f: ['„Mali kralj” vrti se toliko brzo da je na ekvatoru ispupčen.', 'Leži gotovo na ekliptici, pa pokraj njega često prolaze Mjesec i planeti.'], hs: 'Kraljevski dodir: vodstvo ti dolazi prirodno kad je ova zvijezda osvijetljena.' },
+  leo1: { n: 'Skupina Lav I (M95, M96, M105)', ty: 'Skupina galaktika · 35 milijuna svjetlosnih godina', f: ['Tri sjajne galaktike unutar nekoliko stupnjeva, ispod Lavova trbuha.', 'Divovski prsten vodika, Lavov prsten, obavija dio skupine.'], hs: 'Snaga u broju: najbolje ideje rastu kad ih podijeliš s malom, provjerenom ekipom.' },
+  leotrio: { n: 'Lavov trio', ty: 'Galaktike u međudjelovanju · 35 milijuna svjetlosnih godina', f: ['M65, M66 i NGC 3628 gravitacijski vuku jedna drugu.', 'NGC 3628, „galaktika hamburger”, vuče za sobom plimni rep nastao u tom susretu.'], hs: 'Cvjetaš u živim prijateljstvima, uz malo prijateljskog rivalstva.' },
+  virgo: { n: 'Virgin skup i M87', ty: 'Skup galaktika · 54 milijuna svjetlosnih godina', f: ['Više od tisuću galaktika, srce našeg Lokalnog superskupa.', 'Crna rupa u M87 prva je ikad snimljena, teleskopom Event Horizon 2019.'], hs: 'Gledaš duboko: iza svakodnevnog kaosa osjećaš veću strukturu.' },
+  sombrero: { n: 'Galaktika Sombrero (M104)', ty: 'Spiralna galaktika · 30 milijuna svjetlosnih godina', f: ['Vidimo je gotovo bočno, pa njezina prašinska pruga izgleda kao obod šešira.', 'Njezina središnja crna rupa teška je oko milijardu Sunaca.'], hs: 'Stil sa sadržajem: mirna, elegantna površina koja skriva pravu dubinu.' },
+  spica: { n: 'Spika', ty: 'Dvojna zvijezda · 250 svjetlosnih godina', f: ['Dvije vruće zvijezde kruže jedna oko druge svaka četiri dana, toliko blizu da su obje jajolike.', 'Hiparh je otkrio precesiju djelomično uspoređujući Spikin položaj sa starijim zapisima.'], hs: 'Vrijeme žetve: trud koji si ranije posadio sada se isplaćuje.' },
+  antares: { n: 'Antares i oblaci Rho Ophiuchi', ty: 'Crveni superdiv · 550 svjetlosnih godina', f: ['Kad bi bio na mjestu Sunca, Antares bi progutao Marsovu putanju.', 'Pokraj njega su oblaci Rho Ophiuchi, jedno od najbližih zvjezdanih rodilišta, udaljeno oko 400 svjetlosnih godina.'], hs: 'Veliko srce, veliki osjećaji: intenzitet postaje tvoje gorivo, a ne tvoja oluja.' },
+  lagoon: { n: 'Maglica Laguna (M8)', ty: 'Maglica u kojoj nastaju zvijezde · oko 5000 svjetlosnih godina', f: ['Užareni oblak vodika u kojem se upravo sada rađaju nove zvijezde.', 'S tamnih mjesta vidi se golim okom kao slaba siva mrlja.'], hs: 'Kreativno sazrijevanje: nešto novo nastaje; daj mu prostora prije nego što ga pokažeš.' },
+  trifid: { n: 'Maglica Trifid (M20)', ty: 'Maglica · oko 5000 svjetlosnih godina', f: ['Tri vrste maglica u jednoj: emisijska, refleksijska i tamna.', 'Tamne pruge prašine dijele je na tri dijela, otud i ime.'], hs: 'Mnogo tvojih strana: vatren, nježan i tajanstven u istom danu.' },
+  gc: { n: 'Središte galaksije (Sgr A*)', ty: 'Supermasivna crna rupa · 26 000 svjetlosnih godina', f: ['U središtu Mliječne staze nalazi se crna rupa od oko četiri milijuna Sunaca.', 'Zvijezde koje kruže oko nje otkrile su njezinu masu, za što je dodijeljena Nobelova nagrada za fiziku 2020.'], hs: 'Gravitacija: ljudi kruže oko tebe; mudro koristi tu privlačnost.' },
+  m22: { n: 'M22', ty: 'Kuglasti skup · 10 600 svjetlosnih godina', f: ['Jedan od prvih ikad otkrivenih kuglastih skupova, 1665.', 'Sadrži čak i planetarnu maglicu, što je rijetkost u kuglastom skupu.'], hs: 'Stara mudrost: pitaj nekog starijeg; odgovor će biti bolji nego što očekuješ.' },
+  saturnneb: { n: 'Maglica Saturn (NGC 7009)', ty: 'Planetarna maglica', f: ['Užarena ljuska umiruće zvijezde slične Suncu, nazvana po obliku nalik prstenu.', 'Otkrio ju je William Herschel 1782.'], hs: 'Elegantni krajevi: kad pustiš nešto staro, otvaraš prostor za novo poglavlje.' },
+  helix: { n: 'Maglica Helix (NGC 7293)', ty: 'Planetarna maglica · 700 svjetlosnih godina', f: ['Jedna od najbližih planetarnih maglica, prozvana „Božje oko”.', 'Njezin glavni prsten širok je oko dvije svjetlosne godine.'], hs: 'Netko te gleda: netko ti posvećuje više pažnje nego što misliš.' },
+  phantom: { n: 'Galaktika Fantom (M74)', ty: 'Spiralna galaktika · 32 milijuna svjetlosnih godina', f: ['Gotovo savršeno licem okrenuta spiralna galaktika „velikog dizajna”.', 'Poznata je po tome što je slaba za svoju veličinu, otud i ime.'], hs: 'Tiha prisutnost: tvoj utjecaj najbolje djeluje iza kulisa.' }
+};
+const HR_POSS = { Sun: ['Tvoje', 'njihovo'], Moon: ['Tvoj', 'njihov'], Mercury: ['Tvoj', 'njihov'], Venus: ['Tvoja', 'njihova'], Mars: ['Tvoj', 'njihov'] };
+Object.assign(I18N.hr.t, {
+  stWas: 'Sunce je bilo',
+  card: ['S', 'I', 'J', 'Z'],
+  mapQ: ['planetarij', 'zvjezdarnica', 'astronomsko društvo'],
+  mLabel: (a, b, pa, pb, name) => `${HR_POSS[pa][0]} ${a} i ${HR_POSS[pb][1]} ${b}${name ? ` (${name})` : ''}`
+});
+
+I18N.de = (() => {
+const DE_DAT = { Ari: ['im', 'Widder'], Tau: ['im', 'Stier'], Gem: ['in den', 'Zwillingen'], Cnc: ['im', 'Krebs'], Leo: ['im', 'Löwen'], Vir: ['in der', 'Jungfrau'], Lib: ['in der', 'Waage'], Sco: ['im', 'Skorpion'], Oph: ['im', 'Schlangenträger'], Sgr: ['im', 'Schützen'], Cap: ['im', 'Steinbock'], Aqr: ['im', 'Wassermann'], Psc: ['in den', 'Fischen'] };
+const FEM = { Sun: 1, Venus: 1 };
+const poss = b => FEM[b] ? 'deine' : 'dein';
+const art = b => FEM[b] ? 'die' : 'der';
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+return {
+  t: {
+    brand: 'Echter Himmel',
+    lgOld: 'Tierkreiszeichen, gleich 30°',
+    lgReal: 'IAU-Sternbilder, echte Breite',
+    lgSun: 'Das Sternbild der Sonne',
+    fDate: 'Geburtsdatum',
+    fTime: 'Geburtszeit (Ortszeit)',
+    fUnk: 'Ich kenne meine Geburtszeit nicht',
+    fPlace: 'Geburtsort',
+    fCust: 'Ort fehlt: Koordinaten eingeben',
+    fLat: 'Breite °N',
+    fLon: 'Länge °O',
+    fTz: 'Zeitzone',
+    fGo: 'Zeig mir meinen Himmel',
+    tabSky: 'Karte',
+    tabDome: 'Himmelsansicht',
+    tabRead: 'Deutung',
+    tabToday: 'Heute',
+    tabMatch: 'Partner',
+    tabLearn: 'Wissen',
+    domeTitle: 'Der Himmel über dir',
+    domeNote: 'Blick senkrecht nach oben: Norden oben, Osten links. Die gestrichelte Linie ist die Ekliptik, die Bahn der Sonne. Das Sternbild deiner Sonne ist hervorgehoben.',
+    domeReset: 'Zurück zur Geburtszeit',
+    sDay: 'Tag: Die Sterne waren da, nur von der Sonne überstrahlt.',
+    sTwi: 'Dämmerung.',
+    sNight: 'Nacht.',
+    sBirth: 'Bei deiner Geburt',
+    sAfter: x => `${x} nach der Geburt`,
+    sBefore: x => `${x} vor der Geburt`,
+    sUp: 'Über dem Horizont',
+    dMood: x => `Heute dreht sich alles um ${x}.`,
+    dMood2: x => `Heute läuft es ${x}.`,
+    dQuiet: 'Ein ruhiger Himmel für dich heute: keine engen Aspekte zu Sonne, Mond oder Aszendent.',
+    dTransits: 'Deine Transite',
+    dSkyNow: 'Wo alles steht',
+    dToday: 'Heute',
+    dNote: 'Transite sind Winkel zwischen den heutigen Planeten und deinem Geburtshoroskop.',
+    mTitle: 'Kompatibilität nach dem echten Himmel',
+    mName: 'Name der Person (optional)',
+    mGo: 'Vergleichen',
+    mEmpty: 'Gib die Geburtsdaten einer Person ein, um eure Himmel zu vergleichen.',
+    mThem: 'Die andere Person',
+    mYou: 'Du',
+    mNone: 'Wenige enge Verbindungen zwischen euren Horoskopen: viel Raum, einander zu überraschen.',
+    mHow: 'Punktzahl aus den Winkeln zwischen euren Sonnen, Monden, Merkuren, Venussen und Marsen. Zur Unterhaltung.',
+    errCity: 'Wähle einen Ort aus der Liste.',
+    cHead: c => `Wo steht ${c} heute Nacht?`,
+    cFrom: 'Gesehen von',
+    cGeo: 'Meinen Standort verwenden',
+    cGeoOk: 'Dein Standort wird verwendet',
+    cGeoErr: 'Der Standort ist hier nicht verfügbar. Wähle stattdessen eine Stadt.',
+    cAlt: 'Höhe im Lauf der Nacht',
+    cBest: (tm, dir, h) => `Am besten gegen ${tm}: Blick nach ${dir}, ${h}.`,
+    cHeight: a => { const n = Math.max(1, Math.round(a / 10)); return a >= 70 ? 'fast genau über dir' : `etwa ${n} ${n > 1 ? 'Faustbreiten' : 'Faustbreite'} (${a}°) über dem Horizont`; },
+    cSet: x => `Geht gegen ${x} unter.`,
+    cUpDusk: 'Schon am Himmel, wenn es dunkel wird.',
+    cUpDawn: 'Bei der Morgendämmerung noch zu sehen.',
+    cDark: (a, b) => `Dunkler Himmel von ${a} bis ${b}.`,
+    cPartly: 'Ein Teil der Figur bleibt unter dem Horizont.',
+    cLow: 'Es steht tief, du brauchst freie Sicht auf den Horizont.',
+    cTwi: 'Heute Nacht wird es in dieser Breite nicht ganz dunkel; die Zeiten beziehen sich auf die Dämmerung.',
+    cHide: c => `${c} versteckt sich heute Nacht.`,
+    cNear: 'Es steht tagsüber am Himmel, zu nah an der Sonne, um es zu sehen.',
+    cMonths: m => `Am besten zu sehen: ${m}.`,
+    cNoNight: 'Die Sonne geht hier heute Nacht nicht unter, also sind keine Sterne zu sehen.',
+    cNever: 'Von hier steigt es nie hoch genug, um es gut zu sehen. Versuch es weiter im Süden oder in einem Planetarium.',
+    cLowAll: 'Auch dann bleibt es tief, such dir einen freien, offenen Horizont.',
+    cMoonNear: (p, s) => `Der Mond (${p} % beleuchtet) steht ${s}° entfernt und überstrahlt die schwächeren Sterne.`,
+    cPlugT: 'Nichts zu sehen?',
+    cPlug: c => `Wolken, Stadtlicht oder die falsche Jahreszeit: Besuch das Planetarium, die Sternwarte oder den Astronomieverein in deiner Nähe. Dort zeigt man dir ${c} unter der Kuppel oder im Teleskop, und man liebt diese Frage.`,
+    cL1: 'Planetarien in der Nähe',
+    cL2: 'Sternwarten in der Nähe',
+    cL3: 'Astronomievereine in der Nähe',
+    dMoonT: 'Der Mond heute Nacht',
+    dMoonNote: 'So gezeichnet, wie er von deinem Ort aus aussieht, mit Neigung.',
+    dMoonLow: 'Von hier bleibt er an diesem Tag unter dem Horizont.',
+    pTitle: 'Dein Geburtstag über 7000 Jahre',
+    pSub: 'Gleiches Kalenderdatum, gleiche Jahreszeit. Zieh durch die Zeit und sieh zu, wie die Sonne an den Sternbildern vorbeigleitet.',
+    pM1: '500 v. Chr.',
+    pM2: 'Jetzt',
+    pM3: '2600 n. Chr.',
+    pSign: s => `Tierkreiszeichen für dieses Datum: ${s}.`,
+    pN1: 'Um diese Zeit legten babylonische Astronomen die zwölf gleichen Zeichen fest.',
+    pN3: 'Um diese Zeit wandert der Frühlingspunkt von den Fischen in den Wassermann.',
+    pCal: 'Die Daten verwenden den proleptischen gregorianischen Kalender, dein Geburtstag bleibt also in derselben Jahreszeit.',
+    stBtn: 'Als Story teilen',
+    stShare: 'Teilen',
+    stDl: 'Herunterladen',
+    stClose: 'Schließen',
+    stNote: 'Am Handy: Teilen, dann Instagram und Story wählen. Am Computer: herunterladen und aufs Handy schicken.',
+    stOld: o => `Nicht ${o}.`,
+    stSame: 'Der Himmel stimmt zu.',
+    stCta: 'Finde dein echtes Zeichen auf',
+    stMatch: n => `Ich × ${n}`,
+    tblTitle: 'Der ganze Himmel bei deiner Geburt',
+    thBody: 'Objekt',
+    thOld: 'Tierkreiszeichen',
+    thReal: 'Sternbild',
+    thSky: 'An deinem Himmel',
+    tblNote: 'Sternbild, gesehen von deinem Geburtsort, nach den offiziellen IAU-Grenzen.',
+    plTitle: 'Deine Planeten',
+    copy: 'Meine Deutung kopieren',
+    copied: 'Kopiert.',
+    copyFail: 'Kopieren geht hier nicht.',
+    calSub: 'Wann die Sonne in jenem Jahr in welchem Sternbild stand, über dem Kalender der gleichen Zeichen. Die rote Linie ist dein Geburtstag.',
+    calTrop: 'Tierkreiszeichen',
+    calReal: 'Sternbilder',
+    calSpan: 'Jan → Dez',
+    whyTitle: 'Der Himmel hinter den Zeichen',
+    howTitle: 'Wie gerechnet wird',
+    foot: 'Zur Unterhaltung. Die Positionen sind berechnet, die Deutungen sind nur zum Spaß.',
+    example: 'Beispielhoroskop:',
+    noon: 'Zeit unbekannt, Mittag verwendet',
+    above: a => `sichtbar, ${a}° hoch`,
+    below: 'unter dem Horizont',
+    offZ: 'außerhalb des Tierkreises',
+    cSun: 'Sonne',
+    cMoon: 'Mond',
+    core: 'Dein Kern',
+    moonL: 'Gefühlsmäßig läufst du mit',
+    riseL: 'Erster Eindruck',
+    riseNA: 'Gib eine Geburtszeit ein, um dein aufgehendes Sternbild zu erfahren.',
+    moonUnc: 'Ohne Geburtszeit kann der Mond bis zu ~7° von hier entfernt sein.',
+    phase: (n, p) => `${n}, ${p} % beleuchtet.`,
+    doT: 'Tu es',
+    dontT: 'Lass es',
+    styleGen: c => `wie niemand sonst; für ${c} hat noch niemand ein Horoskop geschrieben`,
+    calTitle: y => `Der Weg der Sonne durch ${y}`,
+    days: n => `${n} T`,
+    tz: (o, z) => `${z}, UTC${o} an diesem Tag`,
+    errDate: 'Bitte gib ein gültiges Geburtsdatum ein.',
+    riseLbl: 'Aszendent',
+    unkLbl: 'Zeit unbekannt',
+    hSame: o => `Glück gehabt: Der Himmel stimmt zu. Die Sonne stand wirklich <span class="real">${o}</span>.`,
+    hDiff: (o, r) => `Man sagte dir <span class="old">${o}</span>. Die Sonne stand <span class="real">${r}</span>.`,
+    dHead: (d, m) => `${d}. Der Mond steht ${m}.`,
+    dSun: (c, i, n) => `Die Sonne steht ${c}, Tag ${i} von ${n}.`,
+    dMoonHi: (tm, a, dn, c) => `Am höchsten um ${tm}, ${a}° über dem ${dn ? 'nördlichen' : 'südlichen'} Horizont, ${c}.`,
+    pHead: (dm, c, ts) => [`Am ${dm} stand die Sonne ${c}.`, `Am ${dm} steht die Sonne ${c}.`, `Am ${dm} wird die Sonne ${c} stehen.`][ts],
+    share: (r, m, a) => `Mein echter Himmel: Sonne ${r}, Mond ${m}${a ? `, Aszendent ${a}` : ''}.`,
+    cRise: 'Aszendent',
+    cRiseAt: x => `Geht gegen ${x} auf.`,
+    inC: (s, n) => DE_DAT[s] || ['im Sternbild', n],
+    yBCE: n => `${n} v. Chr.`, yCE: y => `${y} n. Chr.`,
+    langL: 'Sprache',
+    fPlaceHint: 'Ort oder Stadt eintippen…', fSearching: 'Suche…', fNoRes: 'Keine Orte gefunden',
+    errPlace: 'Wähle einen Ort aus den Vorschlägen oder gib Koordinaten ein.',
+    tabEvents: 'Himmelsereignisse',
+    exBtn: 'Karte als Bild speichern', exTitle: 'Mein echter Geburtshimmel',
+    evPlT: 'Planeten heute Nacht', evPlSub: p => `Gesehen von ${p}. Die Zeiten gelten für die dunklen Stunden heute Nacht.`,
+    evBest: (tm, dir, a) => `Am besten gegen ${tm}, ${a}° hoch im ${dir}.`,
+    evNot: 'Heute Nacht nicht zu sehen: zu nah an der Sonne oder unter dem Horizont.',
+    evEve: 'Abendhimmel', evMorn: 'Morgenhimmel', evAll: 'Fast die ganze Nacht sichtbar',
+    evEye: 'Mit bloßem Auge', evBino: 'Fernglas nötig', evScope: 'Teleskop nötig',
+    evMag: m => `Helligkeit ${m} mag`, evFact: 'Noch ein Fakt', evDyk: 'Schon gewusst?',
+    ecT: 'Finsternisse', ecSub: 'Die nächsten Finsternisse, die du von deinem Ort aus sehen kannst.',
+    ecName: (body, kind) => body === 'sun'
+      ? { partial: 'Partielle Sonnenfinsternis', annular: 'Ringförmige Sonnenfinsternis', total: 'Totale Sonnenfinsternis' }[kind]
+      : { partial: 'Partielle Mondfinsternis', penumbral: 'Halbschatten-Mondfinsternis', total: 'Totale Mondfinsternis' }[kind],
+    ecSol: (p, tm) => `Bis zu ${p} % der Sonne bedeckt, Maximum um ${tm}.`,
+    ecLun: (tm, a) => `Maximum um ${tm}, der Mond steht dann ${a}° über dem Horizont.`,
+    ecIn: d => d === 0 ? 'heute' : d === 1 ? 'morgen' : `in ${d} Tagen`,
+    ecWarn: 'Schau nie ohne zertifizierte Finsternisbrille in die Sonne, auch wenn sie fast ganz bedeckt ist.',
+    ecNone: 'In den nächsten drei Jahren ist von hier keine Finsternis zu sehen.',
+    ecBirthT: 'Deine Geburtsfinsternis',
+    ecBirth: (name, date, d) => d === 0 ? `Genau an deinem Geburtstag gab es eine Finsternis: ${name}, ${date}.` : `Die Finsternis, die deiner Geburt am nächsten lag: ${name} am ${date}, ${Math.abs(d)} Tage ${d < 0 ? 'vor' : 'nach'} deiner Geburt.`,
+    ecWhere: (lat, lon) => `Ihr Pfad lag um ${lat}, ${lon}.`,
+    enT: 'Nahe Begegnungen', enSub: 'Wenn Mond, Sonne oder ein Planet an einem Deep-Sky-Schatz vorbeiziehen.',
+    enBirthT: 'Bei deiner Geburt', enNextT: 'In den nächsten 60 Tagen',
+    enNone: 'Keine nahen Begegnungen bei deiner Geburt: Der Himmel hielt höflich Abstand.', enNoneSoon: 'In den nächsten 60 Tagen zieht nichts nah vorbei.',
+    enOcc: (b, o) => `${b} bedeckt ${o}`, enNear: (b, o, d) => `${b} zieht ${d}° an ${o} vorbei`, enTow: (b, o, d) => `${b} zeigt in Richtung ${o}, ${d}° entfernt`,
+    enMeans: 'Für dich', enImg: 'Bild', enChart: 'Sternkarte', enOn: d => `am ${d}`,
+    pgLink: 'Sternbild-Guides', pgLinkSub: 'Echte Daten, Fakten und das Horoskop für alle 13 Sternbilder auf der Bahn der Sonne.',
+    pgTitle: n => `${n}: echte Sonnendaten, Fakten und Horoskop`,
+    pgDesc: (n, a, b) => `${n}: Die Sonne steht hier wirklich vom ${a} bis ${b}. Echte Daten nach den IAU-Grenzen, Mythen, Sterne, Deep-Sky-Objekte und ein neu berechnetes Horoskop.`,
+    pgDates: y => `Wann die Sonne wirklich hier steht (${y})`, pgSign: 'Daten des Tierkreiszeichens',
+    pgNoSign: 'Im Horoskop gar nicht vorhanden: Der Tierkreis mit zwölf Zeichen lässt es aus.',
+    pgWidth: (w, d) => `${w}° der Sonnenbahn, etwa ${d} Tage.`, pgArea: a => `${a} Quadratgrad Himmel`,
+    pgStars: 'Hellste Sterne', pgObjs: 'Sehenswert', pgMyth: 'Die Geschichte', pgFact: 'Ein echter Fakt',
+    pgHoro: 'Das Horoskop', pgSunL: 'Sonne hier', pgMoonL: 'Mond hier', pgRiseL: 'Aszendent hier', pgStyle: 'Planeten hier wirken',
+    pgCta: 'Finde dein echtes Zeichen', pgOthers: 'Die anderen Sternbilder', pgHome: 'Rechner',
+    stWas: 'Die Sonne stand',
+    card: ['N', 'O', 'S', 'W'],
+    mapQ: ['Planetarium', 'Sternwarte', 'Astronomieverein'],
+    mLabel: (a, b, pa, pb, name) => `${cap(poss(pa))} ${a} und ${name ? `${name}${/[sxzß]$/i.test(name) ? '’' : 's'} ${b}` : `${art(pb)} ${b} der anderen Person`}`
+  },
+  con: {
+    Ari: { n: 'Widder', ess: 'Dinge anfangen und etwa 40 % davon beenden', moon: 'Impuls, plus eine starke Meinung zu diesem Impuls', rise: 'schon halb aus der Tür', fact: 'Klein und lichtschwach. Der Tierkreis „beginnt“ hier, weil der Frühlingspunkt vor etwa 2000 Jahren im Widder lag. Inzwischen ist er in die Fische gewandert.', myth: 'Der Widder mit dem goldenen Fell, der Phrixos übers Meer in Sicherheit trug. Sein Vlies wurde der Preis, den Jason und die Argonauten suchten.' },
+    Tau: { n: 'Stier', ess: 'Geduld, Gemütlichkeit und ein Snack in jeder Tasche', moon: 'Routine, weiche Decken und keine Eile', rise: 'ruhig, solide, womöglich unverrückbar', fact: 'Heimat der Sternhaufen Plejaden und Hyaden und des Roten Riesen Aldebaran, des Stierauges.', myth: 'Zeus, als weißer Stier verkleidet, trägt die Prinzessin Europa übers Meer nach Kreta. Am Himmel ist nur die vordere Hälfte des Stiers gezeichnet.' },
+    Gem: { n: 'Zwillinge', ess: 'immer zwei Tabs gleichzeitig im Kopf offen', moon: 'Gespräche; Stille macht dich kribbelig', rise: 'schnell im Reden, noch schneller beim Themenwechsel', fact: 'Kastor und Pollux markieren die Köpfe der Zwillinge. Pluto wurde hier 1930 entdeckt.', myth: 'Die Zwillinge Kastor und Pollux. Als der sterbliche Kastor starb, bat der unsterbliche Pollux darum, seine Unsterblichkeit zu teilen, und so wechseln die Brüder zwischen Unterwelt und Olymp.' },
+    Cnc: { n: 'Krebs', ess: 'still beschützend, laut nostalgisch', moon: 'Zuhause, Erinnerungen und der Familienchat', rise: 'weich, aber mit Panzer', fact: 'Das lichtschwächste Tierkreissternbild. Sein Juwel ist der Sternhaufen Praesepe, M44, mit bloßem Auge sichtbar.', myth: 'Der Krebs, den Hera schickte, um Herakles im Kampf mit der Hydra abzulenken. Er zertrat ihn, und Hera setzte ihn zum Dank für seine Treue an den Himmel.' },
+    Leo: { n: 'Löwe', ess: 'Wärme mit eingebautem Scheinwerfer', moon: 'Anerkennung, und zwar laut', rise: 'du betrittst Räume, und Räume merken es', fact: 'Regulus liegt fast genau auf der Ekliptik, deshalb zieht der Mond regelmäßig vor ihm vorbei.', myth: 'Der Nemeische Löwe, dessen Fell keine Waffe durchdringen konnte. Herakles erwürgte ihn als erste Arbeit und trug sein Fell fortan als Rüstung.' },
+    Vir: { n: 'Jungfrau', ess: 'ein großes Stück Himmel und eine noch größere To-do-Liste', moon: 'Ordnung; ein aufgeräumter Schreibtisch ist deine Liebessprache', rise: 'gefasst, aufmerksam, hat den Tippfehler schon gesehen', fact: 'Das größte Tierkreissternbild: Die Sonne verbringt hier etwa 45 Tage. Hinter Spica liegt der Virgo-Galaxienhaufen.', myth: 'Eine Erntegöttin, oft Astraia oder Persephone, mit einer Weizenähre in der Hand. Der Name ihres hellsten Sterns, Spica, bedeutet genau das: Ähre.' },
+    Lib: { n: 'Waage', ess: 'Gleichgewicht, nach drei Werktagen Abwägen', moon: 'Harmonie; Streit leert deinen Akku', rise: 'charmant, diplomatisch, schwer zu lesen', fact: 'Ihre Sterne waren einst die Scheren des Skorpions: Zuben el Genubi heißt „die südliche Schere“.', myth: 'Die einzige Tierkreisfigur, die ein Gegenstand ist und kein Lebewesen: die Waage der Gerechtigkeit, gehalten von Astraia nebenan in der Jungfrau. Ihre Sterne waren einst die Scheren des Skorpions.' },
+    Sco: { n: 'Skorpion', ess: 'Intensität im Kompaktformat', moon: 'Tiefe oder gar nichts', rise: 'eine ruhige Oberfläche über einem sehr tiefen See', fact: 'Die Sonne durchquert ihn in etwa einer Woche. Sein Herz ist Antares, ein Roter Überriese, hunderte Male breiter als die Sonne.', myth: 'Der Skorpion, der den großen Jäger Orion tötete. Die Götter setzten beide an gegenüberliegende Seiten des Himmels, darum geht Orion unter, wenn der Skorpion aufgeht.' },
+    Oph: { n: 'Schlangenträger', ess: 'Heiler-Energie, Regelbrecher-Vibes; du warst immer der 13. Gast', moon: 'Dinge reparieren, und Menschen, ob sie wollen oder nicht', rise: 'geheimnisvoll; niemand findet dich in seiner Horoskop-App', fact: 'Der Schlangenträger, verbunden mit dem Heiler Asklepios. Keplers Supernova von 1604 und Barnards Pfeilstern liegen beide hier.', myth: 'Asklepios, ein Heiler, so begabt, dass er Tote zurückholen konnte. Zeus erschlug ihn, damit Sterbliche sterblich blieben, und setzte ihn dann mit einer Schlange an den Himmel, bis heute ein Symbol der Medizin.' },
+    Sgr: { n: 'Schütze', ess: 'Zielen aufs Zentrum der Galaxis, ganz wörtlich', moon: 'Freiheit und ein Flugticket', rise: 'optimistisch, laut, plant schon die nächste Reise', fact: 'Der Schütze zeigt zum Zentrum der Milchstraße und zu Sgr A*, dem Schwarzen Loch, das das EHT 2022 abgebildet hat.', myth: 'Ein Kentaur mit Bogen, oft Krotos, der Erfinder des Bogenschießens, der aufs Herz des Skorpions zielt. Für Astronomen zeigt sein Pfeil zum Zentrum unserer Galaxis.' },
+    Cap: { n: 'Steinbock', ess: 'langsam klettern, stetig, in guten Schuhen', moon: 'Ziele; Gefühle sind für Donnerstag eingeplant', rise: 'erst ernst, lustig, sobald man dich kennt', fact: 'Eine Ziege mit Fischschwanz aus der babylonischen Himmelskunde und nach dem Krebs das zweitlichtschwächste Tierkreissternbild.', myth: 'Eine Meerziege, halb Ziege, halb Fisch, geerbt aus der babylonischen Himmelskunde. Die Griechen erzählten, Pan sei in den Nil gesprungen und habe sich halb in einen Fisch verwandelt, um dem Ungeheuer Typhon zu entkommen.' },
+    Aqr: { n: 'Wassermann', ess: 'originelle Ideen, etwas zu früh geliefert', moon: 'Unabhängigkeit; du liebst die Menschheit, mit Menschen ist es schwieriger', rise: 'freundlich, ein bisschen außerirdisch', fact: 'Hier liegt der Helixnebel, einer der nächsten Planetarischen Nebel. Das „Zeitalter des Wassermanns“ beginnt, wenn der Frühlingspunkt hier ankommt, um 2600 n. Chr.', myth: 'Ganymed, der trojanische Jüngling, den Zeus auf den Olymp holte, damit er den Göttern einschenkt. Am Himmel kippt er einen Krug, dessen Wasser zum Südlichen Fisch strömt.' },
+    Psc: { n: 'Fische', ess: 'Träumen in Aquarell; der Frühlingspunkt wohnt jetzt hier', moon: 'Intuition, Musik und lange Duschen', rise: 'sanft, schwer zu greifen, ein bisschen woanders', fact: 'Der Frühlingspunkt, an dem das „Zeichen Widder“ beginnt, liegt heute tatsächlich in den Fischen.', myth: 'Aphrodite und ihr Sohn Eros verwandelten sich in Fische und banden sich mit einer Schnur zusammen, um einander auf der Flucht vor Typhon nicht zu verlieren.' }
+  },
+  cn: { Cet: 'Walfisch', Ori: 'Orion', Sex: 'Sextant', Aur: 'Fuhrmann', Peg: 'Pegasus', Sct: 'Schild', Crv: 'Rabe', Crt: 'Becher', Hya: 'Wasserschlange', Ser: 'Schlange', Her: 'Herkules', Boo: 'Bärenhüter', CMi: 'Kleiner Hund', Aql: 'Adler', Eri: 'Eridanus', Mon: 'Einhorn', PsA: 'Südlicher Fisch', Lup: 'Wolf', CrA: 'Südliche Krone', Com: 'Haar der Berenike', LMi: 'Kleiner Löwe', Lyn: 'Luchs', Tri: 'Dreieck', And: 'Andromeda', Per: 'Perseus', Cen: 'Zentaur', Mic: 'Mikroskop', Sge: 'Pfeil', Equ: 'Füllen', Del: 'Delfin', Vul: 'Fuchs', CrB: 'Nördliche Krone', Lyr: 'Leier', Cyg: 'Schwan', Lac: 'Eidechse' },
+  pl: { Sun: ['Sonne', 'Kern'], Moon: ['Mond', 'Gefühle'], Mercury: ['Merkur', 'Verstand'], Venus: ['Venus', 'Liebe'], Mars: ['Mars', 'Antrieb'], Jupiter: ['Jupiter', 'Glück'], Saturn: ['Saturn', 'Disziplin'], Uranus: ['Uranus', 'Rebellion'], Neptune: ['Neptun', 'Träume'], Pluto: ['Pluto', 'Wandlung'] },
+  rd: {
+    Ari: { st: ['kopfüber, bevor alle anderen zu Ende gedacht haben', 'wie der erste Dominostein', 'mit voller Lautstärke, ohne Aufwärmen'], do: ['Fang die Sache an', 'Nimm zwei Stufen auf einmal'], dont: ['Die wütende Nachricht abschicken', 'Zwölf Projekte bei 40 % liegen lassen'] },
+    Tau: { st: ['langsam, gründlich und mit Snacks', 'mit der Geduld eines Gletschers', 'nur mit vollem Magen'], do: ['Kauf das gute Olivenöl', 'Gönn dir eine lange Mittagspause'], dont: ['Dich hetzen lassen', 'Den Nachtisch auslassen'] },
+    Gem: { st: ['in zwei Richtungen zugleich', 'mit laufendem Kommentar', 'über drei Gruppenchats gleichzeitig'], do: ['Antworte zurück', 'Lern einen schrägen Fakt'], dont: ['Den 47. Tab öffnen', 'Anderen die Sätze beenden'] },
+    Cnc: { st: ['aus einem sehr gemütlichen Panzer heraus', 'als wäre es ein Familienrezept', 'mit sehr langem Gedächtnis'], do: ['Ruf deine Mutter an', 'Koch eine Suppe'], dont: ['Um 2 Uhr nachts alte Nachrichten lesen', 'Dich die ganze Woche im Panzer verstecken'] },
+    Leo: { st: ['laut, warm und mit Publikum', 'als liefe eine Kamera mit', 'mit einem großen goldenen Herzen'], do: ['Zieh das glänzende Teil an', 'Mach jemandem laut ein Kompliment'], dont: ['Auf Applaus warten', 'Die Musikauswahl an dich reißen'] },
+    Vir: { st: ['mit Checkliste und Ersatz-Checkliste', 'mit farbcodierter Präzision', 'nachdem du die Anleitung zweimal gelesen hast'], do: ['Räum eine Schublade auf', 'Mach die Tabelle'], dont: ['Die Tippfehler anderer korrigieren', 'Den Plan neu planen'] },
+    Lib: { st: ['nachdem du beide Seiten zweimal abgewogen hast', 'mit tadellosen Manieren', 'erst, wenn alles ästhetisch stimmt'], do: ['Such das Restaurant aus', 'Kauf Blumen'], dont: ['Fünf Leute nach ihrer Meinung fragen', 'Zustimmen, nur um des Friedens willen'] },
+    Sco: { st: ['intensiv, in einem sehr kurzen Zeitfenster', 'mit Pokerface', 'ganz oder gar nicht'], do: ['Sag das Ehrliche', 'Geh bei einem Thema in die Tiefe'], dont: ['Buch führen, wer was schuldet', 'Das Profil deines Ex checken'] },
+    Oph: { st: ['ohne Drehbuch, wie der 13. Gast mit dem besten Geschenk', 'mit Heilerhänden und dem Timing eines Rebellen', 'ruhig, wie ein Schlangenbeschwörer'], do: ['Hilf jemandem, der nicht gefragt hat', 'Brich eine kleine Regel'], dont: ['Auf jeder Party dein Zeichen erklären', 'Versuchen, alle zu reparieren'] },
+    Sgr: { st: ['weit zielend, oft aufs Zentrum der Galaxis', 'mit immer halb gepacktem Rucksack', 'optimistisch, mit Pfeilen in Reserve'], do: ['Buch die Reise', 'Such heute Nacht die Milchstraße'], dont: ['Versprechen, was du nicht halten kannst', 'Den ganzen Reiseplan erzählen'] },
+    Cap: { st: ['Schritt für Schritt, bergauf, ohne einen Beintag auszulassen', 'wie eine langfristige Geldanlage', 'mit einem Fünfjahresplan'], do: ['Erledige zuerst die langweilige Aufgabe', 'Kauf gute Schuhe'], dont: ['Deine Gefühle in den Kalender eintragen', 'Am Sonntag Arbeitsmails beantworten'] },
+    Aqr: { st: ['so, dass die Leute es in etwa zehn Jahren verstehen', 'auf deiner eigenen Frequenz', 'zum Wohl der Menschheit, meistens'], do: ['Teil die schräge Idee', 'Tritt einem Verein bei'], dont: ['Es erklären, als wären die anderen hinterher', 'Eine Woche lang verschwinden'] },
+    Psc: { st: ['in Aquarell, mit der Strömung', 'nach Gefühl, nicht nach Karte', 'wie ein Lied, das du nicht aus dem Kopf bekommst'], do: ['Hör ein Album von Anfang bis Ende', 'Geh schwimmen'], dont: ['Den Wecker ignorieren', 'Die Laune aller aufsaugen'] }
+  },
+  os: { Cet: 'wie ein Wal: selten, aber gewaltig', Ori: 'wie ein Jäger mit hervorragender Haltung', Sex: 'präzise, mit Messinstrumenten', Aur: 'vom Fahrersitz aus', Peg: 'auf Flügeln, manchmal übers Ziel hinaus', Sct: 'hinter einem sehr guten Schild', Crv: 'clever, wie ein Rabe mit Plan', Crt: 'aus einem Becher, der immer halb voll ist', Hya: 'beharrlich; schlag ein Problem ab und zwei wachsen nach', Ser: 'geschmeidig, um jedes Hindernis herum', Her: 'als wäre es eine von zwölf Arbeiten', Aql: 'aus großer Höhe', Boo: 'stetig, alles aufs Ziel zutreibend', CMi: 'treu, wie ein kleiner Hund' },
+  lead: { Mercury: 'Du denkst und sprichst', Venus: 'Du liebst', Mars: 'Du gehst auf das los, was du willst,', Jupiter: 'Du wächst', Saturn: 'Du trägst Verantwortung', Uranus: 'Du brichst Regeln', Neptune: 'Du träumst', Pluto: 'Du erfindest dich neu' },
+  gen: { do: 'Schau heute Nacht nach oben', dont: 'Vergessen, nach oben zu schauen' },
+  phases: ['Neumond', 'Zunehmende Sichel', 'Erstes Viertel', 'Zunehmender Mond', 'Vollmond', 'Abnehmender Mond', 'Letztes Viertel', 'Abnehmende Sichel'],
+  why: [['Präzession', 'Die Zeichen werden vom Frühlingspunkt aus gezählt, eine Konvention, die vor etwa zweitausend Jahren festgelegt wurde, als die Sonne zur Tagundnachtgleiche im Widder stand. Die Erdachse taumelt wie ein langsamer werdender Kreisel, eine volle Runde in ~25 800 Jahren, und das hat den Frühlingspunkt etwa 30° entlang des Tierkreises in die Fische getragen. Die Zeichen wanderten mit dem Frühlingspunkt; die Sterne blieben, wo sie waren.'], ['Ungleiche Sternbilder', '1930 übernahm die Internationale Astronomische Union offizielle Grenzen, gezogen von Eugène Delporte, die den Himmel in 88 Felder aufteilen. Entlang der Sonnenbahn sind sie sehr unterschiedlich: Die Jungfrau überspannt etwa 44° der Ekliptik, der Skorpion keine 7°. Die Sonne verweilt rund 45 Tage in der Jungfrau und durchquert den Skorpion in etwa einer Woche.'], ['Schlangenträger', 'Zwischen Skorpion und Schütze durchquert die Sonnenbahn den Schlangenträger (Ophiuchus), etwa 18 Tage lang, ungefähr vom 30. November bis 18. Dezember. Der aus der babylonischen Astronomie geerbte Tierkreis mit zwölf Zeichen brauchte zwölf gleiche Schritte von 30°, passend zu den Monaten, also war für ein dreizehntes kein Platz.'], ['Abseits des Bandes', 'Die Mondbahn ist etwa 5° gegen die Ekliptik geneigt, die Plutobahn etwa 17°, deshalb zieht der Mond regelmäßig durch Orion und Walfisch, und Pluto weicht noch viel weiter ab. Die Himmelskarte markiert sie mit „außerhalb des Tierkreises“.']],
+  how: ['Die Positionen stammen aus Astronomy Engine (Don Cross), einer Open-Source-Bibliothek, die gegen NOVAS und JPL-Ephemeriden auf etwa eine Bogenminute geprüft ist. Alles läuft in deinem Browser; nichts, was du eingibst, verlässt diese Seite.', 'Für jedes Objekt nimmt die App seine scheinbare Position, gesehen von deinem Geburtsort in diesem Moment, und bestimmt das offizielle Sternbild mit der Methode von Roman (1987): Die Position wird auf die Epoche B1875 präzediert, in der Delportes Grenzen als Linien konstanter Rektaszension und Deklination gezogen sind.', '„Laut Astrologie“ verwendet den üblichen tropischen Tierkreis: die geozentrische ekliptikale Länge zum Datum, vom Frühlingspunkt an in zwölf Zeichen zu 30° geteilt. Das aufgehende Sternbild ist das Sternbild des Ekliptikpunkts am Osthorizont, das astronomische Gegenstück zum astrologischen Aszendenten. Die Geburtszeit wird mit der historischen Zeitzonen-Datenbank deines Browsers in UTC umgerechnet, Sommerzeit inklusive.'],
+  dom: { Sun: 'Aufmerksamkeit und Energie', Moon: 'Stimmung und Instinkt', Mercury: 'Nachrichten, Pläne und Gespräche', Venus: 'Liebe, Geschmack und Geld', Mars: 'Antrieb und Temperament', Jupiter: 'Glück und Wachstum', Saturn: 'Pflichten und Grenzen' },
+  aspn: ['in Konjunktion mit', 'im Sextil zu', 'im Quadrat zu', 'im Trigon zu', 'in Opposition zu'],
+  aspv: [d => `Im Fokus: ${d}.`, d => `Eine kleine Chance: ${d}. Nutze sie.`, d => `Reibung: ${d}. Erst durchatmen, dann antworten.`, d => `Es fließt leicht: ${d}.`, d => `In zwei Richtungen gezogen: ${d}. Such die Mitte.`],
+  nat: { Sun: 'deiner Sonne', Moon: 'deinem Mond', Asc: 'deinem Aszendenten' },
+  pdom: { SunSun: 'Identität', MoonMoon: 'emotionaler Rhythmus', SunMoon: 'Fürsorge und Geborgenheit', MoonSun: 'Fürsorge und Geborgenheit', VenusMars: 'Chemie', MarsVenus: 'Chemie', VenusVenus: 'Geschmack und Zuneigung', MercuryMercury: 'wie ihr redet' },
+  pvibe: ['verschmolzen, gleiche Wellenlänge', 'ein freundlicher Funke', 'Reibung, die es spannend hält', 'leichter Fluss', 'Gegensätze ziehen sich an'],
+  verd: ['Steht in den (echten) Sternen.', 'Starkes Signal, sehr wenig Rauschen.', 'Interessant. Mit Neugier weitermachen.', 'Gegensätze, mit Hausaufgaben.'],
+  dir8: ['Norden', 'Nordosten', 'Osten', 'Südosten', 'Süden', 'Südwesten', 'Westen', 'Nordwesten'],
+  facts: {
+    Mercury: ['Ein Jahr auf Merkur dauert 88 Erdtage, ein Tag von Sonnenaufgang zu Sonnenaufgang aber 176.', 'Die Temperatur schwankt von etwa 430 °C am Tag bis −180 °C in der Nacht.', 'Er hat keine Monde und fast keine Atmosphäre.', 'Sein Eisenkern reicht bis etwa 85 % des Planetenradius.', 'Er ist der sonnennächste Planet, aber nicht der heißeste: Das ist die Venus.', 'In Kratern an seinen Polen, die nie Sonnenlicht sehen, liegt Wassereis.', 'Die langsame Drehung seiner Bahn war eine der ersten Bestätigungen von Einsteins Allgemeiner Relativitätstheorie.', 'Er ist etwas größer als unser Mond und kleiner als der Jupitermond Ganymed.', 'Er entfernt sich nie mehr als etwa 28° von der Sonne, such ihn also tief in der Dämmerung.', 'Die NASA-Sonde MESSENGER umkreiste ihn von 2011 bis 2015; BepiColombo von ESA und JAXA ist der nächste Besucher.'],
+    Venus: ['Ein Tag auf der Venus (243 Erdtage) ist länger als ihr Jahr (225 Tage).', 'Sie dreht sich rückwärts, dort geht die Sonne also im Westen auf.', 'Ihre Oberfläche hat etwa 465 °C, heiß genug, um Blei zu schmelzen.', 'Der Druck am Boden ist etwa 92-mal so hoch wie auf der Erde, wie in 900 m Meerestiefe.', 'Ihre Wolken bestehen aus Tröpfchen von Schwefelsäure.', 'Nach dem Mond ist sie das hellste natürliche Objekt am Nachthimmel.', 'Sie ist fast ein Zwilling der Erde: 95 % unseres Durchmessers.', 'Sie zeigt Phasen wie der Mond; Galileis Beobachtung stützte das heliozentrische Weltbild.', 'Die sowjetische Sonde Venera 13 überlebte 1982 127 Minuten auf ihrer Oberfläche.', 'Sie hat keine Monde und kein globales Magnetfeld.'],
+    Mars: ['Olympus Mons ist etwa 22 km hoch, rund zweieinhalbmal so hoch wie der Everest.', 'Der Canyon Valles Marineris ist etwa 4000 km lang.', 'Seine rote Farbe kommt von Eisenoxid, also Rost, im Staub.', 'Ein Marstag dauert etwa 24 Stunden und 40 Minuten.', 'Seine beiden kleinen Monde Phobos und Deimos sind vielleicht eingefangene Asteroiden oder Trümmer eines Einschlags.', 'Phobos nähert sich langsam spiralförmig und wird in einigen zehn Millionen Jahren zerbrechen.', 'Staubstürme können den ganzen Planeten wochenlang einhüllen.', 'Seine Schwerkraft beträgt etwa 38 % der irdischen.', 'Wassereis gibt es in seinen Polkappen und unter der Oberfläche.', 'Alle 26 Monate überholt die Erde den Mars, und er leuchtet am hellsten.'],
+    Jupiter: ['Er hat mehr als die doppelte Masse aller anderen Planeten zusammen.', 'Der Große Rote Fleck ist ein Sturm, breiter als die Erde, beobachtet mindestens seit den 1830er-Jahren.', 'Ein Tag dauert weniger als 10 Stunden, so kurz wie bei keinem anderen Planeten.', 'Seine vier größten Monde entdeckte Galilei 1610.', 'Ganymed ist der größte Mond im Sonnensystem, größer als Merkur.', 'Io ist die vulkanisch aktivste bekannte Welt.', 'Europa verbirgt einen salzigen Ozean unter ihrer Eiskruste.', 'Er hat schwache Ringe, entdeckt 1979 von Voyager 1.', 'Sein Magnetfeld ist das stärkste aller Planeten.', 'Sonnenlicht braucht etwa 43 Minuten bis zu ihm.'],
+    Saturn: ['Er hat eine geringere Dichte als Wasser: In einer ausreichend großen Badewanne würde er schwimmen.', 'Seine Ringe sind über 270 000 km breit, meist aber nur etwa 10 m dick.', 'Die Ringe bestehen größtenteils aus Wassereis.', 'Ein sechseckiger Jetstream umkreist seinen Nordpol.', 'Sein Mond Titan hat eine dichte Atmosphäre und Seen aus flüssigem Methan.', 'Sein Mond Enceladus sprüht Wasser aus einem verborgenen Ozean ins All.', 'Er hat mehr bekannte Monde als jeder andere Planet.', 'Winde nahe seinem Äquator erreichen etwa 1800 km/h.', 'Galilei sah die Ringe 1610, hielt sie aber für „Ohren“; Huygens erklärte sie Jahrzehnte später.', 'Alle 13 bis 15 Jahre stehen die Ringe für uns genau auf der Kante und verschwinden fast.'],
+    Uranus: ['Er ist um 98° gekippt und rollt so um die Sonne.', 'Jeder Pol bekommt etwa 42 Jahre Sonnenlicht, dann 42 Jahre Dunkelheit.', 'Er war der erste mit dem Teleskop entdeckte Planet, 1781 von William Herschel.', 'Herschel wollte ihn nach König Georg III. „Georgs Stern“ nennen.', 'Seine blaugrüne Farbe kommt von Methan, das rotes Licht verschluckt.', 'Er hat die kälteste Planetenatmosphäre, bis etwa −224 °C.', 'Seine Monde sind nach Figuren von Shakespeare und Alexander Pope benannt.', 'Seine 13 bekannten Ringe wurden 1977 gefunden, als sie das Licht eines Sterns verdeckten.', 'Nur eine Raumsonde war dort: Voyager 2, 1986.', 'Mit etwa 5,7 mag ist er unter sehr dunklem Himmel gerade noch mit bloßem Auge sichtbar.'],
+    Neptune: ['Er wurde zuerst mit Mathematik gefunden: vorhergesagt von Le Verrier und 1846 von Galle entdeckt.', 'Galilei sah ihn vermutlich schon 1612 und notierte ihn als Stern.', 'Er hat die schnellsten Winde im Sonnensystem, über 2000 km/h.', 'Ein Neptunjahr dauert etwa 165 Erdjahre.', 'Sein größter Mond Triton umläuft ihn rückwärts und wurde wohl aus dem Kuipergürtel eingefangen.', 'Auf Triton gibt es Stickstoff-Geysire.', 'Nur Voyager 2 hat ihn besucht, 1989.', 'Er strahlt etwa 2,6-mal mehr Energie ab, als er von der Sonne bekommt.', 'Sonnenlicht braucht etwa vier Stunden bis zu ihm.', 'Für das bloße Auge ist er zu schwach; du brauchst ein Fernglas oder Teleskop.']
+  },
+  dso: {
+    pleiades: { n: 'Die Plejaden (M45)', ty: 'Offener Sternhaufen · 444 Lichtjahre', f: ['Der nächste helle Sternhaufen, entstanden vor etwa 100 Millionen Jahren.', 'Die meisten sehen sechs Sterne; unter dunklem Himmel sind es über ein Dutzend. In Japan heißt er Subaru.'], hs: 'Du ziehst Menschen an: Ein Planet hier bringt deinen Freundeskreis und dein Talent, Leute zusammenzubringen, zum Leuchten.' },
+    hyades: { n: 'Die Hyaden & Aldebaran', ty: 'Offener Sternhaufen · 153 Lichtjahre', f: ['Der erdnächste offene Sternhaufen, er bildet das V im Gesicht des Stiers.', 'Aldebaran gehört nicht dazu: Er steht davor, in weniger als halber Entfernung.'], hs: 'Du gehörst zu deinen Leuten und stichst trotzdem heraus.' },
+    crab: { n: 'Krebsnebel (M1)', ty: 'Supernovaüberrest · 6500 Lichtjahre', f: ['Die Trümmer eines Sterns, dessen Explosion chinesische Astronomen 1054 aufzeichneten.', 'In seinem Herzen dreht sich ein Pulsar 30-mal pro Sekunde.'], hs: 'Wandlung nach einem großen Knall: Du baust dich schneller und strahlender wieder auf, als alle erwarten.' },
+    m35: { n: 'M35', ty: 'Offener Sternhaufen · 2800 Lichtjahre', f: ['Ein reicher Haufen aus Hunderten Sternen zu Füßen der Zwillinge.', 'Im selben Teleskopfeld liegt NGC 2158, ein viel älterer und fernerer Haufen.'], hs: 'Du siehst Detail und großes Bild mit einem Blick.' },
+    beehive: { n: 'Praesepe, der Krippenhaufen (M44)', ty: 'Offener Sternhaufen · 577 Lichtjahre', f: ['Mit bloßem Auge ein nebliger Fleck; Galileis Teleskop löste ihn in etwa 40 Sterne auf.', 'Um mehrere seiner Sterne wurden Planeten gefunden.'], hs: 'Fleißig, produktiv, süß: Ein Planet hier macht aus deiner Energie Teamarbeit.' },
+    regulus: { n: 'Regulus', ty: 'Stern · 79 Lichtjahre', f: ['„Der kleine König“ dreht sich so schnell, dass er am Äquator ausbeult.', 'Er liegt fast auf der Ekliptik, deshalb ziehen Mond und Planeten oft an ihm vorbei.'], hs: 'Ein königlicher Hauch: Führung fällt dir leicht, wenn dieser Stern aufleuchtet.' },
+    leo1: { n: 'Leo-I-Gruppe (M95, M96, M105)', ty: 'Galaxiengruppe · 35 Millionen Lichtjahre', f: ['Drei helle Galaxien innerhalb weniger Grad unter dem Bauch des Löwen.', 'Ein riesiger Ring aus Wasserstoffgas, der Leo-Ring, umschlingt einen Teil der Gruppe.'], hs: 'Gemeinsam stark: Deine besten Ideen wachsen, wenn du sie mit einer kleinen, vertrauten Gruppe teilst.' },
+    leotrio: { n: 'Leo-Triplett', ty: 'Wechselwirkende Galaxien · 35 Millionen Lichtjahre', f: ['M65, M66 und NGC 3628 zerren mit ihrer Schwerkraft aneinander.', 'NGC 3628, die „Hamburger-Galaxie“, zieht einen Gezeitenschweif hinter sich her, herausgerissen bei der Begegnung.'], hs: 'Du blühst auf in lebhaften Freundschaften und ein bisschen freundlichem Wettstreit.' },
+    virgo: { n: 'Virgo-Haufen & M87', ty: 'Galaxienhaufen · 54 Millionen Lichtjahre', f: ['Mehr als tausend Galaxien, das Herz unseres Lokalen Superhaufens.', 'Das Schwarze Loch in M87 war das erste, das je abgebildet wurde, 2019 vom Event Horizon Telescope.'], hs: 'Du schaust tief: Du spürst die größere Struktur hinter dem Alltagschaos.' },
+    sombrero: { n: 'Sombrerogalaxie (M104)', ty: 'Spiralgalaxie · 30 Millionen Lichtjahre', f: ['Fast von der Kante gesehen wirkt ihr Staubband wie eine Hutkrempe.', 'Ihr zentrales Schwarzes Loch wiegt etwa eine Milliarde Sonnen.'], hs: 'Stil mit Substanz: eine ruhige, elegante Oberfläche, die echte Tiefe verbirgt.' },
+    spica: { n: 'Spica', ty: 'Doppelstern · 250 Lichtjahre', f: ['Zwei heiße Sterne umkreisen einander alle vier Tage, so eng, dass beide eiförmig sind.', 'Hipparch entdeckte die Präzession unter anderem, indem er Spicas Position mit älteren Aufzeichnungen verglich.'], hs: 'Erntezeit: Was du früher gesät hast, zahlt sich jetzt aus.' },
+    antares: { n: 'Antares & die Rho-Ophiuchi-Wolken', ty: 'Roter Überriese · 550 Lichtjahre', f: ['An die Stelle der Sonne gesetzt, würde Antares die Marsbahn verschlucken.', 'Daneben sind die Rho-Ophiuchi-Wolken eine der nächsten Sternentstehungsregionen, etwa 400 Lichtjahre entfernt.'], hs: 'Großes Herz, große Gefühle: Intensität wird dein Treibstoff statt dein Sturm.' },
+    lagoon: { n: 'Lagunennebel (M8)', ty: 'Sternentstehungsnebel · etwa 5000 Lichtjahre', f: ['Eine leuchtende Wasserstoffwolke, in der gerade jetzt neue Sterne entstehen.', 'Unter dunklem Himmel ist er mit bloßem Auge als schwacher grauer Fleck sichtbar.'], hs: 'Kreative Brutzeit: Etwas Neues entsteht; gib ihm Raum, bevor du es zeigst.' },
+    trifid: { n: 'Trifidnebel (M20)', ty: 'Nebel · etwa 5000 Lichtjahre', f: ['Drei Nebelarten in einem: Emissions-, Reflexions- und Dunkelnebel.', 'Dunkle Staubbänder teilen ihn in drei Lappen, daher der Name.'], hs: 'Viele Seiten von dir: feurig, sanft und geheimnisvoll am selben Tag.' },
+    gc: { n: 'Galaktisches Zentrum (Sgr A*)', ty: 'Supermassereiches Schwarzes Loch · 26 000 Lichtjahre', f: ['Ein Schwarzes Loch von etwa vier Millionen Sonnenmassen sitzt im Zentrum der Milchstraße.', 'Sterne, die es umkreisen, verrieten seine Masse, eine Arbeit, die 2020 den Physik-Nobelpreis erhielt.'], hs: 'Schwerkraft: Menschen kreisen um dich; nutze diese Anziehung weise.' },
+    m22: { n: 'M22', ty: 'Kugelsternhaufen · 10 600 Lichtjahre', f: ['Einer der ersten je entdeckten Kugelsternhaufen, 1665.', 'Er enthält sogar einen Planetarischen Nebel, eine Seltenheit in Kugelsternhaufen.'], hs: 'Alte Weisheit: Frag jemand Älteren; die Antwort wird besser sein, als du denkst.' },
+    saturnneb: { n: 'Saturnnebel (NGC 7009)', ty: 'Planetarischer Nebel', f: ['Die leuchtende Hülle eines sterbenden sonnenähnlichen Sterns, benannt nach seiner ringartigen Form.', 'William Herschel entdeckte ihn 1782.'], hs: 'Elegante Abschlüsse: Etwas Altes loszulassen schafft Platz für dein nächstes Kapitel.' },
+    helix: { n: 'Helixnebel (NGC 7293)', ty: 'Planetarischer Nebel · 700 Lichtjahre', f: ['Einer der nächsten Planetarischen Nebel, Spitzname „Auge Gottes“.', 'Sein Hauptring ist etwa zwei Lichtjahre breit.'], hs: 'Gesehen werden: Jemand schenkt dir mehr Aufmerksamkeit, als du glaubst.' },
+    phantom: { n: 'Phantomgalaxie (M74)', ty: 'Spiralgalaxie · 32 Millionen Lichtjahre', f: ['Eine fast perfekt von oben gesehene „Grand-Design“-Spirale.', 'Für ihre Größe ist sie berüchtigt lichtschwach, daher der Name.'], hs: 'Stille Präsenz: Dein Einfluss wirkt am besten hinter den Kulissen.' }
+  }
+};
+})();
+
+I18N.it = (() => {
+const FEM = { Moon: 1, Venus: 1 };
+const poss = b => FEM[b] ? 'la tua' : 'il tuo';
+const art = b => FEM[b] ? 'la' : 'il';
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const ZOD_S = { Ari: 1, Tau: 1, Gem: 1, Cnc: 1, Leo: 1, Vir: 1, Lib: 1, Sco: 1, Oph: 1, Sgr: 1, Cap: 1, Aqr: 1, Psc: 1 };
+return {
+  t: {
+    brand: 'Cielo vero',
+    lgOld: 'Segni tropicali, tutti di 30°',
+    lgReal: 'Costellazioni IAU, ampiezze reali',
+    lgSun: 'La costellazione del Sole',
+    fDate: 'Data di nascita',
+    fTime: 'Ora di nascita (locale)',
+    fUnk: 'Non conosco l’ora di nascita',
+    fPlace: 'Luogo di nascita',
+    fCust: 'Luogo non in elenco: inserisci le coordinate',
+    fLat: 'Latitudine °N',
+    fLon: 'Longitudine °E',
+    fTz: 'Fuso orario',
+    fGo: 'Mostrami il mio cielo',
+    tabSky: 'Carta',
+    tabDome: 'Vista del cielo',
+    tabRead: 'Lettura',
+    tabToday: 'Oggi',
+    tabMatch: 'Affinità',
+    tabLearn: 'Scopri',
+    domeTitle: 'Il cielo sopra di te',
+    domeNote: 'Guardando dritto in alto: nord in alto, est a sinistra. La linea tratteggiata è l’eclittica, il percorso del Sole. La costellazione del tuo Sole è evidenziata.',
+    domeReset: 'Torna all’ora di nascita',
+    sDay: 'Giorno: le stelle c’erano, solo oscurate dal Sole.',
+    sTwi: 'Crepuscolo.',
+    sNight: 'Notte.',
+    sBirth: 'Alla tua nascita',
+    sAfter: x => `${x} dopo la nascita`,
+    sBefore: x => `${x} prima della nascita`,
+    sUp: 'Sopra l’orizzonte',
+    dMood: x => `Oggi tutto ruota intorno a ${x}.`,
+    dMood2: x => `Oggi si va avanti ${x}.`,
+    dQuiet: 'Un cielo tranquillo per te oggi: nessun aspetto stretto con Sole, Luna o Ascendente.',
+    dTransits: 'I tuoi transiti',
+    dSkyNow: 'Dove si trova tutto',
+    dToday: 'Oggi',
+    dNote: 'I transiti sono gli angoli tra i pianeti di oggi e il tuo tema natale.',
+    mTitle: 'Affinità secondo il cielo vero',
+    mName: 'Il suo nome (facoltativo)',
+    mGo: 'Confronta',
+    mEmpty: 'Inserisci i dati di nascita di qualcuno per confrontare i vostri cieli.',
+    mThem: 'L’altra persona',
+    mYou: 'Tu',
+    mNone: 'Pochi legami stretti tra i vostri temi: tanto spazio per sorprendervi a vicenda.',
+    mHow: 'Punteggio calcolato dagli angoli tra i vostri Soli, Lune, Mercuri, Veneri e Marti. Per divertimento.',
+    errCity: 'Scegli un luogo dall’elenco.',
+    cHead: c => `Dov’è ${c} stanotte?`,
+    cFrom: 'Visto da',
+    cGeo: 'Usa la mia posizione',
+    cGeoOk: 'Sto usando la tua posizione',
+    cGeoErr: 'La posizione non è disponibile qui. Scegli una città.',
+    cAlt: 'Altezza durante la notte',
+    cBest: (tm, dir, h) => `Il momento migliore è verso le ${tm}: guarda verso ${dir}, ${h}.`,
+    cHeight: a => { const n = Math.max(1, Math.round(a / 10)); return a >= 70 ? 'quasi a picco sopra di te' : `circa ${n} ${n > 1 ? 'pugni' : 'pugno'} (${a}°) sopra l’orizzonte`; },
+    cSet: x => `Tramonta verso le ${x}.`,
+    cUpDusk: 'È già alta quando fa buio.',
+    cUpDawn: 'È ancora visibile all’alba.',
+    cDark: (a, b) => `Cielo buio dalle ${a} alle ${b}.`,
+    cPartly: 'Parte della figura resta sotto l’orizzonte.',
+    cLow: 'Resta bassa, quindi ti serve una vista libera sull’orizzonte.',
+    cTwi: 'Stanotte a questa latitudine non fa del tutto buio; gli orari si riferiscono al crepuscolo.',
+    cHide: c => `Stanotte ${c} si nasconde.`,
+    cNear: 'È in cielo di giorno, troppo vicina al Sole per vederla.',
+    cMonths: m => `Si vede meglio in: ${m}.`,
+    cNoNight: 'Qui stanotte il Sole non tramonta, quindi non ci sono stelle da vedere.',
+    cNever: 'Da qui non sale mai abbastanza da vederla bene. Prova più a sud, o in un planetario.',
+    cLowAll: 'Anche allora resta bassa, quindi cerca un orizzonte libero e aperto.',
+    cMoonNear: (p, s) => `La Luna (illuminata al ${p}%) è a ${s}° e coprirà le stelle più deboli.`,
+    cPlugT: 'Non la vedi?',
+    cPlug: c => `Nuvole, luci della città o stagione sbagliata: visita il planetario, l’osservatorio o il gruppo astrofili più vicino. Ti mostreranno ${c} sotto la cupola o al telescopio, e adorano questa domanda.`,
+    cL1: 'Planetari vicino a me',
+    cL2: 'Osservatori vicino a me',
+    cL3: 'Gruppi astrofili vicino a me',
+    dMoonT: 'La Luna di stanotte',
+    dMoonNote: 'Disegnata come appare dal tuo luogo, inclinazione compresa.',
+    dMoonLow: 'Da qui quel giorno resta sotto l’orizzonte.',
+    pTitle: 'Il tuo compleanno in 7000 anni',
+    pSub: 'Stessa data, stessa stagione. Scorri nel tempo e guarda il Sole scivolare tra le costellazioni.',
+    pM1: '500 a.C.',
+    pM2: 'Oggi',
+    pM3: '2600 d.C.',
+    pSign: s => `Segno zodiacale per quella data: ${s}.`,
+    pN1: 'In quest’epoca gli astronomi babilonesi stavano definendo i dodici segni uguali.',
+    pN3: 'In quest’epoca l’equinozio di marzo passa dai Pesci all’Acquario.',
+    pCal: 'Le date usano il calendario gregoriano prolettico, così il tuo compleanno resta nella stessa stagione.',
+    stBtn: 'Condividi nelle storie',
+    stShare: 'Condividi',
+    stDl: 'Scarica',
+    stClose: 'Chiudi',
+    stNote: 'Sul telefono: Condividi, poi scegli Instagram e Storia. Sul computer: scaricala e mandala al telefono.',
+    stOld: o => `Non ${o}.`,
+    stSame: 'Il cielo è d’accordo.',
+    stCta: 'Scopri il tuo vero segno su',
+    stMatch: n => `Io × ${n}`,
+    tblTitle: 'Tutto il cielo alla tua nascita',
+    thBody: 'Oggetto',
+    thOld: 'Segno tropicale',
+    thReal: 'Costellazione',
+    thSky: 'Nel tuo cielo',
+    tblNote: 'Costellazione vista dal tuo luogo di nascita, secondo i confini ufficiali IAU.',
+    plTitle: 'I tuoi pianeti',
+    copy: 'Copia la mia lettura',
+    copied: 'Copiato.',
+    copyFail: 'Qui non si riesce a copiare.',
+    calSub: 'Quando il Sole era in ciascuna costellazione quell’anno, sopra il calendario dei segni uguali. La linea rossa è il tuo compleanno.',
+    calTrop: 'Segni tropicali',
+    calReal: 'Costellazioni',
+    calSpan: 'gen → dic',
+    whyTitle: 'Il cielo dietro i segni',
+    howTitle: 'Come si calcola',
+    foot: 'Per divertimento. Le posizioni sono calcolate; le letture sono solo un gioco.',
+    example: 'Tema di esempio:',
+    noon: 'ora sconosciuta, usato mezzogiorno',
+    above: a => `visibile, alto ${a}°`,
+    below: 'sotto l’orizzonte',
+    offZ: 'fuori dallo zodiaco',
+    cSun: 'Sole',
+    cMoon: 'Luna',
+    core: 'Il tuo nucleo',
+    moonL: 'Emotivamente funzioni a',
+    riseL: 'Prima impressione',
+    riseNA: 'Aggiungi l’ora di nascita per conoscere la tua costellazione ascendente.',
+    moonUnc: 'Senza l’ora di nascita la Luna potrebbe essere fino a ~7° da qui.',
+    phase: (n, p) => `${n}, illuminata al ${p}%.`,
+    doT: 'Sì',
+    dontT: 'No',
+    styleGen: c => `come nessun altro; nessuno ha mai scritto un oroscopo per ${c}`,
+    calTitle: y => `Il percorso del Sole nel ${y}`,
+    days: n => `${n} g`,
+    tz: (o, z) => `${z}, UTC${o} in quella data`,
+    errDate: 'Inserisci una data di nascita valida.',
+    riseLbl: 'Ascendente',
+    unkLbl: 'ora sconosciuta',
+    hSame: o => `Che fortuna: il cielo è d’accordo. Il Sole era davvero <span class="real">${o}</span>.`,
+    hDiff: (o, r) => `Ti hanno detto <span class="old">${o}</span>. Il Sole era <span class="real">${r}</span>.`,
+    dHead: (d, m) => `${d}. La Luna è ${m}.`,
+    dSun: (c, i, n) => `Il Sole è ${c}, giorno ${i} di ${n}.`,
+    dMoonHi: (tm, a, dn, c) => `Al punto più alto alle ${tm}, ${a}° sopra l’orizzonte ${dn ? 'nord' : 'sud'}, ${c}.`,
+    pHead: (dm, c, ts) => [`Il ${dm} il Sole si trovava ${c}.`, `Il ${dm} il Sole si trova ${c}.`, `Il ${dm} il Sole si troverà ${c}.`][ts],
+    share: (r, m, a) => `Il mio cielo vero: Sole ${r}, Luna ${m}${a ? `, ascendente ${a}` : ''}.`,
+    cRise: 'Ascendente',
+    cRiseAt: x => `Sorge verso le ${x}.`,
+    inC: (s, n) => ZOD_S[s] ? ['in', n] : ['nella costellazione di', n],
+    yBCE: n => `${n} a.C.`, yCE: y => `${y} d.C.`,
+    langL: 'Lingua',
+    fPlaceHint: 'Inizia a scrivere un paese o una città…', fSearching: 'Ricerca…', fNoRes: 'Nessun luogo trovato',
+    errPlace: 'Scegli un luogo tra i suggerimenti o inserisci le coordinate.',
+    tabEvents: 'Eventi celesti',
+    exBtn: 'Salva l’immagine della carta', exTitle: 'Il mio vero cielo di nascita',
+    evPlT: 'Pianeti stanotte', evPlSub: p => `Visti da ${p}. Gli orari sono per le ore buie di stanotte.`,
+    evBest: (tm, dir, a) => `Il momento migliore è verso le ${tm}, alto ${a}° verso ${dir}.`,
+    evNot: 'Non visibile stanotte: troppo vicino al Sole o sotto l’orizzonte.',
+    evEve: 'Cielo della sera', evMorn: 'Cielo del mattino', evAll: 'Visibile quasi tutta la notte',
+    evEye: 'A occhio nudo', evBino: 'Serve un binocolo', evScope: 'Serve un telescopio',
+    evMag: m => `magnitudine ${m}`, evFact: 'Un’altra curiosità', evDyk: 'Lo sapevi?',
+    ecT: 'Eclissi', ecSub: 'Le prossime eclissi visibili dal tuo luogo.',
+    ecName: (body, kind) => `Eclissi ${body === 'sun' ? 'solare' : 'lunare'} ${{ partial: 'parziale', annular: 'anulare', total: 'totale', penumbral: 'di penombra' }[kind]}`,
+    ecSol: (p, tm) => `Fino al ${p}% del Sole coperto, massimo alle ${tm}.`,
+    ecLun: (tm, a) => `Massimo alle ${tm}, con la Luna a ${a}° sopra l’orizzonte.`,
+    ecIn: d => d === 0 ? 'oggi' : d === 1 ? 'domani' : `tra ${d} giorni`,
+    ecWarn: 'Non guardare mai il Sole senza occhiali per eclissi certificati, anche quando è quasi tutto coperto.',
+    ecNone: 'Nessuna eclissi visibile da qui nei prossimi tre anni.',
+    ecBirthT: 'La tua eclissi di nascita',
+    ecBirth: (name, date, d) => d === 0 ? `Proprio il giorno in cui sei nato c’è stata un’eclissi: ${name}, ${date}.` : `L’eclissi più vicina alla tua nascita: ${name.charAt(0).toLowerCase() + name.slice(1)} del ${date}, ${Math.abs(d)} giorni ${d < 0 ? 'prima' : 'dopo'} la tua nascita.`,
+    ecWhere: (lat, lon) => `Il suo percorso era centrato vicino a ${lat}, ${lon}.`,
+    enT: 'Incontri ravvicinati', enSub: 'Quando la Luna, il Sole o un pianeta passa accanto a un tesoro del cielo profondo.',
+    enBirthT: 'Alla tua nascita', enNextT: 'Nei prossimi 60 giorni',
+    enNone: 'Nessun incontro ravvicinato alla tua nascita: il cielo ha mantenuto una cortese distanza.', enNoneSoon: 'Nei prossimi 60 giorni non passa nulla di vicino.',
+    enOcc: (b, o) => `${b} copre ${o}`, enNear: (b, o, d) => `${b} passa a ${d}° da ${o}`, enTow: (b, o, d) => `${b} è in direzione di ${o}, a ${d}°`,
+    enMeans: 'Per te', enImg: 'Immagine', enChart: 'Mappa stellare', enOn: d => `il ${d}`,
+    pgLink: 'Guide alle costellazioni', pgLinkSub: 'Date reali, curiosità e l’oroscopo di tutte le 13 costellazioni sul percorso del Sole.',
+    pgTitle: n => `${n}: date reali del Sole, curiosità e oroscopo`,
+    pgDesc: (n, a, b) => `Il Sole è davvero in ${n} dal ${a} al ${b}. Date reali dai confini IAU, miti, stelle, oggetti del cielo profondo e un oroscopo ricalcolato.`,
+    pgDates: y => `Quando il Sole è davvero qui (${y})`, pgSign: 'Date del segno zodiacale',
+    pgNoSign: 'Non compare affatto nell’oroscopo: lo zodiaco a dodici segni lo salta.',
+    pgWidth: (w, d) => `${w}° del percorso del Sole, circa ${d} giorni.`, pgArea: a => `${a} gradi quadrati di cielo`,
+    pgStars: 'Stelle più luminose', pgObjs: 'Da non perdere', pgMyth: 'La storia', pgFact: 'Una curiosità vera',
+    pgHoro: 'L’oroscopo', pgSunL: 'Sole qui', pgMoonL: 'Luna qui', pgRiseL: 'Ascendente qui', pgStyle: 'I pianeti qui agiscono',
+    pgCta: 'Scopri il tuo vero segno', pgOthers: 'Le altre costellazioni', pgHome: 'Calcolatore',
+    stWas: 'Il Sole era',
+    card: ['N', 'E', 'S', 'O'],
+    mapQ: ['planetario', 'osservatorio astronomico', 'gruppo astrofili'],
+    mLabel: (a, b, pa, pb, name) => `${cap(poss(pa))} ${a} e ${art(pb)} ${b} ${name ? (/^[AEIOU]/i.test(name) ? 'di ' : 'di ') + name : 'dell’altra persona'}`
+  },
+  con: {
+    Ari: { n: 'Ariete', ess: 'iniziare le cose e finirne circa il 40%', moon: 'l’impulso, più un’opinione forte su quell’impulso', rise: 'già con un piede fuori dalla porta', fact: 'Piccola e debole. Lo zodiaco “comincia” qui perché circa 2000 anni fa l’equinozio di marzo cadeva in Ariete. Da allora è scivolato nei Pesci.', myth: 'L’ariete dal vello d’oro che portò in salvo Frisso attraverso il mare. Il suo vello divenne il premio che Giasone e gli Argonauti salparono a cercare.' },
+    Tau: { n: 'Toro', ess: 'pazienza, comodità e uno snack in ogni borsa', moon: 'routine, coperte morbide e nessuna fretta', rise: 'calmo, solido, forse inamovibile', fact: 'Casa degli ammassi delle Pleiadi e delle Iadi e della gigante rossa Aldebaran, l’occhio del Toro.', myth: 'Zeus travestito da toro bianco porta la principessa Europa attraverso il mare fino a Creta. In cielo è disegnata solo la metà anteriore del toro.' },
+    Gem: { n: 'Gemelli', ess: 'sempre due schede aperte in testa', moon: 'la conversazione; il silenzio ti mette a disagio', rise: 'parli veloce, cambi argomento ancora più in fretta', fact: 'Castore e Polluce segnano le teste dei gemelli. Plutone fu scoperto qui nel 1930.', myth: 'I gemelli Castore e Polluce. Quando morì il mortale Castore, l’immortale Polluce chiese di dividere con lui la propria immortalità, e così i fratelli si alternano tra l’Ade e l’Olimpo.' },
+    Cnc: { n: 'Cancro', ess: 'protettivo in silenzio, nostalgico ad alta voce', moon: 'casa, ricordi e la chat di famiglia', rise: 'morbido, ma con il guscio', fact: 'La costellazione zodiacale più debole. Il suo gioiello è l’ammasso del Presepe, M44, visibile a occhio nudo.', myth: 'Il granchio che Era mandò a distrarre Eracle mentre combatteva l’Idra. Lui lo schiacciò, ed Era lo pose tra le stelle per la sua fedeltà.' },
+    Leo: { n: 'Leone', ess: 'calore con il riflettore incluso', moon: 'essere apprezzato, ad alta voce', rise: 'entri in una stanza e la stanza se ne accorge', fact: 'Regolo si trova quasi esattamente sull’eclittica, così la Luna gli passa davanti regolarmente.', myth: 'Il leone di Nemea, la cui pelle nessuna arma poteva trafiggere. Eracle lo strangolò nella prima fatica e da allora ne indossò la pelle come armatura.' },
+    Vir: { n: 'Vergine', ess: 'un grande pezzo di cielo e una lista di cose da fare ancora più grande', moon: 'l’ordine; una scrivania in ordine è il tuo linguaggio dell’amore', rise: 'composta, attenta, ha già visto il refuso', fact: 'La costellazione zodiacale più grande: il Sole ci resta circa 45 giorni. Dietro Spica si trova l’Ammasso della Vergine.', myth: 'Una dea del raccolto, spesso Astrea o Persefone, con in mano una spiga di grano. Il nome della sua stella più luminosa, Spica, significa proprio questo: spiga.' },
+    Lib: { n: 'Bilancia', ess: 'equilibrio, dopo averci pensato tre giorni lavorativi', moon: 'l’armonia; i conflitti ti scaricano la batteria', rise: 'affascinante, diplomatica, difficile da leggere', fact: 'Le sue stelle erano un tempo le chele dello Scorpione: Zubenelgenubi significa “la chela meridionale”.', myth: 'L’unica figura dello zodiaco che è un oggetto e non una creatura: la bilancia della giustizia, tenuta da Astrea lì accanto nella Vergine. Le sue stelle erano un tempo le chele dello Scorpione.' },
+    Sco: { n: 'Scorpione', ess: 'intensità in formato compatto', moon: 'profondità o niente', rise: 'una superficie calma sopra un lago molto profondo', fact: 'Il Sole lo attraversa in circa una settimana. Il suo cuore è Antares, una supergigante rossa centinaia di volte più larga del Sole.', myth: 'Lo scorpione che uccise il grande cacciatore Orione. Gli dei li posero ai lati opposti del cielo, così Orione tramonta quando sorge lo Scorpione.' },
+    Oph: { n: 'Ofiuco', ess: 'energia da guaritore, vibrazioni da ribelle; sei sempre stato il tredicesimo ospite', moon: 'aggiustare le cose, e le persone, che lo chiedano o no', rise: 'misterioso; nessuno ti trova nella sua app dell’oroscopo', fact: 'Il Portatore di serpente, legato al guaritore Asclepio. Qui si trovano la supernova di Keplero del 1604 e la Stella di Barnard.', myth: 'Asclepio, un guaritore così abile da riportare in vita i morti. Zeus lo fulminò perché i mortali restassero mortali, poi lo pose in cielo con un serpente in mano, ancora oggi simbolo della medicina.' },
+    Sgr: { n: 'Sagittario', ess: 'mirare al centro della galassia, letteralmente', moon: 'libertà e un biglietto aereo', rise: 'ottimista, rumoroso, sta già pianificando il prossimo viaggio', fact: 'L’Arciere punta verso il centro della Via Lattea e Sgr A*, il buco nero fotografato dall’EHT nel 2022.', myth: 'Un centauro arciere, spesso Croto, l’inventore del tiro con l’arco, che mira al cuore dello Scorpione. Per gli astronomi la sua freccia indica il centro della nostra galassia.' },
+    Cap: { n: 'Capricorno', ess: 'salire piano, con costanza, con le scarpe giuste', moon: 'gli obiettivi; i sentimenti sono in agenda per giovedì', rise: 'serio all’inizio, divertente quando ti conoscono', fact: 'Una capra marina ereditata dalla tradizione celeste babilonese, e la seconda costellazione zodiacale più debole dopo il Cancro.', myth: 'Una capra marina, metà capra e metà pesce, ereditata dalla tradizione babilonese. I Greci raccontavano che Pan si tuffò nel Nilo e divenne per metà pesce per sfuggire al mostro Tifone.' },
+    Aqr: { n: 'Acquario', ess: 'idee originali, consegnate un po’ troppo presto', moon: 'l’indipendenza; ami l’umanità, con le persone è più difficile', rise: 'cordiale, un po’ alieno', fact: 'Contiene la Nebulosa Elica, una delle nebulose planetarie più vicine. L’“Era dell’Acquario” inizia quando l’equinozio arriva qui, verso il 2600 d.C.', myth: 'Ganimede, il giovane troiano che Zeus portò sull’Olimpo a versare da bere agli dei. In cielo inclina una brocca d’acqua che scorre verso il Pesce Australe.' },
+    Psc: { n: 'Pesci', ess: 'sognare ad acquerello; l’equinozio ora abita qui', moon: 'intuito, musica e docce lunghe', rise: 'gentile, sfuggente, un po’ altrove', fact: 'Il punto dell’equinozio di marzo, dove comincia il “segno dell’Ariete”, oggi si trova in realtà nei Pesci.', myth: 'Afrodite e suo figlio Eros si trasformarono in pesci e si legarono con una corda per non perdersi mentre fuggivano da Tifone.' }
+  },
+  cn: { Cet: 'Balena', Ori: 'Orione', Sex: 'Sestante', Aur: 'Auriga', Peg: 'Pegaso', Sct: 'Scudo', Crv: 'Corvo', Crt: 'Cratere', Hya: 'Idra', Ser: 'Serpente', Her: 'Ercole', Boo: 'Boote', CMi: 'Cane Minore', Aql: 'Aquila', Eri: 'Eridano', Mon: 'Unicorno', PsA: 'Pesce Australe', Lup: 'Lupo', CrA: 'Corona Australe', Com: 'Chioma di Berenice', LMi: 'Leone Minore', Lyn: 'Lince', Tri: 'Triangolo', And: 'Andromeda', Per: 'Perseo', Cen: 'Centauro', Mic: 'Microscopio', Sge: 'Freccia', Equ: 'Cavallino', Del: 'Delfino', Vul: 'Volpetta', CrB: 'Corona Boreale', Lyr: 'Lira', Cyg: 'Cigno', Lac: 'Lucertola' },
+  pl: { Sun: ['Sole', 'nucleo'], Moon: ['Luna', 'emozioni'], Mercury: ['Mercurio', 'mente'], Venus: ['Venere', 'amore'], Mars: ['Marte', 'grinta'], Jupiter: ['Giove', 'fortuna'], Saturn: ['Saturno', 'disciplina'], Uranus: ['Urano', 'ribellione'], Neptune: ['Nettuno', 'sogni'], Pluto: ['Plutone', 'trasformazione'] },
+  rd: {
+    Ari: { st: ['a testa bassa, prima che gli altri abbiano finito di pensare', 'come la prima tessera del domino', 'a tutto volume, senza riscaldamento'], do: ['Comincia quella cosa', 'Fai le scale due gradini alla volta'], dont: ['Mandare il messaggio arrabbiato', 'Lasciare dodici progetti al 40%'] },
+    Tau: { st: ['con calma, a fondo e con gli snack', 'con la pazienza di un ghiacciaio', 'solo a stomaco pieno'], do: ['Compra l’olio buono', 'Fai una lunga pausa pranzo'], dont: ['Farti mettere fretta', 'Saltare il dolce'] },
+    Gem: { st: ['in due direzioni insieme', 'con la telecronaca', 'su tre chat di gruppo contemporaneamente'], do: ['Rispondi ai messaggi', 'Impara una curiosità strana'], dont: ['Aprire la 47ª scheda', 'Finire le frasi degli altri'] },
+    Cnc: { st: ['da dentro un guscio molto accogliente', 'come una ricetta di famiglia', 'con una memoria lunghissima'], do: ['Chiama tua madre', 'Fai una minestra'], dont: ['Rileggere vecchi messaggi alle 2 di notte', 'Nasconderti nel guscio tutta la settimana'] },
+    Leo: { st: ['ad alta voce, con calore e con pubblico', 'come se ci fosse una telecamera accesa', 'con un grande cuore d’oro'], do: ['Indossa la cosa che luccica', 'Fai un complimento ad alta voce'], dont: ['Aspettare l’applauso', 'Monopolizzare la musica'] },
+    Vir: { st: ['con una checklist e una di riserva', 'con precisione a colori', 'dopo aver letto le istruzioni, due volte'], do: ['Riordina un cassetto', 'Fai il foglio di calcolo'], dont: ['Correggere i refusi degli altri', 'Ripianificare il piano'] },
+    Lib: { st: ['dopo aver pesato entrambi i lati, due volte', 'con modi impeccabili', 'solo quando tutto è esteticamente allineato'], do: ['Scegli tu il ristorante', 'Compra dei fiori'], dont: ['Chiedere il parere a cinque persone', 'Dire di sì solo per evitare discussioni'] },
+    Sco: { st: ['intensamente, in una finestra di tempo brevissima', 'con la faccia da poker', 'tutto o niente'], do: ['Di’ la cosa sincera', 'Approfondisci un solo argomento'], dont: ['Tenere il conto', 'Controllare il profilo del tuo ex'] },
+    Oph: { st: ['fuori copione, come il tredicesimo ospite che ha portato il regalo migliore', 'con le mani di un guaritore e i tempi di un ribelle', 'con calma, come un incantatore di serpenti'], do: ['Aiuta qualcuno che non te l’ha chiesto', 'Infrangi una piccola regola'], dont: ['Spiegare il tuo segno a ogni festa', 'Cercare di aggiustare tutti'] },
+    Sgr: { st: ['mirando lontano, spesso al centro della galassia', 'con lo zaino sempre mezzo pronto', 'con ottimismo e frecce di scorta'], do: ['Prenota il viaggio', 'Cerca la Via Lattea stanotte'], dont: ['Promettere quello che non puoi mantenere', 'Raccontare tutto l’itinerario'] },
+    Cap: { st: ['passo dopo passo, in salita, senza mai saltare l’allenamento delle gambe', 'come un investimento a lungo termine', 'con un piano quinquennale'], do: ['Fai prima il compito noioso', 'Compra scarpe buone'], dont: ['Mettere in agenda i sentimenti', 'Rispondere alle mail di lavoro la domenica'] },
+    Aqr: { st: ['in modi che la gente capirà tra una decina d’anni', 'sulla tua frequenza', 'per il bene dell’umanità, più o meno'], do: ['Condividi l’idea strana', 'Iscriviti a un club'], dont: ['Spiegarla come se gli altri fossero indietro', 'Sparire per una settimana'] },
+    Psc: { st: ['ad acquerello, seguendo la corrente', 'a sensazione, non con la mappa', 'come una canzone che non riesci a smettere di canticchiare'], do: ['Ascolta un album dall’inizio alla fine', 'Vai a nuotare'], dont: ['Ignorare la sveglia', 'Assorbire l’umore di tutti'] }
+  },
+  os: { Cet: 'come una balena: di rado, ma in grande', Ori: 'come un cacciatore dalla postura perfetta', Sex: 'con precisione, strumenti di misura alla mano', Aur: 'dal posto di guida', Peg: 'con le ali, a volte andando oltre', Sct: 'dietro uno scudo ottimo', Crv: 'con astuzia, come un corvo con un piano', Crt: 'da una coppa sempre mezza piena', Hya: 'con ostinazione; tagli un problema e ne ricrescono due', Ser: 'con morbidezza, aggirando ogni ostacolo', Her: 'come se fosse una delle dodici fatiche', Aql: 'da grande altezza', Boo: 'con costanza, spingendo tutto verso la meta', CMi: 'con lealtà, come un cagnolino' },
+  lead: { Mercury: 'Pensi e parli', Venus: 'Ami', Mars: 'Vai dritto verso ciò che vuoi,', Jupiter: 'Cresci', Saturn: 'Porti le responsabilità', Uranus: 'Infrangi le regole', Neptune: 'Sogni a occhi aperti', Pluto: 'Ti reinventi' },
+  gen: { do: 'Guarda in alto stanotte', dont: 'Dimenticare di guardare in alto' },
+  phases: ['Luna nuova', 'Falce crescente', 'Primo quarto', 'Gibbosa crescente', 'Luna piena', 'Gibbosa calante', 'Ultimo quarto', 'Falce calante'],
+  why: [['Precessione', 'I segni si contano dall’equinozio di marzo, una convenzione fissata circa duemila anni fa, quando il Sole all’equinozio si trovava nell’Ariete. L’asse terrestre oscilla come una trottola che rallenta, un giro completo ogni ~25 800 anni, e questo ha portato l’equinozio circa 30° più in là lungo lo zodiaco, nei Pesci. I segni si sono spostati con l’equinozio; le stelle sono rimaste dov’erano.'], ['Costellazioni disuguali', 'Nel 1930 l’Unione Astronomica Internazionale adottò confini ufficiali, tracciati da Eugène Delporte, che dividono il cielo in 88 regioni. Lungo il percorso del Sole variano molto: la Vergine copre circa 44° di eclittica, lo Scorpione meno di 7°. Il Sole resta nella Vergine circa 45 giorni e attraversa lo Scorpione in circa una settimana.'], ['Ofiuco', 'Tra lo Scorpione e il Sagittario il percorso del Sole attraversa l’Ofiuco, il Portatore di serpente, per circa 18 giorni, più o meno dal 30 novembre al 18 dicembre. Lo zodiaco a dodici segni, ereditato dall’astronomia babilonese, aveva bisogno di dodici passi uguali da 30° per corrispondere ai mesi, quindi un tredicesimo non ci stava.'], ['Fuori dalla fascia', 'L’orbita della Luna è inclinata di circa 5° rispetto all’eclittica e quella di Plutone di circa 17°, perciò la Luna passa regolarmente per Orione e la Balena, e Plutone si allontana molto di più. La mappa del cielo li segna con “fuori dallo zodiaco”.']],
+  how: ['Le posizioni vengono da Astronomy Engine (Don Cross), una libreria open source verificata con NOVAS e le effemeridi JPL fino a circa un primo d’arco. Tutto gira nel tuo browser; nulla di ciò che inserisci lascia questa pagina.', 'Per ogni oggetto l’app prende la sua posizione apparente vista dal tuo luogo di nascita in quell’istante e trova la costellazione ufficiale con il metodo di Roman (1987): la posizione viene precessa all’epoca B1875, l’epoca in cui i confini di Delporte sono tracciati come linee di ascensione retta e declinazione costanti.', '“L’astrologia dice” usa il consueto zodiaco tropicale: la longitudine eclittica geocentrica alla data, divisa in dodici segni da 30° a partire dall’equinozio. La costellazione ascendente è la costellazione del punto dell’eclittica sull’orizzonte est, la controparte astronomica dell’ascendente astrologico. L’ora di nascita viene convertita in UTC con il database storico dei fusi orari del tuo browser, ora legale compresa.'],
+  dom: { Sun: 'l’attenzione e l’energia', Moon: 'l’umore e l’istinto', Mercury: 'i messaggi, i piani e le conversazioni', Venus: 'l’amore, il gusto e i soldi', Mars: 'la grinta e il carattere', Jupiter: 'la fortuna e la crescita', Saturn: 'i doveri e i limiti' },
+  aspn: ['in congiunzione con', 'in sestile con', 'in quadratura con', 'in trigono con', 'in opposizione con'],
+  aspv: [d => `In primo piano: ${d}.`, d => `Una piccola apertura: ${d}. Coglila.`, d => `Attrito: ${d}. Respira prima di rispondere.`, d => `Tutto scorre: ${d}.`, d => `Tirato in due direzioni: ${d}. Cerca il punto di mezzo.`],
+  nat: { Sun: 'il tuo Sole', Moon: 'la tua Luna', Asc: 'il tuo Ascendente' },
+  pdom: { SunSun: 'identità', MoonMoon: 'ritmo emotivo', SunMoon: 'cura e conforto', MoonSun: 'cura e conforto', VenusMars: 'chimica', MarsVenus: 'chimica', VenusVenus: 'gusti e affetto', MercuryMercury: 'come parlate' },
+  pvibe: ['fusi, stessa lunghezza d’onda', 'una scintilla amichevole', 'un attrito che tiene vivo l’interesse', 'flusso facile', 'gli opposti si attraggono'],
+  verd: ['Scritto nelle stelle (quelle vere).', 'Segnale forte, pochissimo rumore.', 'Interessante. Procedete con curiosità.', 'Opposti, con i compiti a casa.'],
+  dir8: ['nord', 'nord-est', 'est', 'sud-est', 'sud', 'sud-ovest', 'ovest', 'nord-ovest'],
+  facts: {
+    Mercury: ['Un anno su Mercurio dura 88 giorni terrestri, ma un giorno da un’alba all’altra ne dura 176.', 'La temperatura va da circa 430 °C di giorno a −180 °C di notte.', 'Non ha lune e quasi nessuna atmosfera.', 'Il suo nucleo di ferro arriva a circa l’85% del raggio del pianeta.', 'È il pianeta più vicino al Sole ma non il più caldo: lo è Venere.', 'Nei crateri vicino ai poli, dove il Sole non arriva mai, c’è ghiaccio d’acqua.', 'La lenta rotazione della sua orbita fu una delle prime conferme della relatività generale di Einstein.', 'È un po’ più grande della nostra Luna e più piccolo di Ganimede, la luna di Giove.', 'Non si allontana mai più di circa 28° dal Sole: cercalo basso nel crepuscolo.', 'La sonda MESSENGER della NASA lo ha orbitato dal 2011 al 2015; BepiColombo di ESA e JAXA è il prossimo visitatore.'],
+    Venus: ['Un giorno su Venere (243 giorni terrestri) dura più del suo anno (225 giorni).', 'Ruota al contrario, quindi lì il Sole sorge a ovest.', 'La superficie è a circa 465 °C, abbastanza per fondere il piombo.', 'La pressione al suolo è circa 92 volte quella terrestre, come a 900 m sotto il mare.', 'Le sue nubi sono fatte di goccioline di acido solforico.', 'Dopo la Luna, è l’oggetto naturale più luminoso del cielo notturno.', 'È quasi gemella della Terra per dimensioni: il 95% del nostro diametro.', 'Mostra le fasi come la Luna; le osservazioni di Galileo sostennero il modello eliocentrico.', 'Il lander sovietico Venera 13 sopravvisse 127 minuti sulla sua superficie nel 1982.', 'Non ha lune né un campo magnetico globale.'],
+    Mars: ['L’Olympus Mons è alto circa 22 km, quasi due volte e mezzo l’Everest.', 'Il canyon Valles Marineris è lungo circa 4000 km.', 'Il colore rosso viene dall’ossido di ferro, la ruggine, nella polvere.', 'Un giorno marziano dura circa 24 ore e 40 minuti.', 'Le sue due piccole lune, Phobos e Deimos, potrebbero essere asteroidi catturati o detriti di un impatto.', 'Phobos si avvicina lentamente a spirale e si frantumerà entro decine di milioni di anni.', 'Le tempeste di polvere possono coprire l’intero pianeta per settimane.', 'La sua gravità è circa il 38% di quella terrestre.', 'C’è ghiaccio d’acqua nelle calotte polari e sotto la superficie.', 'Ogni 26 mesi la Terra supera Marte, che allora brilla al massimo.'],
+    Jupiter: ['Ha più del doppio della massa di tutti gli altri pianeti messi insieme.', 'La Grande Macchia Rossa è una tempesta più larga della Terra, osservata almeno dagli anni Trenta dell’Ottocento.', 'Un giorno dura meno di 10 ore, il più corto tra i pianeti.', 'Le sue quattro lune più grandi furono scoperte da Galileo nel 1610.', 'Ganimede è la luna più grande del Sistema solare, più grande di Mercurio.', 'Io è il mondo vulcanicamente più attivo che si conosca.', 'Europa nasconde un oceano salato sotto la crosta di ghiaccio.', 'Ha anelli deboli, scoperti dalla Voyager 1 nel 1979.', 'Il suo campo magnetico è il più forte tra i pianeti.', 'La luce del Sole impiega circa 43 minuti a raggiungerlo.'],
+    Saturn: ['È meno denso dell’acqua: galleggerebbe in una vasca abbastanza grande.', 'I suoi anelli si estendono per oltre 270 000 km ma sono spessi in gran parte solo una decina di metri.', 'Gli anelli sono fatti soprattutto di ghiaccio d’acqua.', 'Una corrente a getto a forma di esagono circonda il suo polo nord.', 'La sua luna Titano ha un’atmosfera densa e laghi di metano liquido.', 'La sua luna Encelado spruzza acqua nello spazio da un oceano nascosto.', 'Ha più lune conosciute di qualsiasi altro pianeta.', 'I venti vicino all’equatore arrivano a circa 1800 km/h.', 'Galileo vide gli anelli nel 1610 ma li scambiò per “orecchie”; Huygens li spiegò decenni dopo.', 'Ogni 13-15 anni gli anelli ci appaiono di taglio e quasi spariscono.'],
+    Uranus: ['È inclinato di 98°, quindi rotola intorno al Sole.', 'Ogni polo ha circa 42 anni di luce, poi 42 anni di buio.', 'Fu il primo pianeta scoperto con un telescopio, da William Herschel nel 1781.', 'Herschel voleva chiamarlo “Stella di Giorgio” in onore di re Giorgio III.', 'Il suo colore azzurro-verde viene dal metano, che assorbe la luce rossa.', 'Ha l’atmosfera planetaria più fredda, fino a circa −224 °C.', 'Le sue lune portano nomi di personaggi di Shakespeare e Alexander Pope.', 'I suoi 13 anelli noti furono scoperti nel 1977, quando oscurarono la luce di una stella.', 'Una sola sonda lo ha visitato: la Voyager 2, nel 1986.', 'Con una magnitudine di circa 5,7 è appena visibile a occhio nudo sotto cieli molto bui.'],
+    Neptune: ['Fu trovato prima con la matematica: previsto da Le Verrier e avvistato da Galle nel 1846.', 'Probabilmente Galileo lo vide nel 1612 e lo annotò come una stella.', 'Ha i venti più veloci del Sistema solare, oltre 2000 km/h.', 'Un anno nettuniano dura circa 165 anni terrestri.', 'La sua luna più grande, Tritone, gira al contrario ed è stata probabilmente catturata dalla Fascia di Kuiper.', 'Su Tritone ci sono geyser di azoto.', 'Solo la Voyager 2 lo ha visitato, nel 1989.', 'Emette circa 2,6 volte più energia di quanta ne riceva dal Sole.', 'La luce del Sole impiega circa quattro ore a raggiungerlo.', 'È troppo debole per l’occhio nudo: serve un binocolo o un telescopio.']
+  },
+  dso: {
+    pleiades: { n: 'Le Pleiadi (M45)', ty: 'Ammasso aperto · 444 anni luce', f: ['L’ammasso luminoso più vicino, nato circa 100 milioni di anni fa.', 'Quasi tutti vedono sei stelle; sotto cieli bui se ne contano più di una dozzina. In Giappone si chiama Subaru.'], hs: 'Attiri le persone: un pianeta qui accende la tua cerchia di amici e il tuo talento nel riunire la gente.' },
+    hyades: { n: 'Le Iadi e Aldebaran', ty: 'Ammasso aperto · 153 anni luce', f: ['L’ammasso aperto più vicino alla Terra, forma la V del muso del Toro.', 'Aldebaran non ne fa parte: sta davanti, a meno della metà della distanza.'], hs: 'Appartieni al tuo gruppo e allo stesso tempo spicchi.' },
+    crab: { n: 'Nebulosa del Granchio (M1)', ty: 'Resto di supernova · 6500 anni luce', f: ['I resti di una stella la cui esplosione fu registrata dagli astronomi cinesi nel 1054.', 'Al suo centro una pulsar ruota 30 volte al secondo.'], hs: 'Trasformazione dopo un grande botto: ti ricostruisci più in fretta e più brillante di quanto chiunque si aspetti.' },
+    m35: { n: 'M35', ty: 'Ammasso aperto · 2800 anni luce', f: ['Un ricco ammasso di centinaia di stelle ai piedi dei Gemelli.', 'Nello stesso campo del telescopio c’è NGC 2158, un ammasso molto più vecchio e lontano.'], hs: 'Vedi il dettaglio e il quadro generale con un solo sguardo.' },
+    beehive: { n: 'Ammasso del Presepe (M44)', ty: 'Ammasso aperto · 577 anni luce', f: ['A occhio nudo è una macchia nebbiosa; il telescopio di Galileo la risolse in circa 40 stelle.', 'Intorno a diverse delle sue stelle sono stati trovati pianeti.'], hs: 'Operoso, produttivo, dolce: un pianeta qui trasforma la tua energia in lavoro di squadra.' },
+    regulus: { n: 'Regolo', ty: 'Stella · 79 anni luce', f: ['Il “piccolo re” ruota così in fretta da gonfiarsi all’equatore.', 'Si trova quasi sull’eclittica, quindi la Luna e i pianeti gli passano spesso accanto.'], hs: 'Un tocco regale: guidare ti viene naturale quando questa stella si accende.' },
+    leo1: { n: 'Gruppo Leo I (M95, M96, M105)', ty: 'Gruppo di galassie · 35 milioni di anni luce', f: ['Tre galassie luminose a pochi gradi l’una dall’altra, sotto la pancia del Leone.', 'Un enorme anello di idrogeno, l’Anello del Leone, avvolge parte del gruppo.'], hs: 'L’unione fa la forza: le tue idee migliori crescono quando le condividi con un piccolo gruppo fidato.' },
+    leotrio: { n: 'Tripletto del Leone', ty: 'Galassie interagenti · 35 milioni di anni luce', f: ['M65, M66 e NGC 3628 si tirano a vicenda con la gravità.', 'NGC 3628, la “Galassia Hamburger”, si trascina dietro una coda mareale strappata dall’incontro.'], hs: 'Dai il meglio in amicizie vivaci e con un po’ di sana rivalità.' },
+    virgo: { n: 'Ammasso della Vergine e M87', ty: 'Ammasso di galassie · 54 milioni di anni luce', f: ['Più di mille galassie, il cuore del nostro Superammasso Locale.', 'Il buco nero di M87 è stato il primo mai fotografato, dall’Event Horizon Telescope nel 2019.'], hs: 'Guardi in profondità: intuisci la struttura più grande dietro il caos quotidiano.' },
+    sombrero: { n: 'Galassia Sombrero (M104)', ty: 'Galassia a spirale · 30 milioni di anni luce', f: ['Vista quasi di taglio, la sua fascia di polvere sembra la tesa di un cappello.', 'Il suo buco nero centrale pesa circa un miliardo di Soli.'], hs: 'Stile e sostanza: una superficie calma ed elegante che nasconde una vera profondità.' },
+    spica: { n: 'Spica', ty: 'Stella doppia · 250 anni luce', f: ['Due stelle caldissime si girano intorno ogni quattro giorni, così vicine che entrambe hanno forma d’uovo.', 'Ipparco scoprì la precessione anche confrontando la posizione di Spica con registrazioni più antiche.'], hs: 'Tempo di raccolto: l’impegno seminato prima è pronto a dare frutti.' },
+    antares: { n: 'Antares e le nubi di Rho Ophiuchi', ty: 'Supergigante rossa · 550 anni luce', f: ['Messa al posto del Sole, Antares inghiottirebbe l’orbita di Marte.', 'Accanto, le nubi di Rho Ophiuchi sono uno dei vivai di stelle più vicini, a circa 400 anni luce.'], hs: 'Cuore grande, emozioni grandi: l’intensità diventa il tuo carburante invece della tua tempesta.' },
+    lagoon: { n: 'Nebulosa Laguna (M8)', ty: 'Nebulosa di formazione stellare · circa 5000 anni luce', f: ['Una nube luminosa di idrogeno dove nascono nuove stelle proprio ora.', 'Da luoghi bui si vede a occhio nudo come una debole macchia grigia.'], hs: 'Incubazione creativa: qualcosa di nuovo sta nascendo; dagli spazio prima di mostrarlo.' },
+    trifid: { n: 'Nebulosa Trifida (M20)', ty: 'Nebulosa · circa 5000 anni luce', f: ['Tre tipi di nebulosa in una: a emissione, a riflessione e oscura.', 'Strisce scure di polvere la dividono in tre lobi, da cui il nome.'], hs: 'Hai molte facce: focoso, dolce e misterioso nello stesso giorno.' },
+    gc: { n: 'Centro galattico (Sgr A*)', ty: 'Buco nero supermassiccio · 26 000 anni luce', f: ['Un buco nero di circa quattro milioni di masse solari si trova al centro della Via Lattea.', 'Le stelle che gli orbitano intorno ne hanno rivelato la massa, un lavoro premiato con il Nobel per la fisica 2020.'], hs: 'Gravità: le persone ti orbitano intorno; usa bene questa attrazione.' },
+    m22: { n: 'M22', ty: 'Ammasso globulare · 10 600 anni luce', f: ['Uno dei primi ammassi globulari mai scoperti, nel 1665.', 'Contiene perfino una nebulosa planetaria, una rarità in un ammasso globulare.'], hs: 'Antica saggezza: chiedi a qualcuno più grande; la risposta sarà migliore di quanto pensi.' },
+    saturnneb: { n: 'Nebulosa Saturno (NGC 7009)', ty: 'Nebulosa planetaria', f: ['Il guscio luminoso di una stella simile al Sole che muore, chiamato così per la sua forma ad anello.', 'La scoprì William Herschel nel 1782.'], hs: 'Finali eleganti: lasciar andare qualcosa di vecchio fa spazio al tuo prossimo capitolo.' },
+    helix: { n: 'Nebulosa Elica (NGC 7293)', ty: 'Nebulosa planetaria · 700 anni luce', f: ['Una delle nebulose planetarie più vicine, soprannominata “Occhio di Dio”.', 'Il suo anello principale misura circa due anni luce.'], hs: 'Essere visti: qualcuno ti presta più attenzione di quanto credi.' },
+    phantom: { n: 'Galassia Fantasma (M74)', ty: 'Galassia a spirale · 32 milioni di anni luce', f: ['Una spirale “grand design” vista quasi perfettamente di faccia.', 'È notoriamente debole per le sue dimensioni, da cui il nome.'], hs: 'Presenza discreta: la tua influenza funziona meglio dietro le quinte.' }
+  }
+};
+})();
+
+I18N.es = (() => {
+const FEM = { Moon: 1, Venus: 1 };
+const art = b => FEM[b] ? 'la' : 'el';
+const ZOD_S = { Ari: 1, Tau: 1, Gem: 1, Cnc: 1, Leo: 1, Vir: 1, Lib: 1, Sco: 1, Oph: 1, Sgr: 1, Cap: 1, Aqr: 1, Psc: 1 };
+return {
+  t: {
+    brand: 'Cielo real',
+    lgOld: 'Signos tropicales, todos de 30°',
+    lgReal: 'Constelaciones de la IAU, anchos reales',
+    lgSun: 'La constelación del Sol',
+    fDate: 'Fecha de nacimiento',
+    fTime: 'Hora de nacimiento (local)',
+    fUnk: 'No sé mi hora de nacimiento',
+    fPlace: 'Lugar de nacimiento',
+    fCust: 'Lugar no listado: introduce coordenadas',
+    fLat: 'Latitud °N',
+    fLon: 'Longitud °E',
+    fTz: 'Zona horaria',
+    fGo: 'Muéstrame mi cielo',
+    tabSky: 'Carta',
+    tabDome: 'Vista del cielo',
+    tabRead: 'Lectura',
+    tabToday: 'Hoy',
+    tabMatch: 'Compatibilidad',
+    tabLearn: 'Aprende',
+    domeTitle: 'El cielo sobre ti',
+    domeNote: 'Mirando justo hacia arriba: norte arriba, este a la izquierda. La línea discontinua es la eclíptica, el camino del Sol. La constelación de tu Sol aparece resaltada.',
+    domeReset: 'Volver a la hora de nacimiento',
+    sDay: 'De día: las estrellas estaban ahí, solo que el Sol las eclipsaba.',
+    sTwi: 'Crepúsculo.',
+    sNight: 'Noche.',
+    sBirth: 'Al nacer',
+    sAfter: x => `${x} después de nacer`,
+    sBefore: x => `${x} antes de nacer`,
+    sUp: 'Sobre el horizonte',
+    dMood: x => `Hoy todo gira en torno a ${x}.`,
+    dMood2: x => `Hoy todo avanza ${x}.`,
+    dQuiet: 'Un cielo tranquilo para ti hoy: ningún aspecto cercano a tu Sol, tu Luna o tu ascendente.',
+    dTransits: 'Tus tránsitos',
+    dSkyNow: 'Dónde está todo',
+    dToday: 'Hoy',
+    dNote: 'Los tránsitos son los ángulos entre los planetas de hoy y tu carta natal.',
+    mTitle: 'Compatibilidad según el cielo real',
+    mName: 'Su nombre (opcional)',
+    mGo: 'Comparar',
+    mEmpty: 'Introduce los datos de nacimiento de alguien para comparar vuestros cielos.',
+    mThem: 'La otra persona',
+    mYou: 'Tú',
+    mNone: 'Pocos vínculos cercanos entre vuestras cartas: mucho margen para sorprenderos.',
+    mHow: 'Puntuación según los ángulos entre vuestros Soles, Lunas, Mercurios, Venus y Martes. Para entretenerse.',
+    errCity: 'Elige un lugar de la lista.',
+    cHead: c => `¿Dónde está ${c} esta noche?`,
+    cFrom: 'Visto desde',
+    cGeo: 'Usar mi ubicación',
+    cGeoOk: 'Usando tu ubicación',
+    cGeoErr: 'La ubicación no está disponible aquí. Elige una ciudad.',
+    cAlt: 'Altura a lo largo de la noche',
+    cBest: (tm, dir, h) => `Mejor hacia las ${tm}: mira hacia el ${dir}, ${h}.`,
+    cHeight: a => { const n = Math.max(1, Math.round(a / 10)); return a >= 70 ? 'casi justo encima de ti' : `a unos ${n} ${n > 1 ? 'puños' : 'puño'} (${a}°) sobre el horizonte`; },
+    cSet: x => `Se pone hacia las ${x}.`,
+    cUpDusk: 'Ya está alta cuando oscurece.',
+    cUpDawn: 'Sigue visible al amanecer.',
+    cDark: (a, b) => `Cielo oscuro de ${a} a ${b}.`,
+    cPartly: 'Parte de la figura queda bajo el horizonte.',
+    cLow: 'Se queda baja, así que necesitas un horizonte despejado.',
+    cTwi: 'Esta noche no llega a oscurecer del todo a esta latitud; las horas se refieren al crepúsculo.',
+    cHide: c => `${c} se esconde esta noche.`,
+    cNear: 'Está en el cielo de día, demasiado cerca del Sol para verla.',
+    cMonths: m => `Se ve mejor en: ${m}.`,
+    cNoNight: 'Aquí el Sol no se pone esta noche, así que no hay estrellas que ver.',
+    cNever: 'Desde aquí nunca sube lo bastante para verla bien. Prueba más al sur, o en un planetario.',
+    cLowAll: 'Aun así se queda baja, así que busca un horizonte despejado y abierto.',
+    cMoonNear: (p, s) => `La Luna (iluminada al ${p} %) está a ${s}° y apagará las estrellas más débiles.`,
+    cPlugT: '¿No la ves?',
+    cPlug: c => `Nubes, luces de la ciudad o la estación equivocada: visita el planetario, el observatorio o la agrupación astronómica más cercana. Te enseñarán ${c} bajo la cúpula o por el telescopio, y les encanta esta pregunta.`,
+    cL1: 'Planetarios cerca de mí',
+    cL2: 'Observatorios cerca de mí',
+    cL3: 'Agrupaciones astronómicas cerca de mí',
+    dMoonT: 'La Luna de esta noche',
+    dMoonNote: 'Dibujada tal como se ve desde tu lugar, con su inclinación.',
+    dMoonLow: 'Desde aquí se queda bajo el horizonte ese día.',
+    pTitle: 'Tu cumpleaños a lo largo de 7000 años',
+    pSub: 'Misma fecha, misma estación. Desliza por el tiempo y mira cómo el Sol pasa por las constelaciones.',
+    pM1: '500 a. C.',
+    pM2: 'Hoy',
+    pM3: '2600 d. C.',
+    pSign: s => `Signo del horóscopo para esa fecha: ${s}.`,
+    pN1: 'Por esta época los astrónomos babilonios estaban trazando los doce signos iguales.',
+    pN3: 'Por esta época el equinoccio de marzo pasa de Piscis a Acuario.',
+    pCal: 'Las fechas usan el calendario gregoriano proléptico, así que tu cumpleaños se queda en la misma estación.',
+    stBtn: 'Compartir como historia',
+    stShare: 'Compartir',
+    stDl: 'Descargar',
+    stClose: 'Cerrar',
+    stNote: 'En el móvil: Compartir, luego elige Instagram e Historia. En el ordenador: descárgala y envíatela al móvil.',
+    stOld: o => `No ${o}.`,
+    stSame: 'El cielo está de acuerdo.',
+    stCta: 'Descubre tu signo real en',
+    stMatch: n => `Yo × ${n}`,
+    tblTitle: 'Todo el cielo cuando naciste',
+    thBody: 'Objeto',
+    thOld: 'Signo tropical',
+    thReal: 'Constelación',
+    thSky: 'En tu cielo',
+    tblNote: 'Constelación vista desde tu lugar de nacimiento, según los límites oficiales de la IAU.',
+    plTitle: 'Tus planetas',
+    copy: 'Copiar mi lectura',
+    copied: 'Copiado.',
+    copyFail: 'Aquí no se puede copiar.',
+    calSub: 'Cuándo estuvo el Sol en cada constelación ese año, sobre el calendario de signos iguales. La línea roja es tu cumpleaños.',
+    calTrop: 'Signos tropicales',
+    calReal: 'Constelaciones',
+    calSpan: 'ene → dic',
+    whyTitle: 'El cielo detrás de los signos',
+    howTitle: 'Cómo se calcula',
+    foot: 'Para entretenerse. Las posiciones están calculadas; las lecturas son solo por diversión.',
+    example: 'Carta de ejemplo:',
+    noon: 'hora desconocida, se usa el mediodía',
+    above: a => `visible, a ${a}°`,
+    below: 'bajo el horizonte',
+    offZ: 'fuera del zodiaco',
+    cSun: 'Sol',
+    cMoon: 'Luna',
+    core: 'Tu esencia',
+    moonL: 'Emocionalmente funcionas con',
+    riseL: 'Primera impresión',
+    riseNA: 'Añade tu hora de nacimiento para conocer tu constelación ascendente.',
+    moonUnc: 'Sin hora de nacimiento, la Luna podría estar hasta ~7° de aquí.',
+    phase: (n, p) => `${n}, iluminada al ${p} %.`,
+    doT: 'Sí',
+    dontT: 'No',
+    styleGen: c => `como nadie más; nadie ha escrito nunca un horóscopo para ${c}`,
+    calTitle: y => `El camino del Sol en ${y}`,
+    days: n => `${n} d`,
+    tz: (o, z) => `${z}, UTC${o} en esa fecha`,
+    errDate: 'Introduce una fecha de nacimiento válida.',
+    riseLbl: 'Ascendente',
+    unkLbl: 'hora desconocida',
+    hSame: o => `Qué suerte: el cielo está de acuerdo. El Sol estaba de verdad <span class="real">${o}</span>.`,
+    hDiff: (o, r) => `Te dijeron <span class="old">${o}</span>. El Sol estaba <span class="real">${r}</span>.`,
+    dHead: (d, m) => `${d}. La Luna está ${m}.`,
+    dSun: (c, i, n) => `El Sol está ${c}, día ${i} de ${n}.`,
+    dMoonHi: (tm, a, dn, c) => `En su punto más alto a las ${tm}, a ${a}° sobre el horizonte ${dn ? 'norte' : 'sur'}, ${c}.`,
+    pHead: (dm, c, ts) => [`El ${dm} el Sol estaba ${c}.`, `El ${dm} el Sol está ${c}.`, `El ${dm} el Sol estará ${c}.`][ts],
+    share: (r, m, a) => `Mi cielo real: Sol ${r}, Luna ${m}${a ? `, ascendente ${a}` : ''}.`,
+    cRise: 'Ascendente',
+    cRiseAt: x => `Sale hacia las ${x}.`,
+    inC: (s, n) => ZOD_S[s] ? ['en', n] : ['en la constelación de', n],
+    yBCE: n => `${n} a. C.`, yCE: y => `${y} d. C.`,
+    langL: 'Idioma',
+    fPlaceHint: 'Empieza a escribir un pueblo o ciudad…', fSearching: 'Buscando…', fNoRes: 'No se han encontrado lugares',
+    errPlace: 'Elige un lugar de las sugerencias o introduce coordenadas.',
+    tabEvents: 'Eventos del cielo',
+    exBtn: 'Guardar imagen de la carta', exTitle: 'Mi cielo real de nacimiento',
+    evPlT: 'Planetas esta noche', evPlSub: p => `Vistos desde ${p}. Las horas son para las horas oscuras de esta noche.`,
+    evBest: (tm, dir, a) => `Mejor hacia las ${tm}, a ${a}° de altura hacia el ${dir}.`,
+    evNot: 'No visible esta noche: demasiado cerca del Sol o bajo el horizonte.',
+    evEve: 'Cielo de la tarde', evMorn: 'Cielo de la mañana', evAll: 'Visible casi toda la noche',
+    evEye: 'A simple vista', evBino: 'Hacen falta prismáticos', evScope: 'Hace falta telescopio',
+    evMag: m => `magnitud ${m}`, evFact: 'Otro dato', evDyk: '¿Sabías que…?',
+    ecT: 'Eclipses', ecSub: 'Los próximos eclipses que podrás ver desde tu ubicación.',
+    ecName: (body, kind) => `Eclipse ${body === 'sun' ? 'solar' : 'lunar'} ${{ partial: 'parcial', annular: 'anular', total: 'total', penumbral: 'penumbral' }[kind]}`,
+    ecSol: (p, tm) => `Hasta el ${p} % del Sol cubierto, máximo a las ${tm}.`,
+    ecLun: (tm, a) => `Máximo a las ${tm}, con la Luna a ${a}° sobre el horizonte.`,
+    ecIn: d => d === 0 ? 'hoy' : d === 1 ? 'mañana' : `dentro de ${d} días`,
+    ecWarn: 'No mires nunca al Sol sin gafas de eclipse homologadas, aunque esté casi todo cubierto.',
+    ecNone: 'No hay eclipses visibles desde aquí en los próximos tres años.',
+    ecBirthT: 'Tu eclipse de nacimiento',
+    ecBirth: (name, date, d) => d === 0 ? `Hubo un eclipse el mismo día en que naciste: ${name.charAt(0).toLowerCase() + name.slice(1)}, ${date}.` : `El eclipse más cercano a tu nacimiento: ${name.charAt(0).toLowerCase() + name.slice(1)} del ${date}, ${Math.abs(d)} días ${d < 0 ? 'antes' : 'después'} de que nacieras.`,
+    ecWhere: (lat, lon) => `Su trayectoria se centró cerca de ${lat}, ${lon}.`,
+    enT: 'Encuentros cercanos', enSub: 'Cuando la Luna, el Sol o un planeta pasa junto a un tesoro del cielo profundo.',
+    enBirthT: 'Cuando naciste', enNextT: 'En los próximos 60 días',
+    enNone: 'Ningún encuentro cercano cuando naciste: el cielo guardó una distancia educada.', enNoneSoon: 'Nada pasa cerca en los próximos 60 días.',
+    enOcc: (b, o) => `${b} oculta ${o}`, enNear: (b, o, d) => `${b} pasa a ${d}° de ${o}`, enTow: (b, o, d) => `${b} apunta hacia ${o}, a ${d}°`,
+    enMeans: 'Para ti', enImg: 'Imagen', enChart: 'Carta celeste', enOn: d => `el ${d}`,
+    pgLink: 'Guías de constelaciones', pgLinkSub: 'Fechas reales, datos y el horóscopo de las 13 constelaciones del camino del Sol.',
+    pgTitle: n => `${n}: fechas reales del Sol, datos y horóscopo`,
+    pgDesc: (n, a, b) => `El Sol está realmente en ${n} del ${a} al ${b}. Fechas reales según los límites de la IAU, mitos, estrellas, objetos de cielo profundo y un horóscopo recalculado.`,
+    pgDates: y => `Cuándo está el Sol realmente aquí (${y})`, pgSign: 'Fechas del signo del horóscopo',
+    pgNoSign: 'No aparece en el horóscopo: el zodiaco de doce signos se la salta.',
+    pgWidth: (w, d) => `${w}° del camino del Sol, unos ${d} días.`, pgArea: a => `${a} grados cuadrados de cielo`,
+    pgStars: 'Estrellas más brillantes', pgObjs: 'Merece la pena', pgMyth: 'La historia', pgFact: 'Un dato real',
+    pgHoro: 'El horóscopo', pgSunL: 'Sol aquí', pgMoonL: 'Luna aquí', pgRiseL: 'Ascendente aquí', pgStyle: 'Los planetas aquí actúan',
+    pgCta: 'Descubre tu signo real', pgOthers: 'Las otras constelaciones', pgHome: 'Calculadora',
+    stWas: 'El Sol estaba',
+    card: ['N', 'E', 'S', 'O'],
+    mapQ: ['planetario', 'observatorio astronómico', 'agrupación astronómica'],
+    mLabel: (a, b, pa, pb, name) => `Tu ${a} y ${art(pb)} ${b} ${name ? 'de ' + name : 'de la otra persona'}`
+  },
+  con: {
+    Ari: { n: 'Aries', ess: 'empezar cosas y terminar más o menos el 40 %', moon: 'el impulso, y una opinión fuerte sobre ese impulso', rise: 'ya con un pie fuera de la puerta', fact: 'Pequeña y débil. El zodiaco «empieza» aquí porque hace unos 2000 años el equinoccio de marzo estaba en Aries. Desde entonces se ha desplazado a Piscis.', myth: 'El carnero del vellocino de oro que llevó a Frixo a salvo a través del mar. Su vellón se convirtió en el premio que Jasón y los argonautas zarparon a buscar.' },
+    Tau: { n: 'Tauro', ess: 'paciencia, comodidad y algo de picar en cada bolso', moon: 'la rutina, las mantas suaves y que nadie te meta prisa', rise: 'tranquilo, sólido, quizá inamovible', fact: 'Hogar de los cúmulos de las Pléyades y las Híades y de la gigante roja Aldebarán, el ojo del Toro.', myth: 'Zeus disfrazado de toro blanco lleva a la princesa Europa a través del mar hasta Creta. En el cielo solo está dibujada la mitad delantera del toro.' },
+    Gem: { n: 'Géminis', ess: 'siempre dos pestañas abiertas en la cabeza', moon: 'la conversación; el silencio te pone nervioso', rise: 'hablas rápido y cambias de tema aún más rápido', fact: 'Cástor y Pólux marcan las cabezas de los gemelos. Plutón se descubrió aquí en 1930.', myth: 'Los gemelos Cástor y Pólux. Cuando murió el mortal Cástor, el inmortal Pólux pidió compartir con él su inmortalidad, y así los hermanos se turnan entre el inframundo y el Olimpo.' },
+    Cnc: { n: 'Cáncer', ess: 'protector en silencio, nostálgico en voz alta', moon: 'el hogar, los recuerdos y el grupo de la familia', rise: 'blando, pero con caparazón', fact: 'La constelación zodiacal más débil. Su joya es el cúmulo del Pesebre, M44, visible a simple vista.', myth: 'El cangrejo que Hera envió para distraer a Heracles mientras luchaba contra la Hidra. Él lo aplastó, y Hera lo colocó entre las estrellas por su lealtad.' },
+    Leo: { n: 'Leo', ess: 'calidez con foco incluido', moon: 'que te aprecien, y en voz alta', rise: 'entras en una sala y la sala lo nota', fact: 'Régulo está casi exactamente sobre la eclíptica, así que la Luna pasa a menudo por delante.', myth: 'El león de Nemea, cuya piel no atravesaba ningún arma. Heracles lo estranguló en su primer trabajo y desde entonces vistió su piel como armadura.' },
+    Vir: { n: 'Virgo', ess: 'un gran trozo de cielo y una lista de tareas aún mayor', moon: 'el orden; un escritorio ordenado es tu lenguaje del amor', rise: 'serena, observadora, ya ha visto la errata', fact: 'La constelación zodiacal más grande: el Sol pasa aquí unos 45 días. Detrás de Espiga está el cúmulo de galaxias de Virgo.', myth: 'Una diosa de la cosecha, a menudo Astrea o Perséfone, con una espiga de trigo en la mano. El nombre de su estrella más brillante, Spica, significa justo eso: espiga.' },
+    Lib: { n: 'Libra', ess: 'equilibrio, tras sopesarlo tres días laborables', moon: 'la armonía; el conflicto te gasta la batería', rise: 'encantadora, diplomática, difícil de leer', fact: 'Sus estrellas fueron antes las pinzas del Escorpión: Zubenelgenubi significa «la pinza del sur».', myth: 'La única figura del zodiaco que es un objeto y no una criatura: la balanza de la justicia, sostenida por Astrea al lado, en Virgo. Sus estrellas fueron antes las pinzas del Escorpión.' },
+    Sco: { n: 'Escorpio', ess: 'intensidad en formato compacto', moon: 'profundidad o nada', rise: 'una superficie en calma sobre un lago muy profundo', fact: 'El Sol la cruza en una semana más o menos. Su corazón es Antares, una supergigante roja cientos de veces más ancha que el Sol.', myth: 'El escorpión que mató al gran cazador Orión. Los dioses los pusieron en lados opuestos del cielo, así que Orión se pone cuando Escorpio sale.' },
+    Oph: { n: 'Ofiuco', ess: 'energía de sanador, aire de rebelde; siempre fuiste el invitado número 13', moon: 'arreglar cosas, y personas, lo pidan o no', rise: 'misterioso; nadie te encuentra en su app de horóscopos', fact: 'El Portador de la Serpiente, ligado al sanador Asclepio. Aquí están la supernova de Kepler de 1604 y la estrella de Barnard.', myth: 'Asclepio, un sanador tan hábil que podía devolver la vida a los muertos. Zeus lo fulminó para que los mortales siguieran siendo mortales, y luego lo puso en el cielo sujetando una serpiente, aún hoy símbolo de la medicina.' },
+    Sgr: { n: 'Sagitario', ess: 'apuntar al centro de la galaxia, literalmente', moon: 'la libertad y un billete de avión', rise: 'optimista, ruidoso, ya planeando el próximo viaje', fact: 'El Arquero apunta hacia el centro de la Vía Láctea y Sgr A*, el agujero negro fotografiado por el EHT en 2022.', myth: 'Un centauro arquero, a menudo Croto, el inventor del tiro con arco, que apunta al corazón del Escorpión. Para los astrónomos, su flecha señala el centro de nuestra galaxia.' },
+    Cap: { n: 'Capricornio', ess: 'subir despacio, con constancia y buen calzado', moon: 'las metas; los sentimientos están agendados para el jueves', rise: 'serio al principio, divertido cuando te conocen', fact: 'Una cabra marina heredada de la tradición celeste babilónica, y la segunda constelación zodiacal más débil después de Cáncer.', myth: 'Una cabra marina, mitad cabra y mitad pez, heredada de la tradición babilónica. Los griegos contaban que Pan saltó al Nilo y se volvió medio pez para escapar del monstruo Tifón.' },
+    Aqr: { n: 'Acuario', ess: 'ideas originales, entregadas un poco antes de tiempo', moon: 'la independencia; quieres a la humanidad, con la gente cuesta más', rise: 'amable, un poco extraterrestre', fact: 'Contiene la nebulosa de la Hélice, una de las nebulosas planetarias más cercanas. La «Era de Acuario» empieza cuando el equinoccio llegue aquí, hacia el año 2600.', myth: 'Ganímedes, el joven troyano al que Zeus llevó al Olimpo para servir la bebida a los dioses. En el cielo inclina un cántaro de agua que fluye hacia el Pez Austral.' },
+    Psc: { n: 'Piscis', ess: 'soñar en acuarela; el equinoccio vive aquí ahora', moon: 'la intuición, la música y las duchas largas', rise: 'suave, esquivo, un poco en otra parte', fact: 'El punto del equinoccio de marzo, donde empieza el «signo de Aries», está hoy en realidad en Piscis.', myth: 'Afrodita y su hijo Eros se convirtieron en peces y se ataron con una cuerda para no perderse mientras huían de Tifón.' }
+  },
+  cn: { Cet: 'Ballena', Ori: 'Orión', Sex: 'Sextante', Aur: 'Auriga', Peg: 'Pegaso', Sct: 'Escudo', Crv: 'Cuervo', Crt: 'Copa', Hya: 'Hidra', Ser: 'Serpiente', Her: 'Hércules', Boo: 'Boyero', CMi: 'Can Menor', Aql: 'Águila', Eri: 'Erídano', Mon: 'Unicornio', PsA: 'Pez Austral', Lup: 'Lobo', CrA: 'Corona Austral', Com: 'Cabellera de Berenice', LMi: 'León Menor', Lyn: 'Lince', Tri: 'Triángulo', And: 'Andrómeda', Per: 'Perseo', Cen: 'Centauro', Mic: 'Microscopio', Sge: 'Flecha', Equ: 'Caballo Menor', Del: 'Delfín', Vul: 'Zorra', CrB: 'Corona Boreal', Lyr: 'Lira', Cyg: 'Cisne', Lac: 'Lagarto' },
+  pl: { Sun: ['Sol', 'esencia'], Moon: ['Luna', 'emociones'], Mercury: ['Mercurio', 'mente'], Venus: ['Venus', 'amor'], Mars: ['Marte', 'empuje'], Jupiter: ['Júpiter', 'suerte'], Saturn: ['Saturno', 'disciplina'], Uranus: ['Urano', 'rebeldía'], Neptune: ['Neptuno', 'sueños'], Pluto: ['Plutón', 'transformación'] },
+  rd: {
+    Ari: { st: ['de cabeza, antes de que nadie termine de pensar', 'como la primera ficha del dominó', 'a todo volumen, sin calentar'], do: ['Empieza eso', 'Sube las escaleras de dos en dos'], dont: ['Enviar el mensaje enfadado', 'Dejar doce proyectos al 40 %'] },
+    Tau: { st: ['despacio, a fondo y con algo de picar', 'con la paciencia de un glaciar', 'solo con el estómago lleno'], do: ['Compra el aceite bueno', 'Date una comida larga'], dont: ['Dejar que te metan prisa', 'Saltarte el postre'] },
+    Gem: { st: ['en dos direcciones a la vez', 'con comentarios en directo', 'por tres grupos de chat a la vez'], do: ['Contesta los mensajes', 'Aprende un dato raro'], dont: ['Abrir la pestaña 47', 'Terminar las frases de los demás'] },
+    Cnc: { st: ['desde dentro de un caparazón muy acogedor', 'como si fuera una receta familiar', 'con una memoria muy larga'], do: ['Llama a tu madre', 'Haz sopa'], dont: ['Releer mensajes viejos a las 2 de la madrugada', 'Esconderte en el caparazón toda la semana'] },
+    Leo: { st: ['en voz alta, con calidez y con público', 'como si hubiera una cámara grabando', 'con un gran corazón de oro'], do: ['Ponte lo que brilla', 'Haz un cumplido en voz alta'], dont: ['Esperar los aplausos', 'Acaparar la música'] },
+    Vir: { st: ['con una lista y una lista de repuesto', 'con precisión por colores', 'después de leer el manual, dos veces'], do: ['Ordena un cajón', 'Haz la hoja de cálculo'], dont: ['Corregir las erratas ajenas', 'Replanificar el plan'] },
+    Lib: { st: ['tras sopesar ambos lados, dos veces', 'con modales impecables', 'solo cuando todo está estéticamente alineado'], do: ['Elige tú el restaurante', 'Compra flores'], dont: ['Pedir opinión a cinco personas', 'Decir que sí solo para no discutir'] },
+    Sco: { st: ['con intensidad, en una ventana de tiempo muy corta', 'con cara de póquer', 'todo o nada'], do: ['Di lo sincero', 'Profundiza en un solo tema'], dont: ['Llevar la cuenta', 'Mirar el perfil de tu ex'] },
+    Oph: { st: ['sin guion, como el invitado número 13 que trajo el mejor regalo', 'con manos de sanador y el timing de un rebelde', 'con calma, como un encantador de serpientes'], do: ['Ayuda a alguien que no lo ha pedido', 'Rompe una regla pequeña'], dont: ['Explicar tu signo en cada fiesta', 'Intentar arreglar a todo el mundo'] },
+    Sgr: { st: ['apuntando lejos, a menudo al centro de la galaxia', 'con la mochila siempre medio hecha', 'con optimismo y flechas de sobra'], do: ['Reserva el viaje', 'Busca la Vía Láctea esta noche'], dont: ['Prometer lo que no puedes cumplir', 'Narrar todo el itinerario'] },
+    Cap: { st: ['paso a paso, cuesta arriba, sin saltarte el día de pierna', 'como una inversión a largo plazo', 'con un plan a cinco años'], do: ['Haz primero la tarea aburrida', 'Cómprate buen calzado'], dont: ['Agendar tus sentimientos', 'Contestar correos de trabajo el domingo'] },
+    Aqr: { st: ['de maneras que la gente entenderá dentro de unos diez años', 'en tu propia frecuencia', 'por el bien de la humanidad, casi siempre'], do: ['Comparte la idea rara', 'Apúntate a un club'], dont: ['Explicarlo como si los demás fueran atrasados', 'Desaparecer una semana'] },
+    Psc: { st: ['en acuarela, siguiendo la corriente', 'a sentimiento, no con mapa', 'como una canción que no puedes dejar de tararear'], do: ['Escucha un álbum de principio a fin', 'Ve a nadar'], dont: ['Ignorar el despertador', 'Absorber el humor de todo el mundo'] }
+  },
+  os: { Cet: 'como una ballena: rara vez, pero a lo grande', Ori: 'como un cazador con una postura impecable', Sex: 'con precisión, instrumentos de medida en mano', Aur: 'desde el asiento del conductor', Peg: 'con alas, a veces pasándote de largo', Sct: 'detrás de un escudo muy bueno', Crv: 'con astucia, como un cuervo con un plan', Crt: 'desde una copa siempre medio llena', Hya: 'con insistencia; cortas un problema y salen dos', Ser: 'con suavidad, rodeando cada obstáculo', Her: 'como si fuera uno de doce trabajos', Aql: 'desde mucha altura', Boo: 'con constancia, empujándolo todo hacia la meta', CMi: 'con lealtad, como un perrito' },
+  lead: { Mercury: 'Piensas y hablas', Venus: 'Amas', Mars: 'Vas a por lo que quieres,', Jupiter: 'Creces', Saturn: 'Cargas con las responsabilidades', Uranus: 'Rompes las reglas', Neptune: 'Sueñas despierto', Pluto: 'Te reinventas' },
+  gen: { do: 'Mira hacia arriba esta noche', dont: 'Olvidarte de mirar hacia arriba' },
+  phases: ['Luna nueva', 'Luna creciente', 'Cuarto creciente', 'Gibosa creciente', 'Luna llena', 'Gibosa menguante', 'Cuarto menguante', 'Luna menguante'],
+  why: [['Precesión', 'Los signos se cuentan desde el equinoccio de marzo, una convención fijada hace unos dos mil años, cuando el Sol del equinoccio estaba en Aries. El eje de la Tierra se tambalea como una peonza que pierde velocidad, una vuelta completa cada ~25 800 años, y eso ha llevado el equinoccio unos 30° a lo largo del zodiaco, hasta Piscis. Los signos se movieron con el equinoccio; las estrellas se quedaron donde estaban.'], ['Constelaciones desiguales', 'En 1930 la Unión Astronómica Internacional adoptó unos límites oficiales, trazados por Eugène Delporte, que dividen el cielo en 88 regiones. A lo largo del camino del Sol varían mucho: Virgo abarca unos 44° de eclíptica; Escorpio, menos de 7°. El Sol se queda unos 45 días en Virgo y cruza Escorpio en una semana más o menos.'], ['Ofiuco', 'Entre Escorpio y Sagitario, el camino del Sol cruza Ofiuco, el Portador de la Serpiente, durante unos 18 días, más o menos del 30 de noviembre al 18 de diciembre. El zodiaco de doce signos, heredado de la astronomía babilónica, necesitaba doce pasos iguales de 30° para cuadrar con los meses, así que un decimotercero nunca encajó.'], ['Fuera de la franja', 'La órbita de la Luna está inclinada unos 5° respecto a la eclíptica, y la de Plutón unos 17°, así que la Luna pasa a menudo por Orión y la Ballena, y Plutón se aleja mucho más. El mapa del cielo los marca con «fuera del zodiaco».']],
+  how: ['Las posiciones salen de Astronomy Engine (Don Cross), una biblioteca de código abierto contrastada con NOVAS y las efemérides del JPL hasta alrededor de un minuto de arco. Todo se ejecuta en tu navegador; nada de lo que introduces sale de esta página.', 'Para cada objeto, la app toma su posición aparente vista desde tu lugar de nacimiento en ese instante y busca la constelación oficial con el método de Roman (1987): la posición se precesa a la época B1875, la época en que los límites de Delporte se trazan como líneas de ascensión recta y declinación constantes.', '«Según la astrología» usa el zodiaco tropical convencional: la longitud eclíptica geocéntrica de la fecha, dividida en doce signos de 30° desde el equinoccio. La constelación ascendente es la constelación del punto de la eclíptica en el horizonte este, la contrapartida astronómica del ascendente astrológico. La hora de nacimiento se convierte a UTC con la base de datos histórica de zonas horarias de tu navegador, horario de verano incluido.'],
+  dom: { Sun: 'la atención y la energía', Moon: 'el ánimo y el instinto', Mercury: 'los mensajes, los planes y las conversaciones', Venus: 'el amor, el gusto y el dinero', Mars: 'el empuje y el carácter', Jupiter: 'la suerte y el crecimiento', Saturn: 'las obligaciones y los límites' },
+  aspn: ['en conjunción con', 'en sextil con', 'en cuadratura con', 'en trígono con', 'en oposición a'],
+  aspv: [d => `En el foco: ${d}.`, d => `Una pequeña oportunidad: ${d}. Aprovéchala.`, d => `Fricción: ${d}. Respira antes de contestar.`, d => `Todo fluye: ${d}.`, d => `Tirones en dos direcciones: ${d}. Busca el término medio.`],
+  nat: { Sun: 'tu Sol', Moon: 'tu Luna', Asc: 'tu ascendente' },
+  pdom: { SunSun: 'identidad', MoonMoon: 'ritmo emocional', SunMoon: 'cuidado y consuelo', MoonSun: 'cuidado y consuelo', VenusMars: 'química', MarsVenus: 'química', VenusVenus: 'gustos y cariño', MercuryMercury: 'cómo habláis' },
+  pvibe: ['fusión, misma longitud de onda', 'una chispa amistosa', 'fricción que lo mantiene interesante', 'fluye con facilidad', 'los opuestos se atraen'],
+  verd: ['Escrito en las estrellas (las de verdad).', 'Señal fuerte, muy poco ruido.', 'Interesante. Seguid con curiosidad.', 'Opuestos, con deberes.'],
+  dir8: ['norte', 'noreste', 'este', 'sureste', 'sur', 'suroeste', 'oeste', 'noroeste'],
+  facts: {
+    Mercury: ['Un año en Mercurio dura 88 días terrestres, pero un día de amanecer a amanecer dura 176.', 'La temperatura va de unos 430 °C de día a −180 °C de noche.', 'No tiene lunas y casi no tiene atmósfera.', 'Su núcleo de hierro llega a cerca del 85 % del radio del planeta.', 'Es el planeta más cercano al Sol, pero no el más caliente: ese es Venus.', 'En cráteres cerca de sus polos, donde nunca da el Sol, hay hielo de agua.', 'El lento giro de su órbita fue una de las primeras confirmaciones de la relatividad general de Einstein.', 'Es algo más grande que nuestra Luna y más pequeño que Ganímedes, la luna de Júpiter.', 'Nunca se aleja más de unos 28° del Sol, así que búscalo bajo en el crepúsculo.', 'La sonda MESSENGER de la NASA lo orbitó de 2011 a 2015; BepiColombo, de la ESA y la JAXA, es el próximo visitante.'],
+    Venus: ['Un día en Venus (243 días terrestres) dura más que su año (225 días).', 'Gira al revés, así que allí el Sol sale por el oeste.', 'Su superficie está a unos 465 °C, suficiente para fundir el plomo.', 'La presión en la superficie es unas 92 veces la de la Tierra, como estar a 900 m bajo el mar.', 'Sus nubes están hechas de gotitas de ácido sulfúrico.', 'Después de la Luna, es el objeto natural más brillante del cielo nocturno.', 'Es casi gemelo de la Tierra en tamaño: el 95 % de nuestro diámetro.', 'Tiene fases como la Luna; las observaciones de Galileo respaldaron el modelo heliocéntrico.', 'La sonda soviética Venera 13 aguantó 127 minutos en su superficie en 1982.', 'No tiene lunas ni campo magnético global.'],
+    Mars: ['El Olympus Mons mide unos 22 km de altura, unas dos veces y media el Everest.', 'El cañón Valles Marineris mide unos 4000 km de largo.', 'Su color rojo viene del óxido de hierro, es decir, del óxido del polvo.', 'Un día marciano dura unas 24 horas y 40 minutos.', 'Sus dos pequeñas lunas, Fobos y Deimos, podrían ser asteroides capturados o restos de un impacto.', 'Fobos se acerca poco a poco en espiral y se romperá dentro de decenas de millones de años.', 'Las tormentas de polvo pueden cubrir todo el planeta durante semanas.', 'Su gravedad es alrededor del 38 % de la terrestre.', 'Hay hielo de agua en sus casquetes polares y bajo la superficie.', 'Cada 26 meses la Tierra adelanta a Marte y este brilla al máximo.'],
+    Jupiter: ['Tiene más del doble de masa que todos los demás planetas juntos.', 'La Gran Mancha Roja es una tormenta más ancha que la Tierra, observada al menos desde la década de 1830.', 'Un día dura menos de 10 horas, el más corto de todos los planetas.', 'Galileo descubrió sus cuatro lunas más grandes en 1610.', 'Ganímedes es la luna más grande del sistema solar, mayor que Mercurio.', 'Ío es el mundo con más actividad volcánica que se conoce.', 'Europa esconde un océano salado bajo su corteza de hielo.', 'Tiene anillos débiles, descubiertos por la Voyager 1 en 1979.', 'Su campo magnético es el más fuerte de todos los planetas.', 'La luz del Sol tarda unos 43 minutos en llegar hasta él.'],
+    Saturn: ['Es menos denso que el agua: flotaría en una bañera lo bastante grande.', 'Sus anillos abarcan más de 270 000 km, pero en su mayoría solo tienen unos 10 m de grosor.', 'Los anillos están hechos sobre todo de hielo de agua.', 'Una corriente en chorro con forma de hexágono rodea su polo norte.', 'Su luna Titán tiene una atmósfera densa y lagos de metano líquido.', 'Su luna Encélado lanza agua al espacio desde un océano oculto.', 'Tiene más lunas conocidas que cualquier otro planeta.', 'Los vientos cerca de su ecuador alcanzan unos 1800 km/h.', 'Galileo vio los anillos en 1610, pero creyó que eran «orejas»; Huygens los explicó décadas después.', 'Cada 13 a 15 años los anillos se nos presentan de canto y casi desaparecen.'],
+    Uranus: ['Está inclinado 98°, así que rueda alrededor del Sol.', 'Cada polo tiene unos 42 años de luz y luego 42 años de oscuridad.', 'Fue el primer planeta descubierto con telescopio, por William Herschel en 1781.', 'Herschel quería llamarlo «Estrella de Jorge», por el rey Jorge III.', 'Su color verdeazulado se debe al metano, que absorbe la luz roja.', 'Tiene la atmósfera planetaria más fría, hasta unos −224 °C.', 'Sus lunas llevan nombres de personajes de Shakespeare y Alexander Pope.', 'Sus 13 anillos conocidos se descubrieron en 1977, cuando taparon la luz de una estrella.', 'Solo una nave lo ha visitado: la Voyager 2, en 1986.', 'Con una magnitud de unos 5,7, se ve a simple vista justo en cielos muy oscuros.'],
+    Neptune: ['Se encontró primero con matemáticas: lo predijo Le Verrier y lo avistó Galle en 1846.', 'Galileo probablemente lo vio en 1612 y lo anotó como una estrella.', 'Tiene los vientos más rápidos del sistema solar, de más de 2000 km/h.', 'Un año neptuniano dura unos 165 años terrestres.', 'Su luna más grande, Tritón, orbita al revés y probablemente fue capturada del cinturón de Kuiper.', 'Tritón tiene géiseres de nitrógeno.', 'Solo la Voyager 2 lo ha visitado, en 1989.', 'Emite unas 2,6 veces más energía de la que recibe del Sol.', 'La luz del Sol tarda unas cuatro horas en llegar hasta él.', 'Es demasiado débil para verlo a simple vista; necesitas prismáticos o un telescopio.']
+  },
+  dso: {
+    pleiades: { n: 'Las Pléyades (M45)', ty: 'Cúmulo abierto · 444 años luz', f: ['El cúmulo brillante más cercano, nacido hace unos 100 millones de años.', 'Casi todo el mundo ve seis estrellas; con cielo oscuro se ven más de una docena. En Japón se llama Subaru.'], hs: 'Atraes a la gente: un planeta aquí ilumina tu círculo social y tu don para reunir a los demás.' },
+    hyades: { n: 'Las Híades y Aldebarán', ty: 'Cúmulo abierto · 153 años luz', f: ['El cúmulo abierto más cercano a la Tierra; forma la V de la cara del Toro.', 'Aldebarán no forma parte de él: está delante, a menos de la mitad de distancia.'], hs: 'Perteneces a tu grupo y aun así destacas.' },
+    crab: { n: 'Nebulosa del Cangrejo (M1)', ty: 'Remanente de supernova · 6500 años luz', f: ['Los restos de una estrella cuya explosión registraron astrónomos chinos en 1054.', 'En su centro, un púlsar gira 30 veces por segundo.'], hs: 'Transformación tras una gran explosión: te reconstruyes más rápido y con más brillo de lo que nadie espera.' },
+    m35: { n: 'M35', ty: 'Cúmulo abierto · 2800 años luz', f: ['Un rico cúmulo de cientos de estrellas a los pies de Géminis.', 'En el mismo campo del telescopio está NGC 2158, un cúmulo mucho más viejo y lejano.'], hs: 'Ves el detalle y el panorama completo de un solo vistazo.' },
+    beehive: { n: 'Cúmulo del Pesebre (M44)', ty: 'Cúmulo abierto · 577 años luz', f: ['A simple vista es una mancha neblinosa; el telescopio de Galileo la separó en unas 40 estrellas.', 'Se han encontrado planetas alrededor de varias de sus estrellas.'], hs: 'Laborioso, productivo, dulce: un planeta aquí convierte tu energía en trabajo en equipo.' },
+    regulus: { n: 'Régulo', ty: 'Estrella · 79 años luz', f: ['El «pequeño rey» gira tan rápido que se ensancha en el ecuador.', 'Está casi sobre la eclíptica, así que la Luna y los planetas pasan a menudo cerca.'], hs: 'Un toque real: liderar te sale natural cuando esta estrella se enciende.' },
+    leo1: { n: 'Grupo Leo I (M95, M96, M105)', ty: 'Grupo de galaxias · 35 millones de años luz', f: ['Tres galaxias brillantes a pocos grados unas de otras, bajo el vientre del León.', 'Un anillo gigante de hidrógeno, el Anillo de Leo, rodea parte del grupo.'], hs: 'La unión hace la fuerza: tus mejores ideas crecen cuando las compartes con un grupo pequeño y de confianza.' },
+    leotrio: { n: 'Triplete de Leo', ty: 'Galaxias en interacción · 35 millones de años luz', f: ['M65, M66 y NGC 3628 tiran unas de otras con su gravedad.', 'NGC 3628, la «galaxia Hamburguesa», arrastra una cola de marea arrancada en el encuentro.'], hs: 'Te crecen las alas con amistades animadas y un poco de rivalidad sana.' },
+    virgo: { n: 'Cúmulo de Virgo y M87', ty: 'Cúmulo de galaxias · 54 millones de años luz', f: ['Más de mil galaxias, el corazón de nuestro Supercúmulo Local.', 'El agujero negro de M87 fue el primero fotografiado, por el Event Horizon Telescope en 2019.'], hs: 'Miras a fondo: intuyes la estructura mayor detrás del caos cotidiano.' },
+    sombrero: { n: 'Galaxia del Sombrero (M104)', ty: 'Galaxia espiral · 30 millones de años luz', f: ['Vista casi de canto, su franja de polvo parece el ala de un sombrero.', 'Su agujero negro central pesa unos mil millones de soles.'], hs: 'Estilo con sustancia: una superficie serena y elegante que esconde verdadera profundidad.' },
+    spica: { n: 'Espiga (Spica)', ty: 'Estrella doble · 250 años luz', f: ['Dos estrellas calientes giran una alrededor de la otra cada cuatro días, tan juntas que ambas tienen forma de huevo.', 'Hiparco descubrió la precesión en parte comparando la posición de Spica con registros más antiguos.'], hs: 'Tiempo de cosecha: el esfuerzo que sembraste está listo para dar fruto.' },
+    antares: { n: 'Antares y las nubes de Rho Ophiuchi', ty: 'Supergigante roja · 550 años luz', f: ['Puesta en el lugar del Sol, Antares se tragaría la órbita de Marte.', 'A su lado, las nubes de Rho Ophiuchi son una de las guarderías de estrellas más cercanas, a unos 400 años luz.'], hs: 'Gran corazón, grandes emociones: la intensidad se convierte en tu combustible y no en tu tormenta.' },
+    lagoon: { n: 'Nebulosa de la Laguna (M8)', ty: 'Nebulosa de formación estelar · unos 5000 años luz', f: ['Una nube brillante de hidrógeno donde están naciendo estrellas ahora mismo.', 'Desde lugares oscuros se ve a simple vista como una tenue mancha gris.'], hs: 'Incubación creativa: algo nuevo se está formando; dale espacio antes de enseñarlo.' },
+    trifid: { n: 'Nebulosa Trífida (M20)', ty: 'Nebulosa · unos 5000 años luz', f: ['Tres tipos de nebulosa en una: de emisión, de reflexión y oscura.', 'Franjas oscuras de polvo la dividen en tres lóbulos, de ahí el nombre.'], hs: 'Tienes muchas caras: ardiente, suave y misterioso en el mismo día.' },
+    gc: { n: 'Centro galáctico (Sgr A*)', ty: 'Agujero negro supermasivo · 26 000 años luz', f: ['Un agujero negro de unos cuatro millones de soles ocupa el centro de la Vía Láctea.', 'Las estrellas que lo orbitan revelaron su masa, un trabajo que ganó el Nobel de Física de 2020.'], hs: 'Gravedad: la gente orbita a tu alrededor; usa esa atracción con cabeza.' },
+    m22: { n: 'M22', ty: 'Cúmulo globular · 10 600 años luz', f: ['Uno de los primeros cúmulos globulares descubiertos, en 1665.', 'Incluso contiene una nebulosa planetaria, una rareza en un cúmulo globular.'], hs: 'Sabiduría antigua: pregúntale a alguien mayor; su respuesta será mejor de lo que esperas.' },
+    saturnneb: { n: 'Nebulosa de Saturno (NGC 7009)', ty: 'Nebulosa planetaria', f: ['La envoltura brillante de una estrella parecida al Sol que se muere, llamada así por su forma de anillo.', 'William Herschel la descubrió en 1782.'], hs: 'Finales elegantes: soltar algo viejo deja sitio para tu próximo capítulo.' },
+    helix: { n: 'Nebulosa de la Hélice (NGC 7293)', ty: 'Nebulosa planetaria · 700 años luz', f: ['Una de las nebulosas planetarias más cercanas, apodada el «Ojo de Dios».', 'Su anillo principal mide unos dos años luz.'], hs: 'Que te vean: alguien te presta más atención de la que crees.' },
+    phantom: { n: 'Galaxia Fantasma (M74)', ty: 'Galaxia espiral · 32 millones de años luz', f: ['Una espiral de «gran diseño» vista casi perfectamente de frente.', 'Es famosa por lo débil que es para su tamaño, de ahí el nombre.'], hs: 'Presencia discreta: tu influencia funciona mejor entre bastidores.' }
+  }
+};
+})();
+
+I18N.fr = (() => {
+const FEM = { Moon: 1, Venus: 1 };
+const poss = b => FEM[b] ? 'ta' : 'ton';
+const art = b => FEM[b] ? 'la' : 'le';
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const vers = d => /^[eo]/.test(d) ? `vers l’${d}` : `vers le ${d}`;
+const dde = n => /^[AEIOUÉÈHY]/i.test(n) ? 'd’' + n : 'de ' + n;
+const ZOD_S = { Ari: 1, Tau: 1, Gem: 1, Cnc: 1, Leo: 1, Vir: 1, Lib: 1, Sco: 1, Oph: 1, Sgr: 1, Cap: 1, Aqr: 1, Psc: 1 };
+return {
+  t: {
+    brand: 'Vrai ciel',
+    lgOld: 'Signes tropicaux, tous de 30°',
+    lgReal: 'Constellations de l’UAI, largeurs réelles',
+    lgSun: 'La constellation du Soleil',
+    fDate: 'Date de naissance',
+    fTime: 'Heure de naissance (locale)',
+    fUnk: 'Je ne connais pas mon heure de naissance',
+    fPlace: 'Lieu de naissance',
+    fCust: 'Lieu absent de la liste : saisir les coordonnées',
+    fLat: 'Latitude °N',
+    fLon: 'Longitude °E',
+    fTz: 'Fuseau horaire',
+    fGo: 'Montre-moi mon ciel',
+    tabSky: 'Carte',
+    tabDome: 'Vue du ciel',
+    tabRead: 'Lecture',
+    tabToday: 'Aujourd’hui',
+    tabMatch: 'Affinités',
+    tabLearn: 'Comprendre',
+    domeTitle: 'Le ciel au-dessus de toi',
+    domeNote: 'En regardant droit vers le haut : le nord en haut, l’est à gauche. La ligne pointillée est l’écliptique, le chemin du Soleil. La constellation de ton Soleil est mise en valeur.',
+    domeReset: 'Revenir à l’heure de naissance',
+    sDay: 'En plein jour : les étoiles étaient là, simplement éclipsées par le Soleil.',
+    sTwi: 'Crépuscule.',
+    sNight: 'Nuit.',
+    sBirth: 'À ta naissance',
+    sAfter: x => `${x} après la naissance`,
+    sBefore: x => `${x} avant la naissance`,
+    sUp: 'Au-dessus de l’horizon',
+    dMood: x => `Aujourd’hui, tout tourne autour de ${x}.`,
+    dMood2: x => `Aujourd’hui, ça avance ${x}.`,
+    dQuiet: 'Un ciel calme pour toi aujourd’hui : aucun aspect serré avec ton Soleil, ta Lune ou ton ascendant.',
+    dTransits: 'Tes transits',
+    dSkyNow: 'Où se trouve tout',
+    dToday: 'Aujourd’hui',
+    dNote: 'Les transits sont les angles entre les planètes du jour et ton thème natal.',
+    mTitle: 'Compatibilité selon le vrai ciel',
+    mName: 'Son prénom (facultatif)',
+    mGo: 'Comparer',
+    mEmpty: 'Saisis les données de naissance de quelqu’un pour comparer vos ciels.',
+    mThem: 'L’autre personne',
+    mYou: 'Toi',
+    mNone: 'Peu de liens serrés entre vos thèmes : beaucoup de place pour vous surprendre.',
+    mHow: 'Score tiré des angles entre vos Soleils, Lunes, Mercures, Vénus et Mars. Pour le plaisir.',
+    errCity: 'Choisis un lieu dans la liste.',
+    cHead: c => `Où se trouve ${c} cette nuit ?`,
+    cFrom: 'Vu depuis',
+    cGeo: 'Utiliser ma position',
+    cGeoOk: 'Ta position est utilisée',
+    cGeoErr: 'La position n’est pas disponible ici. Choisis plutôt une ville.',
+    cAlt: 'Hauteur au fil de la nuit',
+    cBest: (tm, dir, h) => `Le mieux vers ${tm} : regarde ${vers(dir)}, ${h}.`,
+    cHeight: a => { const n = Math.max(1, Math.round(a / 10)); return a >= 70 ? 'presque juste au-dessus de toi' : `à environ ${n} ${n > 1 ? 'poings' : 'poing'} (${a}°) au-dessus de l’horizon`; },
+    cSet: x => `Se couche vers ${x}.`,
+    cUpDusk: 'Déjà levée à la tombée de la nuit.',
+    cUpDawn: 'Encore visible à l’aube.',
+    cDark: (a, b) => `Ciel noir de ${a} à ${b}.`,
+    cPartly: 'Une partie de la figure reste sous l’horizon.',
+    cLow: 'Elle reste basse, il te faut donc un horizon bien dégagé.',
+    cTwi: 'Pas de nuit complète cette nuit à cette latitude ; les horaires suivent le crépuscule.',
+    cHide: c => `${c} se cache cette nuit.`,
+    cNear: 'Elle est dans le ciel de jour, trop près du Soleil pour être vue.',
+    cMonths: m => `Meilleure période : ${m}.`,
+    cNoNight: 'Le Soleil ne se couche pas ici cette nuit, il n’y a donc pas d’étoiles à voir.',
+    cNever: 'D’ici, elle ne monte jamais assez haut pour être bien vue. Essaie plus au sud, ou dans un planétarium.',
+    cLowAll: 'Même alors elle reste basse, trouve donc un horizon dégagé.',
+    cMoonNear: (p, s) => `La Lune (éclairée à ${p} %) est à ${s}° et va noyer les étoiles les plus faibles.`,
+    cPlugT: 'Tu ne la vois pas ?',
+    cPlug: c => `Nuages, lumières de la ville ou mauvaise saison : va au planétarium, à l’observatoire ou au club d’astronomie le plus proche. On t’y montrera ${c} sous la coupole ou au télescope, et on adore cette question.`,
+    cL1: 'Planétariums près de chez moi',
+    cL2: 'Observatoires près de chez moi',
+    cL3: 'Clubs d’astronomie près de chez moi',
+    dMoonT: 'La Lune de cette nuit',
+    dMoonNote: 'Dessinée telle qu’on la voit depuis ton lieu, inclinaison comprise.',
+    dMoonLow: 'D’ici, elle reste sous l’horizon ce jour-là.',
+    pTitle: 'Ton anniversaire sur 7000 ans',
+    pSub: 'Même date, même saison. Fais glisser le temps et regarde le Soleil défiler devant les constellations.',
+    pM1: '500 av. J.-C.',
+    pM2: 'Aujourd’hui',
+    pM3: '2600 apr. J.-C.',
+    pSign: s => `Signe astrologique pour cette date : ${s}.`,
+    pN1: 'À cette époque, les astronomes babyloniens traçaient les douze signes égaux.',
+    pN3: 'À cette époque, l’équinoxe de mars passe des Poissons au Verseau.',
+    pCal: 'Les dates utilisent le calendrier grégorien proleptique, ton anniversaire reste donc dans la même saison.',
+    stBtn: 'Partager en story',
+    stShare: 'Partager',
+    stDl: 'Télécharger',
+    stClose: 'Fermer',
+    stNote: 'Sur téléphone : Partager, puis Instagram et Story. Sur ordinateur : télécharge-la et envoie-la sur ton téléphone.',
+    stOld: o => `Pas ${o}.`,
+    stSame: 'Le ciel est d’accord.',
+    stCta: 'Trouve ton vrai signe sur',
+    stMatch: n => `Moi × ${n}`,
+    tblTitle: 'Tout le ciel à ta naissance',
+    thBody: 'Objet',
+    thOld: 'Signe tropical',
+    thReal: 'Constellation',
+    thSky: 'Dans ton ciel',
+    tblNote: 'Constellation vue depuis ton lieu de naissance, selon les limites officielles de l’UAI.',
+    plTitle: 'Tes planètes',
+    copy: 'Copier ma lecture',
+    copied: 'Copié.',
+    copyFail: 'Impossible de copier ici.',
+    calSub: 'Quand le Soleil se trouvait dans chaque constellation cette année-là, au-dessus du calendrier des signes égaux. La ligne rouge est ton anniversaire.',
+    calTrop: 'Signes tropicaux',
+    calReal: 'Constellations',
+    calSpan: 'janv. → déc.',
+    whyTitle: 'Le ciel derrière les signes',
+    howTitle: 'Comment c’est calculé',
+    foot: 'Pour le plaisir. Les positions sont calculées ; les lectures sont juste pour s’amuser.',
+    example: 'Thème d’exemple :',
+    noon: 'heure inconnue, midi utilisé',
+    above: a => `visible, à ${a}°`,
+    below: 'sous l’horizon',
+    offZ: 'hors du zodiaque',
+    cSun: 'Soleil',
+    cMoon: 'Lune',
+    core: 'Ton essence',
+    moonL: 'Émotionnellement, tu fonctionnes à',
+    riseL: 'Première impression',
+    riseNA: 'Ajoute une heure de naissance pour connaître ta constellation ascendante.',
+    moonUnc: 'Sans heure de naissance, la Lune peut être jusqu’à ~7° d’ici.',
+    phase: (n, p) => `${n}, éclairée à ${p} %.`,
+    doT: 'À faire',
+    dontT: 'À éviter',
+    styleGen: c => `comme personne d’autre ; personne n’a jamais écrit d’horoscope pour ${c}`,
+    calTitle: y => `Le chemin du Soleil en ${y}`,
+    days: n => `${n} j`,
+    tz: (o, z) => `${z}, UTC${o} à cette date`,
+    errDate: 'Saisis une date de naissance valide.',
+    riseLbl: 'Ascendant',
+    unkLbl: 'heure inconnue',
+    hSame: o => `Veinard : le ciel est d’accord. Le Soleil était vraiment <span class="real">${o}</span>.`,
+    hDiff: (o, r) => `On t’a dit <span class="old">${o}</span>. Le Soleil était <span class="real">${r}</span>.`,
+    dHead: (d, m) => `${d}. La Lune est ${m}.`,
+    dSun: (c, i, n) => `Le Soleil est ${c}, jour ${i} sur ${n}.`,
+    dMoonHi: (tm, a, dn, c) => `Au plus haut à ${tm}, à ${a}° au-dessus de l’horizon ${dn ? 'nord' : 'sud'}, ${c}.`,
+    pHead: (dm, c, ts) => [`Le ${dm}, le Soleil se trouvait ${c}.`, `Le ${dm}, le Soleil se trouve ${c}.`, `Le ${dm}, le Soleil se trouvera ${c}.`][ts],
+    share: (r, m, a) => `Mon vrai ciel : Soleil ${r}, Lune ${m}${a ? `, ascendant ${a}` : ''}.`,
+    cRise: 'Ascendant',
+    cRiseAt: x => `Se lève vers ${x}.`,
+    inC: (s, n) => ZOD_S[s] ? ['en', n] : ['dans la constellation', dde(n)],
+    yBCE: n => `${n} av. J.-C.`, yCE: y => `${y} apr. J.-C.`,
+    langL: 'Langue',
+    fPlaceHint: 'Commence à taper une ville ou un village…', fSearching: 'Recherche…', fNoRes: 'Aucun lieu trouvé',
+    errPlace: 'Choisis un lieu parmi les suggestions, ou saisis des coordonnées.',
+    tabEvents: 'Événements célestes',
+    exBtn: 'Enregistrer l’image de la carte', exTitle: 'Mon vrai ciel de naissance',
+    evPlT: 'Les planètes cette nuit', evPlSub: p => `Vues depuis ${p}. Les horaires concernent les heures noires de cette nuit.`,
+    evBest: (tm, dir, a) => `Le mieux vers ${tm}, à ${a}° de hauteur ${vers(dir)}.`,
+    evNot: 'Invisible cette nuit : trop près du Soleil ou sous l’horizon.',
+    evEve: 'Ciel du soir', evMorn: 'Ciel du matin', evAll: 'Visible presque toute la nuit',
+    evEye: 'À l’œil nu', evBino: 'Jumelles nécessaires', evScope: 'Télescope nécessaire',
+    evMag: m => `magnitude ${m}`, evFact: 'Une autre anecdote', evDyk: 'Le savais-tu ?',
+    ecT: 'Éclipses', ecSub: 'Les prochaines éclipses visibles depuis ton lieu.',
+    ecName: (body, kind) => `Éclipse ${body === 'sun' ? 'solaire' : 'lunaire'} ${{ partial: 'partielle', annular: 'annulaire', total: 'totale', penumbral: 'pénombrale' }[kind]}`,
+    ecSol: (p, tm) => `Jusqu’à ${p} % du Soleil caché, maximum à ${tm}.`,
+    ecLun: (tm, a) => `Maximum à ${tm}, avec la Lune à ${a}° au-dessus de l’horizon.`,
+    ecIn: d => d === 0 ? 'aujourd’hui' : d === 1 ? 'demain' : `dans ${d} jours`,
+    ecWarn: 'Ne regarde jamais le Soleil sans lunettes d’éclipse certifiées, même s’il est presque entièrement caché.',
+    ecNone: 'Aucune éclipse visible d’ici dans les trois prochaines années.',
+    ecBirthT: 'Ton éclipse de naissance',
+    ecBirth: (name, date, d) => d === 0 ? `Il y a eu une éclipse le jour même de ta naissance : ${name.charAt(0).toLowerCase() + name.slice(1)}, ${date}.` : `L’éclipse la plus proche de ta naissance : ${name.charAt(0).toLowerCase() + name.slice(1)} du ${date}, ${Math.abs(d)} jours ${d < 0 ? 'avant' : 'après'} ta naissance.`,
+    ecWhere: (lat, lon) => `Sa trajectoire était centrée près de ${lat}, ${lon}.`,
+    enT: 'Rencontres rapprochées', enSub: 'Quand la Lune, le Soleil ou une planète passe près d’un trésor du ciel profond.',
+    enBirthT: 'À ta naissance', enNextT: 'Dans les 60 prochains jours',
+    enNone: 'Aucune rencontre rapprochée à ta naissance : le ciel a gardé une distance polie.', enNoneSoon: 'Rien ne passe tout près dans les 60 prochains jours.',
+    enOcc: (b, o) => `${b} occulte ${o}`, enNear: (b, o, d) => `${b} passe à ${d}° de ${o}`, enTow: (b, o, d) => `${b} pointe vers ${o}, à ${d}°`,
+    enMeans: 'Pour toi', enImg: 'Image', enChart: 'Carte du ciel', enOn: d => `le ${d}`,
+    pgLink: 'Guides des constellations', pgLinkSub: 'Vraies dates, anecdotes et horoscope des 13 constellations sur le chemin du Soleil.',
+    pgTitle: n => `${n} : vraies dates du Soleil, anecdotes et horoscope`,
+    pgDesc: (n, a, b) => `${n} : le Soleil y est vraiment du ${a} au ${b}. Vraies dates d’après les limites de l’UAI, mythes, étoiles, objets du ciel profond et horoscope recalculé.`,
+    pgDates: y => `Quand le Soleil est vraiment ici (${y})`, pgSign: 'Dates du signe astrologique',
+    pgNoSign: 'Absente de l’horoscope : le zodiaque à douze signes la saute.',
+    pgWidth: (w, d) => `${w}° du chemin du Soleil, environ ${d} jours.`, pgArea: a => `${a} degrés carrés de ciel`,
+    pgStars: 'Étoiles les plus brillantes', pgObjs: 'À voir', pgMyth: 'La légende', pgFact: 'Une vraie anecdote',
+    pgHoro: 'L’horoscope', pgSunL: 'Soleil ici', pgMoonL: 'Lune ici', pgRiseL: 'Ascendant ici', pgStyle: 'Ici, les planètes agissent',
+    pgCta: 'Trouve ton vrai signe', pgOthers: 'Les autres constellations', pgHome: 'Calculateur',
+    stWas: 'Le Soleil était',
+    card: ['N', 'E', 'S', 'O'],
+    mapQ: ['planétarium', 'observatoire astronomique', 'club d’astronomie'],
+    mLabel: (a, b, pa, pb, name) => `${cap(poss(pa))} ${a} et ${art(pb)} ${b} ${name ? dde(name) : 'de l’autre personne'}`
+  },
+  con: {
+    Ari: { n: 'Bélier', ess: 'commencer des choses et en finir environ 40 %', moon: 'l’impulsion, plus un avis tranché sur cette impulsion', rise: 'déjà à moitié sorti', fact: 'Petite et faible. Le zodiaque « commence » ici parce que l’équinoxe de mars se trouvait dans le Bélier il y a environ 2000 ans. Il a depuis glissé dans les Poissons.', myth: 'Le bélier à la toison d’or qui emporta Phrixos en sécurité par-delà la mer. Sa toison devint le trésor que Jason et les Argonautes partirent chercher.' },
+    Tau: { n: 'Taureau', ess: 'patience, confort et un en-cas dans chaque sac', moon: 'la routine, les plaids moelleux et ne pas être pressé', rise: 'calme, solide, peut-être inébranlable', fact: 'Abrite les amas des Pléiades et des Hyades, et la géante rouge Aldébaran, l’œil du Taureau.', myth: 'Zeus déguisé en taureau blanc emporte la princesse Europe par-delà la mer jusqu’en Crète. Seule la moitié avant du taureau est dessinée dans le ciel.' },
+    Gem: { n: 'Gémeaux', ess: 'toujours deux onglets ouverts dans la tête', moon: 'la conversation ; le silence te démange', rise: 'tu parles vite, tu changes de sujet encore plus vite', fact: 'Castor et Pollux marquent les têtes des jumeaux. Pluton a été découvert ici en 1930.', myth: 'Les jumeaux Castor et Pollux. Quand le mortel Castor mourut, l’immortel Pollux demanda à partager son immortalité, et les frères alternent depuis entre les Enfers et l’Olympe.' },
+    Cnc: { n: 'Cancer', ess: 'protecteur en silence, nostalgique à voix haute', moon: 'la maison, les souvenirs et le groupe de discussion familial', rise: 'tendre, mais avec une carapace', fact: 'La constellation zodiacale la plus faible. Son joyau est l’amas de la Crèche, M44, visible à l’œil nu.', myth: 'Le crabe qu’Héra envoya distraire Héraclès pendant son combat contre l’Hydre. Il l’écrasa du pied, et Héra le plaça parmi les étoiles pour sa loyauté.' },
+    Leo: { n: 'Lion', ess: 'de la chaleur, projecteur inclus', moon: 'être apprécié, à voix haute', rise: 'tu entres dans une pièce, et la pièce le remarque', fact: 'Régulus est presque exactement sur l’écliptique, la Lune passe donc régulièrement devant.', myth: 'Le lion de Némée, dont aucune arme ne pouvait percer la peau. Héraclès l’étrangla lors de son premier travail et porta ensuite sa peau comme armure.' },
+    Vir: { n: 'Vierge', ess: 'un grand morceau de ciel et une liste de tâches encore plus grande', moon: 'l’ordre ; un bureau rangé est ton langage de l’amour', rise: 'posée, observatrice, a déjà repéré la coquille', fact: 'La plus grande constellation zodiacale : le Soleil y passe environ 45 jours. Derrière l’Épi se trouve l’amas de galaxies de la Vierge.', myth: 'Une déesse des moissons, souvent Astrée ou Perséphone, tenant un épi de blé. Le nom de son étoile la plus brillante, Spica, veut dire exactement cela : épi.' },
+    Lib: { n: 'Balance', ess: 'l’équilibre, après trois jours ouvrés de réflexion', moon: 'l’harmonie ; les conflits vident ta batterie', rise: 'charmante, diplomate, difficile à lire', fact: 'Ses étoiles étaient autrefois les pinces du Scorpion : Zubenelgenubi signifie « la pince du sud ».', myth: 'La seule figure du zodiaque qui soit un objet et non une créature : la balance de la justice, tenue par Astrée juste à côté, dans la Vierge. Ses étoiles étaient autrefois les pinces du Scorpion.' },
+    Sco: { n: 'Scorpion', ess: 'de l’intensité en format compact', moon: 'la profondeur ou rien', rise: 'une surface calme au-dessus d’un lac très profond', fact: 'Le Soleil le traverse en une semaine environ. Son cœur est Antarès, une supergéante rouge des centaines de fois plus large que le Soleil.', myth: 'Le scorpion qui tua le grand chasseur Orion. Les dieux les placèrent aux deux bouts du ciel, si bien qu’Orion se couche quand le Scorpion se lève.' },
+    Oph: { n: 'Ophiuchus', ess: 'énergie de guérisseur, allure de rebelle ; tu as toujours été le 13e invité', moon: 'réparer les choses, et les gens, qu’ils l’aient demandé ou non', rise: 'mystérieux ; personne ne te trouve dans son appli d’horoscope', fact: 'Le Serpentaire, associé au guérisseur Asclépios. La supernova de Kepler de 1604 et l’étoile de Barnard s’y trouvent.', myth: 'Asclépios, un guérisseur si doué qu’il ramenait les morts à la vie. Zeus le foudroya pour que les mortels restent mortels, puis le plaça dans le ciel tenant un serpent, encore aujourd’hui symbole de la médecine.' },
+    Sgr: { n: 'Sagittaire', ess: 'viser le centre de la galaxie, littéralement', moon: 'la liberté et un billet d’avion', rise: 'optimiste, bruyant, prépare déjà le prochain voyage', fact: 'L’Archer pointe vers le centre de la Voie lactée et Sgr A*, le trou noir photographié par l’EHT en 2022.', myth: 'Un centaure archer, souvent Crotos, l’inventeur du tir à l’arc, qui vise le cœur du Scorpion. Pour les astronomes, sa flèche indique le centre de notre galaxie.' },
+    Cap: { n: 'Capricorne', ess: 'grimper lentement, sûrement, avec de bonnes chaussures', moon: 'les objectifs ; les émotions sont prévues pour jeudi', rise: 'sérieux au début, drôle une fois qu’on te connaît', fact: 'Une chèvre marine héritée de la tradition céleste babylonienne, et la deuxième constellation zodiacale la plus faible après le Cancer.', myth: 'Une chèvre marine, mi-chèvre mi-poisson, héritée de la tradition babylonienne. Les Grecs racontaient que Pan sauta dans le Nil et devint à moitié poisson pour échapper au monstre Typhon.' },
+    Aqr: { n: 'Verseau', ess: 'des idées originales, livrées un peu trop tôt', moon: 'l’indépendance ; tu aimes l’humanité, les gens c’est plus compliqué', rise: 'sympathique, un peu extraterrestre', fact: 'Il abrite la nébuleuse de l’Hélice, l’une des nébuleuses planétaires les plus proches. L’« ère du Verseau » commence quand l’équinoxe y arrive, vers 2600.', myth: 'Ganymède, le jeune Troyen que Zeus emporta sur l’Olympe pour servir à boire aux dieux. Dans le ciel, il renverse une jarre dont l’eau coule vers le Poisson austral.' },
+    Psc: { n: 'Poissons', ess: 'rêver à l’aquarelle ; l’équinoxe habite ici désormais', moon: 'l’intuition, la musique et les longues douches', rise: 'doux, insaisissable, un peu ailleurs', fact: 'Le point de l’équinoxe de mars, où commence le « signe du Bélier », se trouve aujourd’hui en réalité dans les Poissons.', myth: 'Aphrodite et son fils Éros se changèrent en poissons et s’attachèrent avec une corde pour ne pas se perdre en fuyant Typhon.' }
+  },
+  cn: { Cet: 'Baleine', Ori: 'Orion', Sex: 'Sextant', Aur: 'Cocher', Peg: 'Pégase', Sct: 'Écu de Sobieski', Crv: 'Corbeau', Crt: 'Coupe', Hya: 'Hydre', Ser: 'Serpent', Her: 'Hercule', Boo: 'Bouvier', CMi: 'Petit Chien', Aql: 'Aigle', Eri: 'Éridan', Mon: 'Licorne', PsA: 'Poisson austral', Lup: 'Loup', CrA: 'Couronne australe', Com: 'Chevelure de Bérénice', LMi: 'Petit Lion', Lyn: 'Lynx', Tri: 'Triangle', And: 'Andromède', Per: 'Persée', Cen: 'Centaure', Mic: 'Microscope', Sge: 'Flèche', Equ: 'Petit Cheval', Del: 'Dauphin', Vul: 'Petit Renard', CrB: 'Couronne boréale', Lyr: 'Lyre', Cyg: 'Cygne', Lac: 'Lézard' },
+  pl: { Sun: ['Soleil', 'essence'], Moon: ['Lune', 'émotions'], Mercury: ['Mercure', 'esprit'], Venus: ['Vénus', 'amour'], Mars: ['Mars', 'élan'], Jupiter: ['Jupiter', 'chance'], Saturn: ['Saturne', 'discipline'], Uranus: ['Uranus', 'rébellion'], Neptune: ['Neptune', 'rêves'], Pluto: ['Pluton', 'transformation'] },
+  rd: {
+    Ari: { st: ['tête la première, avant que les autres aient fini de réfléchir', 'comme le premier domino', 'à plein volume, sans échauffement'], do: ['Lance le truc', 'Monte les marches deux par deux'], dont: ['Envoyer le message énervé', 'Laisser douze projets à 40 %'] },
+    Tau: { st: ['lentement, à fond et avec des en-cas', 'avec la patience d’un glacier', 'seulement le ventre plein'], do: ['Achète la bonne huile d’olive', 'Prends une longue pause déjeuner'], dont: ['Te laisser presser', 'Sauter le dessert'] },
+    Gem: { st: ['dans deux directions à la fois', 'avec commentaires en direct', 'via trois groupes de discussion à la fois'], do: ['Réponds aux messages', 'Apprends une anecdote bizarre'], dont: ['Ouvrir un 47e onglet', 'Finir les phrases des autres'] },
+    Cnc: { st: ['depuis une carapace très douillette', 'comme une recette de famille', 'avec une très longue mémoire'], do: ['Appelle ta mère', 'Fais une soupe'], dont: ['Relire de vieux messages à 2 h du matin', 'Te cacher dans ta carapace toute la semaine'] },
+    Leo: { st: ['fort, chaleureusement et devant un public', 'comme si une caméra tournait', 'avec un grand cœur en or'], do: ['Mets le truc qui brille', 'Fais un compliment à voix haute'], dont: ['Attendre les applaudissements', 'Monopoliser la musique'] },
+    Vir: { st: ['avec une liste et une liste de secours', 'avec une précision codée par couleurs', 'après avoir lu le mode d’emploi, deux fois'], do: ['Range un tiroir', 'Fais le tableur'], dont: ['Corriger les fautes des autres', 'Replanifier le plan'] },
+    Lib: { st: ['après avoir pesé le pour et le contre, deux fois', 'avec des manières impeccables', 'seulement quand tout est esthétiquement aligné'], do: ['Choisis le restaurant', 'Achète des fleurs'], dont: ['Demander l’avis de cinq personnes', 'Dire oui juste pour avoir la paix'] },
+    Sco: { st: ['intensément, sur un créneau très court', 'avec un visage impassible', 'tout ou rien'], do: ['Dis la chose honnête', 'Creuse un seul sujet à fond'], dont: ['Tenir les comptes', 'Regarder le profil de ton ex'] },
+    Oph: { st: ['hors script, comme le 13e invité qui a apporté le meilleur cadeau', 'avec des mains de guérisseur et le timing d’un rebelle', 'calmement, comme un charmeur de serpents'], do: ['Aide quelqu’un qui n’a rien demandé', 'Enfreins une petite règle'], dont: ['Expliquer ton signe à chaque soirée', 'Vouloir réparer tout le monde'] },
+    Sgr: { st: ['en visant loin, souvent le centre de la galaxie', 'avec un sac à dos toujours à moitié prêt', 'avec optimisme et des flèches de rechange'], do: ['Réserve le voyage', 'Cherche la Voie lactée cette nuit'], dont: ['Promettre ce que tu ne peux pas tenir', 'Raconter tout l’itinéraire'] },
+    Cap: { st: ['pas à pas, en montée, sans jamais sauter la séance jambes', 'comme un placement à long terme', 'avec un plan sur cinq ans'], do: ['Fais d’abord la tâche ennuyeuse', 'Achète de bonnes chaussures'], dont: ['Planifier tes émotions', 'Répondre aux mails du boulot le dimanche'] },
+    Aqr: { st: ['d’une façon que les gens comprendront dans une dizaine d’années', 'sur ta propre fréquence', 'pour le bien de l’humanité, en général'], do: ['Partage l’idée bizarre', 'Rejoins un club'], dont: ['L’expliquer comme si les autres étaient à la traîne', 'Disparaître une semaine'] },
+    Psc: { st: ['à l’aquarelle, au fil du courant', 'au feeling, pas à la carte', 'comme une chanson qu’on n’arrive pas à arrêter de fredonner'], do: ['Écoute un album du début à la fin', 'Va nager'], dont: ['Ignorer le réveil', 'Absorber l’humeur de tout le monde'] }
+  },
+  os: { Cet: 'comme une baleine : rarement, mais en grand', Ori: 'comme un chasseur au port impeccable', Sex: 'avec précision, instruments de mesure en main', Aur: 'depuis le siège du conducteur', Peg: 'sur des ailes, en dépassant parfois la cible', Sct: 'derrière un excellent bouclier', Crv: 'avec ruse, comme un corbeau qui a un plan', Crt: 'depuis une coupe toujours à moitié pleine', Hya: 'avec obstination ; on coupe un problème, deux repoussent', Ser: 'en douceur, en contournant chaque obstacle', Her: 'comme s’il s’agissait de l’un des douze travaux', Aql: 'de très haut', Boo: 'avec constance, en menant tout vers le but', CMi: 'avec loyauté, comme un petit chien' },
+  lead: { Mercury: 'Tu penses et tu parles', Venus: 'Tu aimes', Mars: 'Tu fonces vers ce que tu veux,', Jupiter: 'Tu grandis', Saturn: 'Tu portes les responsabilités', Uranus: 'Tu enfreins les règles', Neptune: 'Tu rêves éveillé', Pluto: 'Tu te réinventes' },
+  gen: { do: 'Lève les yeux cette nuit', dont: 'Oublier de lever les yeux' },
+  phases: ['Nouvelle lune', 'Premier croissant', 'Premier quartier', 'Lune gibbeuse croissante', 'Pleine lune', 'Lune gibbeuse décroissante', 'Dernier quartier', 'Dernier croissant'],
+  why: [['Précession', 'Les signes se comptent à partir de l’équinoxe de mars, une convention fixée il y a environ deux mille ans, quand le Soleil de l’équinoxe se trouvait dans le Bélier. L’axe de la Terre oscille comme une toupie qui ralentit, un tour complet tous les ~25 800 ans, ce qui a déplacé l’équinoxe d’environ 30° le long du zodiaque, jusque dans les Poissons. Les signes ont suivi l’équinoxe ; les étoiles, elles, n’ont pas bougé.'], ['Des constellations inégales', 'En 1930, l’Union astronomique internationale a adopté des limites officielles, tracées par Eugène Delporte, qui découpent le ciel en 88 régions. Le long du chemin du Soleil, elles varient beaucoup : la Vierge couvre environ 44° d’écliptique, le Scorpion moins de 7°. Le Soleil s’attarde environ 45 jours dans la Vierge et traverse le Scorpion en une semaine environ.'], ['Ophiuchus', 'Entre le Scorpion et le Sagittaire, le chemin du Soleil traverse Ophiuchus, le Serpentaire, pendant environ 18 jours, à peu près du 30 novembre au 18 décembre. Le zodiaque à douze signes, hérité de l’astronomie babylonienne, avait besoin de douze pas égaux de 30° pour coller aux mois : un treizième n’a jamais trouvé sa place.'], ['Hors de la bande', 'L’orbite de la Lune est inclinée d’environ 5° sur l’écliptique, celle de Pluton d’environ 17° : la Lune passe donc régulièrement par Orion et la Baleine, et Pluton s’écarte bien davantage. La carte du ciel les signale par « hors du zodiaque ».']],
+  how: ['Les positions viennent d’Astronomy Engine (Don Cross), une bibliothèque libre vérifiée face à NOVAS et aux éphémérides du JPL à environ une minute d’arc près. Tout tourne dans ton navigateur ; rien de ce que tu saisis ne quitte cette page.', 'Pour chaque objet, l’appli prend sa position apparente vue depuis ton lieu de naissance à cet instant, puis cherche la constellation officielle avec la méthode de Roman (1987) : la position est précessée à l’époque B1875, celle où les limites de Delporte sont tracées en lignes d’ascension droite et de déclinaison constantes.', '« Selon l’astrologie » utilise le zodiaque tropical habituel : la longitude écliptique géocentrique à la date, découpée en douze signes de 30° à partir de l’équinoxe. La constellation ascendante est celle du point de l’écliptique sur l’horizon est, l’équivalent astronomique de l’ascendant astrologique. L’heure de naissance est convertie en UTC grâce à la base historique des fuseaux horaires de ton navigateur, heure d’été comprise.'],
+  dom: { Sun: 'l’attention et l’énergie', Moon: 'l’humeur et l’instinct', Mercury: 'les messages, les projets et les conversations', Venus: 'l’amour, les goûts et l’argent', Mars: 'l’élan et le tempérament', Jupiter: 'la chance et la croissance', Saturn: 'les devoirs et les limites' },
+  aspn: ['en conjonction avec', 'en sextile avec', 'au carré de', 'en trigone avec', 'en opposition à'],
+  aspv: [d => `Au premier plan : ${d}.`, d => `Une petite ouverture : ${d}. Saisis-la.`, d => `Frictions : ${d}. Respire avant de répondre.`, d => `Ça coule tout seul : ${d}.`, d => `Tiraillé entre deux pôles : ${d}. Cherche le juste milieu.`],
+  nat: { Sun: 'ton Soleil', Moon: 'ta Lune', Asc: 'ton ascendant' },
+  pdom: { SunSun: 'identité', MoonMoon: 'rythme émotionnel', SunMoon: 'soin et réconfort', MoonSun: 'soin et réconfort', VenusMars: 'alchimie', MarsVenus: 'alchimie', VenusVenus: 'goûts et tendresse', MercuryMercury: 'votre façon de parler' },
+  pvibe: ['fusion, même longueur d’onde', 'une étincelle amicale', 'des frictions qui gardent l’intérêt', 'ça coule tout seul', 'les contraires s’attirent'],
+  verd: ['Écrit dans les (vraies) étoiles.', 'Signal fort, très peu de bruit.', 'Intéressant. À explorer avec curiosité.', 'Des contraires, avec des devoirs.'],
+  dir8: ['nord', 'nord-est', 'est', 'sud-est', 'sud', 'sud-ouest', 'ouest', 'nord-ouest'],
+  facts: {
+    Mercury: ['Une année sur Mercure dure 88 jours terrestres, mais un jour d’un lever de Soleil à l’autre en dure 176.', 'La température passe d’environ 430 °C le jour à −180 °C la nuit.', 'Elle n’a aucune lune et presque pas d’atmosphère.', 'Son noyau de fer s’étend sur environ 85 % du rayon de la planète.', 'C’est la planète la plus proche du Soleil, mais pas la plus chaude : c’est Vénus.', 'Des cratères proches de ses pôles, jamais éclairés par le Soleil, abritent de la glace d’eau.', 'La lente rotation de son orbite a été l’une des premières confirmations de la relativité générale d’Einstein.', 'Elle est un peu plus grande que notre Lune et plus petite que Ganymède, la lune de Jupiter.', 'Elle ne s’éloigne jamais à plus d’environ 28° du Soleil : cherche-la bas dans le crépuscule.', 'La sonde MESSENGER de la NASA l’a survolée en orbite de 2011 à 2015 ; BepiColombo, de l’ESA et de la JAXA, est la prochaine visiteuse.'],
+    Venus: ['Un jour sur Vénus (243 jours terrestres) dure plus longtemps que son année (225 jours).', 'Elle tourne à l’envers : là-bas, le Soleil se lève à l’ouest.', 'Sa surface est à environ 465 °C, assez pour faire fondre le plomb.', 'La pression au sol est environ 92 fois celle de la Terre, comme à 900 m sous la mer.', 'Ses nuages sont faits de gouttelettes d’acide sulfurique.', 'Après la Lune, c’est l’objet naturel le plus brillant du ciel nocturne.', 'Elle est presque la jumelle de la Terre en taille : 95 % de notre diamètre.', 'Elle a des phases comme la Lune ; leur observation par Galilée a soutenu le modèle héliocentrique.', 'L’atterrisseur soviétique Venera 13 a survécu 127 minutes à sa surface en 1982.', 'Elle n’a ni lune ni champ magnétique global.'],
+    Mars: ['L’Olympus Mons culmine à environ 22 km, soit à peu près deux fois et demie l’Everest.', 'Le canyon Valles Marineris s’étend sur environ 4000 km.', 'Sa couleur rouge vient de l’oxyde de fer, la rouille, contenu dans sa poussière.', 'Un jour martien dure environ 24 heures et 40 minutes.', 'Ses deux petites lunes, Phobos et Déimos, sont peut-être des astéroïdes capturés ou des débris d’un impact.', 'Phobos se rapproche lentement en spirale et se brisera d’ici quelques dizaines de millions d’années.', 'Des tempêtes de poussière peuvent recouvrir toute la planète pendant des semaines.', 'Sa gravité vaut environ 38 % de celle de la Terre.', 'De la glace d’eau se trouve dans ses calottes polaires et sous sa surface.', 'Tous les 26 mois, la Terre dépasse Mars, qui brille alors au maximum.'],
+    Jupiter: ['Elle est plus de deux fois plus massive que toutes les autres planètes réunies.', 'La Grande Tache rouge est une tempête plus large que la Terre, observée au moins depuis les années 1830.', 'Un jour y dure moins de 10 heures, le plus court de toutes les planètes.', 'Ses quatre plus grandes lunes ont été découvertes par Galilée en 1610.', 'Ganymède est la plus grande lune du Système solaire, plus grande que Mercure.', 'Io est le monde volcaniquement le plus actif connu.', 'Europe cache un océan salé sous sa croûte de glace.', 'Elle possède de faibles anneaux, découverts par Voyager 1 en 1979.', 'Son champ magnétique est le plus puissant de toutes les planètes.', 'La lumière du Soleil met environ 43 minutes à l’atteindre.'],
+    Saturn: ['Elle est moins dense que l’eau : elle flotterait dans une baignoire assez grande.', 'Ses anneaux s’étendent sur plus de 270 000 km mais ne font pour l’essentiel qu’une dizaine de mètres d’épaisseur.', 'Les anneaux sont surtout faits de glace d’eau.', 'Un courant-jet en forme d’hexagone entoure son pôle Nord.', 'Sa lune Titan a une atmosphère épaisse et des lacs de méthane liquide.', 'Sa lune Encelade projette dans l’espace de l’eau venue d’un océan caché.', 'Elle a plus de lunes connues que toute autre planète.', 'Les vents près de son équateur atteignent environ 1800 km/h.', 'Galilée a vu les anneaux en 1610 mais les a pris pour des « oreilles » ; Huygens les a expliqués des décennies plus tard.', 'Tous les 13 à 15 ans, les anneaux se présentent par la tranche et disparaissent presque.'],
+    Uranus: ['Elle est inclinée de 98° : elle roule autour du Soleil.', 'Chaque pôle reçoit environ 42 ans de lumière, puis 42 ans d’obscurité.', 'C’est la première planète découverte au télescope, par William Herschel en 1781.', 'Herschel voulait l’appeler « l’Étoile de George », en l’honneur du roi George III.', 'Sa couleur bleu-vert vient du méthane, qui absorbe la lumière rouge.', 'Elle a l’atmosphère planétaire la plus froide, jusqu’à environ −224 °C.', 'Ses lunes portent les noms de personnages de Shakespeare et d’Alexander Pope.', 'Ses 13 anneaux connus ont été découverts en 1977, quand ils ont masqué la lumière d’une étoile.', 'Une seule sonde l’a visitée : Voyager 2, en 1986.', 'Vers la magnitude 5,7, elle est tout juste visible à l’œil nu sous un ciel très noir.'],
+    Neptune: ['Elle a d’abord été trouvée par le calcul : prédite par Le Verrier et repérée par Galle en 1846.', 'Galilée l’a probablement vue dès 1612 et l’a notée comme une étoile.', 'Elle a les vents les plus rapides du Système solaire, plus de 2000 km/h.', 'Une année neptunienne dure environ 165 ans terrestres.', 'Sa plus grande lune, Triton, tourne à l’envers et a sans doute été capturée dans la ceinture de Kuiper.', 'Triton a des geysers d’azote.', 'Seule Voyager 2 l’a visitée, en 1989.', 'Elle émet environ 2,6 fois plus d’énergie qu’elle n’en reçoit du Soleil.', 'La lumière du Soleil met environ quatre heures à l’atteindre.', 'Elle est trop faible pour l’œil nu : il faut des jumelles ou un télescope.']
+  },
+  dso: {
+    pleiades: { n: 'Les Pléiades (M45)', ty: 'Amas ouvert · 444 années-lumière', f: ['L’amas brillant le plus proche, né il y a environ 100 millions d’années.', 'La plupart des gens voient six étoiles ; sous un ciel noir, on en compte plus d’une douzaine. Au Japon, on l’appelle Subaru.'], hs: 'Tu rassembles : une planète ici illumine ton cercle d’amis et ton talent pour réunir les gens.' },
+    hyades: { n: 'Les Hyades et Aldébaran', ty: 'Amas ouvert · 153 années-lumière', f: ['L’amas ouvert le plus proche de la Terre, il dessine le V de la tête du Taureau.', 'Aldébaran n’en fait pas partie : elle est devant, à moins de la moitié de la distance.'], hs: 'Tu appartiens à ta bande tout en t’en démarquant.' },
+    crab: { n: 'Nébuleuse du Crabe (M1)', ty: 'Rémanent de supernova · 6500 années-lumière', f: ['Les débris d’une étoile dont l’explosion a été notée par des astronomes chinois en 1054.', 'En son cœur, un pulsar tourne 30 fois par seconde.'], hs: 'Transformation après un grand boum : tu te reconstruis plus vite et plus brillant qu’on ne l’attend.' },
+    m35: { n: 'M35', ty: 'Amas ouvert · 2800 années-lumière', f: ['Un riche amas de centaines d’étoiles aux pieds des Gémeaux.', 'Dans le même champ du télescope se trouve NGC 2158, un amas bien plus vieux et plus lointain.'], hs: 'Tu vois le détail et la vue d’ensemble d’un seul regard.' },
+    beehive: { n: 'Amas de la Crèche (M44)', ty: 'Amas ouvert · 577 années-lumière', f: ['À l’œil nu, une tache brumeuse ; la lunette de Galilée l’a résolue en une quarantaine d’étoiles.', 'Des planètes ont été découvertes autour de plusieurs de ses étoiles.'], hs: 'Affairé, productif, doux : une planète ici transforme ton énergie en travail d’équipe.' },
+    regulus: { n: 'Régulus', ty: 'Étoile · 79 années-lumière', f: ['Le « petit roi » tourne si vite qu’il est renflé à l’équateur.', 'Il est presque sur l’écliptique : la Lune et les planètes passent souvent près de lui.'], hs: 'Une touche royale : diriger te vient naturellement quand cette étoile s’allume.' },
+    leo1: { n: 'Groupe Leo I (M95, M96, M105)', ty: 'Groupe de galaxies · 35 millions d’années-lumière', f: ['Trois galaxies brillantes à quelques degrés les unes des autres, sous le ventre du Lion.', 'Un anneau géant d’hydrogène, l’anneau du Lion, entoure une partie du groupe.'], hs: 'L’union fait la force : tes meilleures idées grandissent quand tu les partages avec un petit groupe de confiance.' },
+    leotrio: { n: 'Triplet du Lion', ty: 'Galaxies en interaction · 35 millions d’années-lumière', f: ['M65, M66 et NGC 3628 se tiraillent par la gravité.', 'NGC 3628, la « galaxie du Hamburger », traîne une queue de marée arrachée par la rencontre.'], hs: 'Tu t’épanouis dans les amitiés animées et un brin de rivalité amicale.' },
+    virgo: { n: 'Amas de la Vierge et M87', ty: 'Amas de galaxies · 54 millions d’années-lumière', f: ['Plus de mille galaxies, le cœur de notre Superamas local.', 'Le trou noir de M87 a été le tout premier photographié, par l’Event Horizon Telescope en 2019.'], hs: 'Tu regardes loin : tu perçois la structure plus vaste derrière le chaos du quotidien.' },
+    sombrero: { n: 'Galaxie du Sombrero (M104)', ty: 'Galaxie spirale · 30 millions d’années-lumière', f: ['Vue presque par la tranche, sa bande de poussière ressemble au bord d’un chapeau.', 'Son trou noir central pèse environ un milliard de Soleils.'], hs: 'Du style et du fond : une surface calme et élégante qui cache une vraie profondeur.' },
+    spica: { n: 'L’Épi (Spica)', ty: 'Étoile double · 250 années-lumière', f: ['Deux étoiles chaudes tournent l’une autour de l’autre en quatre jours, si proches qu’elles sont toutes deux ovoïdes.', 'Hipparque a découvert la précession en partie en comparant la position de Spica à des relevés plus anciens.'], hs: 'Temps de la moisson : les efforts semés plus tôt sont prêts à porter leurs fruits.' },
+    antares: { n: 'Antarès et les nuages de Rho Ophiuchi', ty: 'Supergéante rouge · 550 années-lumière', f: ['Placée à la place du Soleil, Antarès engloutirait l’orbite de Mars.', 'Juste à côté, les nuages de Rho Ophiuchi forment l’une des pouponnières d’étoiles les plus proches, à environ 400 années-lumière.'], hs: 'Grand cœur, grandes émotions : l’intensité devient ton carburant plutôt que ta tempête.' },
+    lagoon: { n: 'Nébuleuse de la Lagune (M8)', ty: 'Nébuleuse de formation d’étoiles · environ 5000 années-lumière', f: ['Un nuage d’hydrogène lumineux où des étoiles naissent en ce moment même.', 'Depuis un site sombre, elle est visible à l’œil nu comme une faible tache grise.'], hs: 'Incubation créative : quelque chose de neuf se forme ; laisse-lui de l’espace avant de le montrer.' },
+    trifid: { n: 'Nébuleuse Trifide (M20)', ty: 'Nébuleuse · environ 5000 années-lumière', f: ['Trois types de nébuleuse en une : en émission, par réflexion et obscure.', 'Des bandes sombres de poussière la divisent en trois lobes, d’où son nom.'], hs: 'Tes multiples facettes : fougueux, doux et mystérieux le même jour.' },
+    gc: { n: 'Centre galactique (Sgr A*)', ty: 'Trou noir supermassif · 26 000 années-lumière', f: ['Un trou noir d’environ quatre millions de masses solaires occupe le centre de la Voie lactée.', 'Les étoiles en orbite autour de lui ont révélé sa masse, un travail récompensé par le prix Nobel de physique 2020.'], hs: 'Gravité : les gens gravitent autour de toi ; utilise cette attraction avec sagesse.' },
+    m22: { n: 'M22', ty: 'Amas globulaire · 10 600 années-lumière', f: ['L’un des tout premiers amas globulaires découverts, en 1665.', 'Il contient même une nébuleuse planétaire, une rareté dans un amas globulaire.'], hs: 'Sagesse ancienne : demande à quelqu’un de plus âgé ; sa réponse sera meilleure que prévu.' },
+    saturnneb: { n: 'Nébuleuse de Saturne (NGC 7009)', ty: 'Nébuleuse planétaire', f: ['L’enveloppe lumineuse d’une étoile semblable au Soleil en fin de vie, nommée pour sa forme annelée.', 'William Herschel l’a découverte en 1782.'], hs: 'Les belles fins : lâcher quelque chose d’ancien fait de la place pour ton prochain chapitre.' },
+    helix: { n: 'Nébuleuse de l’Hélice (NGC 7293)', ty: 'Nébuleuse planétaire · 700 années-lumière', f: ['L’une des nébuleuses planétaires les plus proches, surnommée « l’Œil de Dieu ».', 'Son anneau principal mesure environ deux années-lumière.'], hs: 'Être vu : quelqu’un te prête plus d’attention que tu ne le crois.' },
+    phantom: { n: 'Galaxie Fantôme (M74)', ty: 'Galaxie spirale · 32 millions d’années-lumière', f: ['Une spirale « à grand dessin » vue presque parfaitement de face.', 'Elle est réputée faible pour sa taille, d’où son nom.'], hs: 'Présence discrète : ton influence agit mieux en coulisses.' }
+  }
+};
+})();
+
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
 const Core = makeCore(Astronomy);
 const store = { get(k){ try { return JSON.parse(localStorage.getItem('realsky:' + k)); } catch(e){ return null; } }, set(k, v){ try { localStorage.setItem('realsky:' + k, JSON.stringify(v)); } catch(e){} } };
-let lang = store.get('lang') || ((navigator.language || '').startsWith('hr') ? 'hr' : 'en');
-let input = store.get('input') || { date: '1995-11-29', time: '14:30', unk: false, place: 'Zadar', cust: false, lat: 44.119, lon: 15.231, tz: 'Europe/Zagreb', example: true };
+const navL = (navigator.language || 'en').slice(0, 2).toLowerCase();
+let lang = store.get('lang') || (LANGS.some(x => x[0] === navL) ? navL : 'en');
+try { const ql = new URLSearchParams(location.search).get('lang'); if (ql && I18N[ql]) lang = ql; } catch (e) {}
+if (!I18N[lang]) lang = 'en';
+function momentInput() {
+  const doy = d => { const [, m, dd] = d.split('-').map(Number); return (m - 1) * 30.44 + dd; };
+  const n = new Date(), today = n.getMonth() * 30.44 + n.getDate();
+  const dist = m => { const x = Math.abs(doy(m.d) - today); return Math.min(x, 365.25 - x); };
+  const i = MOMENTS.reduce((b, m, k) => dist(m) < dist(MOMENTS[b]) ? k : b, 0), m = MOMENTS[i];
+  return { date: m.d, time: m.tm || '12:00', unk: !!m.unk, place: m.place, cust: false, lat: m.lat, lon: m.lon, tz: m.tz, example: true, moment: i };
+}
+let input = store.get('input');
+if (!input || input.example) input = momentInput();
 let result = null;
 const yearCache = {};
-const L = () => lang === 'hr' ? 1 : 0;
-const t = k => T[lang][k];
-const cname = s => Z[s] ? Z[s][L()] : OTHER[s] ? OTHER[s][L()] : s;
-const cglyph = s => Z[s] ? Z[s][2] + VS : '';
-const pname = b => PL[b][L()];
+const C = () => I18N[lang] || I18N.en;
+const t = k => { const v = C().t[k]; return v !== undefined ? v : I18N.en.t[k]; };
+const loc = () => (LANGS.find(x => x[0] === lang) || LANGS[0])[2];
+const latin = s => (typeof CCEN !== 'undefined' && CCEN[s]) ? CCEN[s][2] : s;
+const cname = s => (C().con[s] && C().con[s].n) || (C().cn && C().cn[s]) || latin(s);
+const cglyph = s => GLY[s] ? GLY[s] + VS : '';
+const pname = b => C().pl[b][0];
 const tag = s => `<span class="g">${cglyph(s)}</span> ${esc(cname(s))}`;
-const style = (s, i = 0) => RD[s] ? (i % 3 ? RS[s][L()][i % 3 - 1] : RD[s][L()]) : OS[s] ? OS[s][L()] : t('styleGen')(cname(s));
+const inParts = s => t('inC')(s, cname(s));
+const joinIn = (p, g, n) => p + (g ? ' ' + g : '') + (/[’']$/.test(p) && !g ? '' : ' ') + n;
+const tagIn = s => joinIn(esc(inParts(s)[0]), cglyph(s) ? `<span class="g">${cglyph(s)}</span>` : '', esc(inParts(s)[1]));
+const txtIn = s => joinIn(inParts(s)[0], cglyph(s), inParts(s)[1]);
+const style = (s, i = 0) => C().rd[s] ? C().rd[s].st[i % 3] : (C().os && C().os[s]) || t('styleGen')(cname(s));
 
 // ---------- Time zones ----------
 function tzOffsetMin(tz, ms) {
@@ -308,49 +2403,52 @@ function compute() {
 // ---------- Render ----------
 function renderStatic() {
   document.documentElement.lang = lang;
-  for (const el of document.querySelectorAll('[data-t]')) { const v = T[lang][el.dataset.t]; if (typeof v === 'string') el.textContent = v; }
-  $('l-en').setAttribute('aria-pressed', lang === 'en'); $('l-hr').setAttribute('aria-pressed', lang === 'hr');
-  $('why').innerHTML = WHY[lang].map(([h, p]) => `<div><h3>${h}</h3><p>${p}</p></div>`).join('');
-  $('how').innerHTML = HOW[lang].map(p => `<p>${p}</p>`).join('');
+  for (const el of document.querySelectorAll('[data-t]')) { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; }
+  for (const el of document.querySelectorAll('[data-ph]')) el.placeholder = t(el.dataset.ph);
+  $('langSel').value = lang;
+  $('guides').innerHTML = ZOD.map(s => `<a href="/${lang}/${ZINFO[s].slug}/"><span class="g">${cglyph(s)}</span>${esc(cname(s))}</a>`).join('');
+  $('why').innerHTML = C().why.map(([h, p]) => `<div><h3>${h}</h3><p>${p}</p></div>`).join('');
+  $('how').innerHTML = C().how.map(p => `<p>${p}</p>`).join('');
   $('refs').innerHTML = REFS.map(r => `<li>${r}</li>`).join('');
 }
 
 function render() {
   if (!result) return;
-  const r = result, sun = r.bodies[0], moon = r.bodies[1], l = L();
+  const r = result, sun = r.bodies[0], moon = r.bodies[1];
   const oldS = SIGNS[sun.sign], rise = r.asc && !input.unk ? r.asc.con : null;
-  $('headline').innerHTML = oldS === sun.con ? t('hSame')(tag(sun.con)) : t('hDiff')(tag(oldS), tag(sun.con));
-  const dstr = r.when.toLocaleDateString(lang === 'hr' ? 'hr-HR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  $('headline').innerHTML = oldS === sun.con ? t('hSame')(tagIn(sun.con)) : t('hDiff')(tag(oldS), tagIn(sun.con));
+  const dstr = r.when.toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const where = input.cust ? `${(+input.lat).toFixed(2)}°, ${(+input.lon).toFixed(2)}°` : input.place;
-  $('who').textContent = (input.example ? t('example') + ' ' : '') + `${dstr}, ${input.unk ? t('noon') : input.time}, ${where}`;
+  const mom = input.example && MOMENTS[input.moment];
+  $('who').textContent = (input.example ? t('example') + ' ' : '') + (mom ? (mom.l[lang] || mom.l.en) + ' · ' : '') + `${dstr}, ${input.unk ? t('noon') : input.time}, ${where}`;
   $('tzinfo').textContent = t('tz')(fmtOff(r.off), input.tz);
 
   // sky table
   $('tb').innerHTML = r.bodies.map(b => {
-    const o = SIGNS[b.sign], diff = o !== b.con, off = !Z[b.con];
+    const o = SIGNS[b.sign], diff = o !== b.con, off = !GLY[b.con];
     const sky = b.alt > 0 ? t('above')(Math.round(b.alt)) : t('below');
-    return `<tr><td><span class="g">${PL[b.body][2]}${VS}</span>${esc(pname(b.body))}</td><td>${tag(o)}</td><td class="${diff ? 'diff' : ''}">${tag(b.con)}${off ? `<span class="tag">${t('offZ')}</span>` : ''}</td><td class="mut">${input.unk && b.body !== 'Sun' ? '~ ' : ''}${sky}</td></tr>`;
+    return `<tr><td><span class="g">${PLG[b.body]}${VS}</span>${esc(pname(b.body))}</td><td>${tag(o)}</td><td class="${diff ? 'diff' : ''}">${tag(b.con)}${off ? `<span class="tag">${t('offZ')}</span>` : ''}</td><td class="mut">${input.unk && b.body !== 'Sun' ? '~ ' : ''}${sky}</td></tr>`;
   }).join('');
 
   // big three
   const card = (k, s, label, idx, extra) => {
     if (!s) return `<div class="card"><div class="k">${k}</div><span class="big g">?</span><p class="mut">${t('riseNA')}</p></div>`;
-    const z = Z[s];
-    const line = z ? `${esc(z[idx + l])}` : esc(style(s));
+    const z = C().con[s];
+    const line = z ? esc(z[idx]) : esc(style(s));
     return `<div class="card"><div class="k">${k}</div><span class="big g">${cglyph(s) || '✶' + VS}</span><h3>${esc(cname(s))}</h3>
-      <p><b>${label}:</b> ${line}.</p>${extra ? `<p class="mut small">${extra}</p>` : ''}${z ? `<p class="fact">${esc(z[9 + l])}</p>` : ''}</div>`;
+      <p><b>${label}:</b> ${line}.</p>${extra ? `<p class="mut small">${extra}</p>` : ''}${z ? `<p class="fact">${esc(z.fact)}</p>` : ''}</div>`;
   };
-  const phaseTxt = `<span class="mrow">${moonSVG(moonLook(r.time.date), 44)}<span>${esc(t('phase')(PHASES[r.phase][l], r.lit) + (input.unk ? ' ' + t('moonUnc') : ''))}</span></span>`;
-  $('cards').innerHTML = card(t('cSun'), sun.con, t('core'), 3, '') + card(t('cMoon'), moon.con, t('moonL'), 5, phaseTxt) + card(t('cRise'), rise, t('riseL'), 7, '');
+  const phaseTxt = `<span class="mrow">${moonSVG(moonLook(r.time.date), 44)}<span>${esc(t('phase')(C().phases[r.phase], r.lit) + (input.unk ? ' ' + t('moonUnc') : ''))}</span></span>`;
+  $('cards').innerHTML = card(t('cSun'), sun.con, t('core'), 'ess', '') + card(t('cMoon'), moon.con, t('moonL'), 'moon', phaseTxt) + card(t('cRise'), rise, t('riseL'), 'rise', '');
 
   // do / don't
-  const dos = uniq([pick(sun.con, 2, 0), pick(moon.con, 2, 1), rise ? pick(rise, 2, 0) : pick(sun.con, 2, 1)]);
-  const donts = uniq([pick(sun.con, 4, 0), pick(moon.con, 4, 1), rise ? pick(rise, 4, 1) : pick(sun.con, 4, 1)]);
+  const dos = uniq([pick(sun.con, 'do', 0), pick(moon.con, 'do', 1), rise ? pick(rise, 'do', 0) : pick(sun.con, 'do', 1)]);
+  const donts = uniq([pick(sun.con, 'dont', 0), pick(moon.con, 'dont', 1), rise ? pick(rise, 'dont', 1) : pick(sun.con, 'dont', 1)]);
   $('dd').innerHTML = `<div><h3>${t('doT')}</h3><ul>${dos.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>${t('dontT')}</h3><ul>${donts.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
 
   // planets
   const seen = {};
-  $('pl').innerHTML = r.bodies.slice(2).map(b => { const i = seen[b.con] = (seen[b.con] ?? -1) + 1; return `<div><span class="g">${PL[b.body][2]}${VS}</span><b>${esc(pname(b.body))} · ${tag(b.con)}${Z[b.con] ? '' : `<span class="tag">${t('offZ')}</span>`}</b><p>${esc(LEAD[b.body][l])} ${esc(style(b.con, i))}.</p></div>`; }).join('');
+  $('pl').innerHTML = r.bodies.slice(2).map(b => { const i = seen[b.con] = (seen[b.con] ?? -1) + 1; return `<div><span class="g">${PLG[b.body]}${VS}</span><b>${esc(pname(b.body))} · ${tag(b.con)}${GLY[b.con] ? '' : `<span class="tag">${t('offZ')}</span>`}</b><p>${esc(C().lead[b.body])} ${esc(style(b.con, i))}.</p></div>`; }).join('');
 
   // calendar
   const Y = r.year, pct = n => (100 * n / Y.days).toFixed(3) + '%';
@@ -359,7 +2457,7 @@ function render() {
   const mk = `<i class="mk" style="left:calc(${pct(r.doy + 0.5)} - 1px)"></i>`;
   $('btrop').innerHTML = Y.trop.map(s => seg(s, '', SIGNS[s.key])).join('') + mk;
   $('breal').innerHTML = Y.real.map(s => seg(s, r.doy >= s.start && r.doy <= s.end ? 'hit' : '', s.key)).join('') + mk;
-  const df = i => new Date(Date.UTC(r.y, 0, 1 + i)).toLocaleDateString(lang === 'hr' ? 'hr-HR' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const df = i => new Date(Date.UTC(r.y, 0, 1 + i)).toLocaleDateString(loc(), { day: 'numeric', month: 'short', timeZone: 'UTC' });
   const merged = {}; for (const s of Y.real) (merged[s.key] = merged[s.key] || []).push(s);
   const order = ['Sgr','Cap','Aqr','Psc','Ari','Tau','Gem','Cnc','Leo','Vir','Lib','Sco','Oph'].filter(k => merged[k]);
   $('dates').innerHTML = order.map(k => {
@@ -367,7 +2465,7 @@ function render() {
     const range = k === 'Sgr' && ss.length > 1 ? `${df(ss[0].start)} – ${df(ss[1].end)}` : ss.map(s => `${df(s.start)} – ${df(s.end)}`).join(', ');
     return `<li><span class="g">${cglyph(k)}</span><b>${esc(cname(k))}</b><span>${range}</span><span class="w">${t('days')(n)}</span></li>`;
   }).join('');
-  drawWheel(); drawDome(); renderToday(); renderMatch(); renderPrec();
+  drawWheel(); drawDome(); renderToday(); renderMatch(); renderPrec(); renderEncBirth(); evKey = ''; renderEvents();
 }
 
 // ---------- Wheel ----------
@@ -391,7 +2489,7 @@ function drawWheel() {
     const [a, b] = P(i * 30, R0), [c, d] = P(i * 30, R1);
     o += `<line x1="${f(a)}" y1="${f(b)}" x2="${f(c)}" y2="${f(d)}" stroke="var(--line)"/>`;
     const [x, y] = P(i * 30 + 15, (R0 + R1) / 2);
-    o += `<text x="${f(x)}" y="${f(y)}" text-anchor="middle" dominant-baseline="central" class="g" font-size="${f(S * 0.032)}" fill="var(--mut)">${Z[SIGNS[i]][2]}${VS}</text>`;
+    o += `<text x="${f(x)}" y="${f(y)}" text-anchor="middle" dominant-baseline="central" class="g" font-size="${f(S * 0.032)}" fill="var(--mut)">${GLY[SIGNS[i]]}${VS}</text>`;
   }
   // inner ring: IAU constellations along the ecliptic
   const sunCon = r.bodies[0].con;
@@ -426,7 +2524,7 @@ function drawWheel() {
   for (const p of placed) {
     const [gx, gy] = P(p.b.lon, levels[p.lv]), isSun = p.b.body === 'Sun';
     o += `<circle cx="${f(gx)}" cy="${f(gy)}" r="${f(S * 0.027)}" fill="${isSun ? 'var(--acc)' : 'var(--bg)'}" stroke="${isSun ? 'var(--acc)' : 'var(--line)'}"/>`;
-    o += `<text x="${f(gx)}" y="${f(gy)}" text-anchor="middle" dominant-baseline="central" class="g" font-size="${f(S * 0.032)}" fill="${isSun ? '#fff' : 'var(--ink)'}"><title>${esc(pname(p.b.body))}: ${esc(cname(p.b.con))}</title>${PL[p.b.body][2]}${VS}</text>`;
+    o += `<text x="${f(gx)}" y="${f(gy)}" text-anchor="middle" dominant-baseline="central" class="g" font-size="${f(S * 0.032)}" fill="${isSun ? '#fff' : 'var(--ink)'}"><title>${esc(pname(p.b.body))}: ${esc(cname(p.b.con))}</title>${PLG[p.b.body]}${VS}</text>`;
   }
   o += `<text x="${f(cx)}" y="${f(cy)}" text-anchor="middle" dominant-baseline="central" font-family="Instrument Serif,serif" font-size="${f(S * 0.055)}" fill="var(--ink)">${r.y}</text>`;
   if (!hasAsc) o += `<text x="${f(cx)}" y="${f(cy + S * 0.045)}" text-anchor="middle" font-family="Inter,sans-serif" font-size="${f(Math.max(11, S * 0.02))}" fill="var(--mut)">${esc(t('unkLbl'))}</text>`;
@@ -436,9 +2534,8 @@ const wheelRO = new ResizeObserver(drawWheel); wheelRO.observe(svg);
 
 
 // ---------- Shared helpers ----------
-const loc = () => lang === 'hr' ? 'hr-HR' : 'en-GB';
 const uniq = a => [...new Set(a)];
-const pick = (s, k, i) => RD[s] ? RD[s][k + L()][i] : (k === 2 ? GEN_DO : GEN_DONT)[L()][0];
+const pick = (s, k, i) => C().rd[s] ? C().rd[s][k][i] : C().gen[k];
 const sep = (a, b) => Math.abs(((a - b) % 360 + 540) % 360 - 180);
 function aspectOf(a, b, orb) {
   const s = sep(a, b); let best = null;
@@ -447,8 +2544,7 @@ function aspectOf(a, b, orb) {
 }
 const ASPG = ['☌', '⚹', '□', '△', '☍'];
 const isoOf = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-const HRN = {UMa:'Veliki medvjed',UMi:'Mali medvjed',Cas:'Kasiopeja',Cep:'Cefej',Dra:'Zmaj',CMa:'Veliki pas',Lep:'Zec',Col:'Golubica',Pup:'Krma',Vel:'Jedra',Car:'Kobilica',Cru:'Južni križ',Gru:'Ždral',Phe:'Feniks',Scl:'Kipar',For:'Peć',Cae:'Dlijeto',Hor:'Ura',CVn:'Lovački psi',Cam:'Žirafa',Ant:'Zračna pumpa',Pyx:'Kompas',Ara:'Žrtvenik',Nor:'Kutomjer',Tel:'Teleskop',Ind:'Indijanac',Pav:'Paun',Tuc:'Tukan',Hyi:'Mala vodena zmija',Oct:'Oktant',Men:'Stolna planina',Cha:'Kameleon',Aps:'Rajska ptica',Mus:'Muha',Cir:'Šestar',TrA:'Južni trokut',Vol:'Leteća riba',Dor:'Zlatna riba',Pic:'Slikar',Ret:'Mreža'};
-const anyName = k => (Z[k] || OTHER[k]) ? cname(k) : (lang === 'hr' && HRN[k]) || (CCEN[k] ? CCEN[k][2] : k);
+const anyName = k => cname(k);
 
 // ---------- Sky view (all-sky dome, stereographic from the zenith) ----------
 const cv = $('domeCv'); let domeOff = 0;
@@ -526,7 +2622,7 @@ function paintSky(c, W, H, date, o = {}) {
   // constellation and star names
   c.textBaseline = 'middle'; c.textAlign = 'center'; if (night < 0.5) { c.shadowColor = 'rgba(0,0,30,.55)'; c.shadowBlur = 3; }
   for (const C of CEN_V) {
-    const h = rotv(M, C.v); if (h[2] < 0.06) continue; const p = P(h), zod = !!Z[C.k], me = C.k === sunCon;
+    const h = rotv(M, C.v); if (h[2] < 0.06) continue; const p = P(h), zod = !!GLY[C.k], me = C.k === sunCon;
     c.font = `${zod ? 600 : 400} ${Math.max(10, 11 * k)}px Inter,sans-serif`;
     c.fillStyle = me ? acc : `rgba(225,230,255,${zod ? 0.85 : 0.42})`; c.fillText(anyName(C.k), p[0], p[1]);
   }
@@ -546,7 +2642,7 @@ function paintSky(c, W, H, date, o = {}) {
   }
   c.font = `600 ${fs}px ${SYMF}`; c.shadowColor = 'rgba(0,0,20,.7)'; c.shadowBlur = 4;
   for (const b of vis.slice().sort((a, q) => a.p[1] - q.p[1])) {
-    const r = rad(b), txt = PL[b.b][2] + VS + (S < 450 ? '' : ' ' + pname(b.b)), w = c.measureText(txt).width, h = fs + 2;
+    const r = rad(b), txt = PLG[b.b] + VS + (S < 450 ? '' : ' ' + pname(b.b)), w = c.measureText(txt).width, h = fs + 2;
     let lx = b.p[0] + r + 5 * k, ly = b.p[1], ok = false;
     for (let i = 0; i < 6 && !ok; i++) { ok = !boxes.some(bx => lx < bx[0] + bx[2] && lx + w > bx[0] && Math.abs(ly - bx[1]) < h); if (!ok) ly += h; }
     if (!ok) continue;
@@ -557,7 +2653,7 @@ function paintSky(c, W, H, date, o = {}) {
   // horizon and cardinal points (north up, east left: looking up)
   c.strokeStyle = o.mut || cssColor('--mut'); c.lineWidth = 1; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.stroke();
   c.fillStyle = o.ink || cssColor('--ink'); c.font = `600 ${Math.max(12, 14 * k)}px Inter,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
-  const CARD = lang === 'hr' ? ['S', 'I', 'J', 'Z'] : ['N', 'E', 'S', 'W'], cg = Math.max(11, 13 * k);
+  const CARD = t('card'), cg = Math.max(11, 13 * k);
   [[0, -1], [-1, 0], [0, 1], [1, 0]].forEach(([dx, dy], i) => c.fillText(CARD[i], cx + dx * (R + cg), cy + dy * (R + cg)));
   return { bodies, sunAlt };
 }
@@ -574,7 +2670,7 @@ function drawDome() {
   const off = Math.abs(domeOff), hh = Math.floor(off / 60), mm = off % 60;
   $('domeOffLbl').textContent = domeOff === 0 ? t('sBirth') : t(domeOff > 0 ? 'sAfter' : 'sBefore')(`${hh ? hh + ' h ' : ''}${mm ? mm + ' min' : ''}`.trim());
   const up = bodies.filter(b => b.p[2] > 0).sort((a, b) => b.p[2] - a.p[2]);
-  $('domeVis').innerHTML = `<li class="mut small">${t('sUp')}</li>` + (up.length ? up.map(b => `<li><span class="g">${PL[b.b][2]}${VS}</span>${esc(pname(b.b))} <span class="mut">· ${esc(anyName(b.con))}</span><span class="w">${Math.round(b.p[2])}°</span></li>`).join('') : `<li class="mut">—</li>`);
+  $('domeVis').innerHTML = `<li class="mut small">${t('sUp')}</li>` + (up.length ? up.map(b => `<li><span class="g">${PLG[b.b]}${VS}</span>${esc(pname(b.b))} <span class="mut">· ${esc(anyName(b.con))}</span><span class="w">${Math.round(b.p[2])}°</span></li>`).join('') : `<li class="mut">—</li>`);
 }
 
 const domeRO = new ResizeObserver(drawDome); domeRO.observe(cv);
@@ -582,38 +2678,33 @@ $('domeOff').addEventListener('input', e => { domeOff = +e.target.value; drawDom
 $('domeReset').addEventListener('click', () => { domeOff = 0; $('domeOff').value = 0; drawDome(); });
 
 // ---------- Today ----------
-const DOM = {Sun:['attention and energy','pažnja i energija'],Moon:['mood and instincts','raspoloženje i instinkti'],Mercury:['messages, plans and conversations','poruke, planovi i razgovori'],Venus:['love, taste and money','ljubav, ukus i novac'],Mars:['drive and temper','pogon i temperament'],Jupiter:['luck and growth','sreća i rast'],Saturn:['duties and limits','obveze i granice']};
-const ASPN = {en:['meets','is sextile','squares','trines','opposes'],hr:['se spaja s','je u sekstilu s','je u kvadratu s','je u trigonu s','je u opoziciji s']};
-const ASPV = {en:[d=>`In focus: ${d}.`,d=>`A small opening: ${d}. Take it.`,d=>`Friction: ${d}. Breathe before you reply.`,d=>`Flowing easily: ${d}.`,d=>`Pulled two ways: ${d}. Look for the middle.`],
-  hr:[d=>`U fokusu: ${d}.`,d=>`Mala prilika: ${d}. Iskoristi je.`,d=>`Trenje: ${d}. Udahni prije nego odgovoriš.`,d=>`Teče lako: ${d}.`,d=>`Vuče te na dvije strane: ${d}. Traži sredinu.`]};
-const NAT = {en:{Sun:'your Sun',Moon:'your Moon',Asc:'your rising point'},hr:{Sun:'tvojim Suncem',Moon:'tvojim Mjesecom',Asc:'tvojim podznakom'}};
 const ORB = {Sun:3,Moon:5,Mercury:3,Venus:3,Mars:3,Jupiter:2,Saturn:2};
 let dayISO = isoOf(new Date());
 function renderToday() {
   if (!result) return;
   $('dDate').value = dayISO;
-  const [y, m, d] = dayISO.split('-').map(Number), l = L();
+  const [y, m, d] = dayISO.split('-').map(Number);
   const z = zonedToUTC(y, m, d, 12, 0, input.tz), c = Core.chart(new Date(z.ms), input.lat, input.lon), tb = c.bodies;
   const moonC = tb[1].con, sunC = tb[0].con;
   const ph = Math.round(Astronomy.MoonPhase(c.time) / 45) % 8, lit = Math.round(Astronomy.Illumination('Moon', c.time).phase_fraction * 100);
   const wd = new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(loc(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).replace(/\.$/, '');
-  $('dHead').innerHTML = t('dHead')(esc(wd), tag(moonC));
+  $('dHead').innerHTML = t('dHead')(esc(wd), tagIn(moonC));
   if (!yearCache[y]) yearCache[y] = Core.sunYear(y);
   const doy = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 864e5), sg = yearCache[y].real.find(s => doy >= s.start && doy <= s.end);
-  $('dSub').textContent = sg ? t('dSun')(cname(sunC), doy - sg.start + 1, sg.end - sg.start + 1) : '';
+  $('dSub').textContent = sg ? t('dSun')(txtIn(sunC), doy - sg.start + 1, sg.end - sg.start + 1) : '';
   renderTonightMoon(z.ms);
   renderConstTonight();
-  $('dMood').textContent = Z[moonC] ? t('dMood')(Z[moonC][5 + l]) : t('dMood2')(style(moonC));
+  $('dMood').textContent = C().con[moonC] ? t('dMood')(C().con[moonC].moon) : t('dMood2')(style(moonC));
   const nat = [['Sun', result.bodies[0].lon]];
   if (!input.unk) { nat.push(['Moon', result.bodies[1].lon]); if (result.asc) nat.push(['Asc', result.asc.lon]); }
   const list = [];
   for (const b of tb) if (ORB[b.body]) for (const [np, nl] of nat) { const a = aspectOf(b.lon, nl, ORB[b.body]); if (a) list.push({ tb: b.body, np, ...a, w: a.d / ORB[b.body] }); }
   list.sort((p, q) => p.w - q.w);
-  $('dTr').innerHTML = list.length ? list.slice(0, 5).map(x => `<div><b><span class="g">${PL[x.tb][2]}${VS}${ASPG[x.k]}${VS}</span> ${esc(pname(x.tb))} ${ASPN[lang][x.k]} ${NAT[lang][x.np]}</b> <span class="mut small">${x.d.toFixed(1)}°</span><p>${esc(ASPV[lang][x.k](DOM[x.tb][l]))}</p></div>`).join('') : `<p class="mut">${t('dQuiet')}</p>`;
-  $('dNow').innerHTML = tb.map(b => `<li><span class="g">${PL[b.body][2]}${VS}</span>${esc(pname(b.body))}<span class="w">${tag(b.con)}</span></li>`).join('');
+  $('dTr').innerHTML = list.length ? list.slice(0, 5).map(x => `<div><b><span class="g">${PLG[x.tb]}${VS}${ASPG[x.k]}${VS}</span> ${esc(pname(x.tb))} ${C().aspn[x.k]} ${C().nat[x.np]}</b> <span class="mut small">${x.d.toFixed(1)}°</span><p>${esc(C().aspv[x.k](C().dom[x.tb]))}</p></div>`).join('') : `<p class="mut">${t('dQuiet')}</p>`;
+  $('dNow').innerHTML = tb.map(b => `<li><span class="g">${PLG[b.body]}${VS}</span>${esc(pname(b.body))}<span class="w">${tag(b.con)}</span></li>`).join('');
   const ns = result.bodies[0].con;
-  const dos = uniq([pick(moonC, 2, doy % 2), pick(sunC, 2, (doy + 1) % 2), pick(ns, 2, (doy + 1) % 2)]);
-  const donts = uniq([pick(moonC, 4, doy % 2), pick(sunC, 4, (doy + 1) % 2), pick(ns, 4, doy % 2)]);
+  const dos = uniq([pick(moonC, 'do', doy % 2), pick(sunC, 'do', (doy + 1) % 2), pick(ns, 'do', (doy + 1) % 2)]);
+  const donts = uniq([pick(moonC, 'dont', doy % 2), pick(sunC, 'dont', (doy + 1) % 2), pick(ns, 'dont', doy % 2)]);
   $('dDD').innerHTML = `<div><h3>${t('doT')}</h3><ul>${dos.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>${t('dontT')}</h3><ul>${donts.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
 }
 const shiftDay = n => { const [y, m, d] = dayISO.split('-').map(Number); dayISO = isoOf(new Date(y, m - 1, d + n)); renderToday(); };
@@ -625,10 +2716,6 @@ $('dDate').addEventListener('change', e => { if (e.target.value) { dayISO = e.ta
 // ---------- Match ----------
 let partner = store.get('partner');
 const PAIRS = [['Sun','Sun'],['Moon','Moon'],['Sun','Moon'],['Moon','Sun'],['Venus','Mars'],['Mars','Venus'],['Venus','Venus'],['Mercury','Mercury']];
-const PDOM = {SunSun:['identity','identitet'],MoonMoon:['emotional rhythm','emocionalni ritam'],SunMoon:['care and comfort','briga i utjeha'],MoonSun:['care and comfort','briga i utjeha'],VenusMars:['chemistry','kemija'],MarsVenus:['chemistry','kemija'],VenusVenus:['taste and affection','ukus i nježnost'],MercuryMercury:['how you talk','kako razgovarate']};
-const PVIBE = [['fused, same wavelength','stopljeni, ista valna duljina'],['a friendly spark','prijateljska iskra'],['friction that keeps it interesting','trenje koje drži stvari zanimljivima'],['easy flow','lak protok'],['opposites attract','suprotnosti se privlače']];
-const POSS = {Sun:['Tvoje','njihovo'],Moon:['Tvoj','njihov'],Mercury:['Tvoj','njihov'],Venus:['Tvoja','njihova'],Mars:['Tvoj','njihov']};
-const VERD = [[80,'Written in the (actual) stars.','Zapisano u (pravim) zvijezdama.'],[60,'Strong signal, very little noise.','Jak signal, vrlo malo šuma.'],[40,'Interesting. Proceed with curiosity.','Zanimljivo. Nastavi sa znatiželjom.'],[0,'Opposites, with homework.','Suprotnosti, uz domaću zadaću.']];
 function chartFor(inp) {
   const [y, mo, d] = inp.date.split('-').map(Number), [h, mi] = inp.unk || !inp.time ? [12, 0] : inp.time.split(':').map(Number);
   const z = zonedToUTC(y, mo, d, h, mi, inp.tz); return Core.chart(new Date(z.ms), inp.lat, inp.lon);
@@ -640,7 +2727,7 @@ function fillMatchForm() {
 function renderMatch() {
   if (!result) return;
   if (!partner) { $('mRes').innerHTML = `<p class="mut" style="margin-top:20px">${t('mEmpty')}</p>`; return; }
-  const B = chartFor(partner), A = result, l = L(), nm = partner.name || t('mThem');
+  const B = chartFor(partner), A = result, nm = partner.name || t('mThem');
   const get = (C, b) => C.bodies.find(x => x.body === b);
   let score = 52; const rows = [];
   for (const [pa, pb] of PAIRS) {
@@ -649,17 +2736,17 @@ function renderMatch() {
     if (!a) continue; const f = 1 - a.d / orb; score += [10, 6, -4, 8, 3][a.k] * f * 1.3; rows.push({ pa, pb, ...a, f });
   }
   score = Math.max(12, Math.min(98, Math.round(score))); rows.sort((p, q) => q.f - p.f);
-  const label = (pa, pb) => lang === 'hr' ? `${POSS[pa][0]} ${pname(pa)} i ${POSS[pb][1]} ${pname(pb)}${partner.name ? ` (${esc(partner.name)})` : ''}` : `Your ${pname(pa)} and ${partner.name ? esc(partner.name) + '’s' : 'their'} ${pname(pb)}`;
+  const label = (pa, pb) => esc(t('mLabel')(pname(pa), pname(pb), pa, pb, partner.name));
   const big = C => [['Sun', C.bodies[0].con], ['Moon', C.bodies[1].con], ['Asc', C.asc ? C.asc.con : null]];
   const ba = big(A), bb = big(B), rowName = {Sun: t('cSun'), Moon: t('cMoon'), Asc: t('cRise')};
   const cell = (s, unk) => s && !unk ? tag(s) : '<span class="mut">?</span>';
-  const verdict = VERD.find(v => score >= v[0]);
-  const plain = (pa, pb) => lang === 'hr' ? `${POSS[pa][0]} ${pname(pa)} i ${POSS[pb][1]} ${pname(pb)}` : `Your ${pname(pa)} and ${partner.name ? partner.name + '’s' : 'their'} ${pname(pb)}`;
-  lastMatch = { big: ba.map((x, i) => [rowName[x[0]], x[0] !== 'Sun' && input.unk ? null : x[1], x[0] !== 'Sun' && partner.unk ? null : bb[i][1]]), score, a: A.bodies[0].con, b: B.bodies[0].con, nm, verdict: verdict[1 + l], rows: rows.map(x => [`${PL[x.pa][2]}${VS}${ASPG[x.k]}${VS}${PL[x.pb][2]}${VS}  ${plain(x.pa, x.pb)}`, `${PDOM[x.pa + x.pb][l].replace(/^./, ch => ch.toUpperCase())}: ${PVIBE[x.k][l]}.`]) };
-  $('mRes').innerHTML = `<div class="score"><span class="n">${score}%</span><div><h3>${tag(A.bodies[0].con)} × ${tag(B.bodies[0].con)}</h3><p class="mut" style="margin:0">${esc(verdict[1 + l])}</p></div></div>
+  const verdict = [80, 60, 40, 0].findIndex(v => score >= v), vtext = C().verd[verdict];
+  const plain = (pa, pb) => t('mLabel')(pname(pa), pname(pb), pa, pb, partner.name);
+  lastMatch = { big: ba.map((x, i) => [rowName[x[0]], x[0] !== 'Sun' && input.unk ? null : x[1], x[0] !== 'Sun' && partner.unk ? null : bb[i][1]]), score, a: A.bodies[0].con, b: B.bodies[0].con, nm, verdict: vtext, rows: rows.map(x => [`${PLG[x.pa]}${VS}${ASPG[x.k]}${VS}${PLG[x.pb]}${VS}  ${plain(x.pa, x.pb)}`, `${C().pdom[x.pa + x.pb].replace(/^./, ch => ch.toUpperCase())}: ${C().pvibe[x.k]}.`]) };
+  $('mRes').innerHTML = `<div class="score"><span class="n">${score}%</span><div><h3>${tag(A.bodies[0].con)} × ${tag(B.bodies[0].con)}</h3><p class="mut" style="margin:0">${esc(vtext)}</p></div></div>
     <table class="stack" style="max-width:640px"><thead><tr><th></th><th>${t('mYou')}</th><th>${esc(nm)}</th></tr></thead><tbody>
     ${ba.map((x, i) => `<tr><td>${rowName[x[0]]}</td><td>${cell(x[1], x[0] !== 'Sun' && input.unk)}</td><td>${cell(bb[i][1], x[0] !== 'Sun' && partner.unk)}</td></tr>`).join('')}</tbody></table>
-    <div class="tr" style="margin-top:22px">${rows.length ? rows.map(x => `<div><b><span class="g">${PL[x.pa][2]}${VS}${ASPG[x.k]}${VS}${PL[x.pb][2]}${VS}</span> ${label(x.pa, x.pb)}</b> <span class="mut small">${x.d.toFixed(1)}°</span><p>${esc(PDOM[x.pa + x.pb][l].replace(/^./, ch => ch.toUpperCase()))}: ${esc(PVIBE[x.k][l])}.</p></div>`).join('') : `<p class="mut">${t('mNone')}</p>`}</div>
+    <div class="tr" style="margin-top:22px">${rows.length ? rows.map(x => `<div><b><span class="g">${PLG[x.pa]}${VS}${ASPG[x.k]}${VS}${PLG[x.pb]}${VS}</span> ${label(x.pa, x.pb)}</b> <span class="mut small">${x.d.toFixed(1)}°</span><p>${esc(C().pdom[x.pa + x.pb].replace(/^./, ch => ch.toUpperCase()))}: ${esc(C().pvibe[x.k])}.</p></div>`).join('') : `<p class="mut">${t('mNone')}</p>`}</div>
     <div class="actions"><button class="btn" type="button" data-story="match">${t('stBtn')}</button></div><p class="note" style="margin-top:14px">${t('mHow')}</p>`;
 }
 $('mUnk').addEventListener('change', e => { $('mTime').disabled = e.target.checked; });
@@ -667,7 +2754,7 @@ $('mf').addEventListener('submit', e => {
   e.preventDefault(); const err = $('mErr'); err.hidden = true;
   const date = $('mDate').value, yy = +date.slice(0, 4);
   if (!date || yy < 1800 || yy > 2100) { err.textContent = t('errDate'); err.hidden = false; return; }
-  const c = findCity($('mPlace').value);
+  const c = placeOf($('mPlace'));
   if (!c) { err.textContent = t('errCity'); err.hidden = false; return; }
   partner = { name: $('mName').value.trim().slice(0, 40), date, time: $('mTime').value, unk: $('mUnk').checked || !$('mTime').value, place: c.n, lat: c.lat, lon: c.lon, tz: c.tz };
   store.set('partner', partner); renderMatch();
@@ -698,7 +2785,7 @@ function moonSVG(look, size, cls = '') {
 const phaseIdx = (ph, k) => k < 0.03 ? 0 : k > 0.97 ? 4 : Math.abs(k - 0.5) < 0.03 ? (ph < 180 ? 2 : 6) : k < 0.5 ? (ph < 180 ? 1 : 7) : (ph < 180 ? 3 : 5);
 
 function renderTonightMoon(dayMs) {
-  const obs = new Astronomy.Observer(input.lat, input.lon, 0), l = L();
+  const obs = new Astronomy.Observer(input.lat, input.lon, 0);
   let culm = null; try { culm = Astronomy.SearchHourAngle('Moon', obs, 0, Astronomy.MakeTime(new Date(dayMs)), +1); } catch (e) {}
   const when = culm ? culm.time.date : new Date(dayMs), look = moonLook(when);
   const tstr = when.toLocaleTimeString(loc(), { hour: '2-digit', minute: '2-digit', timeZone: input.tz });
@@ -706,13 +2793,13 @@ function renderTonightMoon(dayMs) {
   const dayStr = sameDay ? '' : ' ' + when.toLocaleDateString(loc(), { weekday: 'short', timeZone: input.tz });
   $('dMoonFig').innerHTML = moonSVG(look, 132);
   const az = look.az, dirn = az > 90 && az < 270 ? 0 : 1;
-  $('dMoonTxt').innerHTML = esc(t('phase')(PHASES[phaseIdx(look.ph, look.k)][l], Math.round(look.k * 100))) + ' ' +
-    (look.alt > 0 ? t('dMoonHi')(esc(tstr + dayStr), Math.round(look.alt), dirn, tag(look.con)) : esc(t('dMoonLow')));
+  $('dMoonTxt').innerHTML = esc(t('phase')(C().phases[phaseIdx(look.ph, look.k)], Math.round(look.k * 100))) + ' ' +
+    (look.alt > 0 ? t('dMoonHi')(esc(tstr + dayStr), Math.round(look.alt), dirn, tagIn(look.con)) : esc(t('dMoonLow')));
 }
 
 // ---------- Precession: your birthday across the ages ----------
 let precYear = new Date().getFullYear(), precKey = '', precStrip = null;
-const fmtYear = y => y <= 0 ? (lang === 'hr' ? `${1 - y}. pr. Kr.` : `${1 - y} BCE`) : (lang === 'hr' ? `${y}.` : `${y} CE`);
+const fmtYear = y => y <= 0 ? t('yBCE')(1 - y) : t('yCE')(y);
 function birthMD() { const [, m, d] = input.date.split('-').map(Number), u = result.time.date; return { m, d, h: u.getUTCHours() + u.getUTCMinutes() / 60 }; }
 function sunOnBirthday(Y) {
   const { m, d, h } = birthMD(), dt = new Date(0); dt.setUTCFullYear(Y, m - 1, d); dt.setUTCHours(0, 0, 0, 0);
@@ -728,16 +2815,16 @@ function renderPrec() {
     for (let y = P0; y <= P1; y += 25) { const c = sunOnBirthday(y).con, L0 = precStrip[precStrip.length - 1]; if (L0 && L0.con === c) L0.end = y + 25; else precStrip.push({ con: c, start: y, end: y + 25 }); }
     precStrip[precStrip.length - 1].end = P1;
   }
-  const now = new Date().getFullYear(), r = sunOnBirthday(precYear), l = L();
+  const now = new Date().getFullYear(), r = sunOnBirthday(precYear);
   $('pStrip').innerHTML = precStrip.map(s => `<div class="${r.con === s.con && precYear >= s.start && precYear < s.end ? 'hit' : ''}" style="width:${(100 * (s.end - s.start) / (P1 - P0)).toFixed(3)}%" title="${esc(cname(s.con))}"><span class="g">${cglyph(s.con)}</span></div>`).join('') + `<i class="mk" style="left:calc(${pPct(precYear)} - 1px)"></i>`;
-  $('pMarks').innerHTML = [[-500, t('pM1'), 0], [now, t('pM2'), 1], [2600, t('pM3'), 0]].map(([y, s, row]) => `<span style="left:${pPct(y)};top:${row * 17}px">${esc(s)}</span>`).join('');
+  $('pMarks').innerHTML = [[-500, fmtYear(-499), 0], [now, t('pM2'), 1], [2600, fmtYear(2600), 0]].map(([y, s, row]) => `<span style="left:${pPct(y)};top:${row * 17}px">${esc(s)}</span>`).join('');
   $('pYear').value = precYear;
   const [, m, d] = input.date.split('-').map(Number);
   const dm = new Date(Date.UTC(2000, m - 1, d)).toLocaleDateString(loc(), { day: 'numeric', month: 'long', timeZone: 'UTC' });
   $('pYearTxt').textContent = fmtYear(precYear);
   $('pGlyph').textContent = cglyph(r.con) || '✶' + VS;
   const tense = precYear < now - 1 ? 0 : precYear > now + 1 ? 2 : 1;
-  $('pHead').innerHTML = t('pHead')(esc(dm), tag(r.con), tense);
+  $('pHead').innerHTML = t('pHead')(esc(dm), tagIn(r.con), tense);
   const near = (y, w) => Math.abs(precYear - y) <= w;
   $('pNote').textContent = t('pSign')(cname(SIGNS[r.sign])) + (near(-500, 150) ? ' ' + t('pN1') : near(2600, 100) ? ' ' + t('pN3') : '');
 }
@@ -763,7 +2850,7 @@ async function makeStory(kind) {
     c.fillStyle = 'rgba(255,255,255,.55)'; fitFont(c, same ? t('stSame') : t('stOld')(cname(oldS)), 920, 84, SER); c.fillText(same ? t('stSame') : t('stOld')(cname(oldS)), 80, 300);
     if (!same) { const w = c.measureText(t('stOld')(cname(oldS))).width; c.fillRect(80, 272, w, 5); }
     c.fillStyle = '#fff'; fitFont(c, t('stWas'), 920, 84, SER); c.fillText(t('stWas'), 80, 395);
-    c.fillStyle = ACC; fitFont(c, cglyph(sun.con) + ' ' + cname(sun.con), 920, 130, `${SER},${SAN}`); c.fillText(cglyph(sun.con) + ' ' + cname(sun.con), 80, 530);
+    c.fillStyle = ACC; fitFont(c, txtIn(sun.con), 920, 120, `${SER},${SAN}`); c.fillText(txtIn(sun.con), 80, 530);
     const sc = document.createElement('canvas'); sc.width = 940; sc.height = 940;
     paintSky(sc.getContext('2d'), 940, 940, result.time.date, { ink: 'rgba(255,255,255,.85)', mut: 'rgba(255,255,255,.35)', acc: ACC, rf: 0.47 });
     c.drawImage(sc, 70, 590);
@@ -786,15 +2873,7 @@ async function makeStory(kind) {
   footer();
   return cvs;
 }
-async function openStory(kind) {
-  const cvs = await makeStory(kind); if (!cvs) return;
-  $('story').hidden = false; $('stImg').src = cvs.toDataURL('image/png');
-  storyBlob = await new Promise(r => cvs.toBlob(r, 'image/png'));
-  const url = storyBlob ? URL.createObjectURL(storyBlob) : $('stImg').src;
-  $('stDl').href = url; $('stDl').setAttribute('download', `real-sky-${kind}.png`);
-  let canShare = false; try { canShare = !!(storyBlob && navigator.canShare && navigator.canShare({ files: [new File([storyBlob], 'real-sky.png', { type: 'image/png' })] })); } catch (e) {}
-  $('stShare').hidden = !canShare; $('stClose').focus();
-}
+async function openStory(kind) { openImage(await makeStory(kind), `real-sky-${kind}.png`); }
 const closeStory = () => { $('story').hidden = true; };
 $('stClose').addEventListener('click', closeStory);
 $('story').addEventListener('click', e => { if (e.target.id === 'story') closeStory(); });
@@ -806,7 +2885,6 @@ window.RealSky = { makeStory, paintSky };
 // ---------- Where is your constellation tonight? ----------
 let here = store.get('here') || null;            // {name, lat, lon, tz, geo}
 const herePlace = () => here || { name: input.cust ? '' : input.place, lat: input.lat, lon: input.lon, tz: input.tz };
-const DIR8 = { en: ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'], hr: ['sjeveru', 'sjeveroistoku', 'istoku', 'jugoistoku', 'jugu', 'jugozapadu', 'zapadu', 'sjeverozapadu'] };
 const conVecs = con => { const vs = []; for (const Ln of LINE_V) if (Ln.k === con) for (const s of Ln.segs) for (const v of s) vs.push(v); return vs; };
 const centroid = vs => { const s = vs.reduce((a, v) => [a[0] + v[0], a[1] + v[1], a[2] + v[2]], [0, 0, 0]), n = Math.hypot(...s); return s.map(x => x / n); };
 const altAz = (M, v) => { const h = rotv(M, v); return { alt: Math.asin(Math.max(-1, Math.min(1, h[2]))) * 180 / Math.PI, az: (Math.atan2(-h[1], h[0]) * 180 / Math.PI + 360) % 360 }; };
@@ -868,7 +2946,7 @@ const cRO = new ResizeObserver(drawConstSky); cRO.observe(cCv);
 
 function renderConstTonight() {
   if (!result) return;
-  const r = cLast = constTonight(), l = L(), P = r.P;
+  const r = cLast = constTonight(), P = r.P;
   const tf = ms => new Date(ms).toLocaleTimeString(loc(), { hour: '2-digit', minute: '2-digit', timeZone: P.tz });
   $('cHead').innerHTML = t('cHead')(tag(r.con));
   $('cPlace').value = here && !here.geo ? here.name : (here && here.geo ? '' : (P.name || ''));
@@ -881,9 +2959,9 @@ function renderConstTonight() {
   }
   $('cAltLbl').hidden = false;
   if (vis) {
-    const a = Math.round(r.best.alt), dir = DIR8[lang][Math.round(r.best.az / 45) % 8];
+    const a = Math.round(r.best.alt), dir = C().dir8[Math.round(r.best.az / 45) % 8];
     $('cTxt').innerHTML = t('cBest')(esc(tf(r.best.ms)), dir, t('cHeight')(a));
-    const parts = [r.rise ? t('cRise')(tf(r.rise)) : t('cUpDusk'), r.set ? t('cSet')(tf(r.set)) : t('cUpDawn'), t('cDark')(tf(r.win.dusk.getTime()), tf(r.win.dawn.getTime()))];
+    const parts = [r.rise ? t('cRiseAt')(tf(r.rise)) : t('cUpDusk'), r.set ? t('cSet')(tf(r.set)) : t('cUpDawn'), t('cDark')(tf(r.win.dusk.getTime()), tf(r.win.dawn.getTime()))];
     if (r.upFrac < 0.6) parts.push(t('cPartly'));
     if (r.best.alt < 20) parts.push(t('cLow'));
     if (r.win.level !== -12) parts.push(t('cTwi'));
@@ -896,54 +2974,275 @@ function renderConstTonight() {
   $('cMoon').textContent = vis && r.moon.alt > 0 && r.moon.k > 0.4 && r.moon.sep < 40 ? t('cMoonNear')(Math.round(r.moon.k * 100), Math.round(r.moon.sep)) : '';
   $('cBars').innerHTML = r.tr.map(s => `<i class="${s === r.best && vis ? 'b' : s.alt < 0 ? 'u' : ''}" style="height:${Math.max(2, (Math.max(0, s.alt) / 90) * 100).toFixed(1)}%"></i>`).join('');
   $('cDusk').textContent = tf(r.win.dusk.getTime()); $('cDawn').textContent = tf(r.win.dawn.getTime());
-  const q = lang === 'hr' ? ['planetarij', 'zvjezdarnica', 'astronomsko društvo'] : ['planetarium', 'observatory', 'astronomy club'];
+  const q = t('mapQ');
   $('cPlugTxt').textContent = t('cPlug')(cname(r.con));
   $('cLinks').innerHTML = [t('cL1'), t('cL2'), t('cL3')].map((lab, i) => `<a class="btn ghost sm" href="https://www.google.com/maps/search/${encodeURIComponent(q[i])}" target="_blank" rel="noopener">${esc(lab)}</a>`).join('');
   drawConstSky();
 }
-$('cPlace').addEventListener('change', () => {
-  const v = $('cPlace').value.trim();
-  if (!v) { here = null; store.set('here', null); renderConstTonight(); return; }
-  const c = findCity(v); if (!c) { $('cLocNote').textContent = t('errCity'); return; }
-  here = { name: c.n, lat: c.lat, lon: c.lon, tz: c.tz }; store.set('here', here); renderConstTonight();
-});
+$('cPlace').addEventListener('change', () => { if (!$('cPlace').value.trim()) { here = null; store.set('here', null); renderConstTonight(); evKey = ''; renderEvents(); } });
+attachAC($('cPlace'), c => { here = { name: c.n, lat: c.lat, lon: c.lon, tz: c.tz }; store.set('here', here); renderConstTonight(); evKey = ''; renderEvents(); });
 $('cGeo').addEventListener('click', () => {
   const fail = () => { $('cLocNote').textContent = t('cGeoErr'); };
   try {
     if (!navigator.geolocation) return fail();
     navigator.geolocation.getCurrentPosition(p => {
       let tz = 'UTC'; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) {}
-      here = { name: '', lat: +p.coords.latitude.toFixed(3), lon: +p.coords.longitude.toFixed(3), tz, geo: true }; store.set('here', here); renderConstTonight();
+      here = { name: '', lat: +p.coords.latitude.toFixed(3), lon: +p.coords.longitude.toFixed(3), tz, geo: true }; store.set('here', here); renderConstTonight(); evKey = ''; renderEvents();
     }, fail, { timeout: 10000, maximumAge: 6e5 });
   } catch (e) { fail(); }
 });
 
+const fmtN = (x, d = 1) => Number(x).toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
+// ---------- Place search (local list + Photon geocoder + offline time-zone lookup) ----------
+const normS = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+const findCity = v => { const q = normS(v || ''); const c = CITIES.find(c => normS(c.n) === q); return c ? { n: c.n, lat: c.lat, lon: c.lon, tz: c.tz } : null; };
+function placeOf(inp) {
+  if (inp.dataset.place) { try { const p = JSON.parse(inp.dataset.place); if (p.n === inp.value) return p; } catch (e) {} }
+  return findCity(inp.value);
+}
+function attachAC(inp, onPick) {
+  const box = document.createElement('ul'); box.className = 'acl'; box.setAttribute('role', 'listbox'); box.hidden = true;
+  inp.parentElement.classList.add('acw'); inp.after(box);
+  inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-autocomplete', 'list');
+  let items = [], sel = -1, ctrl = null, timer = null, local = [];
+  const show = (list, note) => {
+    items = list; sel = -1;
+    box.innerHTML = list.map((it, i) => `<li role="option" data-i="${i}"><b>${esc(it.n.split(',')[0])}</b><span>${esc(it.n.split(',').slice(1).join(',').trim())}</span></li>`).join('') + (note ? `<li class="acn">${esc(note)}</li>` : '');
+    box.hidden = !list.length && !note;
+  };
+  const pick = it => {
+    inp.value = it.n; inp.dataset.place = JSON.stringify({ n: it.n, lat: it.lat, lon: it.lon, tz: it.tz });
+    box.hidden = true; if (onPick) onPick({ n: it.n, lat: it.lat, lon: it.lon, tz: it.tz });
+  };
+  inp.addEventListener('input', () => {
+    delete inp.dataset.place;
+    const q = inp.value.trim(), nq = normS(q);
+    if (q.length < 2) { show([]); return; }
+    local = CITIES.filter(c => normS(c.n).startsWith(nq)).slice(0, 5).map(c => ({ n: c.n, lat: c.lat, lon: c.lon, tz: c.tz }));
+    show(local, q.length >= 3 ? t('fSearching') : '');
+    clearTimeout(timer);
+    if (q.length < 3) return;
+    timer = setTimeout(() => {
+      if (ctrl) ctrl.abort();
+      ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const pl = ['en', 'de', 'fr'].includes(lang) ? lang : 'default';
+      fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=8&lang=${pl}`, ctrl ? { signal: ctrl.signal } : {})
+        .then(r => r.json()).then(j => {
+          const seen = new Set(local.map(x => normS(x.n)));
+          const remote = (j.features || []).filter(f => f.properties && (f.properties.osm_key === 'place' || f.properties.type === 'city'))
+            .map(f => { const p = f.properties, [lon, lat] = f.geometry.coordinates; let tz = 'UTC'; try { tz = tzlookup(lat, lon); } catch (e) {}
+              return { n: [p.name, p.state, p.country].filter((x, i, a) => x && a.indexOf(x) === i).join(', '), lat: +lat.toFixed(4), lon: +lon.toFixed(4), tz }; })
+            .filter(x => !seen.has(normS(x.n)) && !seen.has(normS(x.n.split(',')[0])));
+          const all = local.concat(remote).slice(0, 8);
+          if (document.activeElement === inp) show(all, all.length ? '' : t('fNoRes'));
+        }).catch(() => { if (document.activeElement === inp) show(local, local.length ? '' : t('fNoRes')); });
+    }, 300);
+  });
+  inp.addEventListener('keydown', e => {
+    if (box.hidden || !items.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; [...box.children].forEach((li, i) => li.classList.toggle('on', i === sel)); }
+    else if (e.key === 'Enter' && sel >= 0) { e.preventDefault(); pick(items[sel]); }
+    else if (e.key === 'Escape') box.hidden = true;
+  });
+  box.addEventListener('mousedown', e => { const li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); pick(items[+li.dataset.i]); } });
+  inp.addEventListener('blur', () => setTimeout(() => { box.hidden = true; }, 150));
+}
+
+// ---------- Shared image modal (stories, chart export) ----------
+async function openImage(cvs, filename) {
+  if (!cvs) return;
+  $('story').hidden = false; $('stImg').src = cvs.toDataURL('image/png');
+  storyBlob = await new Promise(r => cvs.toBlob(r, 'image/png'));
+  $('stDl').href = storyBlob ? URL.createObjectURL(storyBlob) : $('stImg').src; $('stDl').setAttribute('download', filename);
+  let canShare = false; try { canShare = !!(storyBlob && navigator.canShare && navigator.canShare({ files: [new File([storyBlob], filename, { type: 'image/png' })] })); } catch (e) {}
+  $('stShare').hidden = !canShare; $('stClose').focus();
+}
+
+// ---------- Export the chart wheel as PNG ----------
+async function exportWheel() {
+  if (!result) return;
+  try { await Promise.all([document.fonts.load('60px "Instrument Serif"'), document.fonts.load('600 30px Inter')]); } catch (e) {}
+  const W = 1600, H = 1980, S0 = svg.clientWidth || 600, S1 = svg.clientHeight || S0;
+  const bg = cssColor('--bg'), ink = cssColor('--ink'), mut = cssColor('--mut');
+  let markup = svg.innerHTML.replace(/var\(--([a-z]+)\)/g, (m, n) => cssColor('--' + n));
+  markup = `<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="${Math.round(1400 * S1 / S0)}" viewBox="0 0 ${S0} ${S1}"><style>.g{font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans","Apple Symbols",sans-serif}text{font-family:Georgia,serif}</style>${markup}</svg>`;
+  const img = new Image();
+  await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(markup); }).catch(() => null);
+  const cvs = document.createElement('canvas'); cvs.width = W; cvs.height = H; const c = cvs.getContext('2d');
+  c.fillStyle = bg; c.fillRect(0, 0, W, H);
+  const SER = '"Instrument Serif",Georgia,serif', SAN = 'Inter,"Segoe UI Symbol","Noto Sans Symbols 2",sans-serif';
+  c.fillStyle = ink; c.textBaseline = 'alphabetic'; c.font = `64px ${SER}`; c.fillText(t('exTitle'), 100, 140);
+  c.fillStyle = mut; c.font = `500 30px ${SAN}`; c.fillText($('who').textContent.replace(/^[^:]*:\s*/, ''), 100, 190);
+  const sun = result.bodies[0]; c.fillStyle = ink; c.font = `600 34px ${SAN}`;
+  fitFont(c, `☉${VS} ${txtIn(sun.con)}  ·  ☽${VS} ${txtIn(result.bodies[1].con)}`, 1400, 34, SAN, '600'); c.fillText(`☉${VS} ${txtIn(sun.con)}  ·  ☽${VS} ${txtIn(result.bodies[1].con)}`, 100, 250);
+  if (img.complete && img.naturalWidth) c.drawImage(img, 100, 300, 1400, 1400 * S1 / S0);
+  c.fillStyle = mut; c.font = `500 26px ${SAN}`; c.fillText(`${t('lgOld')}  ·  ${t('lgReal')}`, 100, H - 120);
+  const host = (location.hostname && !/claude|localhost|^$/.test(location.hostname)) ? location.hostname : 'real-sky.netlify.app';
+  c.fillStyle = ink; c.font = `600 30px ${SAN}`; c.fillText(host, 100, H - 70);
+  openImage(cvs, 'real-sky-chart.png');
+}
+
+// ---------- Close encounters with deep-sky objects ----------
+const DSO_V = DSO.map(d => ({ ...d, v: uvec(d.ra, d.de) }));
+const ang = (a, b) => Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2]))) * 180 / Math.PI;
+const bodyVec = (b, tm, obs) => { const e = Astronomy.Equator(b, tm, obs, false, true), v = e.vec, n = Math.hypot(v.x, v.y, v.z); return [v.x / n, v.y / n, v.z / n]; };
+const OCC_R = { Sun: 0.27, Moon: 0.26 };
+function encountersAt(date, lat, lon) {
+  const tm = Astronomy.MakeTime(date), obs = new Astronomy.Observer(lat, lon, 0), out = [];
+  for (const b of Core.BODIES) { const bv = bodyVec(b, tm, obs); for (const d of DSO_V) { const s = ang(bv, d.v); if (s <= d.r) out.push({ b, d, sep: s, bv, occ: OCC_R[b] ? s < OCC_R[b] + d.sz : s < d.sz }); } }
+  return out.sort((p, q) => p.sep / p.d.r - q.sep / q.d.r);
+}
+function upcomingEncounters(lat, lon, days = 60) {
+  const obs = new Astronomy.Observer(lat, lon, 0), t0 = Date.now(), ev = [];
+  const scan = (b, stepH, thr) => {
+    const prev = {};
+    for (let h = 0; h <= days * 24; h += stepH) {
+      const ms = t0 + h * 36e5, bv = bodyVec(b, Astronomy.MakeTime(new Date(ms)), obs);
+      for (const d of DSO_V) {
+        const lim = thr(d); if (!lim) continue;
+        const s = ang(bv, d.v), p = prev[d.id];
+        if (p && p.s < lim && s > p.s && p.falling) ev.push({ b, d, sep: p.s, ms: p.ms, bv: p.bv, occ: OCC_R[b] ? p.s < OCC_R[b] + d.sz : p.s < d.sz });
+        prev[d.id] = { s, ms, bv, falling: !p || s < p.s };
+      }
+    }
+  };
+  scan('Moon', 1, d => d.r > 7 ? 0 : Math.max(1, d.sz + 0.6));
+  for (const b of ['Sun', 'Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn']) scan(b, 24, d => d.r > 7 ? 0 : Math.min(d.r, 2.5));
+  return ev.sort((p, q) => p.ms - q.ms).slice(0, 8);
+}
+// Small gnomonic star chart around an object (used when there is no photo)
+function drawChart(cvs, d, bv, label) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1), W = cvs.clientWidth || 280, H = cvs.clientHeight || 200;
+  cvs.width = W * dpr; cvs.height = H * dpr; const c = cvs.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  c.fillStyle = '#0b1026'; c.fillRect(0, 0, W, H);
+  const cn = d.v, z = [0, 0, 1]; let e = [z[1] * cn[2] - z[2] * cn[1], z[2] * cn[0] - z[0] * cn[2], z[0] * cn[1] - z[1] * cn[0]]; const en = Math.hypot(...e) || 1; e = e.map(x => x / en);
+  const n = [cn[1] * e[2] - cn[2] * e[1], cn[2] * e[0] - cn[0] * e[2], cn[0] * e[1] - cn[1] * e[0]];
+  const fov = Math.max(16, d.r * 2.2) * Math.PI / 180, sc = Math.min(W, H) / 2 / Math.tan(fov / 2);
+  const P = v => { const dz = v[0] * cn[0] + v[1] * cn[1] + v[2] * cn[2]; if (dz < 0.5) return null; return [W / 2 - sc * (v[0] * e[0] + v[1] * e[1] + v[2] * e[2]) / dz, H / 2 - sc * (v[0] * n[0] + v[1] * n[1] + v[2] * n[2]) / dz]; };
+  c.strokeStyle = 'rgba(200,210,255,.25)'; c.lineWidth = 1; c.beginPath();
+  for (const Ln of LINE_V) for (const s of Ln.segs) { let pen = false; for (const v of s) { const p = P(v); if (!p) { pen = false; continue; } pen ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); pen = true; } }
+  c.stroke();
+  for (const s of STAR_V) { const p = P(s.v); if (!p || p[0] < 0 || p[0] > W || p[1] < 0 || p[1] > H) continue; c.fillStyle = '#fff'; c.beginPath(); c.arc(p[0], p[1], Math.max(0.6, (5.6 - s.m) * 0.7), 0, 7); c.fill(); }
+  const o = P(d.v); c.strokeStyle = '#9aa6ff'; c.lineWidth = 1.5; c.setLineDash([4, 4]); c.beginPath(); c.arc(o[0], o[1], Math.max(8, d.sz * sc * Math.PI / 180), 0, 7); c.stroke(); c.setLineDash([]);
+  const bp = bv && P(bv); if (bp) { c.fillStyle = '#ffd27a'; c.beginPath(); c.arc(bp[0], bp[1], 5, 0, 7); c.fill(); c.font = `600 13px ${SYMF}`; c.fillStyle = '#fff'; c.fillText(label, bp[0] + 8, bp[1] - 6); }
+}
+function encCard(x, when) {
+  const D = C().dso[x.d.id] || I18N.en.dso[x.d.id], dd = fmtN(Math.max(0.1, x.sep));
+  const bname = pname(x.b), head = x.occ ? t('enOcc')(bname, D.n) : x.d.r > 7 ? t('enTow')(bname, D.n, dd) : t('enNear')(bname, D.n, dd);
+  const pic = x.d.img ? `<a class="encimg" href="${x.d.img[2]}" target="_blank" rel="noopener"><img src="${x.d.img[0]}" alt="${esc(D.n)}" loading="lazy"><span>${esc(t('enImg'))}: ${esc(x.d.img[1])}</span></a>`
+    : `<div class="encimg"><canvas data-dso="${x.d.id}" data-body="${x.b}"></canvas><span>${esc(t('enChart'))}</span></div>`;
+  return `<article class="encc">${pic}<div><p class="small mut">${when ? esc(when) + ' · ' : ''}${esc(D.ty)}</p><h3><span class="g">${PLG[x.b]}${VS}</span> ${esc(head)}</h3>
+    <ul class="encf">${D.f.map(f => `<li>${esc(f)}</li>`).join('')}</ul><p class="encm"><b>${esc(t('enMeans'))}:</b> ${esc(D.hs)}</p></div></article>`;
+}
+function paintEncCharts(root, list) {
+  for (const cv2 of root.querySelectorAll('canvas[data-dso]')) {
+    const x = list.find(y => y.d.id === cv2.dataset.dso && y.b === cv2.dataset.body); if (x) drawChart(cv2, x.d, x.bv, `${PLG[x.b]}${VS} ${pname(x.b)}`);
+  }
+}
+function renderEncBirth() {
+  if (!result) return;
+  const list = encountersAt(result.time.date, input.lat, input.lon).filter(x => !(x.b === 'Moon' && input.unk)).slice(0, 3);
+  $('encBirth').innerHTML = `<h2>${esc(t('enT'))}</h2><p class="mut">${esc(t('enBirthT'))}</p>` + (list.length ? list.map(x => encCard(x)).join('') : `<p>${esc(t('enNone'))}</p>`);
+  paintEncCharts($('encBirth'), list);
+}
+
+// ---------- Sky events: planets tonight, encounters, eclipses ----------
+let evKey = '';
+function planetsTonight(P) {
+  const obs = new Astronomy.Observer(P.lat, P.lon, 0), [y, m, d] = isoOf(new Date()).split('-').map(Number);
+  const win = darkWindow(obs, zonedToUTC(y, m, d, 12, 0, P.tz).ms); if (!win) return { none: true, list: [] };
+  const list = ['Mercury', 'Venus', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune'].map(b => {
+    const tr = [];
+    for (let ms = win.dusk.getTime(); ms <= win.dawn.getTime(); ms += 15 * 6e4) { const tm = Astronomy.MakeTime(new Date(ms)), e = Astronomy.Equator(b, tm, obs, true, true), h = Astronomy.Horizon(tm, obs, e.ra, e.dec, 'normal'); tr.push({ ms, alt: h.altitude, az: h.azimuth }); }
+    const best = tr.reduce((a, q) => q.alt > a.alt ? q : a, tr[0]), bt = Astronomy.MakeTime(new Date(best.ms)), j = Astronomy.Equator(b, bt, obs, false, true);
+    const upFrac = tr.filter(s => s.alt > 5).length / tr.length, idx = tr.indexOf(best) / Math.max(1, tr.length - 1);
+    return { b, best, vis: best.alt >= 5, mag: Astronomy.Illumination(b, bt).mag, con: Astronomy.Constellation(j.ra, j.dec).symbol, when: upFrac > 0.6 ? 'evAll' : idx < 0.4 ? 'evEve' : idx > 0.6 ? 'evMorn' : 'evAll' };
+  });
+  return { win, list };
+}
+function eclipsesFor(P) {
+  const obs = new Astronomy.Observer(P.lat, P.lon, 0), now = Astronomy.MakeTime(new Date()), limit = Date.now() + 3 * 365.25 * 864e5, out = [];
+  try {
+    let e = Astronomy.SearchLocalSolarEclipse(now, obs);
+    for (let i = 0; i < 12 && e.peak.time.date.getTime() < limit; i++) { if (e.peak.altitude > 0) out.push({ body: 'sun', kind: e.kind, ms: e.peak.time.date.getTime(), p: Math.round(e.obscuration * 100) }); e = Astronomy.NextLocalSolarEclipse(e.peak.time, obs); }
+  } catch (x) {}
+  try {
+    let e = Astronomy.SearchLunarEclipse(now);
+    for (let i = 0; i < 12 && e.peak.date.getTime() < limit; i++) {
+      const eq = Astronomy.Equator('Moon', e.peak, obs, true, true), h = Astronomy.Horizon(e.peak, obs, eq.ra, eq.dec, 'normal');
+      if (h.altitude > 0) out.push({ body: 'moon', kind: e.kind, ms: e.peak.date.getTime(), a: Math.round(h.altitude) });
+      e = Astronomy.NextLunarEclipse(e.peak);
+    }
+  } catch (x) {}
+  return out.sort((p, q) => p.ms - q.ms).slice(0, 5);
+}
+function birthEclipse() {
+  const b0 = result.time.date.getTime(), from = Astronomy.MakeTime(new Date(b0 - 200 * 864e5)), cand = [];
+  try { let g = Astronomy.SearchGlobalSolarEclipse(from); for (let i = 0; i < 4; i++) { cand.push({ body: 'sun', kind: g.kind, ms: g.peak.date.getTime(), lat: g.latitude, lon: g.longitude }); g = Astronomy.NextGlobalSolarEclipse(g.peak); } } catch (x) {}
+  try { let l = Astronomy.SearchLunarEclipse(from); for (let i = 0; i < 4; i++) { cand.push({ body: 'moon', kind: l.kind, ms: l.peak.date.getTime() }); l = Astronomy.NextLunarEclipse(l.peak); } } catch (x) {}
+  cand.sort((p, q) => Math.abs(p.ms - b0) - Math.abs(q.ms - b0));
+  return cand[0];
+}
+function renderEvents() {
+  if (!result || $('p-events').hidden) return;
+  const P = herePlace(), key = [lang, P.lat, P.lon, isoOf(new Date()), input.date, input.time].join('|');
+  if (key === evKey) return; evKey = key;
+  const tf = ms => new Date(ms).toLocaleTimeString(loc(), { hour: '2-digit', minute: '2-digit', timeZone: P.tz });
+  const df = ms => new Date(ms).toLocaleDateString(loc(), { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', timeZone: P.tz });
+  const place = P.name || `${P.lat.toFixed(2)}°, ${P.lon.toFixed(2)}°`;
+  $('evPlSub').textContent = t('evPlSub')(place);
+  const pt = planetsTonight(P), facts = C().facts || I18N.en.facts;
+  $('evPl').innerHTML = pt.list.map(p => {
+    const eye = p.b === 'Neptune' ? 'evScope' : p.mag > 5.5 ? 'evBino' : 'evEye', fi = Math.floor(Math.random() * 10);
+    return `<article class="pcard${p.vis ? '' : ' off'}"><div class="ph"><span class="g">${PLG[p.b]}${VS}</span><div><h3>${esc(pname(p.b))}</h3><p class="small mut">${tag(p.con)} · ${esc(t('evMag')(fmtN(p.mag)))} · ${esc(t(eye))}</p></div></div>
+      <p>${p.vis ? `<b>${esc(t(p.when))}.</b> ${esc(t('evBest')(tf(p.best.ms), C().dir8[Math.round(p.best.az / 45) % 8], Math.round(p.best.alt)))}` : esc(t('evNot'))}</p>
+      <div class="fact2"><p class="small mut">${esc(t('evDyk'))}</p><p class="ftxt" data-b="${p.b}" data-i="${fi}">${esc(facts[p.b][fi])}</p><button type="button" class="btn ghost sm" data-fact="${p.b}">${esc(t('evFact'))}</button></div></article>`;
+  }).join('');
+  const up = upcomingEncounters(P.lat, P.lon);
+  $('evEnc').innerHTML = `<p class="mut small">${esc(t('enNextT'))}</p>` + (up.length ? up.map(x => encCard(x, df(x.ms))).join('') : `<p>${esc(t('enNoneSoon'))}</p>`);
+  paintEncCharts($('evEnc'), up);
+  const ec = eclipsesFor(P), today0 = new Date(isoOf(new Date()) + 'T00:00:00').getTime();
+  $('evEcl').innerHTML = ec.length ? ec.map(e => { const days = Math.round((e.ms - today0) / 864e5);
+    return `<li><span class="g ecg">${e.body === 'sun' ? '☉' : '☽'}${VS}</span><div><b>${esc(t('ecName')(e.body, e.kind))}</b><p class="small mut">${esc(df(e.ms))} · ${esc(t('ecIn')(days))}</p><p>${esc(e.body === 'sun' ? t('ecSol')(e.p, tf(e.ms)) : t('ecLun')(tf(e.ms), e.a))}</p></div></li>`; }).join('') : `<li>${esc(t('ecNone'))}</li>`;
+  const be = birthEclipse();
+  if (be) {
+    const bd = Math.round((Date.UTC(...input.date.split('-').map((v, i) => i === 1 ? v - 1 : +v)) - new Date(new Date(be.ms).toISOString().slice(0, 10) + 'T00:00:00Z').getTime()) / -864e5);
+    const ds = new Date(be.ms).toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const where = be.body === 'sun' && isFinite(be.lat) ? ' ' + t('ecWhere')(`${Math.abs(be.lat).toFixed(0)}°${be.lat >= 0 ? 'N' : 'S'}`, `${Math.abs(be.lon).toFixed(0)}°${be.lon >= 0 ? 'E' : 'W'}`) : '';
+    $('evBirthEcl').textContent = t('ecBirth')(t('ecName')(be.body, be.kind), ds, bd) + where;
+  }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-fact]'); if (!b) return;
+  const p = b.parentElement.querySelector('.ftxt'), facts = (C().facts || I18N.en.facts)[b.dataset.fact], i = (+p.dataset.i + 1) % facts.length;
+  p.dataset.i = i; p.textContent = facts[i];
+});
+
 // ---------- Tabs ----------
-const TABS = ['sky', 'dome', 'reading', 'today', 'match', 'learn'];
+const TABS = ['sky', 'dome', 'reading', 'today', 'events', 'match', 'learn'];
 function showTab() {
   const h0 = location.hash.slice(1), h = h0 === 'calendar' ? 'learn' : h0, cur = TABS.includes(h) ? h : 'sky';
   for (const id of TABS) $('p-' + id).hidden = id !== cur;
   for (const a of document.querySelectorAll('.tabs a')) a.setAttribute('aria-selected', a.dataset.tab === cur);
-  if (cur === 'sky') drawWheel(); if (cur === 'dome') drawDome(); if (cur === 'learn') renderPrec(); if (cur === 'today') drawConstSky();
+  if (cur === 'sky') drawWheel(); if (cur === 'dome') drawDome(); if (cur === 'learn') renderPrec(); if (cur === 'today') drawConstSky(); if (cur === 'events') renderEvents();
   const at = document.querySelector('.tabs a[aria-selected=true]'), tw = at && at.parentElement; if (tw) tw.scrollLeft = at.offsetLeft - (tw.clientWidth - at.offsetWidth) / 2;
 }
 window.addEventListener('hashchange', showTab);
 
 // ---------- Form ----------
-$('cities').innerHTML = CITIES.map(c => `<option value="${esc(c.n)}"></option>`).join('');
 let zones = []; try { zones = Intl.supportedValuesOf('timeZone'); } catch (e) {}
 if (!zones.includes('UTC')) zones.unshift('UTC');
 for (const z of [...new Set(CITIES.map(c => c.tz))]) if (!zones.includes(z)) zones.push(z);
 $('tz').innerHTML = zones.map(z => `<option>${esc(z)}</option>`).join('');
 function fillForm() {
   $('date').value = input.date; $('time').value = input.time || ''; $('unk').checked = !!input.unk; $('time').disabled = !!input.unk;
-  $('place').value = input.cust ? '' : input.place; $('place').disabled = !!input.cust; $('cust').checked = !!input.cust; $('custom').classList.toggle('on', !!input.cust);
+  $('place').value = input.cust ? '' : input.place; if (!input.cust) $('place').dataset.place = JSON.stringify({ n: input.place, lat: input.lat, lon: input.lon, tz: input.tz }); $('place').disabled = !!input.cust; $('cust').checked = !!input.cust; $('custom').classList.toggle('on', !!input.cust);
   $('lat').value = input.lat; $('lon').value = input.lon; $('tz').value = input.tz;
 }
 $('unk').addEventListener('change', e => { $('time').disabled = e.target.checked; });
 $('cust').addEventListener('change', e => { $('custom').classList.toggle('on', e.target.checked); $('place').disabled = e.target.checked; });
-const findCity = v => CITIES.find(c => c.n.toLowerCase() === v.trim().toLowerCase());
-$('place').addEventListener('change', () => { const c = findCity($('place').value); if (c) { $('lat').value = c.lat; $('lon').value = c.lon; $('tz').value = c.tz; } });
+attachAC($('place'), c => { $('lat').value = c.lat; $('lon').value = c.lon; $('tz').value = c.tz; });
+attachAC($('mPlace'));
 $('f').addEventListener('submit', e => {
   e.preventDefault();
   const err = $('err'); err.hidden = true;
@@ -954,19 +3253,20 @@ $('f').addEventListener('submit', e => {
     next.lat = +$('lat').value; next.lon = +$('lon').value; next.tz = $('tz').value; next.place = '';
     if ($('lat').value === '' || $('lon').value === '' || !isFinite(next.lat) || !isFinite(next.lon) || Math.abs(next.lat) > 90 || Math.abs(next.lon) > 180) { err.textContent = t('errPlace'); err.hidden = false; return; }
   } else {
-    const c = findCity($('place').value);
+    const c = placeOf($('place'));
     if (!c) { err.textContent = t('errPlace'); err.hidden = false; return; }
     Object.assign(next, { place: c.n, lat: c.lat, lon: c.lon, tz: c.tz });
   }
   input = next; store.set('input', input); domeOff = 0; $('domeOff').value = 0;
   try { compute(); render(); } catch (ex) { err.textContent = String(ex.message || ex); err.hidden = false; }
 });
-const setLang = x => { lang = x; store.set('lang', x); renderStatic(); render(); };
-$('l-en').addEventListener('click', () => setLang('en'));
-$('l-hr').addEventListener('click', () => setLang('hr'));
+const setLang = x => { lang = I18N[x] ? x : 'en'; store.set('lang', lang); evKey = ''; renderStatic(); render(); };
+$('langSel').innerHTML = LANGS.filter(x => I18N[x[0]]).map(x => `<option value="${x[0]}">${x[1]}</option>`).join('');
+$('langSel').addEventListener('change', e => setLang(e.target.value));
+$('exBtn').addEventListener('click', exportWheel);
 $('copy').addEventListener('click', () => {
-  const r = result, l = L(), rise = r.asc && !input.unk ? cname(r.asc.con) : '';
-  const lines = [t('share')(cname(r.bodies[0].con), cname(r.bodies[1].con), rise)].concat(r.bodies.slice(2).map(b => `${PL[b.body][2]} ${pname(b.body)}: ${cname(b.con)}`));
+  const r = result, rise = r.asc && !input.unk ? cname(r.asc.con) : '';
+  const lines = [t('share')(txtIn(r.bodies[0].con), txtIn(r.bodies[1].con), rise)].concat(r.bodies.slice(2).map(b => `${PLG[b.body]} ${pname(b.body)}: ${cname(b.con)}`));
   const done = m => { $('copied').textContent = m; };
   try { navigator.clipboard.writeText(lines.join('\n')).then(() => done(t('copied')), () => done(t('copyFail'))); } catch (e) { done(t('copyFail')); }
 });

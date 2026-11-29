@@ -3,47 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Real Sky: your horoscope, recalculated from the actual sky</title>
-<meta name="description" content="Enter your birth date, time and place and see where the Sun, Moon and planets really were, using official IAU constellations, Ophiuchus included. In English and Croatian.">
 <meta name="theme-color" content="#fafaf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=b9366776">
+<title>Real Sky: your horoscope, recalculated from the actual sky</title>
+<meta name="description" content="Enter your birth date, time and place and see where the Sun, Moon and planets really were, using official IAU constellations, Ophiuchus included. Sky map, eclipses, planets tonight and more.">
+<link rel="canonical" href="https://real-sky.netlify.app/">
+<link rel="alternate" hreflang="en" href="https://real-sky.netlify.app/?lang=en">
+<link rel="alternate" hreflang="hr" href="https://real-sky.netlify.app/?lang=hr">
+<link rel="alternate" hreflang="de" href="https://real-sky.netlify.app/?lang=de">
+<link rel="alternate" hreflang="it" href="https://real-sky.netlify.app/?lang=it">
+<link rel="alternate" hreflang="es" href="https://real-sky.netlify.app/?lang=es">
+<link rel="alternate" hreflang="fr" href="https://real-sky.netlify.app/?lang=fr">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Real Sky">
-<meta property="og:title" content="Real Sky: your horoscope, recalculated from the actual sky">
-<meta property="og:description" content="Enter your birth date, time and place and see where the Sun, Moon and planets really were, using official IAU constellations, Ophiuchus included. In English and Croatian.">
-<link rel="canonical" href="https://real-sky.netlify.app/">
 <meta property="og:url" content="https://real-sky.netlify.app/">
+<meta property="og:title" content="Real Sky: your horoscope, recalculated from the actual sky">
+<meta property="og:description" content="Enter your birth date, time and place and see where the Sun, Moon and planets really were, using official IAU constellations, Ophiuchus included. Sky map, eclipses, planets tonight and more.">
 <meta property="og:image" content="https://real-sky.netlify.app/og-image.jpg">
-<meta name="twitter:image" content="https://real-sky.netlify.app/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=4efcccbe">
+<meta name="twitter:image" content="https://real-sky.netlify.app/og-image.jpg">
 </head>
 <body>
 <noscript><p style="padding:24px">Real Sky calculates the sky in your browser, so it needs JavaScript.</p></noscript>
 <header>
   <div class="brand"><span data-t="brand">Real sky</span> <i class="g">✶&#xFE0E;</i></div>
-  <div class="lang" role="group" aria-label="Language">
-    <button type="button" id="l-en" aria-pressed="true">EN</button><button type="button" id="l-hr" aria-pressed="false">HR</button>
-  </div>
+  <label class="langsel"><span class="sr" data-t="langL">Language</span><select id="langSel" aria-label="Language"></select></label>
 </header>
 
 <section class="band hero"><div class="wrap">
   <h1 id="headline">&nbsp;</h1>
-  <div class="whorow"><p class="who" id="who"></p><button class="btn ghost sm" type="button" data-story="sky" data-t="stBtn">Share as story</button></div>
+  <div class="whorow"><p class="who" id="who"></p><button class="btn ghost sm" type="button" data-story="sky" data-t="stBtn">Share as story</button><button class="btn ghost sm" type="button" id="exBtn" data-t="exBtn">Save chart image</button></div>
   <form id="f" novalidate>
     <label><span data-t="fDate">Date of birth</span><input type="date" id="date" min="1800-01-01" max="2100-12-31" required></label>
     <label><span data-t="fTime">Time of birth (local)</span><input type="time" id="time"></label>
-    <label><span data-t="fPlace">Place of birth</span><input id="place" list="cities" autocomplete="off" placeholder="Zagreb, Split, London…"></label>
+    <label><span data-t="fPlace">Place of birth</span><input id="place" autocomplete="off" spellcheck="false" data-ph="fPlaceHint"></label>
     <button class="btn" type="submit" data-t="fGo">Show my sky</button>
-    <datalist id="cities"></datalist>
     <div id="custom">
       <label><span data-t="fLat">Latitude °N</span><input id="lat" type="number" step="0.01" min="-90" max="90"></label>
       <label><span data-t="fLon">Longitude °E</span><input id="lon" type="number" step="0.01" min="-180" max="180"></label>
@@ -63,6 +65,7 @@
   <a href="#dome" role="tab" data-tab="dome" data-t="tabDome">Sky view</a>
   <a href="#reading" role="tab" data-tab="reading" data-t="tabRead">Reading</a>
   <a href="#today" role="tab" data-tab="today" data-t="tabToday">Today</a>
+  <a href="#events" role="tab" data-tab="events" data-t="tabEvents">Sky events</a>
   <a href="#match" role="tab" data-tab="match" data-t="tabMatch">Match</a>
   <a href="#learn" role="tab" data-tab="learn" data-t="tabLearn">Learn</a>
 </div></nav>
@@ -82,6 +85,7 @@
 <section class="band panel" id="p-reading" role="tabpanel" hidden><div class="wrap">
   <div class="cards" id="cards"></div>
   <div class="dd" id="dd"></div>
+  <section class="enc" id="encBirth"></section>
   <h2 data-t="plTitle">Your planets</h2>
   <div class="pl" id="pl"></div>
   <div class="actions"><button class="btn" type="button" data-story="sky" data-t="stBtn">Share as story</button><button class="btn ghost" type="button" id="copy" data-t="copy">Copy my reading</button><span class="note" id="copied" aria-live="polite"></span></div>
@@ -109,7 +113,7 @@
   <div class="tonight"><div id="dMoonFig"></div><div><h3 data-t="dMoonT">Tonight’s Moon</h3><p id="dMoonTxt"></p><p class="note" data-t="dMoonNote"></p></div></div>
   <div class="cst">
     <h2 id="cHead">&nbsp;</h2>
-    <div class="cloc"><label><span data-t="cFrom">Seen from</span><input id="cPlace" list="cities" autocomplete="off"></label><button type="button" class="btn ghost" id="cGeo" data-t="cGeo">Use my location</button></div>
+    <div class="cloc"><label><span data-t="cFrom">Seen from</span><input id="cPlace" autocomplete="off" spellcheck="false" data-ph="fPlaceHint"></label><button type="button" class="btn ghost" id="cGeo" data-t="cGeo">Use my location</button></div>
     <p class="note" id="cLocNote"></p>
     <div class="cgrid">
       <div class="cfig" id="cFigWrap"><canvas id="cCv" role="img" aria-label="Sky at the best time"></canvas></div>
@@ -131,13 +135,28 @@
   <div class="dd" id="dDD"></div>
 </div></section>
 
+<section class="band panel" id="p-events" role="tabpanel" hidden><div class="wrap">
+  <h2 data-t="evPlT">Planets tonight</h2>
+  <p class="mut" id="evPlSub"></p>
+  <div class="plan" id="evPl"></div>
+  <h2 data-t="enT" style="margin-top:48px">Close encounters</h2>
+  <p class="mut" data-t="enSub"></p>
+  <div id="evEnc"></div>
+  <h2 data-t="ecT" style="margin-top:48px">Eclipses</h2>
+  <p class="mut" data-t="ecSub"></p>
+  <ul class="ecl" id="evEcl"></ul>
+  <p class="note warn" data-t="ecWarn"></p>
+  <h3 data-t="ecBirthT" style="margin-top:28px">Your birth eclipse</h3>
+  <p id="evBirthEcl"></p>
+</div></section>
+
 <section class="band panel" id="p-match" role="tabpanel" hidden><div class="wrap">
   <h2 data-t="mTitle">Real-sky compatibility</h2>
   <form id="mf" class="mform" novalidate>
     <label><span data-t="mName">Their name (optional)</span><input id="mName" maxlength="40" autocomplete="off"></label>
     <label><span data-t="fDate">Date of birth</span><input type="date" id="mDate" min="1800-01-01" max="2100-12-31"></label>
     <label><span data-t="fTime">Time of birth (local)</span><input type="time" id="mTime"></label>
-    <label><span data-t="fPlace">Place of birth</span><input id="mPlace" list="cities" autocomplete="off"></label>
+    <label><span data-t="fPlace">Place of birth</span><input id="mPlace" autocomplete="off" spellcheck="false" data-ph="fPlaceHint"></label>
     <button class="btn" type="submit" data-t="mGo">Compare</button>
     <div class="opts"><label class="chk"><input type="checkbox" id="mUnk"><span data-t="fUnk">I don’t know the birth time</span></label></div>
     <p class="err" id="mErr" hidden></p>
@@ -158,6 +177,10 @@
   </div>
 
 
+  <h2 data-t="pgLink">Constellation guides</h2>
+  <p class="mut" data-t="pgLinkSub"></p>
+  <div class="guides" id="guides"></div>
+  <div style="height:40px"></div>
   <h2 id="calTitle">&nbsp;</h2>
   <p class="mut" data-t="calSub">When the Sun was in each constellation that year, above the equal-sign calendar. The red line is your birthday.</p>
   <div class="bars">
@@ -185,7 +208,8 @@
 </div></div>
 
 <script src="/vendor/astronomy.browser.min.js"></script>
+<script src="/vendor/tz-lookup.js"></script>
 <script src="/assets/sky-data.js?v=0398b78d"></script>
-<script src="/assets/app.js?v=5816edaf"></script>
+<script src="/assets/app.js?v=04afd0b3"></script>
 </body>
 </html>

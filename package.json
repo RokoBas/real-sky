@@ -1,0 +1,7 @@
+{
+  "name": "real-sky",
+  "private": true,
+  "description": "Real Sky: a horoscope from the real IAU constellations, Ophiuchus included.",
+  "scripts": { "build": "python3 build.py" },
+  "dependencies": { "astronomy-engine": "2.1.19" }
+}

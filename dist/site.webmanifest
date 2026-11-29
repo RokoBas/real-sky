@@ -1,7 +1,7 @@
 {
   "name": "Real Sky",
   "short_name": "Real Sky",
-  "description": "Enter your birth date, time and place and see where the Sun, Moon and planets really were, using official IAU constellations, Ophiuchus included. In English and Croatian.",
+  "description": "Enter your birth date, time and place and see where the Sun, Moon and planets really were, using official IAU constellations, Ophiuchus included. Sky map, eclipses, planets tonight and more.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0b0b0d",

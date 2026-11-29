@@ -1,71 +1,26 @@
 # Real Sky
 
-A horoscope site that calculates the real sky: the official IAU constellation of the Sun,
-Moon and planets at your birth (Ophiuchus included), a live sky map, daily transits,
-compatibility, Instagram story images and a precession time slider. English and Croatian.
+An entertainment horoscope computed from the real sky: IAU constellation boundaries (Ophiuchus included), true positions from [Astronomy Engine](https://github.com/cosinekitty/astronomy), and a playful reading on top.
 
-Everything is computed in the visitor's browser. There is no server, no database and no
-tracking, so nothing anyone types leaves their device.
+Live: https://real-sky.netlify.app
 
-## Deploy to Netlify
+## Languages
+English, Hrvatski, Deutsch, Italiano, Español, Français. Each language is one file in `src/i18n/`
+(`en` and `hr` are split into `*.base.js` + `*.extra.js`). Choose with the header menu or `?lang=xx`.
 
-1. Log in at https://app.netlify.com and open **Add new site → Deploy manually**
-   (or go straight to https://app.netlify.com/drop).
-2. Drag in the unzipped `realsky-netlify` folder (the one with `index.html` at the top).
-   Dragging the zip itself also works.
-3. Netlify gives you a `something.netlify.app` address within seconds.
-4. Optional: **Domain management → Add a domain** to use your own domain (HTTPS is automatic).
-
-To update the site later, open the site in Netlify → **Deploys** and drag the new folder onto
-the page. Each manual deploy uses 15 credits on Netlify's credit-based plans.
-
-### Address
-
-Live at https://real-sky.netlify.app (Netlify project `real-sky`). If you move to your own
-domain, change `SITE` at the top of `build.py` (used for the social preview image, canonical
-link and sitemap), rebuild and redeploy.
-
-## Edit and rebuild
-
+## Build
 ```
-src/style.css     all styling
-src/body.html     page structure (tabs, forms, panels)
-src/app.js        everything else: calculations, texts (EN + HR), drawing, stories
-src/sky-data.js   bright stars, constellation figures and labels (d3-celestial data)
-static/           icons and the social preview image
-fonts_src/        self-hosted fonts (no Google requests, GDPR-friendly)
-vendor_src/       Astronomy Engine 2.1.19
+npm install          # astronomy-engine, used by the constellation-page generator
+python3 build.py     # writes dist/ (site + /<lang>/<constellation>/ pages + sitemap)
 ```
+`dist/` is committed. Netlify publishes it as-is (see `netlify.toml`), so every push to `main` deploys.
 
-Texts live in `src/app.js`: `T` (interface), `Z` (constellation readings and facts),
-`RD` / `RS` (planet styles, Do / Don't), `WHY` and `HOW` (Learn tab).
+## Layout
+- `src/core.js` astronomy core (chart, Sun's yearly path)
+- `src/data.js` constellations, deep-sky objects (with ESO / ESA-Hubble image credits), example moments
+- `src/app.js`, `src/body.html`, `src/style.css` the single-page app
+- `tools/pages.js` static constellation guide pages
+- `static/`, `fonts_src/`, `vendor_src/` copied into `dist/`
 
-Rebuild with Python 3 (no other dependencies):
-
-```
-python3 build.py
-```
-
-This writes `dist/` (upload this to Netlify) and `artifact.html` (one-file preview).
-
-## Security headers
-
-`dist/_headers` sets a strict Content Security Policy (only the site's own files load),
-no-sniff, no framing and a restrictive Permissions-Policy. If you later add analytics,
-payments or a geocoding service, add their domains to the CSP there.
-
-## Credits and licences
-
-- Astronomy Engine by Don Cross, MIT (`vendor_src/LICENSE-astronomy-engine.txt`)
-- Star and constellation data from d3-celestial by Olaf Frohn, BSD-3-Clause
-  (Yale Bright Star and Hipparcos catalogues)
-- Inter and Instrument Serif, SIL Open Font License (`fonts_src/`)
-- Constellation lookup: Roman, N. G. (1987), PASP 99, 695
-
-## Next steps
-
-- Payments: Stripe Checkout or a merchant of record (Lemon Squeezy, Paddle) for a paid
-  PDF report; print-on-demand (Gelato, Printful) for posters, with a Netlify Function
-  receiving the order webhook.
-- City search: a geocoding API with a time-zone lookup. The site currently uses a
-  built-in list of about 130 cities plus manual coordinates.
+Images are hot-linked from ESO and ESA/Hubble (CC BY 4.0, credits shown on each image). To use your own,
+change the `img` entries in `src/data.js` and the `img-src` line in `build.py`'s `_headers`.

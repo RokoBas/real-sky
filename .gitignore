@@ -2,3 +2,4 @@ node_modules/
 .netlify/
 *.pyc
 __pycache__/
+artifact.html
