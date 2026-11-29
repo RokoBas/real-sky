@@ -119,7 +119,7 @@ open(os.path.join(DIST, '_headers'), 'w').write('''/*
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(self), interest-cohort=()
   X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://cdn.eso.org https://cdn.esahubble.org https://esahubble.org https://storage.noirlab.edu; connect-src 'self' https://photon.komoot.io; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://cdn.eso.org https://cdn.esahubble.org https://esahubble.org https://storage.noirlab.edu https://assets.science.nasa.gov; connect-src 'self' https://photon.komoot.io; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
