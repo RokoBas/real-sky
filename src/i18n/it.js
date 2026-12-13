@@ -168,7 +168,7 @@ return {
     ecWarn: 'Non guardare mai il Sole senza occhiali per eclissi certificati, anche quando è quasi tutto coperto.',
     ecNone: 'Nessuna eclissi visibile da qui nei prossimi tre anni.',
     ecBirthT: 'La tua eclissi di nascita',
-    ecBirth: (name, date, d) => d === 0 ? `Proprio il giorno in cui sei nato c’è stata un’eclissi: ${name}, ${date}.` : `L’eclissi più vicina alla tua nascita: ${name.charAt(0).toLowerCase() + name.slice(1)} del ${date}, ${Math.abs(d)} giorni ${d < 0 ? 'prima' : 'dopo'} la tua nascita.`,
+    ecBirth: (name, date, d) => d === 0 ? `Proprio il giorno della tua nascita c’è stata un’eclissi: ${name}, ${date}.` : `L’eclissi più vicina alla tua nascita: ${name.charAt(0).toLowerCase() + name.slice(1)} del ${date}, ${Math.abs(d)} giorni ${d < 0 ? 'prima' : 'dopo'} la tua nascita.`,
     ecWhere: (lat, lon) => `Il suo percorso era centrato vicino a ${lat}, ${lon}.`,
     enT: 'Incontri ravvicinati', enSub: 'Quando la Luna, il Sole o un pianeta passa accanto a un tesoro del cielo profondo.',
     enBirthT: 'Alla tua nascita', enNextT: 'Nei prossimi 60 giorni',

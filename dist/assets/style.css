@@ -165,3 +165,19 @@ footer{font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
 .tonight{gap:16px}.cfig{max-width:none;margin-inline:-16px;flex-basis:calc(100% + 32px)}.daybar{flex-wrap:nowrap}.daybar .btn{padding:0 12px}.tonight .moon{width:92px;height:92px}.whorow{margin:10px 0 18px}
 form .opts{gap:2px 18px}#custom{grid-template-columns:minmax(0,1fr)}.dd{grid-template-columns:minmax(0,1fr)}.dd>div+div{border-left:0;border-top:1px solid var(--line);padding-left:0}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.bar div{font-size:13px}.tabs a{padding:0 12px}}
 @media(prefers-reduced-motion:no-preference){.spin{animation:in .9s ease-out}@keyframes in{from{opacity:0;transform:rotate(-14deg) scale(.96)}to{opacity:1;transform:none}}}
+
+.explain{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:6px 0 14px}
+.explain>div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.explain .ex2{border-color:var(--acc)}
+.explain b{font-size:13px;display:block}.explain .ex2 b{color:var(--acc)}
+.explain p{margin:4px 0 0;font-size:14px}
+.coordhint{grid-column:1/-1;margin:0}
+.howread{margin-top:14px}.howread h3{margin:0 0 6px;font-size:15px}
+.howread ol{margin:0;padding-left:20px;font-size:14px;line-height:1.6}
+.card .rexp{font-size:13px}
+
+.needtime{border:1px solid var(--acc);border-radius:10px;padding:10px 14px;font-size:14px;margin:0 0 16px}
+.life{margin:26px 0 6px}.life h2 .g{color:var(--acc)}
+.lifeg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 24px;margin-top:12px}
+.lifeg h3{font-size:15px;margin:0 0 4px}.lifeg ul{margin:0;padding-left:18px}.lifeg p{margin:0}
+.lifep{font-size:17px;line-height:1.6;max-width:62ch;margin:6px 0 0}.lifeg h3{font-family:Inter,sans-serif;font-weight:600;font-size:14px}

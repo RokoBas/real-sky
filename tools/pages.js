@@ -5,7 +5,7 @@ const A = require(require.resolve('astronomy-engine', { paths: [ROOT, path.join(
 const ctx = { console, Intl, Math, Date }; vm.createContext(ctx);
 const rd = p => fs.readFileSync(path.join(ROOT, 'src', p), 'utf8');
 vm.runInContext(rd('core.js') + '\n' + rd('data.js').replace(/^const /gm, 'var ') + '\nthis.makeCore=makeCore;', ctx);
-for (const l of ['en', 'hr', 'de', 'it', 'es', 'fr']) for (const part of [`${l}.base.js`, `${l}.extra.js`, `${l}.js`]) {
+for (const l of ['en', 'hr', 'de', 'it', 'es', 'fr']) for (const part of [`${l}.base.js`, `${l}.extra.js`, `${l}.js`, `${l}.v3.js`]) {
   const p = path.join(ROOT, 'src', 'i18n', part); if (fs.existsSync(p)) vm.runInContext(fs.readFileSync(p, 'utf8').replace(/^const /gm, 'var '), ctx);
 }
 const { I18N, ZOD, ZINFO, GLY, SIGNS, LANGS, VS } = ctx;

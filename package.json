@@ -2,6 +2,15 @@
   "name": "real-sky",
   "private": true,
   "description": "Real Sky: a horoscope from the real IAU constellations, Ophiuchus included.",
-  "scripts": { "build": "python3 build.py" },
-  "dependencies": { "astronomy-engine": "2.1.19" }
+  "scripts": {
+    "build": "python3 build.py",
+    "geo": "node -e \"require('fs').writeFileSync('/tmp/atc.json',JSON.stringify(require('all-the-cities').map(x=>[x.name,x.loc.coordinates[1],x.loc.coordinates[0],x.country,x.adminCode,x.population,x.featureCode])))\" && python3 tools/geo.py /tmp/atc.json node_modules/cities.json/cities.json node_modules/cities.json/admin1.json geo_src"
+  },
+  "dependencies": {
+    "astronomy-engine": "2.1.19"
+  },
+  "devDependencies": {
+    "all-the-cities": "3.1.0",
+    "cities.json": "1.1.67"
+  }
 }

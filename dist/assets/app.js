@@ -692,6 +692,106 @@ Object.assign(I18N.en.t, {
   mLabel: (a, b, pa, pb, name) => `Your ${a} and ${name ? name + '’s' : 'their'} ${b}`
 });
 
+Object.assign(I18N.en.t, {
+  cRise: 'Rising constellation', riseLbl: 'Rising', riseSub: 'your true ascendant',
+  riseExp: 'The constellation on the eastern horizon, along the Sun’s path, at the moment you were born: the real-sky version of the astrological ascendant.',
+  fRemember: 'Remember my details on this device', fNew: 'New chart',
+  fCoordHint: 'Use decimal degrees. North and east are positive, south and west negative. Example: Đakovo 45.31, 18.41 · New York 40.71, −74.01. You can paste both numbers into the first box.',
+  exT1: 'Tropical sign (newspaper horoscope)', exD1: 'Twelve equal 30° slices, counted from the March equinox. A calendar, not the sky.',
+  exT2: 'Constellation (the real sky)', exD2: 'The actual stars behind the Sun: thirteen regions of different widths, with official IAU boundaries.',
+  readT: 'How to read the chart',
+  readL: ['Outer ring: the 12 tropical signs, each exactly 30°.', 'Inner ring: the 13 real constellations, each as wide as it really is.', 'Coloured segment: the constellation the Sun was in when you were born.', 'Shaded lower half: the sky below the horizon when you were born. The orange dot on the left is east, where your rising constellation was coming up. Both appear only if you enter a birth time.', 'Circles: the Sun, Moon and planets at their true positions. Tap or hover for details. The year is in the middle.']
+});
+// Daily horoscope banks. A leading '+' marks a high-energy line, '-' a low-energy line; the generator never mixes the two.
+I18N.en.hz = {
+  moonIn: (s, name) => `in ${name}`,
+  rel: (moonIn, s) => {
+    const n = ['', 'one constellation', 'two constellations', 'three constellations', 'four constellations', 'five constellations'];
+    if (s === 0) return `The Moon is ${moonIn} today, the same constellation your Sun was in.`;
+    if (s === 6 || s === 7) return `The Moon is ${moonIn} today, on the far side of the sky from your Sun.`;
+    return s < 6 ? `The Moon is ${moonIn} today, ${n[s]} ahead of your Sun.` : `The Moon is ${moonIn} today, ${n[13 - s]} behind your Sun.`;
+  },
+  lead: (P, k, np, short) => {
+    const pt = { Sun: 'Sun', Moon: 'Moon', Asc: 'rising point' }[np], dn = '';
+    return [`${P} is passing over your ${pt}${dn}`, `${P} gives your ${pt} a gentle nudge${dn}`, `${P} is creating tension with your ${pt}${dn}`, `${P} is working smoothly with your ${pt}${dn}`, `${P} stands opposite your ${pt}${dn}`][k] + (short ? '' : '.');
+  },
+  aspName: ['conjunction', 'sextile', 'square', 'trine', 'opposition'],
+  zone: [
+    ['The energy is on your side; today is about you and your plans.', 'You feel more like yourself than usual, so show it.', 'The right moment to put yourself first.', 'New beginnings have extra strength today.', 'Your presence is felt today.'],
+    ['The focus is on money, things and comfort.', 'The right moment to sort your finances or treat yourself to something small.', '-Your body wants some calm and good food.', 'Think about what is really worth it, in money and in time.', 'A small purchase could bring you a lot of joy.'],
+    ['A day for messages, calls and short trips.', 'Conversations with people around you are worth it today.', 'Curiosity leads, so learn something new.', 'Someone from work or the neighbourhood could make you laugh.', 'A short walk clears your head today.'],
+    ['Home and family want your attention.', '-The right moment to tidy up or spend a quiet evening in.', 'Get in touch with someone in your family.', 'Roots and memories matter more than usual today.', 'Make your space a little cosier.'],
+    ['+A day for fun, play and creativity.', '+Flirting and socialising come easily today.', '+Do something just because it is fun.', 'A creative idea is asking to be tried today.', '+Go out and laugh; it counts as productive today.'],
+    ['The focus is on work, routine and health.', 'The right moment to clear your to-do list.', 'A little order today brings a lot of calm.', 'Small habits do big things today.', 'Look after your body: water, food, movement.'],
+    ['Today belongs to other people: partners, friends and colleagues.', 'Relationships are in focus, so listen more than you talk.', 'Someone close needs your attention.', 'Working together gets you further than going solo today.', 'What other people mirror back to you today says a lot about you.'],
+    ['A day for deeper conversations and shared money.', 'Things below the surface come to light.', 'The right moment to let go of something that holds you back.', 'An honest talk today could change a relationship for the better.', 'Check shared bills and obligations.'],
+    ['Your view reaches far: travel, learning, the big picture.', 'The right moment to plan a trip or sign up for a course.', 'An idea from an unexpected source is worth gold today.', 'Read something that widens your view.', 'A talk with someone from another culture enriches you today.'],
+    ['Career and reputation are in focus.', 'The right moment to show yourself to the people who decide.', 'Work on a long-term goal, even with a small step.', 'Your effort at work is more visible than usual today.', 'Think about where you want to be a year from now.'],
+    ['+Friends and groups bring good energy.', '+The right moment to meet up or work on a shared project.', 'The whole group might like your idea.', 'Get in touch with someone you have not seen in a while.', 'Shared wishes come true more easily today.'],
+    ['-A day for rest, retreat and dreams.', '-You need some time alone to recharge.', '-Your intuition is strong; write down your dreams.', '-Quiet and slow is the right pace today.', '-The right moment for meditation, a walk or an early night.'],
+    ['A cycle is coming to an end, so finish what is still open.', '-Slowing down is smart today, not lazy.', 'Prepare the ground for a fresh start.', 'Tidy up, write off and close old topics.', '-Give yourself time before starting something new.']
+  ],
+  tr: {
+    Sun: {
+      conj: ['+The spotlight is on you today, like it or not.', '+You have more energy than usual; spend it on something of your own.', 'The right moment to say what you want, clearly and out loud.', 'A day to be who you are, without apologising.', '+People notice you more easily today, so use it.', 'Your goals have the wind at their back today.'],
+      good: ['Things move your way without much pushing.', 'People notice what you do well more easily today.', 'Your confidence is high; use it on something you have been putting off.', 'Being yourself comes easily, and people like it.', 'A small win today could lift your whole week.', 'A good time to show someone what you are working on.'],
+      hard: ['You may clash with someone’s ego, or your own.', '-You tire faster than usual, so do not spend yourself on other people’s drama.', 'What you want and what is expected of you do not match today. Pick one.', 'You do not have to prove you are right to everyone today.', '-If everything feels slow, do not force it.', 'Someone may question your plan; listen, then decide.']
+    },
+    Moon: {
+      conj: ['Feelings are close to the surface today, and that is fine.', 'Your intuition is sharp, so trust your first impression.', '-You need some warmth and familiarity, so give yourself that.', 'Today it is easier to feel what you really need.', 'Your mood depends a lot on the people around you today, so choose your company.', '-An evening at home sounds better than usual today.'],
+      good: ['Your mood is calm and you get along easily with people.', 'The right moment for a talk with someone close.', 'Small things easily make the day better.', 'Understanding others comes easily today, so show it.', 'You feel at home in your own skin today.', 'Someone may surprise you in a nice way today.'],
+      hard: ['Your mood may jump around, so do not make big decisions in a hurry.', 'Little things irritate you more easily than usual.', 'If something bothers you, say it calmly instead of stewing.', '-You need more rest today than you think.', 'Do not take other people’s moods to heart.', 'Emotions are loud, but you do not have to obey every one.']
+    },
+    Mercury: {
+      conj: ['Your mind is quick: write ideas down before they escape.', 'The right moment for an important message, call or agreement.', 'Lots of talk and information, so pick out what matters.', 'You will find the right words easily today.', 'Your curiosity is strong; ask what you want to know.', 'A good moment to study or read something new.'],
+      good: ['Your words land in the right place today.', 'Studying, planning and paperwork come easily.', 'One conversation could settle something that has been hanging for a while.', 'Negotiations and agreements go smoothly today.', 'People easily follow your explanations today.', 'A small idea from a conversation could grow into something bigger.'],
+      hard: ['Read your message twice before you send it.', 'It is easy to misunderstand or be misunderstood today.', 'Do not sign anything without checking, and do not argue over chat.', 'Double-check times and addresses; small mistakes are lurking.', 'If an argument goes in circles, stop and pick it up tomorrow.', 'Tech may act up, so save what you are working on.']
+    },
+    Venus: {
+      conj: ['+Your charm peaks today and someone will notice.', '+The right day for something lovely: friends, music, good food.', '+You attract people without trying, so say yes to the invitation.', 'Beauty in small things is easy to see today.', 'A good moment to tell someone what they mean to you.', 'Your taste is especially good today; trust it.'],
+      good: ['Relationships run smoothly, so it is a good moment for a date or making up.', 'Your taste is spot on today, in things and in people.', 'A small kind gesture is worth more than usual today.', 'A compliment you give today will come back to you.', 'Money and pleasure are in balance today.', 'Someone wants to do something nice for you today; let them.'],
+      hard: ['Watch out for impulse buys; your wallet will thank you.', 'A little jealousy or a misunderstanding may come up in a relationship.', 'Do not expect others to guess what you want; say it.', 'Do not measure love by small things today; everyone has off days.', 'The wish for comfort could pull you away from your duties.', 'If you feel ignored, ask before you assume.']
+    },
+    Mars: {
+      conj: ['+You have energy for three; aim it before it aims you.', '+The right day for training, moving furniture or a hard task.', '+The courage is there, so use it for the first step.', '+You get moving easily today; just watch your pace.', 'Your patience is shorter than usual, so pick your battles.', '+Something you have put off for ages could be done in one go today.'],
+      good: ['+Whatever you start today has good momentum.', '+You can break through resistance that has held you back.', '+A good moment for sport and anything that needs decisiveness.', 'Your decisiveness gives other people confidence today.', '+Your body is in good shape today; use it.', 'You finish what you start easily today.'],
+      hard: ['Your fuse is short, so count to ten before you reply.', 'Do not rush, in traffic or in arguments.', 'Turn anger into movement, not into a message.', 'Watch out for injuries during sport and warm up well.', 'Someone may challenge you; you do not have to accept.', 'Impatience costs more than it gains today.']
+    },
+    Jupiter: {
+      conj: ['Opportunities show up on their own today, so say yes.', 'Optimism peaks; dream big, but write down a plan.', 'A good moment to learn something new or plan a trip.', 'Doors that were closed could open a crack.', 'The feeling that things can get better is justified today.', 'A big plan gets a solid foundation today.', 'Someone more experienced could open a door for you.', 'Believing in yourself opens new options today.', 'A good period to think about where to go next.', 'You see the big picture more easily today, and it looks good.'],
+      good: ['Luck gives you a small push today.', 'Someone may offer help or bring good news.', 'Generosity comes back to you with interest today.', 'Whatever you start in this period grows easily.', 'A good moment to ask for a raise, a chance or a recommendation.', 'People are more willing to say yes to your ideas today.', 'A small investment in yourself pays off now.', 'Your optimism is contagious today.', 'A trip or a course could give you more than you expect.', 'You find allies easily today.'],
+      hard: ['Be careful not to promise more than you can deliver.', 'It is easy to overdo it, with food, money or plans.', 'Good idea, too big a bite; split it into smaller steps.', 'Do not buy something just because it is on sale.', 'Too much confidence could hide the details today.', 'Do not say yes to everything; pick what you really want.', 'Optimism is good, but check the numbers.', 'If something sounds too good, ask twice.', 'Big plans need small, boring work too.', 'Make sure other people’s expectations do not outgrow what you can do.']
+    },
+    Saturn: {
+      conj: ['A day for serious matters and long-term decisions.', 'Responsibility feels heavier than usual, but you are building something that lasts.', 'Structure helps today; make a schedule and stick to it.', 'This period asks for patience, but rewards persistence.', 'Boundaries you set now will protect you for a long time.', 'Time to clear up what you keep putting off.', 'Results come slowly, but they stay.', '-Less is more today; focus on one thing.', 'A serious talk today could clear a lot up.', 'Set yourself one clear goal for this month.'],
+      good: ['Patience pays off today: slow steps, solid foundations.', 'A good moment to sort out obligations and deadlines.', 'Someone more experienced may give you useful advice.', 'The effort you put in now will show later.', 'Discipline comes more easily than usual today.', 'Agreements you make today will hold.', 'A good period for saving and planning.', 'People value your reliability today.', 'An old obligation could finally be closed.', 'Calm and steady gets you far today.'],
+      hard: ['Obstacles are slow today, but not permanent.', 'The feeling that everything is harder will pass, so do not give up.', 'Do not take on other people’s duties just because nobody else will.', 'Deadlines press; start with the most important thing.', '-Do not be too hard on yourself; rest is part of the work.', 'Criticism may sting today, but there is truth in it.', 'If something is late, it is not necessarily your fault.', 'The rules are not on your side today, so be patient.', 'A decision you keep postponing will not get easier with waiting.', 'Stubbornness only slows things down today.']
+    }
+  },
+  phase: { 0: 'It is a new Moon, a good moment for a fresh start or a new habit.', 4: 'It is a full Moon: things come to the surface and energy runs high.' },
+  quiet: ['No strong planetary influences on your chart today, so the day is yours to shape.', '-The sky pushes nothing on you today; time for routine and rest.', 'A quiet day without strong influences, so use it for what you love.', 'The planets leave you a free hand today.', 'With no big influences today, it all depends on you.'],
+  todayBody: { Sun: 'The Sun', Moon: 'The Moon' }
+};
+Object.assign(I18N.en.t, {
+  profT: n => `Your profile: ${n}`, strT: 'Strengths', wkT: 'Watch out for', loveT: 'Love', workT: 'Work',
+  needTime: 'For a more detailed horoscope, add your birth time. Without it we can’t find your rising constellation, and the Moon could be off by up to one constellation.'
+});
+I18N.en.life = {
+  Ari: { p: 'Aries is the starter of the sky. You move first and think on the way, and your enthusiasm gets other people moving too. You like challenges, quick results and honest answers. Waiting is your least favourite activity.', s: ['courage', 'initiative', 'honesty'], w: ['impatience', 'a quick temper', 'unfinished projects'], l: 'You fall fast and show it openly. You need someone who keeps up and does not play games.', k: 'Best at launching things: new projects, sales, sport, anything with a starting gun.' },
+  Tau: { p: 'Taurus is steady and sensual. You build slowly and keep what you build. Comfort, good food, beauty and reliability matter to you, and people trust you because you do not change your mind every week.', s: ['patience', 'loyalty', 'practical sense'], w: ['stubbornness', 'resisting change', 'possessiveness'], l: 'Slow to start, loyal for good. You show love with care, presence and small comforts.', k: 'Good with money, materials and long projects: finance, crafts, food, design.' },
+  Gem: { p: 'Gemini is curious and quick. You collect ideas, people and facts, and connect them faster than most. Boredom is your enemy, conversation your fuel, and you can see both sides of almost anything.', s: ['curiosity', 'wit', 'adaptability'], w: ['restlessness', 'scattered focus', 'indecision'], l: 'You need a partner who is also a friend and a good conversation. The spark in the mind comes first.', k: 'Words, networks and variety: media, teaching, sales, anything with many moving parts.' },
+  Cnc: { p: 'Cancer is the protector. You sense the mood before anyone speaks and you remember everything. Home, family and your people come first, and behind the shell there is a lot of tenderness.', s: ['empathy', 'loyalty', 'care'], w: ['changing moods', 'holding grudges', 'hiding in your shell'], l: 'Once you feel safe, you give yourself fully. You need warmth, reliability and a real home.', k: 'Care and memory: health, education, hospitality, history, anything that protects people.' },
+  Leo: { p: 'Leo is warm and big-hearted. You light up a room and like it when the room notices. Pride, generosity and loyalty run in your blood; you lead naturally and protect your people fiercely.', s: ['generosity', 'confidence', 'warmth'], w: ['pride', 'needing attention', 'stubbornness'], l: 'Romance and generosity come naturally. You want admiration and give it back in full.', k: 'Anything with a stage: leadership, performance, creative direction, teaching.' },
+  Vir: { p: 'Virgo is the analyst. You notice details others miss and like things done properly. You help gladly, do not show off and work precisely, and you show love by fixing, improving and caring.', s: ['precision', 'helpfulness', 'reliability'], w: ['perfectionism', 'worry', 'self-criticism'], l: 'You show love through acts, not speeches. You need someone who notices the small things you do.', k: 'Systems and quality: science, health, editing, analysis, anything that needs a careful eye.' },
+  Lib: { p: 'Libra is the diplomat. You see every side, value fairness and beauty, and know how to put people at ease. Harmony matters to you, sometimes more than getting your own way.', s: ['fairness', 'charm', 'a sense of beauty'], w: ['indecision', 'avoiding conflict', 'people-pleasing'], l: 'Partnership is central for you. You want equality, elegance and mutual respect.', k: 'Balance and aesthetics: law, design, mediation, diplomacy, client work.' },
+  Sco: { p: 'Scorpius is intense and focused. You go deep or not at all, see through pretence and keep your own secrets well. Your loyalty runs to the end, and after every crisis you transform instead of breaking.', s: ['depth', 'determination', 'loyalty'], w: ['jealousy', 'secrecy', 'all-or-nothing thinking'], l: 'You love totally and passionately. Trust comes above everything, and you never forget a betrayal.', k: 'Research and hidden things: investigation, psychology, medicine, finance, crisis work.' },
+  Oph: { p: 'Ophiuchus is the healer and the outsider. Astrology’s zodiac left this constellation out, and you often feel a little outside the usual boxes too. You are drawn to knowledge, to fixing what is broken and to breaking rules that make no sense.', s: ['a healing instinct', 'curiosity', 'independence'], w: ['restlessness', 'secrecy', 'trying to fix everyone around you'], l: 'You look for someone who accepts all your sides. You protect fiercely and expect honesty.', k: 'Healing and discovery: medicine, science, therapy, research, anything unconventional.' },
+  Sgr: { p: 'Sagittarius is the explorer. You aim far, literally at the centre of the galaxy, and you love freedom, travel and big ideas. Your honesty can be blunt, and your optimism keeps other people going.', s: ['optimism', 'honesty', 'a love of learning'], w: ['restlessness', 'bluntness', 'promising too much'], l: 'You need freedom and a partner who is also a fellow adventurer.', k: 'Wide horizons: travel, teaching, publishing, science, anything with room to grow.' },
+  Cap: { p: 'Capricornus is the climber. You set distant goals and reach them step by step, with a dry sense of humour along the way. Responsibility and ambition are strong in you; you earn trust slowly and keep it.', s: ['discipline', 'responsibility', 'endurance'], w: ['workaholism', 'pessimism', 'coldness under stress'], l: 'You take commitment seriously. You show love with stability and long-term plans.', k: 'Structure and leadership: management, engineering, law, anything built over years.' },
+  Aqr: { p: 'Aquarius is the original. You think ahead of your time, care about fairness for everyone and guard your independence. You get on well with many people but open up to few.', s: ['originality', 'idealism', 'independence'], w: ['emotional distance', 'stubbornness', 'rebelling for its own sake'], l: 'Friendship first. You need space, honesty and a partner who is not bothered by your independence.', k: 'Innovation and community: technology, science, activism, anything new.' },
+  Psc: { p: 'Pisces is the dreamer. You feel what others feel, live half in your imagination and find meaning in music, art and small kindnesses. Tenderness and intuition are your strengths, and you adapt to almost any current.', s: ['empathy', 'imagination', 'intuition'], w: ['escaping reality', 'weak boundaries', 'absorbing other people’s moods'], l: 'Romance and devotion. You need tenderness and someone who protects your sensitivity.', k: 'Imagination and care: art, music, healing, social work, anything that touches people.' }
+};
+
 I18N.hr = {
   t: {
     brand: "Pravo nebo",
@@ -1255,6 +1355,107 @@ Object.assign(I18N.hr.t, {
   mLabel: (a, b, pa, pb, name) => `${HR_POSS[pa][0]} ${a} i ${HR_POSS[pb][1]} ${b}${name ? ` (${name})` : ''}`
 });
 
+Object.assign(I18N.hr.t, {
+  cRise: 'Pravi podznak', riseLbl: 'Podznak', riseSub: 'izlazno zviježđe',
+  riseExp: 'Zviježđe koje je, na putanji Sunca, izlazilo na istočnom horizontu u trenutku tvog rođenja: astronomska inačica astrološkog podznaka.',
+  fRemember: 'Zapamti moje podatke na ovom uređaju', fNew: 'Novi horoskop',
+  fCoordHint: 'Koristi decimalne stupnjeve. Sjever i istok su pozitivni, jug i zapad negativni. Primjer: Đakovo 45.31, 18.41 · New York 40.71, −74.01. Oba broja možeš zalijepiti u prvo polje.',
+  exT1: 'Tropski znak (horoskop iz novina)', exD1: 'Dvanaest jednakih dijelova od 30°, brojeno od proljetne ravnodnevice. Kalendar, ne nebo.',
+  exT2: 'Zviježđe (pravo nebo)', exD2: 'Stvarne zvijezde iza Sunca: trinaest područja različite širine, sa službenim granicama IAU.',
+  readT: 'Kako čitati kartu',
+  readL: ['Vanjski prsten: 12 tropskih znakova, svaki točno 30°.', 'Unutarnji prsten: 13 pravih zviježđa, svako široko koliko stvarno jest.', 'Obojeni dio: zviježđe u kojem je bilo Sunce kad si se rodio.', 'Zatamnjena donja polovica: nebo ispod horizonta u trenutku tvog rođenja. Narančasta točka lijevo je istok, gdje je izlazio tvoj pravi podznak. Oboje se vidi samo ako upišeš vrijeme rođenja.', 'Krugići: Sunce, Mjesec i planeti na stvarnim položajima. Dodirni ili prijeđi mišem za detalje. U sredini je godina.']
+});
+// Daily horoscope banks. A leading '+' marks a high-energy line, '-' a low-energy line; the generator never mixes the two.
+I18N.hr.hz = {
+  moonIn: (s, name) => ({ Ari: 'u Ovnu', Tau: 'u Biku', Gem: 'u Blizancima', Cnc: 'u Raku', Leo: 'u Lavu', Vir: 'u Djevici', Lib: 'u Vagi', Sco: 'u Škorpionu', Oph: 'u Zmijonoscu', Sgr: 'u Strijelcu', Cap: 'u Jarcu', Aqr: 'u Vodenjaku', Psc: 'u Ribama' })[s] || `u zviježđu ${name}`,
+  rel: (moonIn, s) => {
+    const zv = n => ['', 'jedno zviježđe', 'dva zviježđa', 'tri zviježđa', 'četiri zviježđa', 'pet zviježđa'][n];
+    if (s === 0) return `Mjesec je danas ${moonIn}, istom zviježđu u kojem je bilo tvoje Sunce.`;
+    if (s === 6 || s === 7) return `Mjesec je danas ${moonIn}, na suprotnoj strani neba od tvog Sunca.`;
+    return s < 6 ? `Mjesec je danas ${moonIn}, ${zv(s)} ispred tvog Sunca.` : `Mjesec je danas ${moonIn}, ${zv(13 - s)} iza tvog Sunca.`;
+  },
+  lead: (P, k, np, short) => {
+    const g = { Sun: 'tvog Sunca', Moon: 'tvog Mjeseca', Asc: 'tvog podznaka' }[np], d = { Sun: 'tvom Suncu', Moon: 'tvom Mjesecu', Asc: 'tvom podznaku' }[np], i = { Sun: 'tvojim Suncem', Moon: 'tvojim Mjesecom', Asc: 'tvojim podznakom' }[np];
+    const dn = '';
+    return [`${P}${dn} prolazi preko ${g}`, `${P}${dn} daje blagi poticaj ${d}`, `${P}${dn} stvara napetost s ${i}`, `${P}${dn} lijepo surađuje s ${i}`, `${P}${dn} stoji nasuprot ${d}`][k] + (short ? '' : '.');
+  },
+  aspName: ['spoj', 'sekstil', 'kvadrat', 'trigon', 'opozicija'],
+  zone: [
+    ['Energija je na tvojoj strani; dan je za tebe i tvoje planove.', 'Osjećaš se više kao ti nego inače, pa to i pokaži.', 'Pravi trenutak da sebe staviš na prvo mjesto.', 'Novi počeci danas imaju posebnu snagu.', 'Tvoja prisutnost danas se osjeća.'],
+    ['Fokus je na novcu, stvarima i udobnosti.', 'Pravi trenutak da središ financije ili se počastiš nečim sitnim.', '-Tijelo traži malo mira i dobru hranu.', 'Razmisli što ti stvarno vrijedi, i u novcu i u vremenu.', 'Mala kupnja mogla bi ti donijeti veliko zadovoljstvo.'],
+    ['Dan je za poruke, pozive i kratke izlete.', 'Razgovori s ljudima iz tvoje okoline danas vrijede.', 'Radoznalost vodi, pa nauči nešto novo.', 'Netko s posla ili iz susjedstva mogao bi te nasmijati.', 'Kratka šetnja danas razbistri glavu.'],
+    ['Dom i obitelj traže tvoju pažnju.', '-Pravi trenutak za sređivanje stana ili mirnu večer kod kuće.', 'Javi se nekome iz obitelji.', 'Korijeni i uspomene danas su ti važniji nego inače.', 'Napravi svoj prostor malo ugodnijim.'],
+    ['+Dan je za zabavu, igru i kreativnost.', '+Flert i druženje danas idu lako.', '+Napravi nešto samo zato što ti je zabavno.', 'Kreativna ideja danas traži da je isprobaš.', '+Izađi i smij se; to je danas produktivno.'],
+    ['Fokus je na poslu, rutini i zdravlju.', 'Pravi trenutak da očistiš popis obaveza.', 'Malo reda danas donosi puno mira.', 'Male navike danas rade velike stvari.', 'Pobrini se za tijelo: voda, hrana, kretanje.'],
+    ['Dan pripada drugima: partnerima, prijateljima i suradnicima.', 'Odnosi su u fokusu, pa slušaj više nego što govoriš.', 'Netko blizak treba tvoju pažnju.', 'Suradnja danas donosi više od samostalne akcije.', 'Ono što ti drugi danas zrcale govori puno o tebi.'],
+    ['Dan je za dublje razgovore i zajedničke financije.', 'Stvari ispod površine izlaze na vidjelo.', 'Pravi trenutak da pustiš nešto što te koči.', 'Iskren razgovor danas može promijeniti odnos nabolje.', 'Pogledaj zajedničke račune i obaveze.'],
+    ['Pogled seže daleko: putovanja, učenje, velika slika.', 'Pravi trenutak za planiranje puta ili upis tečaja.', 'Ideja iz neočekivanog izvora danas vrijedi zlata.', 'Pročitaj nešto što ti širi pogled.', 'Razgovor s nekim iz druge kulture danas te obogaćuje.'],
+    ['Karijera i ugled su u fokusu.', 'Pravi trenutak da se pokažeš onima koji odlučuju.', 'Radi na dugoročnom cilju, makar i malim korakom.', 'Tvoj trud na poslu danas je vidljiviji nego inače.', 'Razmisli gdje želiš biti za godinu dana.'],
+    ['+Prijatelji i ekipa donose dobru energiju.', '+Pravi trenutak za druženje ili zajednički projekt.', 'Tvoja ideja mogla bi se svidjeti cijeloj ekipi.', 'Javi se nekome koga dugo ne viđaš.', 'Zajedničke želje danas se lakše ostvaruju.'],
+    ['-Dan je za odmor, povlačenje i snove.', '-Treba ti malo samoće da napuniš baterije.', '-Intuicija je jaka; zapiši što sanjaš.', '-Tiho i polako danas je pravi tempo.', '-Pravi trenutak za meditaciju, šetnju ili rani odlazak na spavanje.'],
+    ['Jedan se ciklus bliži kraju, pa završi ono što je ostalo otvoreno.', '-Usporiti je danas pametno, a ne lijeno.', 'Pripremi teren za novi početak.', 'Pospremi, otpiši i zatvori stare teme.', '-Daj si vremena prije nego kreneš u novo.']
+  ],
+  tr: {
+    Sun: {
+      conj: ['+Danas su reflektori na tebi, sviđalo ti se to ili ne.', '+Energije imaš više nego inače; potroši je na nešto svoje.', 'Pravi trenutak da kažeš što želiš, jasno i naglas.', 'Dan je da budeš ono što jesi, bez isprike.', '+Ljudi te danas lakše primjećuju, pa to iskoristi.', 'Tvoji ciljevi danas imaju vjetar u leđa.'],
+      good: ['Stvari idu u tvom smjeru bez puno guranja.', 'Ljudi danas lakše primjećuju ono što radiš dobro.', 'Samopouzdanje je na dobroj razini; iskoristi ga za nešto što odgađaš.', 'Lako ti je biti ono što jesi, a to se drugima sviđa.', 'Mali uspjeh danas mogao bi ti popraviti cijeli tjedan.', 'Dobro je vrijeme da nekome pokažeš na čemu radiš.'],
+      hard: ['Možeš se sudariti s nečijim egom, ili s vlastitim.', '-Umor dolazi brže nego inače, pa se ne troši na tuđe drame.', 'Ono što želiš i ono što se od tebe očekuje danas se ne poklapaju. Izaberi jedno.', 'Ne moraš danas svima dokazivati da si u pravu.', '-Ako ti se čini da sve ide sporo, ne forsiraj.', 'Netko bi ti mogao osporiti plan; saslušaj, pa odluči.']
+    },
+    Moon: {
+      conj: ['Osjećaji su danas blizu površine, i to je u redu.', 'Intuicija ti je oštra, pa vjeruj prvom dojmu.', '-Treba ti malo topline i poznatog, pa si to i priušti.', 'Danas ćeš lakše osjetiti što ti stvarno treba.', 'Raspoloženje ti danas jako ovisi o ljudima oko tebe, pa biraj društvo.', '-Večer kod kuće danas zvuči bolje nego inače.'],
+      good: ['Raspoloženje je mirno i lako se slažeš s ljudima.', 'Pravi trenutak za razgovor s nekim bliskim.', 'Sitnice danas lako popravljaju dan.', 'Lako ti je danas razumjeti druge, pa im to i pokaži.', 'Danas ti je ugodno u vlastitoj koži.', 'Netko bi te danas mogao lijepo iznenaditi.'],
+      hard: ['Raspoloženje ti može skakati, pa ne donosi velike odluke na brzinu.', 'Sitnice te danas lakše iziritiraju nego inače.', 'Ako ti nešto smeta, reci to mirno umjesto da kuhaš u sebi.', '-Danas ti treba više odmora nego što misliš.', 'Ne uzimaj tuđe raspoloženje k srcu.', 'Emocije su glasne, ali ne moraš svaku poslušati.']
+    },
+    Mercury: {
+      conj: ['Glava radi brzo: zapiši ideje prije nego pobjegnu.', 'Pravi trenutak za važnu poruku, poziv ili dogovor.', 'Puno je razgovora i informacija, pa izdvoji ono bitno.', 'Danas ćeš lako pronaći prave riječi.', 'Radoznalost ti je jaka; pitaj ono što te zanima.', 'Dobar je trenutak za učenje ili čitanje nečeg novog.'],
+      good: ['Riječi ti danas sjedaju na pravo mjesto.', 'Lako ti idu učenje, planiranje i papirologija.', 'Jedan razgovor mogao bi riješiti nešto što dugo visi.', 'Pregovori i dogovori danas idu glatko.', 'Ljudi danas lako shvaćaju tvoja objašnjenja.', 'Mala ideja iz razgovora mogla bi narasti u nešto veće.'],
+      hard: ['Pročitaj poruku dvaput prije nego je pošalješ.', 'Danas je lako krivo shvatiti ili biti krivo shvaćen.', 'Ne potpisuj ništa bez provjere i ne svađaj se preko chata.', 'Provjeri termine i adrese; sitne greške danas vrebaju.', 'Ako rasprava krene u krug, stani i nastavi sutra.', 'Tehnika bi mogla zezati, pa spremi ono na čemu radiš.']
+    },
+    Venus: {
+      conj: ['+Šarm ti je danas na vrhuncu i netko će to primijetiti.', '+Pravi dan za nešto lijepo: druženje, glazbu, dobru hranu.', '+Privlačiš ljude bez truda, pa reci da pozivu.', 'Danas je lako vidjeti ljepotu u malim stvarima.', 'Dobar je trenutak da nekome kažeš što ti znači.', 'Ukus ti je danas posebno dobar; vjeruj mu.'],
+      good: ['Odnosi teku glatko, pa je ovo dobar trenutak za izlazak ili pomirenje.', 'Ukus ti je danas nepogrešiv, i za stvari i za ljude.', 'Mala gesta pažnje danas vrijedi više nego inače.', 'Kompliment koji danas daš vratit će ti se.', 'Novac i užitak danas su u ravnoteži.', 'Netko ti danas želi učiniti nešto lijepo; dopusti to.'],
+      hard: ['Pazi na kupnju iz hira; novčanik će ti zahvaliti.', 'U odnosima se može pojaviti mala ljubomora ili nesporazum.', 'Ne očekuj da drugi pogode što želiš, nego to reci.', 'Ne mjeri danas ljubav sitnicama; svi ponekad imaju lošiji dan.', 'Želja za ugodom mogla bi te odvući od obaveza.', 'Ako ti se čini da te netko zanemaruje, prvo pitaj.']
+    },
+    Mars: {
+      conj: ['+Energije imaš za troje; usmjeri je prije nego ona usmjeri tebe.', '+Pravi dan za trening, selidbu namještaja ili težak zadatak.', '+Hrabrost je tu, pa je iskoristi za prvi korak.', '+Danas lako kreneš u akciju; samo pazi na tempo.', 'Strpljenje ti je kraće nego inače, pa biraj bitke.', '+Ono što dugo odgađaš danas se može riješiti u jednom potezu.'],
+      good: ['+Ono što danas započneš ima dobar zalet.', '+Lako ćeš probiti otpor koji te dugo koči.', '+Dobar je trenutak za sport i sve što traži odlučnost.', 'Tvoja odlučnost danas drugima ulijeva povjerenje.', '+Tijelo ti je danas u dobroj formi; iskoristi to.', 'Danas lako završavaš ono što započneš.'],
+      hard: ['Fitilj je kratak, pa broji do deset prije nego odgovoriš.', 'Ne žuri ni u prometu ni u raspravama.', 'Ljutnju pretvori u kretanje, a ne u poruku.', 'Pazi na ozljede pri sportu i dobro se zagrij.', 'Netko bi te mogao izazvati; ne moraš prihvatiti.', 'Nestrpljenje danas košta više nego što donosi.']
+    },
+    Jupiter: {
+      conj: ['Prilike se danas same pojavljuju, pa im reci da.', 'Optimizam je na vrhuncu; sanjaj veliko, ali zapiši plan.', 'Dobar je trenutak za učenje nečeg novog ili planiranje puta.', 'Vrata koja su bila zatvorena mogla bi se odškrinuti.', 'Osjećaj da sve može biti bolje danas je opravdan.', 'Velik plan danas dobiva čvrst temelj.', 'Netko iskusniji mogao bi ti otvoriti put.', 'Vjera u sebe danas ti otvara nove mogućnosti.', 'Ovo je dobro razdoblje da razmisliš kamo dalje.', 'Danas lakše vidiš veliku sliku, i ona izgleda dobro.'],
+      good: ['Sreća ti danas malo gura leđa.', 'Netko bi ti mogao ponuditi pomoć ili javiti dobru vijest.', 'Velikodušnost ti se danas vraća s kamatama.', 'Ono što pokreneš u ovom razdoblju lako raste.', 'Dobar je trenutak da tražiš povišicu, priliku ili preporuku.', 'Ljudi su danas skloniji reći da tvojim idejama.', 'Mala investicija u sebe sada se isplati.', 'Tvoj optimizam danas je zarazan.', 'Putovanje ili tečaj mogli bi ti donijeti više nego što očekuješ.', 'Danas lako pronalaziš saveznike.'],
+      hard: ['Pazi da ne obećaš više nego što možeš.', 'Lako je pretjerati, s hranom, novcem ili planovima.', 'Ideja je dobra, ali zalogaj prevelik; podijeli je na manje korake.', 'Ne kupuj nešto samo zato što je na popustu.', 'Previše samopouzdanja danas može zasjeniti detalje.', 'Ne govori da svemu; odaberi ono što stvarno želiš.', 'Optimizam je dobar, ali provjeri brojke.', 'Ako nešto zvuči predobro, pitaj dvaput.', 'Veliki planovi traže i mali, dosadni rad.', 'Pazi da tuđa očekivanja ne narastu iznad tvojih mogućnosti.']
+    },
+    Saturn: {
+      conj: ['Dan je za ozbiljne stvari i dugoročne odluke.', 'Odgovornost je teža nego inače, ali gradiš nešto što traje.', 'Struktura ti danas pomaže; napravi raspored i drži ga se.', 'Ovo razdoblje traži strpljenje, ali nagrađuje upornost.', 'Granice koje sada postaviš dugo će te štititi.', 'Vrijeme je da pospremiš ono što dugo odgađaš.', 'Rezultati dolaze sporo, ali ostaju.', '-Manje je danas više; fokusiraj se na jedno.', 'Ozbiljan razgovor danas može puno toga raščistiti.', 'Postavi si jedan jasan cilj za ovaj mjesec.'],
+      good: ['Strpljenje se danas isplati: spori koraci, čvrsti temelji.', 'Dobar je trenutak za sređivanje obaveza i rokova.', 'Netko iskusniji mogao bi ti dati koristan savjet.', 'Trud koji sada ulažeš vidjet će se kasnije.', 'Disciplina ti danas ide lakše nego inače.', 'Dogovori koje danas sklopiš bit će čvrsti.', 'Ovo je dobro razdoblje za štednju i planiranje.', 'Ljudi danas cijene tvoju pouzdanost.', 'Stara obaveza mogla bi se konačno zatvoriti.', 'Mirno i sustavno danas dolaziš daleko.'],
+      hard: ['Prepreke su danas spore, ali nisu trajne.', 'Osjećaj da sve ide teže je prolazan, pa nemoj odustati.', 'Ne preuzimaj tuđe obaveze samo zato što ih nitko drugi neće.', 'Rokovi pritišću; počni od najvažnijeg.', '-Ne budi prestrog prema sebi; odmor je dio posla.', 'Kritika danas može boljeti, ali u njoj ima istine.', 'Ako nešto kasni, to nije nužno tvoja krivnja.', 'Pravila danas nisu na tvojoj strani, pa se strpi.', 'Odluka koju odgađaš neće postati lakša čekanjem.', 'Tvrdoglavost danas samo usporava stvari.']
+    }
+  },
+  phase: { 0: 'Mlađak je, dobar trenutak za novi početak ili novu naviku.', 4: 'Pun je Mjesec: stvari izlaze na površinu, a energija je visoka.' },
+  quiet: ['Danas nema jakih planetarnih utjecaja na tvoj horoskop, pa je dan tvoj da ga oblikuješ.', '-Nebo ti danas ništa ne nameće; vrijeme je za rutinu i odmor.', 'Miran dan bez jakih utjecaja, iskoristi ga za ono što voliš.', 'Planeti ti danas ostavljaju slobodne ruke.', 'Bez velikih utjecaja danas sve ovisi o tebi.'],
+  todayBody: { Moon: 'Mjesec' }
+};
+Object.assign(I18N.hr.t, {
+  profT: n => `Tvoj profil: ${n}`, strT: 'Jake strane', wkT: 'Pazi na', loveT: 'Ljubav', workT: 'Posao',
+  needTime: 'Za detaljniji horoskop upiši vrijeme rođenja. Bez njega ne možemo odrediti tvoj pravi podznak, a Mjesec može biti pomaknut i do jednog zviježđa.'
+});
+I18N.hr.life = {
+  Ari: { p: 'Ovan je pokretač neba. Krećeš prvi i razmišljaš usput, a tvoj zanos pokreće i druge. Voliš izazove, brze rezultate i iskrene odgovore. Čekanje ti je najmrža aktivnost.', s: ['hrabrost', 'inicijativa', 'iskrenost'], w: ['nestrpljivost', 'brza ljutnja', 'nedovršeni projekti'], l: 'Zaljubljuješ se brzo i to otvoreno pokazuješ. Treba ti netko tko drži tempo i ne igra igrice.', k: 'Najbolje ti ide pokretanje: novi projekti, prodaja, sport, sve što ima startni pucanj.' },
+  Tau: { p: 'Bik je postojan i osjetilan. Gradiš polako i čuvaš ono što izgradiš. Važni su ti udobnost, dobra hrana, ljepota i pouzdanost, a ljudi ti vjeruju jer ne mijenjaš mišljenje svaki tjedan.', s: ['strpljenje', 'odanost', 'praktičnost'], w: ['tvrdoglavost', 'otpor promjenama', 'posesivnost'], l: 'Sporo kreneš, ali ostaješ zauvijek. Ljubav pokazuješ brigom, prisutnošću i malim udobnostima.', k: 'Dobro ti idu novac, materijali i dugi projekti: financije, zanati, hrana, dizajn.' },
+  Gem: { p: 'Blizanci su znatiželjni i brzi. Skupljaš ideje, ljude i činjenice i povezuješ ih brže od većine. Dosada ti je neprijatelj, razgovor gorivo, a gotovo svaku stvar vidiš s dvije strane.', s: ['znatiželja', 'duhovitost', 'prilagodljivost'], w: ['nemir', 'raspršena pažnja', 'neodlučnost'], l: 'Trebaš partnera koji je ujedno prijatelj i dobar sugovornik. Iskra u glavi dolazi prva.', k: 'Riječi, mreže i raznolikost: mediji, poučavanje, prodaja, sve što ima puno pokretnih dijelova.' },
+  Cnc: { p: 'Rak je zaštitnik. Raspoloženje osjetiš prije nego itko progovori i pamtiš sve. Dom, obitelj i tvoji ljudi dolaze prvi, a iza oklopa krije se puno nježnosti.', s: ['empatija', 'odanost', 'brižnost'], w: ['promjenjivo raspoloženje', 'pamćenje uvreda', 'povlačenje u oklop'], l: 'Kad se osjećaš sigurno, potpuno se predaješ. Trebaš toplinu, pouzdanost i pravi dom.', k: 'Briga i pamćenje: zdravstvo, obrazovanje, ugostiteljstvo, povijest, sve što štiti ljude.' },
+  Leo: { p: 'Lav je topao i velikodušan. Osvjetljavaš prostoriju i voliš kad prostorija to primijeti. Ponos, velikodušnost i odanost su ti u krvi; prirodno vodiš i žestoko štitiš svoje.', s: ['velikodušnost', 'samopouzdanje', 'toplina'], w: ['ponos', 'potreba za pažnjom', 'tvrdoglavost'], l: 'Romantika i velikodušnost su ti prirodne. Tražiš divljenje i vraćaš ga u punoj mjeri.', k: 'Sve što ima pozornicu: vodstvo, nastupi, kreativno vodstvo, poučavanje.' },
+  Vir: { p: 'Djevica je analitičar. Primjećuješ detalje koje drugi propuste i voliš kad je nešto napravljeno kako treba. Rado pomažeš, ne hvališ se i radiš precizno, a ljubav pokazuješ tako da popravljaš, poboljšavaš i brineš.', s: ['preciznost', 'spremnost na pomoć', 'pouzdanost'], w: ['perfekcionizam', 'brige', 'samokritičnost'], l: 'Ljubav pokazuješ djelima, a ne govorima. Trebaš nekoga tko primijeti sitnice koje radiš.', k: 'Sustavi i kvaliteta: znanost, zdravstvo, uređivanje, analiza, sve što traži pažljivo oko.' },
+  Lib: { p: 'Vaga je diplomat. Vidiš svaku stranu, cijeniš pravednost i ljepotu i znaš ljude opustiti. Sklad ti je važan, ponekad i važniji od toga da bude po tvome.', s: ['pravednost', 'šarm', 'osjećaj za lijepo'], w: ['neodlučnost', 'izbjegavanje sukoba', 'ugađanje drugima'], l: 'Partnerstvo ti je u središtu. Želiš ravnopravnost, eleganciju i međusobno poštovanje.', k: 'Ravnoteža i estetika: pravo, dizajn, posredovanje, diplomacija, rad s klijentima.' },
+  Sco: { p: 'Škorpion je intenzivan i fokusiran. Ideš u dubinu ili nikako, prozireš pretvaranje i dobro čuvaš svoje tajne. Odanost ti je do kraja, a nakon svake krize se preobraziš umjesto da pukneš.', s: ['dubina', 'odlučnost', 'odanost'], w: ['ljubomora', 'tajnovitost', 'razmišljanje „sve ili ništa“'], l: 'Voliš potpuno i strastveno. Povjerenje ti je iznad svega, a izdaju ne zaboravljaš.', k: 'Istraživanje i skrivene stvari: istrage, psihologija, medicina, financije, krizne situacije.' },
+  Oph: { p: 'Zmijonosac je iscjelitelj i autsajder. Astrološki zodijak je ovo zviježđe izostavio, a i ti se često osjećaš malo izvan uobičajenih okvira. Privlače te znanje, popravljanje onoga što je slomljeno i kršenje pravila koja nemaju smisla.', s: ['iscjeliteljski instinkt', 'znatiželja', 'neovisnost'], w: ['nemir', 'tajnovitost', 'želja da popraviš sve oko sebe'], l: 'Tražiš nekoga tko prihvaća sve tvoje strane. Žestoko štitiš i očekuješ iskrenost.', k: 'Liječenje i otkrića: medicina, znanost, terapija, istraživanje, sve neobično.' },
+  Sgr: { p: 'Strijelac je istraživač. Ciljaš daleko, doslovno u središte galaksije, i voliš slobodu, putovanja i velike ideje. Tvoja iskrenost zna biti i gruba, a tvoj optimizam drži druge na nogama.', s: ['optimizam', 'iskrenost', 'ljubav prema učenju'], w: ['nemir', 'grubost', 'obećavanje previše'], l: 'Trebaš slobodu i partnera koji je ujedno suputnik u avanturama.', k: 'Široki horizonti: putovanja, poučavanje, izdavaštvo, znanost, sve što ima prostora za rast.' },
+  Cap: { p: 'Jarac je penjač. Postavljaš daleke ciljeve i dosežeš ih korak po korak, uz suhi humor usput. Odgovornost i ambicija su ti jake, a povjerenje stječeš polako i zadržavaš ga.', s: ['disciplina', 'odgovornost', 'izdržljivost'], w: ['radoholizam', 'pesimizam', 'hladnoća pod stresom'], l: 'Obvezu shvaćaš ozbiljno. Ljubav pokazuješ stabilnošću i dugoročnim planovima.', k: 'Struktura i vodstvo: menadžment, inženjerstvo, pravo, sve što se gradi godinama.' },
+  Aqr: { p: 'Vodenjak je originalac. Razmišljaš ispred svog vremena, brineš o pravednosti za sve i čuvaš svoju neovisnost. S mnogima si u dobrim odnosima, ali se otvaraš rijetkima.', s: ['originalnost', 'idealizam', 'neovisnost'], w: ['emocionalna distanca', 'tvrdoglavost', 'bunt radi bunta'], l: 'Prvo prijateljstvo. Trebaš prostor, iskrenost i partnera kojem tvoja neovisnost ne smeta.', k: 'Inovacije i zajednica: tehnologija, znanost, aktivizam, sve novo.' },
+  Psc: { p: 'Ribe su sanjar. Osjećaš ono što osjećaju drugi, napola živiš u mašti i smisao pronalaziš u glazbi, umjetnosti i malim dobrim djelima. Nježnost i intuicija su ti jake strane, a prilagođavaš se gotovo svakoj struji.', s: ['empatija', 'mašta', 'intuicija'], w: ['bijeg od stvarnosti', 'slabe granice', 'upijanje tuđeg raspoloženja'], l: 'Romantika i predanost. Trebaš nježnost i nekoga tko čuva tvoju osjetljivost.', k: 'Mašta i briga: umjetnost, glazba, liječenje, socijalni rad, sve što dira ljude.' }
+};
+
 I18N.de = (() => {
 const DE_DAT = { Ari: ['im', 'Widder'], Tau: ['im', 'Stier'], Gem: ['in den', 'Zwillingen'], Cnc: ['im', 'Krebs'], Leo: ['im', 'Löwen'], Vir: ['in der', 'Jungfrau'], Lib: ['in der', 'Waage'], Sco: ['im', 'Skorpion'], Oph: ['im', 'Schlangenträger'], Sgr: ['im', 'Schützen'], Cap: ['im', 'Steinbock'], Aqr: ['im', 'Wassermann'], Psc: ['in den', 'Fischen'] };
 const FEM = { Sun: 1, Venus: 1 };
@@ -1527,6 +1728,104 @@ return {
 };
 })();
 
+Object.assign(I18N.de.t, {
+  cRise: 'Wahrer Aszendent', riseLbl: 'Aszendent', riseSub: 'aufgehendes Sternbild',
+  riseExp: 'Das Sternbild, das im Moment deiner Geburt entlang der Sonnenbahn am Osthorizont aufging: die echte Version des astrologischen Aszendenten.',
+  fRemember: 'Meine Daten auf diesem Gerät speichern', fNew: 'Neues Horoskop',
+  fCoordHint: 'Dezimalgrad verwenden. Norden und Osten sind positiv, Süden und Westen negativ. Beispiel: Đakovo 45.31, 18.41 · New York 40.71, −74.01. Du kannst beide Zahlen ins erste Feld einfügen.',
+  exT1: 'Tierkreiszeichen (Horoskop aus der Zeitung)', exD1: 'Zwölf gleiche Abschnitte zu 30°, gezählt vom Frühlingspunkt. Ein Kalender, nicht der Himmel.',
+  exT2: 'Sternbild (der echte Himmel)', exD2: 'Die echten Sterne hinter der Sonne: dreizehn unterschiedlich breite Felder mit offiziellen IAU-Grenzen.',
+  readT: 'So liest du die Karte',
+  readL: ['Äußerer Ring: die 12 Tierkreiszeichen, jedes genau 30°.', 'Innerer Ring: die 13 echten Sternbilder, jedes so breit, wie es wirklich ist.', 'Farbiger Abschnitt: das Sternbild, in dem die Sonne bei deiner Geburt stand.', 'Schattierte untere Hälfte: der Himmel unter dem Horizont bei deiner Geburt. Der orange Punkt links ist Osten, wo dein wahrer Aszendent aufging. Beides erscheint nur mit Geburtszeit.', 'Kreise: Sonne, Mond und Planeten an ihren echten Positionen. Tippen oder darüberfahren für Details. In der Mitte steht das Jahr.']
+});
+I18N.de.hz = {
+  rel: (mi, s) => {
+    const n = ['', 'ein Sternbild', 'zwei Sternbilder', 'drei Sternbilder', 'vier Sternbilder', 'fünf Sternbilder'];
+    if (s === 0) return `Der Mond steht heute ${mi}, im selben Sternbild wie deine Sonne bei deiner Geburt.`;
+    if (s === 6 || s === 7) return `Der Mond steht heute ${mi}, auf der anderen Seite des Himmels, gegenüber deiner Sonne.`;
+    return s < 6 ? `Der Mond steht heute ${mi}, ${n[s]} vor deiner Sonne.` : `Der Mond steht heute ${mi}, ${n[13 - s]} hinter deiner Sonne.`;
+  },
+  lead: (P, k, np, short) => {
+    const a = { Sun: 'deine Sonne', Moon: 'deinen Mond', Asc: 'deinen Aszendenten' }[np], d = { Sun: 'deiner Sonne', Moon: 'deinem Mond', Asc: 'deinem Aszendenten' }[np];
+    return [`${P} zieht über ${a}`, `${P} gibt ${d} einen sanften Schub`, `${P} erzeugt Spannung mit ${d}`, `${P} arbeitet harmonisch mit ${d}`, `${P} steht ${d} gegenüber`][k] + (short ? '' : '.');
+  },
+  aspName: ['Konjunktion', 'Sextil', 'Quadrat', 'Trigon', 'Opposition'],
+  zone: [
+    ['Die Energie ist auf deiner Seite; heute geht es um dich und deine Pläne.', 'Du fühlst dich mehr wie du selbst als sonst, also zeig es.', 'Der richtige Moment, dich selbst an erste Stelle zu setzen.', 'Neuanfänge haben heute besondere Kraft.', 'Deine Präsenz ist heute spürbar.'],
+    ['Im Fokus stehen Geld, Dinge und Komfort.', 'Der richtige Moment, deine Finanzen zu ordnen oder dir etwas Kleines zu gönnen.', '-Dein Körper wünscht sich Ruhe und gutes Essen.', 'Überleg, was dir wirklich etwas wert ist, an Geld und an Zeit.', 'Ein kleiner Kauf könnte dir große Freude machen.'],
+    ['Ein Tag für Nachrichten, Anrufe und kurze Ausflüge.', 'Gespräche mit Menschen in deiner Nähe lohnen sich heute.', 'Die Neugier führt, also lerne etwas Neues.', 'Jemand aus der Arbeit oder der Nachbarschaft könnte dich zum Lachen bringen.', 'Ein kurzer Spaziergang macht heute den Kopf frei.'],
+    ['Zuhause und Familie wollen deine Aufmerksamkeit.', '-Der richtige Moment zum Aufräumen oder für einen ruhigen Abend daheim.', 'Melde dich bei jemandem aus der Familie.', 'Wurzeln und Erinnerungen sind dir heute wichtiger als sonst.', 'Mach deinen Raum ein bisschen gemütlicher.'],
+    ['+Ein Tag für Spaß, Spiel und Kreativität.', '+Flirten und Ausgehen fallen heute leicht.', '+Tu etwas nur, weil es Spaß macht.', 'Eine kreative Idee will heute ausprobiert werden.', '+Geh raus und lach; das zählt heute als produktiv.'],
+    ['Im Fokus stehen Arbeit, Routine und Gesundheit.', 'Der richtige Moment, deine To-do-Liste abzuarbeiten.', 'Ein bisschen Ordnung bringt heute viel Ruhe.', 'Kleine Gewohnheiten bewirken heute Großes.', 'Kümmere dich um deinen Körper: Wasser, Essen, Bewegung.'],
+    ['Der Tag gehört den anderen: Partnern, Freunden und Kollegen.', 'Beziehungen stehen im Fokus, also hör mehr zu, als du redest.', 'Jemand, der dir nahesteht, braucht deine Aufmerksamkeit.', 'Zusammenarbeit bringt dich heute weiter als ein Alleingang.', 'Was andere dir heute spiegeln, sagt viel über dich.'],
+    ['Ein Tag für tiefere Gespräche und gemeinsames Geld.', 'Was unter der Oberfläche liegt, kommt ans Licht.', 'Der richtige Moment, etwas loszulassen, das dich bremst.', 'Ein ehrliches Gespräch kann heute eine Beziehung verbessern.', 'Sieh dir gemeinsame Rechnungen und Pflichten an.'],
+    ['Dein Blick reicht weit: Reisen, Lernen, das große Ganze.', 'Der richtige Moment, eine Reise zu planen oder einen Kurs zu buchen.', 'Eine Idee aus unerwarteter Quelle ist heute Gold wert.', 'Lies etwas, das deinen Horizont erweitert.', 'Ein Gespräch mit jemandem aus einer anderen Kultur bereichert dich heute.'],
+    ['Karriere und Ansehen stehen im Fokus.', 'Der richtige Moment, dich denen zu zeigen, die entscheiden.', 'Arbeite an einem langfristigen Ziel, auch mit einem kleinen Schritt.', 'Dein Einsatz bei der Arbeit ist heute sichtbarer als sonst.', 'Überleg, wo du in einem Jahr sein willst.'],
+    ['+Freunde und Gruppen bringen gute Energie.', '+Der richtige Moment für ein Treffen oder ein gemeinsames Projekt.', 'Deine Idee könnte der ganzen Gruppe gefallen.', 'Melde dich bei jemandem, den du lange nicht gesehen hast.', 'Gemeinsame Wünsche erfüllen sich heute leichter.'],
+    ['-Ein Tag für Ruhe, Rückzug und Träume.', '-Du brauchst etwas Zeit für dich, um aufzutanken.', '-Deine Intuition ist stark; schreib deine Träume auf.', '-Leise und langsam ist heute das richtige Tempo.', '-Der richtige Moment für Meditation, einen Spaziergang oder frühes Schlafengehen.'],
+    ['Ein Zyklus geht zu Ende, also schließ ab, was noch offen ist.', '-Langsamer machen ist heute klug, nicht faul.', 'Bereite den Boden für einen Neuanfang.', 'Räum auf, hak ab und schließ alte Themen.', '-Gib dir Zeit, bevor du etwas Neues beginnst.']
+  ],
+  tr: {
+    Sun: {
+      conj: ['+Heute stehst du im Rampenlicht, ob es dir gefällt oder nicht.', '+Du hast mehr Energie als sonst; steck sie in etwas Eigenes.', 'Der richtige Moment, klar und laut zu sagen, was du willst.', 'Ein Tag, um zu sein, wer du bist, ohne dich zu entschuldigen.', '+Die Leute bemerken dich heute leichter, also nutz das.', 'Deine Ziele haben heute Rückenwind.'],
+      good: ['Die Dinge laufen ohne viel Druck in deine Richtung.', 'Die Leute bemerken heute leichter, was du gut machst.', 'Dein Selbstvertrauen ist hoch; nutz es für etwas, das du aufschiebst.', 'Du selbst zu sein fällt leicht, und das kommt gut an.', 'Ein kleiner Erfolg heute könnte deine ganze Woche heben.', 'Eine gute Zeit, jemandem zu zeigen, woran du arbeitest.'],
+      hard: ['Du könntest mit dem Ego eines anderen zusammenstoßen, oder mit deinem eigenen.', '-Du wirst schneller müde als sonst, also verschwende dich nicht an fremde Dramen.', 'Was du willst und was von dir erwartet wird, passt heute nicht zusammen. Entscheide dich.', 'Du musst heute nicht allen beweisen, dass du recht hast.', '-Wenn alles langsam wirkt, erzwing nichts.', 'Jemand könnte deinen Plan in Frage stellen; hör zu und entscheide dann.']
+    },
+    Moon: {
+      conj: ['Gefühle liegen heute dicht unter der Oberfläche, und das ist in Ordnung.', 'Deine Intuition ist scharf, also vertrau dem ersten Eindruck.', '-Du brauchst Wärme und Vertrautes, also gönn dir das.', 'Heute spürst du leichter, was du wirklich brauchst.', 'Deine Stimmung hängt heute stark von den Menschen um dich ab, also wähl deine Gesellschaft.', '-Ein Abend zu Hause klingt heute besser als sonst.'],
+      good: ['Deine Stimmung ist ruhig und du kommst leicht mit Menschen aus.', 'Der richtige Moment für ein Gespräch mit jemandem, der dir nahesteht.', 'Kleinigkeiten machen den Tag heute leicht besser.', 'Andere zu verstehen fällt dir heute leicht, also zeig es.', 'Heute fühlst du dich wohl in deiner Haut.', 'Jemand könnte dich heute angenehm überraschen.'],
+      hard: ['Deine Stimmung kann schwanken, also triff keine großen Entscheidungen überstürzt.', 'Kleinigkeiten reizen dich heute leichter als sonst.', 'Wenn dich etwas stört, sag es ruhig, statt in dich hineinzubrodeln.', '-Du brauchst heute mehr Ruhe, als du denkst.', 'Nimm dir die Launen anderer nicht zu Herzen.', 'Gefühle sind laut, aber du musst nicht jedem folgen.']
+    },
+    Mercury: {
+      conj: ['Dein Kopf ist schnell: schreib Ideen auf, bevor sie entwischen.', 'Der richtige Moment für eine wichtige Nachricht, einen Anruf oder eine Absprache.', 'Viel Gerede und viele Informationen, also filtere das Wichtige heraus.', 'Heute findest du leicht die richtigen Worte.', 'Deine Neugier ist groß; frag, was du wissen willst.', 'Ein guter Moment, um zu lernen oder etwas Neues zu lesen.'],
+      good: ['Deine Worte treffen heute genau.', 'Lernen, Planen und Papierkram gehen dir leicht von der Hand.', 'Ein Gespräch könnte etwas klären, das schon lange in der Luft hängt.', 'Verhandlungen und Absprachen laufen heute glatt.', 'Die Leute folgen deinen Erklärungen heute leicht.', 'Eine kleine Idee aus einem Gespräch könnte zu etwas Größerem wachsen.'],
+      hard: ['Lies deine Nachricht zweimal, bevor du sie abschickst.', 'Heute ist es leicht, falsch zu verstehen oder falsch verstanden zu werden.', 'Unterschreib nichts ungeprüft und streite nicht im Chat.', 'Prüf Uhrzeiten und Adressen doppelt; kleine Fehler lauern.', 'Wenn eine Diskussion sich im Kreis dreht, hör auf und mach morgen weiter.', 'Die Technik könnte zicken, also speicher, woran du arbeitest.']
+    },
+    Venus: {
+      conj: ['+Dein Charme ist heute auf dem Höhepunkt, und jemand wird es bemerken.', '+Der richtige Tag für etwas Schönes: Freunde, Musik, gutes Essen.', '+Du ziehst Menschen mühelos an, also sag ja zur Einladung.', 'Die Schönheit in kleinen Dingen ist heute leicht zu sehen.', 'Ein guter Moment, jemandem zu sagen, was er dir bedeutet.', 'Dein Geschmack ist heute besonders gut; vertrau ihm.'],
+      good: ['Beziehungen laufen glatt, also ein guter Moment für ein Date oder eine Versöhnung.', 'Dein Geschmack ist heute treffsicher, bei Dingen und bei Menschen.', 'Eine kleine Aufmerksamkeit ist heute mehr wert als sonst.', 'Ein Kompliment, das du heute machst, kommt zu dir zurück.', 'Geld und Genuss sind heute im Gleichgewicht.', 'Jemand möchte dir heute etwas Gutes tun; lass es zu.'],
+      hard: ['Vorsicht bei Spontankäufen; dein Geldbeutel wird es dir danken.', 'In einer Beziehung könnte etwas Eifersucht oder ein Missverständnis aufkommen.', 'Erwarte nicht, dass andere erraten, was du willst; sag es.', 'Miss Liebe heute nicht an Kleinigkeiten; jeder hat mal schlechte Tage.', 'Der Wunsch nach Bequemlichkeit könnte dich von deinen Pflichten ablenken.', 'Wenn du dich übergangen fühlst, frag nach, bevor du etwas annimmst.']
+    },
+    Mars: {
+      conj: ['+Du hast Energie für drei; richte sie aus, bevor sie dich ausrichtet.', '+Der richtige Tag für Training, Möbelrücken oder eine schwere Aufgabe.', '+Der Mut ist da, also nutz ihn für den ersten Schritt.', '+Heute kommst du leicht in Gang; achte nur auf dein Tempo.', 'Deine Geduld ist kürzer als sonst, also wähl deine Kämpfe.', '+Etwas, das du ewig aufschiebst, lässt sich heute in einem Zug erledigen.'],
+      good: ['+Was du heute anfängst, hat guten Schwung.', '+Du kannst Widerstand durchbrechen, der dich lange gebremst hat.', '+Ein guter Moment für Sport und alles, was Entschlossenheit braucht.', 'Deine Entschlossenheit gibt anderen heute Vertrauen.', '+Dein Körper ist heute in guter Form; nutz das.', 'Heute bringst du leicht zu Ende, was du anfängst.'],
+      hard: ['Deine Zündschnur ist kurz, also zähl bis zehn, bevor du antwortest.', 'Hetz dich nicht, weder im Verkehr noch in Diskussionen.', 'Verwandle Ärger in Bewegung, nicht in eine Nachricht.', 'Pass beim Sport auf Verletzungen auf und wärm dich gut auf.', 'Jemand könnte dich herausfordern; du musst nicht annehmen.', 'Ungeduld kostet heute mehr, als sie bringt.']
+    },
+    Jupiter: {
+      conj: ['Chancen tauchen heute von allein auf, also sag ja.', 'Der Optimismus ist auf dem Höhepunkt; träum groß, aber schreib einen Plan auf.', 'Ein guter Moment, etwas Neues zu lernen oder eine Reise zu planen.', 'Türen, die verschlossen waren, könnten sich einen Spalt öffnen.', 'Das Gefühl, dass alles besser werden kann, ist heute berechtigt.', 'Ein großer Plan bekommt heute ein festes Fundament.', 'Jemand mit mehr Erfahrung könnte dir eine Tür öffnen.', 'Der Glaube an dich selbst öffnet heute neue Möglichkeiten.', 'Eine gute Zeit, darüber nachzudenken, wohin es weitergeht.', 'Du siehst heute leichter das große Ganze, und es sieht gut aus.'],
+      good: ['Das Glück gibt dir heute einen kleinen Schubs.', 'Jemand könnte dir Hilfe anbieten oder gute Nachrichten bringen.', 'Großzügigkeit kommt heute mit Zinsen zu dir zurück.', 'Was du in dieser Zeit anstößt, wächst leicht.', 'Ein guter Moment, um eine Gehaltserhöhung, eine Chance oder eine Empfehlung zu bitten.', 'Die Leute sagen heute eher ja zu deinen Ideen.', 'Eine kleine Investition in dich selbst zahlt sich jetzt aus.', 'Dein Optimismus ist heute ansteckend.', 'Eine Reise oder ein Kurs könnte dir mehr bringen, als du erwartest.', 'Du findest heute leicht Verbündete.'],
+      hard: ['Pass auf, dass du nicht mehr versprichst, als du halten kannst.', 'Man übertreibt heute leicht, beim Essen, beim Geld oder bei Plänen.', 'Gute Idee, zu großer Bissen; teil sie in kleinere Schritte.', 'Kauf nichts, nur weil es im Angebot ist.', 'Zu viel Selbstvertrauen könnte heute die Details verdecken.', 'Sag nicht zu allem ja; wähl, was du wirklich willst.', 'Optimismus ist gut, aber prüf die Zahlen.', 'Wenn etwas zu gut klingt, frag zweimal nach.', 'Große Pläne brauchen auch kleine, langweilige Arbeit.', 'Achte darauf, dass die Erwartungen anderer nicht über das wachsen, was du leisten kannst.']
+    },
+    Saturn: {
+      conj: ['Ein Tag für ernste Dinge und langfristige Entscheidungen.', 'Verantwortung wiegt schwerer als sonst, aber du baust etwas, das bleibt.', 'Struktur hilft heute; mach einen Plan und halte dich daran.', 'Diese Zeit verlangt Geduld, belohnt aber Ausdauer.', 'Grenzen, die du jetzt ziehst, schützen dich lange.', 'Zeit, das zu erledigen, was du ständig aufschiebst.', 'Ergebnisse kommen langsam, aber sie bleiben.', '-Weniger ist heute mehr; konzentrier dich auf eine Sache.', 'Ein ernstes Gespräch kann heute vieles klären.', 'Setz dir ein klares Ziel für diesen Monat.'],
+      good: ['Geduld zahlt sich heute aus: langsame Schritte, solides Fundament.', 'Ein guter Moment, Pflichten und Fristen zu ordnen.', 'Jemand mit mehr Erfahrung könnte dir einen nützlichen Rat geben.', 'Die Mühe, die du jetzt investierst, zeigt sich später.', 'Disziplin fällt dir heute leichter als sonst.', 'Absprachen, die du heute triffst, halten.', 'Eine gute Zeit zum Sparen und Planen.', 'Die Leute schätzen heute deine Zuverlässigkeit.', 'Eine alte Verpflichtung könnte endlich abgeschlossen werden.', 'Ruhig und beständig kommst du heute weit.'],
+      hard: ['Hindernisse sind heute zäh, aber nicht von Dauer.', 'Das Gefühl, dass alles schwerer geht, vergeht, also gib nicht auf.', 'Übernimm nicht die Pflichten anderer, nur weil es sonst keiner tut.', 'Fristen drücken; fang mit dem Wichtigsten an.', '-Sei nicht zu streng mit dir; Pausen gehören zur Arbeit.', 'Kritik kann heute wehtun, aber es steckt Wahrheit darin.', 'Wenn sich etwas verzögert, ist das nicht unbedingt deine Schuld.', 'Die Regeln sind heute nicht auf deiner Seite, also hab Geduld.', 'Eine Entscheidung, die du aufschiebst, wird durch Warten nicht leichter.', 'Sturheit bremst heute nur.']
+    }
+  },
+  phase: { 0: 'Es ist Neumond, ein guter Moment für einen Neuanfang oder eine neue Gewohnheit.', 4: 'Es ist Vollmond: Dinge kommen an die Oberfläche und die Energie ist hoch.' },
+  quiet: ['Heute wirken keine starken Planeteneinflüsse auf dein Horoskop, also gestaltest du den Tag selbst.', '-Der Himmel drängt dir heute nichts auf; Zeit für Routine und Erholung.', 'Ein ruhiger Tag ohne starke Einflüsse, also nutz ihn für das, was du liebst.', 'Die Planeten lassen dir heute freie Hand.', 'Ohne große Einflüsse hängt heute alles von dir ab.'],
+  todayBody: { Sun: 'Die Sonne', Moon: 'Der Mond' }
+};
+Object.assign(I18N.de.t, {
+  profT: n => `Dein Profil: ${n}`, strT: 'Stärken', wkT: 'Achte auf', loveT: 'Liebe', workT: 'Beruf',
+  needTime: 'Für ein genaueres Horoskop gib deine Geburtszeit ein. Ohne sie können wir deinen wahren Aszendenten nicht bestimmen, und der Mond kann um bis zu ein Sternbild danebenliegen.'
+});
+I18N.de.life = {
+  Ari: { p: 'Der Widder ist der Starter des Himmels. Du gehst als Erstes los und denkst unterwegs nach, und deine Begeisterung bringt auch andere in Bewegung. Du magst Herausforderungen, schnelle Ergebnisse und ehrliche Antworten. Warten ist deine unliebste Beschäftigung.', s: ['Mut', 'Initiative', 'Ehrlichkeit'], w: ['Ungeduld', 'schneller Ärger', 'unfertige Projekte'], l: 'Du verliebst dich schnell und zeigst es offen. Du brauchst jemanden, der Schritt hält und keine Spielchen spielt.', k: 'Am besten im Anstoßen: neue Projekte, Verkauf, Sport, alles mit Startschuss.' },
+  Tau: { p: 'Der Stier ist beständig und sinnlich. Du baust langsam und behältst, was du gebaut hast. Komfort, gutes Essen, Schönheit und Verlässlichkeit sind dir wichtig, und man vertraut dir, weil du deine Meinung nicht jede Woche änderst.', s: ['Geduld', 'Treue', 'praktischer Sinn'], w: ['Sturheit', 'Widerstand gegen Veränderung', 'Besitzdenken'], l: 'Langsamer Start, treu für immer. Du zeigst Liebe durch Fürsorge, Nähe und kleine Annehmlichkeiten.', k: 'Gut mit Geld, Materialien und langen Projekten: Finanzen, Handwerk, Essen, Design.' },
+  Gem: { p: 'Die Zwillinge sind neugierig und schnell. Du sammelst Ideen, Menschen und Fakten und verknüpfst sie schneller als die meisten. Langeweile ist dein Feind, Gespräche sind dein Treibstoff, und fast alles siehst du von zwei Seiten.', s: ['Neugier', 'Witz', 'Anpassungsfähigkeit'], w: ['Unruhe', 'zerstreute Aufmerksamkeit', 'Unentschlossenheit'], l: 'Du brauchst einen Partner, der auch Freund und guter Gesprächspartner ist. Der Funke im Kopf kommt zuerst.', k: 'Worte, Netzwerke und Abwechslung: Medien, Lehre, Verkauf, alles mit vielen beweglichen Teilen.' },
+  Cnc: { p: 'Der Krebs ist der Beschützer. Du spürst die Stimmung, bevor jemand etwas sagt, und vergisst nichts. Zuhause, Familie und deine Leute kommen zuerst, und hinter dem Panzer steckt viel Zärtlichkeit.', s: ['Einfühlungsvermögen', 'Treue', 'Fürsorge'], w: ['wechselnde Launen', 'Nachtragen', 'Rückzug in den Panzer'], l: 'Wenn du dich sicher fühlst, gibst du dich ganz. Du brauchst Wärme, Verlässlichkeit und ein echtes Zuhause.', k: 'Fürsorge und Gedächtnis: Gesundheit, Bildung, Gastgewerbe, Geschichte, alles, was Menschen schützt.' },
+  Leo: { p: 'Der Löwe ist warm und großherzig. Du bringst einen Raum zum Leuchten und magst es, wenn der Raum es bemerkt. Stolz, Großzügigkeit und Treue liegen dir im Blut; du führst ganz natürlich und beschützt deine Leute entschlossen.', s: ['Großzügigkeit', 'Selbstvertrauen', 'Wärme'], w: ['Stolz', 'Bedürfnis nach Aufmerksamkeit', 'Sturheit'], l: 'Romantik und Großzügigkeit liegen dir. Du willst Bewunderung und gibst sie voll zurück.', k: 'Alles mit Bühne: Führung, Auftritte, kreative Leitung, Lehre.' },
+  Vir: { p: 'Die Jungfrau ist die Analytikerin. Du siehst Details, die anderen entgehen, und magst es, wenn etwas ordentlich gemacht ist. Du hilfst gern, gibst nicht an und arbeitest genau, und Liebe zeigst du, indem du reparierst, verbesserst und sorgst.', s: ['Genauigkeit', 'Hilfsbereitschaft', 'Zuverlässigkeit'], w: ['Perfektionismus', 'Sorgen', 'Selbstkritik'], l: 'Du zeigst Liebe durch Taten, nicht durch Reden. Du brauchst jemanden, der die kleinen Dinge bemerkt, die du tust.', k: 'Systeme und Qualität: Wissenschaft, Gesundheit, Lektorat, Analyse, alles, was ein genaues Auge braucht.' },
+  Lib: { p: 'Die Waage ist die Diplomatin. Du siehst jede Seite, schätzt Gerechtigkeit und Schönheit und weißt, wie man Menschen entspannt. Harmonie ist dir wichtig, manchmal wichtiger, als recht zu bekommen.', s: ['Gerechtigkeitssinn', 'Charme', 'Sinn für Schönheit'], w: ['Unentschlossenheit', 'Konflikte meiden', 'es allen recht machen wollen'], l: 'Partnerschaft steht für dich im Mittelpunkt. Du willst Gleichberechtigung, Eleganz und gegenseitigen Respekt.', k: 'Balance und Ästhetik: Recht, Design, Vermittlung, Diplomatie, Arbeit mit Kunden.' },
+  Sco: { p: 'Der Skorpion ist intensiv und fokussiert. Du gehst in die Tiefe oder gar nicht, durchschaust Fassaden und hütest deine eigenen Geheimnisse gut. Deine Treue reicht bis zum Ende, und nach jeder Krise verwandelst du dich, statt zu zerbrechen.', s: ['Tiefe', 'Entschlossenheit', 'Treue'], w: ['Eifersucht', 'Verschlossenheit', 'Alles-oder-nichts-Denken'], l: 'Du liebst ganz und leidenschaftlich. Vertrauen steht über allem, und Verrat vergisst du nie.', k: 'Forschung und Verborgenes: Ermittlungen, Psychologie, Medizin, Finanzen, Krisenarbeit.' },
+  Oph: { p: 'Der Schlangenträger ist Heiler und Außenseiter. Der astrologische Tierkreis hat dieses Sternbild ausgelassen, und auch du fühlst dich oft ein wenig außerhalb der üblichen Schubladen. Dich ziehen Wissen an, das Reparieren von Kaputtem und das Brechen von Regeln, die keinen Sinn ergeben.', s: ['heilender Instinkt', 'Neugier', 'Unabhängigkeit'], w: ['Unruhe', 'Verschlossenheit', 'alle um dich herum reparieren wollen'], l: 'Du suchst jemanden, der all deine Seiten annimmt. Du beschützt entschlossen und erwartest Ehrlichkeit.', k: 'Heilen und Entdecken: Medizin, Wissenschaft, Therapie, Forschung, alles Unkonventionelle.' },
+  Sgr: { p: 'Der Schütze ist der Entdecker. Du zielst weit, wörtlich auf das Zentrum der Galaxis, und liebst Freiheit, Reisen und große Ideen. Deine Ehrlichkeit kann schroff sein, und dein Optimismus hält andere auf den Beinen.', s: ['Optimismus', 'Ehrlichkeit', 'Freude am Lernen'], w: ['Unruhe', 'Schroffheit', 'zu viel versprechen'], l: 'Du brauchst Freiheit und einen Partner, der zugleich Abenteuergefährte ist.', k: 'Weite Horizonte: Reisen, Lehre, Verlagswesen, Wissenschaft, alles mit Raum zum Wachsen.' },
+  Cap: { p: 'Der Steinbock ist der Kletterer. Du setzt dir ferne Ziele und erreichst sie Schritt für Schritt, mit trockenem Humor unterwegs. Verantwortung und Ehrgeiz sind bei dir stark; Vertrauen gewinnst du langsam und behältst es.', s: ['Disziplin', 'Verantwortung', 'Ausdauer'], w: ['Arbeitssucht', 'Pessimismus', 'Kälte unter Stress'], l: 'Du nimmst Bindung ernst. Liebe zeigst du durch Stabilität und langfristige Pläne.', k: 'Struktur und Führung: Management, Ingenieurwesen, Recht, alles, was über Jahre wächst.' },
+  Aqr: { p: 'Der Wassermann ist das Original. Du denkst deiner Zeit voraus, setzt dich für Gerechtigkeit für alle ein und hütest deine Unabhängigkeit. Mit vielen verstehst du dich gut, öffnen tust du dich nur wenigen.', s: ['Originalität', 'Idealismus', 'Unabhängigkeit'], w: ['emotionale Distanz', 'Sturheit', 'Rebellion um der Rebellion willen'], l: 'Freundschaft zuerst. Du brauchst Raum, Ehrlichkeit und einen Partner, den deine Unabhängigkeit nicht stört.', k: 'Innovation und Gemeinschaft: Technik, Wissenschaft, Aktivismus, alles Neue.' },
+  Psc: { p: 'Die Fische sind die Träumer. Du fühlst, was andere fühlen, lebst halb in deiner Fantasie und findest Sinn in Musik, Kunst und kleinen Freundlichkeiten. Zartheit und Intuition sind deine Stärken, und du passt dich fast jeder Strömung an.', s: ['Einfühlungsvermögen', 'Fantasie', 'Intuition'], w: ['Flucht aus der Realität', 'schwache Grenzen', 'fremde Stimmungen aufsaugen'], l: 'Romantik und Hingabe. Du brauchst Zärtlichkeit und jemanden, der deine Empfindsamkeit schützt.', k: 'Fantasie und Fürsorge: Kunst, Musik, Heilen, Sozialarbeit, alles, was Menschen berührt.' }
+};
+
 I18N.it = (() => {
 const FEM = { Moon: 1, Venus: 1 };
 const poss = b => FEM[b] ? 'la tua' : 'il tuo';
@@ -1697,7 +1996,7 @@ return {
     ecWarn: 'Non guardare mai il Sole senza occhiali per eclissi certificati, anche quando è quasi tutto coperto.',
     ecNone: 'Nessuna eclissi visibile da qui nei prossimi tre anni.',
     ecBirthT: 'La tua eclissi di nascita',
-    ecBirth: (name, date, d) => d === 0 ? `Proprio il giorno in cui sei nato c’è stata un’eclissi: ${name}, ${date}.` : `L’eclissi più vicina alla tua nascita: ${name.charAt(0).toLowerCase() + name.slice(1)} del ${date}, ${Math.abs(d)} giorni ${d < 0 ? 'prima' : 'dopo'} la tua nascita.`,
+    ecBirth: (name, date, d) => d === 0 ? `Proprio il giorno della tua nascita c’è stata un’eclissi: ${name}, ${date}.` : `L’eclissi più vicina alla tua nascita: ${name.charAt(0).toLowerCase() + name.slice(1)} del ${date}, ${Math.abs(d)} giorni ${d < 0 ? 'prima' : 'dopo'} la tua nascita.`,
     ecWhere: (lat, lon) => `Il suo percorso era centrato vicino a ${lat}, ${lon}.`,
     enT: 'Incontri ravvicinati', enSub: 'Quando la Luna, il Sole o un pianeta passa accanto a un tesoro del cielo profondo.',
     enBirthT: 'Alla tua nascita', enNextT: 'Nei prossimi 60 giorni',
@@ -1796,6 +2095,104 @@ return {
   }
 };
 })();
+
+Object.assign(I18N.it.t, {
+  cRise: 'Vero ascendente', riseLbl: 'Ascendente', riseSub: 'costellazione che sorge',
+  riseExp: 'La costellazione che, lungo il percorso del Sole, sorgeva all’orizzonte est nel momento della tua nascita: la versione reale dell’ascendente astrologico.',
+  fRemember: 'Ricorda i miei dati su questo dispositivo', fNew: 'Nuovo tema',
+  fCoordHint: 'Usa i gradi decimali. Nord ed est sono positivi, sud e ovest negativi. Esempio: Đakovo 45.31, 18.41 · New York 40.71, −74.01. Puoi incollare entrambi i numeri nel primo campo.',
+  exT1: 'Segno tropicale (oroscopo dei giornali)', exD1: 'Dodici spicchi uguali da 30°, contati dall’equinozio di marzo. Un calendario, non il cielo.',
+  exT2: 'Costellazione (il cielo vero)', exD2: 'Le vere stelle dietro il Sole: tredici regioni di ampiezza diversa, con i confini ufficiali IAU.',
+  readT: 'Come leggere la carta',
+  readL: ['Anello esterno: i 12 segni tropicali, ciascuno di 30° esatti.', 'Anello interno: le 13 costellazioni reali, ciascuna larga quanto è davvero.', 'Settore colorato: la costellazione in cui si trovava il Sole alla tua nascita.', 'Metà inferiore ombreggiata: il cielo sotto l’orizzonte alla tua nascita. Il punto arancione a sinistra è l’est, dove sorgeva il tuo vero ascendente. Entrambi compaiono solo se inserisci l’ora di nascita.', 'Cerchi: Sole, Luna e pianeti nelle loro posizioni reali. Tocca o passa sopra per i dettagli. Al centro c’è l’anno.']
+});
+I18N.it.hz = {
+  rel: (mi, s) => {
+    const n = ['', 'una costellazione', 'due costellazioni', 'tre costellazioni', 'quattro costellazioni', 'cinque costellazioni'];
+    if (s === 0) return `Oggi la Luna è ${mi}, la stessa costellazione in cui era il tuo Sole.`;
+    if (s === 6 || s === 7) return `Oggi la Luna è ${mi}, dall’altra parte del cielo rispetto al tuo Sole.`;
+    return s < 6 ? `Oggi la Luna è ${mi}, ${n[s]} davanti al tuo Sole.` : `Oggi la Luna è ${mi}, ${n[13 - s]} dietro il tuo Sole.`;
+  },
+  lead: (P, k, np, short) => {
+    const o = { Sun: 'il tuo Sole', Moon: 'la tua Luna', Asc: 'il tuo Ascendente' }[np], a = { Sun: 'al tuo Sole', Moon: 'alla tua Luna', Asc: 'al tuo Ascendente' }[np], c = { Sun: 'con il tuo Sole', Moon: 'con la tua Luna', Asc: 'con il tuo Ascendente' }[np];
+    return [`${P} passa sopra ${o}`, `${P} dà una piccola spinta ${a}`, `${P} crea tensione ${c}`, `${P} lavora in armonia ${c}`, `${P} sta di fronte ${a}`][k] + (short ? '' : '.');
+  },
+  aspName: ['congiunzione', 'sestile', 'quadratura', 'trigono', 'opposizione'],
+  zone: [
+    ['L’energia è dalla tua parte; oggi si parla di te e dei tuoi piani.', 'Oggi ti riconosci più del solito, quindi fallo vedere.', 'Il momento giusto per metterti al primo posto.', 'I nuovi inizi oggi hanno una forza speciale.', 'Oggi la tua presenza si fa sentire.'],
+    ['Al centro ci sono soldi, cose e comodità.', 'Il momento giusto per sistemare le finanze o concederti qualcosa di piccolo.', '-Il corpo chiede un po’ di calma e buon cibo.', 'Pensa a cosa vale davvero, in soldi e in tempo.', 'Un piccolo acquisto potrebbe darti una grande gioia.'],
+    ['Una giornata per messaggi, telefonate e brevi gite.', 'Oggi conviene parlare con le persone intorno a te.', 'La curiosità ti guida, quindi impara qualcosa di nuovo.', 'Qualcuno del lavoro o del vicinato potrebbe farti ridere.', 'Una breve passeggiata oggi schiarisce le idee.'],
+    ['Casa e famiglia chiedono la tua attenzione.', '-Il momento giusto per riordinare casa o per una serata tranquilla.', 'Fatti sentire con qualcuno della famiglia.', 'Radici e ricordi oggi contano più del solito.', 'Rendi il tuo spazio un po’ più accogliente.'],
+    ['+Una giornata per divertimento, gioco e creatività.', '+Flirt e vita sociale oggi vengono facili.', '+Fai qualcosa solo perché è divertente.', 'Un’idea creativa oggi chiede di essere provata.', '+Esci e ridi; oggi conta come produttivo.'],
+    ['Al centro ci sono lavoro, routine e salute.', 'Il momento giusto per smaltire la lista delle cose da fare.', 'Un po’ di ordine oggi porta tanta calma.', 'Le piccole abitudini oggi fanno grandi cose.', 'Prenditi cura del corpo: acqua, cibo, movimento.'],
+    ['La giornata appartiene agli altri: partner, amici e colleghi.', 'Le relazioni sono al centro, quindi ascolta più di quanto parli.', 'Qualcuno di vicino ha bisogno della tua attenzione.', 'Oggi la collaborazione porta più lontano dell’azione in solitaria.', 'Quello che gli altri ti rimandano oggi dice molto di te.'],
+    ['Una giornata per conversazioni profonde e soldi condivisi.', 'Ciò che sta sotto la superficie viene alla luce.', 'Il momento giusto per lasciar andare qualcosa che ti frena.', 'Una conversazione sincera oggi può migliorare un rapporto.', 'Dai un’occhiata a conti e impegni in comune.'],
+    ['Lo sguardo va lontano: viaggi, studio, il quadro generale.', 'Il momento giusto per pianificare un viaggio o iscriverti a un corso.', 'Un’idea da una fonte inattesa oggi vale oro.', 'Leggi qualcosa che allarghi i tuoi orizzonti.', 'Parlare con qualcuno di un’altra cultura oggi ti arricchisce.'],
+    ['Carriera e reputazione sono al centro.', 'Il momento giusto per farti notare da chi decide.', 'Lavora a un obiettivo a lungo termine, anche con un piccolo passo.', 'Oggi il tuo impegno al lavoro è più visibile del solito.', 'Pensa a dove vuoi essere tra un anno.'],
+    ['+Amici e gruppi portano buona energia.', '+Il momento giusto per vedersi o per un progetto comune.', 'La tua idea potrebbe piacere a tutto il gruppo.', 'Fatti sentire con qualcuno che non vedi da tempo.', 'I desideri condivisi oggi si realizzano più facilmente.'],
+    ['-Una giornata per riposo, ritiro e sogni.', '-Ti serve un po’ di tempo per te per ricaricarti.', '-L’intuito è forte; scrivi i tuoi sogni.', '-Piano e in silenzio è il ritmo giusto di oggi.', '-Il momento giusto per meditare, passeggiare o andare a letto presto.'],
+    ['Un ciclo sta per chiudersi, quindi finisci ciò che è rimasto aperto.', '-Rallentare oggi è intelligente, non pigro.', 'Prepara il terreno per un nuovo inizio.', 'Riordina, archivia e chiudi i vecchi discorsi.', '-Concediti tempo prima di iniziare qualcosa di nuovo.']
+  ],
+  tr: {
+    Sun: {
+      conj: ['+Oggi i riflettori sono su di te, che ti piaccia o no.', '+Hai più energia del solito; usala per qualcosa di tuo.', 'Il momento giusto per dire cosa vuoi, chiaro e forte.', 'Una giornata per essere ciò che sei, senza scusarti.', '+Oggi la gente ti nota più facilmente, quindi approfittane.', 'I tuoi obiettivi oggi hanno il vento in poppa.'],
+      good: ['Le cose vanno nella tua direzione senza troppa fatica.', 'Oggi la gente nota più facilmente ciò che fai bene.', 'La fiducia in te è alta; usala per qualcosa che rimandi.', 'Mostrarti per come sei viene facile, e piace.', 'Un piccolo successo oggi potrebbe migliorarti tutta la settimana.', 'Un buon momento per mostrare a qualcuno a cosa lavori.'],
+      hard: ['Potresti scontrarti con l’ego di qualcuno, o con il tuo.', '-Ti stanchi prima del solito, quindi non sprecarti nei drammi altrui.', 'Ciò che vuoi e ciò che ci si aspetta da te oggi non coincidono. Scegli.', 'Oggi non devi dimostrare a tutti di avere ragione.', '-Se tutto sembra lento, non forzare.', 'Qualcuno potrebbe mettere in dubbio il tuo piano; ascolta, poi decidi.']
+    },
+    Moon: {
+      conj: ['Oggi le emozioni sono a fior di pelle, e va bene così.', 'L’intuito è acuto, quindi fidati della prima impressione.', '-Ti serve un po’ di calore e di familiarità, quindi concediteli.', 'Oggi senti più facilmente di cosa hai davvero bisogno.', 'Oggi l’umore dipende molto da chi ti sta intorno, quindi scegli la compagnia.', '-Una serata a casa oggi suona meglio del solito.'],
+      good: ['L’umore è sereno e vai d’accordo facilmente con la gente.', 'Il momento giusto per parlare con qualcuno di vicino.', 'Oggi le piccole cose migliorano facilmente la giornata.', 'Oggi capire gli altri ti viene facile, quindi mostralo.', 'Oggi stai bene nella tua pelle.', 'Qualcuno oggi potrebbe farti una bella sorpresa.'],
+      hard: ['L’umore può saltare, quindi niente grandi decisioni di fretta.', 'Oggi le piccolezze ti irritano più del solito.', 'Se qualcosa ti dà fastidio, dillo con calma invece di rimuginare.', '-Oggi ti serve più riposo di quanto pensi.', 'Non prendere a cuore l’umore degli altri.', 'Le emozioni sono forti, ma non devi seguirle tutte.']
+    },
+    Mercury: {
+      conj: ['La mente è veloce: annota le idee prima che scappino.', 'Il momento giusto per un messaggio, una telefonata o un accordo importante.', 'Tante parole e tante informazioni, quindi tieni solo l’essenziale.', 'Oggi trovi facilmente le parole giuste.', 'La curiosità è forte; chiedi ciò che vuoi sapere.', 'Un buon momento per studiare o leggere qualcosa di nuovo.'],
+      good: ['Oggi le tue parole arrivano dove devono.', 'Studio, pianificazione e burocrazia ti riescono facili.', 'Una conversazione potrebbe risolvere qualcosa in sospeso da tempo.', 'Oggi trattative e accordi filano lisci.', 'Oggi la gente segue facilmente le tue spiegazioni.', 'Una piccola idea nata parlando potrebbe diventare qualcosa di grande.'],
+      hard: ['Rileggi il messaggio due volte prima di inviarlo.', 'Oggi è facile fraintendere o essere fraintesi.', 'Non firmare nulla senza controllare e non litigare in chat.', 'Controlla orari e indirizzi; i piccoli errori sono in agguato.', 'Se una discussione gira a vuoto, fermati e riprendi domani.', 'La tecnologia potrebbe fare i capricci, quindi salva ciò su cui lavori.']
+    },
+    Venus: {
+      conj: ['+Oggi il tuo fascino è al massimo e qualcuno se ne accorgerà.', '+La giornata giusta per qualcosa di bello: amici, musica, buon cibo.', '+Attiri le persone senza sforzo, quindi di’ di sì all’invito.', 'Oggi è facile vedere la bellezza nelle piccole cose.', 'Un buon momento per dire a qualcuno quanto conta per te.', 'Oggi il tuo gusto è particolarmente buono; fidati.'],
+      good: ['Le relazioni scorrono lisce: buon momento per un appuntamento o per fare pace.', 'Oggi il tuo gusto è infallibile, nelle cose e nelle persone.', 'Oggi un piccolo gesto di attenzione vale più del solito.', 'Un complimento che fai oggi ti tornerà indietro.', 'Oggi soldi e piacere sono in equilibrio.', 'Qualcuno oggi vuole farti un piacere; lascialo fare.'],
+      hard: ['Attenzione agli acquisti d’impulso; il portafoglio ringrazierà.', 'In una relazione potrebbe spuntare un po’ di gelosia o un malinteso.', 'Non aspettarti che gli altri indovinino cosa vuoi; dillo.', 'Oggi non misurare l’amore dalle piccolezze; tutti hanno giornate storte.', 'La voglia di comodità potrebbe distrarti dai doveri.', 'Se hai l’impressione che qualcuno ti trascuri, chiedi prima di trarre conclusioni.']
+    },
+    Mars: {
+      conj: ['+Hai energia per tre; dirigila prima che sia lei a dirigere te.', '+La giornata giusta per allenarti, spostare mobili o affrontare un compito duro.', '+Il coraggio c’è, quindi usalo per il primo passo.', '+Oggi parti facilmente; fai solo attenzione al ritmo.', 'La pazienza è più corta del solito, quindi scegli le tue battaglie.', '+Qualcosa che rimandi da tempo oggi si può risolvere in un colpo solo.'],
+      good: ['+Ciò che inizi oggi ha un buono slancio.', '+Puoi superare una resistenza che ti frena da tempo.', '+Un buon momento per lo sport e per tutto ciò che richiede decisione.', 'Oggi la tua decisione dà fiducia agli altri.', '+Oggi il corpo è in buona forma; sfruttalo.', 'Oggi porti a termine facilmente ciò che inizi.'],
+      hard: ['La miccia è corta, quindi conta fino a dieci prima di rispondere.', 'Non avere fretta, né nel traffico né nelle discussioni.', 'Trasforma la rabbia in movimento, non in un messaggio.', 'Attenzione agli infortuni nello sport; scaldati bene.', 'Qualcuno potrebbe provocarti; non devi accettare.', 'Oggi l’impazienza costa più di quanto porta.']
+    },
+    Jupiter: {
+      conj: ['Oggi le occasioni arrivano da sole, quindi di’ di sì.', 'L’ottimismo è al massimo; sogna in grande, ma scrivi un piano.', 'Un buon momento per imparare qualcosa di nuovo o pianificare un viaggio.', 'Porte rimaste chiuse potrebbero socchiudersi.', 'Oggi la sensazione che tutto possa migliorare è fondata.', 'Oggi un grande progetto trova basi solide.', 'Qualcuno con più esperienza potrebbe aprirti una strada.', 'Oggi credere in te apre nuove possibilità.', 'Un buon periodo per pensare a dove andare dopo.', 'Oggi vedi più facilmente il quadro generale, e sembra buono.'],
+      good: ['Oggi la fortuna ti dà una piccola spinta.', 'Qualcuno potrebbe offrirti aiuto o portarti una bella notizia.', 'Oggi la generosità ti torna indietro con gli interessi.', 'Ciò che avvii in questo periodo cresce facilmente.', 'Un buon momento per chiedere un aumento, un’occasione o una raccomandazione.', 'Oggi la gente dice sì più volentieri alle tue idee.', 'Un piccolo investimento su di te ora ripaga.', 'Oggi il tuo ottimismo è contagioso.', 'Un viaggio o un corso potrebbero darti più di quanto ti aspetti.', 'Oggi trovi alleati facilmente.'],
+      hard: ['Attenzione a non promettere più di quanto puoi mantenere.', 'Oggi è facile esagerare, con il cibo, i soldi o i progetti.', 'Buona idea, boccone troppo grande; dividila in passi più piccoli.', 'Non comprare qualcosa solo perché è in saldo.', 'Oggi troppa sicurezza potrebbe nascondere i dettagli.', 'Non dire sì a tutto; scegli ciò che vuoi davvero.', 'L’ottimismo va bene, ma controlla i numeri.', 'Se qualcosa sembra troppo bello, chiedi due volte.', 'I grandi progetti richiedono anche piccolo lavoro noioso.', 'Fai in modo che le aspettative altrui non superino ciò che puoi fare.']
+    },
+    Saturn: {
+      conj: ['Una giornata per cose serie e decisioni a lungo termine.', 'La responsabilità pesa più del solito, ma stai costruendo qualcosa che dura.', 'Oggi la struttura aiuta; fai un programma e rispettalo.', 'Questo periodo chiede pazienza, ma premia la costanza.', 'I limiti che fissi ora ti proteggeranno a lungo.', 'È ora di sistemare ciò che continui a rimandare.', 'I risultati arrivano piano, ma restano.', '-Oggi meno è meglio; concentrati su una cosa sola.', 'Oggi una conversazione seria può chiarire molto.', 'Fissa un obiettivo chiaro per questo mese.'],
+      good: ['Oggi la pazienza ripaga: passi lenti, basi solide.', 'Un buon momento per sistemare impegni e scadenze.', 'Qualcuno con più esperienza potrebbe darti un consiglio utile.', 'L’impegno che metti ora si vedrà più avanti.', 'Oggi la disciplina ti riesce più facile del solito.', 'Gli accordi presi oggi saranno solidi.', 'Un buon periodo per risparmiare e pianificare.', 'Oggi la gente apprezza la tua affidabilità.', 'Un vecchio impegno potrebbe finalmente chiudersi.', 'Oggi con calma e metodo arrivi lontano.'],
+      hard: ['Oggi gli ostacoli sono lenti, ma non permanenti.', 'La sensazione che tutto sia più difficile passerà, quindi non mollare.', 'Non prenderti i doveri altrui solo perché nessun altro lo fa.', 'Le scadenze premono; parti da ciò che conta di più.', '-Non pretendere troppo da te; il riposo fa parte del lavoro.', 'Oggi una critica può bruciare, ma contiene del vero.', 'Se qualcosa è in ritardo, non è per forza colpa tua.', 'Oggi le regole non sono dalla tua parte, quindi porta pazienza.', 'Una decisione che rimandi non diventerà più facile aspettando.', 'Oggi la testardaggine rallenta soltanto.']
+    }
+  },
+  phase: { 0: 'È Luna nuova, un buon momento per un nuovo inizio o una nuova abitudine.', 4: 'È Luna piena: le cose vengono a galla e l’energia è alta.' },
+  quiet: ['Oggi nessuna influenza planetaria forte sul tuo tema, quindi la giornata la modelli tu.', '-Oggi il cielo non ti impone nulla; tempo per routine e riposo.', 'Una giornata tranquilla senza influenze forti; usala per ciò che ami.', 'Oggi i pianeti ti lasciano mano libera.', 'Senza grandi influenze, oggi tutto dipende da te.'],
+  todayBody: { Sun: 'Il Sole', Moon: 'La Luna' }
+};
+Object.assign(I18N.it.t, {
+  profT: n => `Il tuo profilo: ${n}`, strT: 'Punti di forza', wkT: 'Attenzione a', loveT: 'Amore', workT: 'Lavoro',
+  needTime: 'Per un oroscopo più dettagliato inserisci l’ora di nascita. Senza di essa non possiamo trovare il tuo vero ascendente, e la Luna potrebbe essere spostata fino a una costellazione.'
+});
+I18N.it.life = {
+  Ari: { p: 'L’Ariete è chi dà il via nel cielo. Parti in testa e pensi strada facendo, e il tuo entusiasmo mette in moto anche gli altri. Ami le sfide, i risultati rapidi e le risposte sincere. Aspettare è la tua attività meno amata.', s: ['coraggio', 'iniziativa', 'sincerità'], w: ['impazienza', 'rabbia facile', 'progetti lasciati a metà'], l: 'Ti innamori in fretta e lo mostri apertamente. Ti serve qualcuno che tenga il passo e non faccia giochetti.', k: 'Il meglio nel far partire le cose: nuovi progetti, vendite, sport, tutto ciò che ha un colpo di pistola alla partenza.' },
+  Tau: { p: 'Il Toro è costante e sensuale. Costruisci piano e conservi ciò che costruisci. Comodità, buon cibo, bellezza e affidabilità contano per te, e la gente si fida perché non cambi idea ogni settimana.', s: ['pazienza', 'lealtà', 'senso pratico'], w: ['testardaggine', 'resistenza al cambiamento', 'possessività'], l: 'Partenza lenta, fedeltà per sempre. Mostri amore con cura, presenza e piccole comodità.', k: 'Bravura con soldi, materiali e progetti lunghi: finanza, artigianato, cibo, design.' },
+  Gem: { p: 'I Gemelli sono curiosi e veloci. Raccogli idee, persone e fatti e li colleghi più in fretta di quasi tutti. La noia è la tua nemica, la conversazione il tuo carburante, e vedi quasi ogni cosa da due lati.', s: ['curiosità', 'spirito', 'adattabilità'], w: ['irrequietezza', 'attenzione dispersa', 'indecisione'], l: 'Ti serve un partner che sia anche amico e buon interlocutore. La scintilla nella testa viene prima.', k: 'Parole, reti e varietà: media, insegnamento, vendite, tutto ciò che ha molte parti in movimento.' },
+  Cnc: { p: 'Il Cancro è il protettore. Senti l’umore prima che qualcuno parli e ricordi tutto. Casa, famiglia e la tua gente vengono prima, e dietro il guscio c’è tanta tenerezza.', s: ['empatia', 'lealtà', 'premura'], w: ['umore variabile', 'rancori', 'chiusura nel guscio'], l: 'Quando ti senti al sicuro, ti doni completamente. Ti servono calore, affidabilità e una vera casa.', k: 'Cura e memoria: salute, istruzione, ospitalità, storia, tutto ciò che protegge le persone.' },
+  Leo: { p: 'Il Leone è caloroso e generoso. Illumini una stanza e ti piace quando la stanza se ne accorge. Orgoglio, generosità e lealtà ti scorrono nel sangue; guidi in modo naturale e proteggi i tuoi con forza.', s: ['generosità', 'fiducia in sé', 'calore'], w: ['orgoglio', 'bisogno di attenzione', 'testardaggine'], l: 'Romanticismo e generosità ti vengono naturali. Vuoi ammirazione e la restituisci per intero.', k: 'Tutto ciò che ha un palco: guida, spettacolo, direzione creativa, insegnamento.' },
+  Vir: { p: 'La Vergine è l’analista. Noti dettagli che agli altri sfuggono e ti piace quando le cose sono fatte bene. Aiuti volentieri, non ti vanti e lavori con precisione, e mostri amore aggiustando, migliorando e prendendoti cura.', s: ['precisione', 'disponibilità', 'affidabilità'], w: ['perfezionismo', 'preoccupazioni', 'autocritica'], l: 'Mostri amore con i fatti, non con i discorsi. Ti serve qualcuno che noti le piccole cose che fai.', k: 'Sistemi e qualità: scienza, salute, revisione, analisi, tutto ciò che richiede un occhio attento.' },
+  Lib: { p: 'La Bilancia è la diplomatica. Vedi ogni lato, apprezzi giustizia e bellezza e sai mettere la gente a proprio agio. L’armonia conta per te, a volte più dell’avere ragione.', s: ['senso di giustizia', 'fascino', 'senso del bello'], w: ['indecisione', 'evitare i conflitti', 'voler accontentare tutti'], l: 'La coppia per te è centrale. Vuoi parità, eleganza e rispetto reciproco.', k: 'Equilibrio ed estetica: diritto, design, mediazione, diplomazia, lavoro con i clienti.' },
+  Sco: { p: 'Lo Scorpione è intenso e concentrato. Vai in profondità o per niente, vedi oltre le apparenze e custodisci bene i tuoi segreti. La tua lealtà arriva fino in fondo, e dopo ogni crisi ti trasformi invece di spezzarti.', s: ['profondità', 'determinazione', 'lealtà'], w: ['gelosia', 'riservatezza eccessiva', 'pensiero tutto o niente'], l: 'Ami in modo totale e appassionato. La fiducia viene prima di tutto, e un tradimento non lo dimentichi.', k: 'Ricerca e cose nascoste: indagini, psicologia, medicina, finanza, gestione delle crisi.' },
+  Oph: { p: 'L’Ofiuco è il guaritore e l’outsider. Lo zodiaco astrologico ha lasciato fuori questa costellazione, e anche tu spesso ti senti un po’ fuori dagli schemi. Ti attirano il sapere, aggiustare ciò che è rotto e infrangere le regole senza senso.', s: ['istinto di cura', 'curiosità', 'indipendenza'], w: ['irrequietezza', 'segretezza', 'voler aggiustare tutti intorno a te'], l: 'Cerchi qualcuno che accetti tutti i tuoi lati. Proteggi con forza e pretendi sincerità.', k: 'Cura e scoperta: medicina, scienza, terapia, ricerca, tutto ciò che è fuori dal comune.' },
+  Sgr: { p: 'Il Sagittario è l’esploratore. Miri lontano, letteralmente al centro della galassia, e ami libertà, viaggi e grandi idee. La tua sincerità può essere brusca, e il tuo ottimismo tiene in piedi gli altri.', s: ['ottimismo', 'sincerità', 'amore per lo studio'], w: ['irrequietezza', 'modi bruschi', 'promettere troppo'], l: 'Ti servono libertà e un partner che sia anche compagno d’avventura.', k: 'Orizzonti ampi: viaggi, insegnamento, editoria, scienza, tutto ciò che ha spazio per crescere.' },
+  Cap: { p: 'Il Capricorno è lo scalatore. Ti dai obiettivi lontani e li raggiungi passo dopo passo, con un umorismo asciutto lungo la strada. Responsabilità e ambizione sono forti in te; la fiducia la conquisti piano e la mantieni.', s: ['disciplina', 'responsabilità', 'resistenza'], w: ['stacanovismo', 'pessimismo', 'freddezza sotto stress'], l: 'Prendi l’impegno sul serio. Mostri amore con stabilità e progetti a lungo termine.', k: 'Struttura e guida: management, ingegneria, diritto, tutto ciò che si costruisce negli anni.' },
+  Aqr: { p: 'L’Acquario è l’originale. Pensi in anticipo sui tempi, tieni alla giustizia per tutti e difendi la tua indipendenza. Vai d’accordo con molti, ma ti apri con pochi.', s: ['originalità', 'idealismo', 'indipendenza'], w: ['distanza emotiva', 'testardaggine', 'ribellione fine a sé stessa'], l: 'Prima l’amicizia. Ti servono spazio, sincerità e un partner a cui la tua indipendenza non pesi.', k: 'Innovazione e comunità: tecnologia, scienza, attivismo, tutto ciò che è nuovo.' },
+  Psc: { p: 'I Pesci sono i sognatori. Senti ciò che sentono gli altri, vivi per metà nell’immaginazione e trovi senso nella musica, nell’arte e nelle piccole gentilezze. Tenerezza e intuito sono i tuoi punti di forza, e ti adatti a quasi ogni corrente.', s: ['empatia', 'immaginazione', 'intuito'], w: ['fuga dalla realtà', 'confini deboli', 'assorbire l’umore altrui'], l: 'Romanticismo e dedizione. Ti servono tenerezza e qualcuno che protegga la tua sensibilità.', k: 'Immaginazione e cura: arte, musica, cura, lavoro sociale, tutto ciò che tocca le persone.' }
+};
 
 I18N.es = (() => {
 const FEM = { Moon: 1, Venus: 1 };
@@ -2064,6 +2461,104 @@ return {
   }
 };
 })();
+
+Object.assign(I18N.es.t, {
+  cRise: 'Ascendente real', riseLbl: 'Ascendente', riseSub: 'constelación naciente',
+  riseExp: 'La constelación que, en el camino del Sol, salía por el horizonte este en el momento de tu nacimiento: la versión real del ascendente astrológico.',
+  fRemember: 'Recordar mis datos en este dispositivo', fNew: 'Nueva carta',
+  fCoordHint: 'Usa grados decimales. Norte y este son positivos; sur y oeste, negativos. Ejemplo: Đakovo 45.31, 18.41 · Nueva York 40.71, −74.01. Puedes pegar ambos números en la primera casilla.',
+  exT1: 'Signo tropical (horóscopo del periódico)', exD1: 'Doce partes iguales de 30°, contadas desde el equinoccio de marzo. Un calendario, no el cielo.',
+  exT2: 'Constelación (el cielo real)', exD2: 'Las estrellas reales detrás del Sol: trece regiones de distinto ancho, con los límites oficiales de la IAU.',
+  readT: 'Cómo leer la carta',
+  readL: ['Anillo exterior: los 12 signos tropicales, cada uno de 30° exactos.', 'Anillo interior: las 13 constelaciones reales, cada una tan ancha como es en realidad.', 'Sector coloreado: la constelación en la que estaba el Sol cuando naciste.', 'Mitad inferior sombreada: el cielo bajo el horizonte cuando naciste. El punto naranja a la izquierda es el este, por donde salía tu ascendente real. Ambos aparecen solo si introduces la hora de nacimiento.', 'Círculos: el Sol, la Luna y los planetas en sus posiciones reales. Toca o pasa el ratón para ver detalles. En el centro está el año.']
+});
+I18N.es.hz = {
+  rel: (mi, s) => {
+    const n = ['', 'una constelación', 'dos constelaciones', 'tres constelaciones', 'cuatro constelaciones', 'cinco constelaciones'];
+    if (s === 0) return `Hoy la Luna está ${mi}, la misma constelación en la que estaba tu Sol.`;
+    if (s === 6 || s === 7) return `Hoy la Luna está ${mi}, al otro lado del cielo respecto a tu Sol.`;
+    return s < 6 ? `Hoy la Luna está ${mi}, ${n[s]} por delante de tu Sol.` : `Hoy la Luna está ${mi}, ${n[13 - s]} por detrás de tu Sol.`;
+  },
+  lead: (P, k, np, short) => {
+    const x = { Sun: 'tu Sol', Moon: 'tu Luna', Asc: 'tu ascendente' }[np];
+    return [`${P} pasa sobre ${x}`, `${P} da un suave impulso a ${x}`, `${P} crea tensión con ${x}`, `${P} trabaja en armonía con ${x}`, `${P} está frente a ${x}`][k] + (short ? '' : '.');
+  },
+  aspName: ['conjunción', 'sextil', 'cuadratura', 'trígono', 'oposición'],
+  zone: [
+    ['La energía está de tu parte; hoy se trata de ti y de tus planes.', 'Hoy te reconoces más que de costumbre, así que muéstralo.', 'El momento justo para ponerte en primer lugar.', 'Los nuevos comienzos tienen hoy una fuerza especial.', 'Hoy tu presencia se nota.'],
+    ['El foco está en el dinero, las cosas y la comodidad.', 'El momento justo para ordenar tus finanzas o darte un pequeño capricho.', '-Tu cuerpo pide algo de calma y buena comida.', 'Piensa en qué vale de verdad la pena, en dinero y en tiempo.', 'Una pequeña compra podría darte una gran alegría.'],
+    ['Un día para mensajes, llamadas y escapadas cortas.', 'Hoy vale la pena hablar con la gente de tu entorno.', 'La curiosidad manda, así que aprende algo nuevo.', 'Alguien del trabajo o del barrio podría hacerte reír.', 'Un paseo corto hoy te despeja la cabeza.'],
+    ['La casa y la familia piden tu atención.', '-El momento justo para ordenar la casa o pasar una noche tranquila.', 'Escribe o llama a alguien de tu familia.', 'Las raíces y los recuerdos hoy te importan más que de costumbre.', 'Haz tu espacio un poco más acogedor.'],
+    ['+Un día para la diversión, el juego y la creatividad.', '+Coquetear y salir hoy resulta fácil.', '+Haz algo solo porque es divertido.', 'Una idea creativa hoy pide que la pruebes.', '+Sal y ríete; hoy cuenta como productivo.'],
+    ['El foco está en el trabajo, la rutina y la salud.', 'El momento justo para vaciar tu lista de tareas.', 'Un poco de orden hoy trae mucha calma.', 'Los pequeños hábitos hoy hacen grandes cosas.', 'Cuida tu cuerpo: agua, comida, movimiento.'],
+    ['El día pertenece a los demás: pareja, amigos y compañeros.', 'Las relaciones están en el foco, así que escucha más de lo que hablas.', 'Alguien cercano necesita tu atención.', 'Hoy colaborar te lleva más lejos que ir por tu cuenta.', 'Lo que los demás te reflejan hoy dice mucho de ti.'],
+    ['Un día para conversaciones profundas y dinero compartido.', 'Lo que está bajo la superficie sale a la luz.', 'El momento justo para soltar algo que te frena.', 'Una conversación sincera hoy puede mejorar una relación.', 'Revisa cuentas y obligaciones compartidas.'],
+    ['Tu mirada llega lejos: viajes, estudios, el panorama general.', 'El momento justo para planear un viaje o apuntarte a un curso.', 'Una idea de una fuente inesperada hoy vale oro.', 'Lee algo que amplíe tu visión.', 'Hablar con alguien de otra cultura hoy te enriquece.'],
+    ['La carrera y la reputación están en el foco.', 'El momento justo para darte a conocer ante quienes deciden.', 'Trabaja en una meta a largo plazo, aunque sea con un paso pequeño.', 'Tu esfuerzo en el trabajo hoy se ve más que de costumbre.', 'Piensa dónde quieres estar dentro de un año.'],
+    ['+Los amigos y los grupos traen buena energía.', '+El momento justo para quedar o para un proyecto en común.', 'Tu idea podría gustar a todo el grupo.', 'Escribe a alguien a quien no ves desde hace tiempo.', 'Los deseos compartidos hoy se cumplen más fácilmente.'],
+    ['-Un día para descansar, retirarse y soñar.', '-Necesitas algo de tiempo a solas para recargar energía.', '-Tu intuición es fuerte; apunta tus sueños.', '-Despacio y en silencio es hoy el ritmo correcto.', '-El momento justo para meditar, pasear o acostarte temprano.'],
+    ['Un ciclo llega a su fin, así que termina lo que quedó abierto.', '-Bajar el ritmo hoy es inteligente, no perezoso.', 'Prepara el terreno para un nuevo comienzo.', 'Ordena, descarta y cierra viejos temas.', '-Date tiempo antes de empezar algo nuevo.']
+  ],
+  tr: {
+    Sun: {
+      conj: ['+Hoy los focos están sobre ti, te guste o no.', '+Tienes más energía de lo normal; úsala en algo tuyo.', 'El momento justo para decir lo que quieres, claro y en voz alta.', 'Un día para ser quien eres, sin pedir perdón.', '+Hoy la gente se fija más en ti, así que aprovéchalo.', 'Tus metas tienen hoy el viento a favor.'],
+      good: ['Las cosas van en tu dirección sin tener que empujar mucho.', 'Hoy la gente nota más fácilmente lo que haces bien.', 'Tu confianza está alta; úsala para algo que vienes posponiendo.', 'Mostrarte tal como eres te sale fácil, y gusta.', 'Un pequeño logro hoy podría alegrarte toda la semana.', 'Un buen momento para enseñar a alguien en qué trabajas.'],
+      hard: ['Podrías chocar con el ego de alguien, o con el tuyo.', '-Te cansas antes de lo normal, así que no te gastes en dramas ajenos.', 'Lo que quieres y lo que se espera de ti hoy no coinciden. Elige.', 'Hoy no tienes que demostrar a todos que tienes razón.', '-Si todo parece lento, no lo fuerces.', 'Alguien podría cuestionar tu plan; escucha y luego decide.']
+    },
+    Moon: {
+      conj: ['Hoy las emociones están a flor de piel, y está bien.', 'Tu intuición está afilada, así que confía en la primera impresión.', '-Necesitas algo de calor y de lo conocido, así que date ese gusto.', 'Hoy sientes con más facilidad lo que de verdad necesitas.', 'Hoy tu ánimo depende mucho de quienes te rodean, así que elige bien la compañía.', '-Una noche en casa hoy suena mejor que de costumbre.'],
+      good: ['Tu ánimo está en calma y te entiendes fácilmente con la gente.', 'El momento justo para hablar con alguien cercano.', 'Hoy las pequeñas cosas mejoran fácilmente el día.', 'Hoy entender a los demás te resulta fácil, así que demuéstralo.', 'Hoy te sientes a gusto en tu piel.', 'Alguien podría darte hoy una bonita sorpresa.'],
+      hard: ['Tu ánimo puede dar saltos, así que no tomes grandes decisiones con prisa.', 'Hoy las pequeñeces te irritan más de lo normal.', 'Si algo te molesta, dilo con calma en lugar de darle vueltas por dentro.', '-Hoy necesitas más descanso del que crees.', 'No te tomes a pecho el humor de los demás.', 'Las emociones hablan alto, pero no tienes que obedecer a todas.']
+    },
+    Mercury: {
+      conj: ['Tu mente va rápida: apunta las ideas antes de que se escapen.', 'El momento justo para un mensaje, una llamada o un acuerdo importante.', 'Mucha charla y mucha información, así que quédate con lo esencial.', 'Hoy encuentras con facilidad las palabras justas.', 'Tu curiosidad es fuerte; pregunta lo que quieras saber.', 'Un buen momento para estudiar o leer algo nuevo.'],
+      good: ['Hoy tus palabras llegan justo donde tienen que llegar.', 'Estudiar, planificar y el papeleo te resultan fáciles.', 'Una conversación podría resolver algo pendiente desde hace tiempo.', 'Hoy las negociaciones y los acuerdos van como la seda.', 'Hoy la gente sigue fácilmente tus explicaciones.', 'Una pequeña idea surgida al hablar podría crecer hasta algo grande.'],
+      hard: ['Lee tu mensaje dos veces antes de enviarlo.', 'Hoy es fácil malinterpretar o que te malinterpreten.', 'No firmes nada sin revisarlo y no discutas por chat.', 'Comprueba horarios y direcciones; los pequeños errores acechan.', 'Si una discusión da vueltas, para y retómala mañana.', 'La tecnología podría fallar, así que guarda lo que estás haciendo.']
+    },
+    Venus: {
+      conj: ['+Hoy tu encanto está en su punto más alto y alguien lo notará.', '+El día justo para algo bonito: amigos, música, buena comida.', '+Atraes a la gente sin esfuerzo, así que di que sí a la invitación.', 'Hoy es fácil ver la belleza en las cosas pequeñas.', 'Un buen momento para decirle a alguien lo que significa para ti.', 'Hoy tu gusto es especialmente bueno; fíate de él.'],
+      good: ['Las relaciones fluyen, así que es buen momento para una cita o para hacer las paces.', 'Hoy tu gusto es infalible, en cosas y en personas.', 'Hoy un pequeño detalle vale más que de costumbre.', 'Un cumplido que hagas hoy volverá a ti.', 'Hoy el dinero y el placer están en equilibrio.', 'Alguien quiere hoy hacer algo bonito por ti; déjale.'],
+      hard: ['Cuidado con las compras por impulso; tu cartera te lo agradecerá.', 'En una relación podrían aparecer algo de celos o un malentendido.', 'No esperes que los demás adivinen lo que quieres; dilo.', 'Hoy no midas el amor por pequeñeces; todos tenemos días malos.', 'Las ganas de comodidad podrían apartarte de tus obligaciones.', 'Si tienes la impresión de que alguien te ignora, pregunta antes de suponer.']
+    },
+    Mars: {
+      conj: ['+Tienes energía para tres; dirígela antes de que ella te dirija a ti.', '+El día justo para entrenar, mover muebles o una tarea difícil.', '+El valor está ahí, así que úsalo para el primer paso.', '+Hoy te pones en marcha con facilidad; solo vigila el ritmo.', 'Tu paciencia es más corta de lo normal, así que elige tus batallas.', '+Algo que llevas siglos posponiendo hoy puede quedar resuelto de una vez.'],
+      good: ['+Lo que empieces hoy tiene buen impulso.', '+Puedes romper una resistencia que te frena desde hace tiempo.', '+Un buen momento para el deporte y todo lo que pida decisión.', 'Hoy tu determinación da confianza a los demás.', '+Hoy tu cuerpo está en buena forma; aprovéchalo.', 'Hoy terminas con facilidad lo que empiezas.'],
+      hard: ['Tienes la mecha corta, así que cuenta hasta diez antes de responder.', 'No tengas prisa, ni en el tráfico ni en las discusiones.', 'Convierte el enfado en movimiento, no en un mensaje.', 'Cuidado con las lesiones al hacer deporte; calienta bien.', 'Alguien podría provocarte; no tienes por qué aceptar.', 'Hoy la impaciencia cuesta más de lo que aporta.']
+    },
+    Jupiter: {
+      conj: ['Hoy las oportunidades aparecen solas, así que di que sí.', 'El optimismo está en lo más alto; sueña a lo grande, pero apunta un plan.', 'Un buen momento para aprender algo nuevo o planear un viaje.', 'Puertas que estaban cerradas podrían entreabrirse.', 'Hoy la sensación de que todo puede mejorar está justificada.', 'Hoy un gran plan encuentra una base sólida.', 'Alguien con más experiencia podría abrirte camino.', 'Hoy creer en ti te abre nuevas posibilidades.', 'Un buen periodo para pensar hacia dónde seguir.', 'Hoy ves con más facilidad el panorama general, y pinta bien.'],
+      good: ['Hoy la suerte te da un pequeño empujón.', 'Alguien podría ofrecerte ayuda o darte una buena noticia.', 'Hoy la generosidad vuelve a ti con intereses.', 'Lo que pongas en marcha en este periodo crece con facilidad.', 'Un buen momento para pedir un aumento, una oportunidad o una recomendación.', 'Hoy la gente dice que sí con más ganas a tus ideas.', 'Una pequeña inversión en ti ahora da frutos.', 'Hoy tu optimismo es contagioso.', 'Un viaje o un curso podría darte más de lo que esperas.', 'Hoy encuentras aliados con facilidad.'],
+      hard: ['Cuidado con prometer más de lo que puedes cumplir.', 'Hoy es fácil pasarse, con la comida, el dinero o los planes.', 'Buena idea, bocado demasiado grande; divídela en pasos más pequeños.', 'No compres algo solo porque está rebajado.', 'Hoy demasiada confianza podría ocultar los detalles.', 'No digas que sí a todo; elige lo que de verdad quieres.', 'El optimismo está bien, pero revisa los números.', 'Si algo suena demasiado bien, pregunta dos veces.', 'Los grandes planes también necesitan trabajo pequeño y aburrido.', 'Procura que las expectativas ajenas no superen lo que puedes hacer.']
+    },
+    Saturn: {
+      conj: ['Un día para asuntos serios y decisiones a largo plazo.', 'La responsabilidad pesa más de lo normal, pero estás construyendo algo que dura.', 'Hoy la estructura ayuda; haz un horario y cúmplelo.', 'Este periodo pide paciencia, pero premia la constancia.', 'Los límites que pongas ahora te protegerán mucho tiempo.', 'Es hora de ordenar lo que sigues posponiendo.', 'Los resultados llegan despacio, pero se quedan.', '-Hoy menos es más; céntrate en una sola cosa.', 'Hoy una conversación seria puede aclarar mucho.', 'Ponte una meta clara para este mes.'],
+      good: ['Hoy la paciencia compensa: pasos lentos, bases sólidas.', 'Un buen momento para ordenar obligaciones y plazos.', 'Alguien con más experiencia podría darte un consejo útil.', 'El esfuerzo que pones ahora se notará más adelante.', 'Hoy la disciplina te resulta más fácil que de costumbre.', 'Los acuerdos que cierres hoy serán firmes.', 'Un buen periodo para ahorrar y planificar.', 'Hoy la gente valora tu fiabilidad.', 'Un viejo compromiso por fin podría cerrarse.', 'Hoy, con calma y método, llegas lejos.'],
+      hard: ['Hoy los obstáculos son lentos, pero no permanentes.', 'La sensación de que todo cuesta más pasará, así que no te rindas.', 'No cargues con las obligaciones ajenas solo porque nadie más lo hace.', 'Los plazos aprietan; empieza por lo más importante.', '-No te exijas demasiado; el descanso es parte del trabajo.', 'Hoy una crítica puede doler, pero tiene algo de verdad.', 'Si algo se retrasa, no es necesariamente culpa tuya.', 'Hoy las reglas no están de tu parte, así que ten paciencia.', 'Una decisión que pospones no se volverá más fácil esperando.', 'Hoy la terquedad solo frena las cosas.']
+    }
+  },
+  phase: { 0: 'Es luna nueva, un buen momento para un nuevo comienzo o un nuevo hábito.', 4: 'Es luna llena: las cosas salen a la superficie y la energía está alta.' },
+  quiet: ['Hoy no hay influencias planetarias fuertes en tu carta, así que el día lo moldeas tú.', '-Hoy el cielo no te impone nada; tiempo para la rutina y el descanso.', 'Un día tranquilo sin influencias fuertes; úsalo para lo que te gusta.', 'Hoy los planetas te dejan las manos libres.', 'Sin grandes influencias, hoy todo depende de ti.'],
+  todayBody: { Sun: 'El Sol', Moon: 'La Luna' }
+};
+Object.assign(I18N.es.t, {
+  profT: n => `Tu perfil: ${n}`, strT: 'Puntos fuertes', wkT: 'Ojo con', loveT: 'Amor', workT: 'Trabajo',
+  needTime: 'Para un horóscopo más detallado, introduce tu hora de nacimiento. Sin ella no podemos determinar tu ascendente real, y la Luna podría desviarse hasta una constelación.'
+});
+I18N.es.life = {
+  Ari: { p: 'Aries es quien da la salida en el cielo. Te pones en marcha antes que nadie y piensas por el camino, y tu entusiasmo también mueve a los demás. Te gustan los retos, los resultados rápidos y las respuestas sinceras. Esperar es tu actividad menos querida.', s: ['valor', 'iniciativa', 'sinceridad'], w: ['impaciencia', 'enfado fácil', 'proyectos a medias'], l: 'Te enamoras rápido y lo muestras abiertamente. Necesitas a alguien que siga tu ritmo y no juegue a juegos.', k: 'Lo tuyo es arrancar: proyectos nuevos, ventas, deporte, todo lo que tenga pistoletazo de salida.' },
+  Tau: { p: 'Tauro es constante y sensual. Construyes despacio y conservas lo que construyes. La comodidad, la buena comida, la belleza y la fiabilidad te importan, y la gente confía en ti porque no cambias de opinión cada semana.', s: ['paciencia', 'lealtad', 'sentido práctico'], w: ['terquedad', 'resistencia al cambio', 'posesividad'], l: 'Arranque lento, lealtad para siempre. Muestras el amor con cuidado, presencia y pequeñas comodidades.', k: 'Buena mano con el dinero, los materiales y los proyectos largos: finanzas, oficios, comida, diseño.' },
+  Gem: { p: 'Géminis es curioso y rápido. Coleccionas ideas, personas y datos, y los conectas más rápido que casi nadie. El aburrimiento es tu enemigo, la conversación tu combustible, y casi todo lo ves desde dos lados.', s: ['curiosidad', 'ingenio', 'adaptabilidad'], w: ['inquietud', 'atención dispersa', 'indecisión'], l: 'Necesitas una pareja que también sea amistad y buena conversación. La chispa en la cabeza va primero.', k: 'Palabras, redes y variedad: medios, enseñanza, ventas, todo lo que tenga muchas piezas en movimiento.' },
+  Cnc: { p: 'Cáncer es el protector. Captas el ambiente antes de que nadie hable y lo recuerdas todo. La casa, la familia y tu gente van primero, y detrás del caparazón hay mucha ternura.', s: ['empatía', 'lealtad', 'cuidado'], w: ['cambios de humor', 'guardar rencor', 'esconderte en el caparazón'], l: 'Cuando te sientes a salvo, te entregas por completo. Necesitas calor, fiabilidad y un hogar de verdad.', k: 'Cuidado y memoria: salud, educación, hostelería, historia, todo lo que protege a las personas.' },
+  Leo: { p: 'Leo es cálido y generoso. Iluminas una sala y te gusta que la sala lo note. El orgullo, la generosidad y la lealtad te corren por las venas; lideras de forma natural y proteges a los tuyos con fuerza.', s: ['generosidad', 'confianza en ti', 'calidez'], w: ['orgullo', 'necesidad de atención', 'terquedad'], l: 'El romanticismo y la generosidad te salen solos. Quieres admiración y la devuelves por completo.', k: 'Todo lo que tenga escenario: liderazgo, actuación, dirección creativa, enseñanza.' },
+  Vir: { p: 'Virgo es el analista. Ves detalles que a otros se les escapan y te gusta que las cosas se hagan bien. Ayudas con gusto, no presumes y trabajas con precisión, y muestras el amor arreglando, mejorando y cuidando.', s: ['precisión', 'ganas de ayudar', 'fiabilidad'], w: ['perfeccionismo', 'preocupaciones', 'autocrítica'], l: 'Muestras el amor con hechos, no con discursos. Necesitas a alguien que note los pequeños detalles que haces.', k: 'Sistemas y calidad: ciencia, salud, edición, análisis, todo lo que pida ojo atento.' },
+  Lib: { p: 'Libra es el diplomático. Ves todos los lados, valoras la justicia y la belleza y sabes hacer que la gente se sienta a gusto. La armonía te importa, a veces más que salirte con la tuya.', s: ['sentido de la justicia', 'encanto', 'sentido estético'], w: ['indecisión', 'evitar conflictos', 'querer agradar a todos'], l: 'La pareja es central para ti. Quieres igualdad, elegancia y respeto mutuo.', k: 'Equilibrio y estética: derecho, diseño, mediación, diplomacia, trato con clientes.' },
+  Sco: { p: 'Escorpio es intenso y concentrado. Vas a fondo o no vas, ves más allá de las apariencias y guardas bien tus secretos. Tu lealtad llega hasta el final, y tras cada crisis te transformas en lugar de romperte.', s: ['profundidad', 'determinación', 'lealtad'], w: ['celos', 'hermetismo', 'pensar en todo o nada'], l: 'Amas de forma total y apasionada. La confianza está por encima de todo, y una traición no la olvidas.', k: 'Investigación y lo oculto: investigación, psicología, medicina, finanzas, gestión de crisis.' },
+  Oph: { p: 'Ofiuco es el sanador y el que va por libre. El zodiaco astrológico dejó fuera esta constelación, y tú también sueles sentirte un poco fuera de los moldes. Te atraen el conocimiento, arreglar lo que está roto y romper reglas sin sentido.', s: ['instinto sanador', 'curiosidad', 'independencia'], w: ['inquietud', 'secretismo', 'querer arreglar a todo el mundo'], l: 'Buscas a alguien que acepte todas tus facetas. Proteges con fuerza y esperas sinceridad.', k: 'Sanar y descubrir: medicina, ciencia, terapia, investigación, todo lo poco convencional.' },
+  Sgr: { p: 'Sagitario es el explorador. Apuntas lejos, literalmente al centro de la galaxia, y te encantan la libertad, los viajes y las grandes ideas. Tu sinceridad puede ser brusca, y tu optimismo mantiene en pie a los demás.', s: ['optimismo', 'sinceridad', 'amor por aprender'], w: ['inquietud', 'brusquedad', 'prometer demasiado'], l: 'Necesitas libertad y una pareja que sea también compañía de aventuras.', k: 'Horizontes amplios: viajes, enseñanza, edición, ciencia, todo lo que tenga espacio para crecer.' },
+  Cap: { p: 'Capricornio es el escalador. Te pones metas lejanas y las alcanzas paso a paso, con un humor seco por el camino. La responsabilidad y la ambición son fuertes en ti; ganas la confianza despacio y la conservas.', s: ['disciplina', 'responsabilidad', 'resistencia'], w: ['adicción al trabajo', 'pesimismo', 'frialdad bajo estrés'], l: 'Te tomas el compromiso en serio. Muestras el amor con estabilidad y planes a largo plazo.', k: 'Estructura y liderazgo: gestión, ingeniería, derecho, todo lo que se construye con los años.' },
+  Aqr: { p: 'Acuario es el original. Piensas por delante de tu tiempo, te importa la justicia para todos y defiendes tu independencia. Te llevas bien con mucha gente, pero te abres con pocos.', s: ['originalidad', 'idealismo', 'independencia'], w: ['distancia emocional', 'terquedad', 'rebeldía por rebeldía'], l: 'Primero la amistad. Necesitas espacio, sinceridad y una pareja a la que no le moleste tu independencia.', k: 'Innovación y comunidad: tecnología, ciencia, activismo, todo lo nuevo.' },
+  Psc: { p: 'Piscis es el soñador. Sientes lo que sienten los demás, vives a medias en tu imaginación y encuentras sentido en la música, el arte y los pequeños gestos amables. La ternura y la intuición son tus fortalezas, y te adaptas a casi cualquier corriente.', s: ['empatía', 'imaginación', 'intuición'], w: ['huir de la realidad', 'límites débiles', 'absorber el humor ajeno'], l: 'Romanticismo y entrega. Necesitas ternura y a alguien que proteja tu sensibilidad.', k: 'Imaginación y cuidado: arte, música, sanación, trabajo social, todo lo que toca a las personas.' }
+};
 
 I18N.fr = (() => {
 const FEM = { Moon: 1, Venus: 1 };
@@ -2337,6 +2832,105 @@ return {
 };
 })();
 
+Object.assign(I18N.fr.t, {
+  cRise: 'Vrai ascendant', riseLbl: 'Ascendant', riseSub: 'constellation levante',
+  riseExp: 'La constellation qui se levait à l’horizon est, sur le chemin du Soleil, au moment de ta naissance : la version réelle de l’ascendant astrologique.',
+  fRemember: 'Mémoriser mes données sur cet appareil', fNew: 'Nouveau thème',
+  fCoordHint: 'Utilise des degrés décimaux. Le nord et l’est sont positifs, le sud et l’ouest négatifs. Exemple : Đakovo 45.31, 18.41 · New York 40.71, −74.01. Tu peux coller les deux nombres dans la première case.',
+  exT1: 'Signe tropical (horoscope des journaux)', exD1: 'Douze parts égales de 30°, comptées depuis l’équinoxe de mars. Un calendrier, pas le ciel.',
+  exT2: 'Constellation (le vrai ciel)', exD2: 'Les vraies étoiles derrière le Soleil : treize régions de largeurs différentes, aux limites officielles de l’UAI.',
+  readT: 'Comment lire la carte',
+  readL: ['Anneau extérieur : les 12 signes tropicaux, chacun de 30° exactement.', 'Anneau intérieur : les 13 vraies constellations, chacune aussi large qu’en réalité.', 'Secteur coloré : la constellation où se trouvait le Soleil à ta naissance.', 'Moitié inférieure ombrée\u00a0: le ciel sous l’horizon à ta naissance. Le point orange à gauche est l’est, où se levait ton vrai ascendant. Les deux n’apparaissent que si tu indiques l’heure de naissance.', 'Cercles : le Soleil, la Lune et les planètes à leurs vraies positions. Touche ou survole pour les détails. L’année est au centre.']
+});
+
+I18N.fr.hz = {
+  rel: (mi, s) => {
+    const n = ['', 'une constellation', 'deux constellations', 'trois constellations', 'quatre constellations', 'cinq constellations'];
+    if (s === 0) return `Aujourd’hui, la Lune est ${mi}, la même constellation que ton Soleil à ta naissance.`;
+    if (s === 6 || s === 7) return `Aujourd’hui, la Lune est ${mi}, de l’autre côté du ciel par rapport à ton Soleil.`;
+    return s < 6 ? `Aujourd’hui, la Lune est ${mi}, ${n[s]} devant ton Soleil.` : `Aujourd’hui, la Lune est ${mi}, ${n[13 - s]} derrière ton Soleil.`;
+  },
+  lead: (P, k, np, short) => {
+    const x = { Sun: 'ton Soleil', Moon: 'ta Lune', Asc: 'ton ascendant' }[np];
+    return [`${P} passe sur ${x}`, `${P} donne un petit coup de pouce à ${x}`, `${P} crée une tension avec ${x}`, `${P} travaille en harmonie avec ${x}`, `${P} fait face à ${x}`][k] + (short ? '' : '.');
+  },
+  aspName: ['conjonction', 'sextile', 'carré', 'trigone', 'opposition'],
+  zone: [
+    ['L’énergie est de ton côté ; aujourd’hui, il s’agit de toi et de tes projets.', 'Aujourd’hui, tu te reconnais plus que d’habitude, alors montre-le.', 'Le bon moment pour te mettre en premier.', 'Les nouveaux départs ont aujourd’hui une force particulière.', 'Aujourd’hui, ta présence se fait sentir.'],
+    ['L’accent est mis sur l’argent, les objets et le confort.', 'Le bon moment pour mettre de l’ordre dans tes finances ou t’offrir un petit plaisir.', '-Ton corps réclame un peu de calme et de bonne nourriture.', 'Réfléchis à ce qui vaut vraiment la peine, en argent et en temps.', 'Un petit achat pourrait te faire très plaisir.'],
+    ['Une journée pour les messages, les appels et les petites sorties.', 'Aujourd’hui, parler avec les gens autour de toi vaut le coup.', 'La curiosité mène la danse, alors apprends quelque chose de nouveau.', 'Quelqu’un du travail ou du quartier pourrait te faire rire.', 'Une courte promenade t’éclaircit les idées aujourd’hui.'],
+    ['La maison et la famille réclament ton attention.', '-Le bon moment pour ranger ou passer une soirée tranquille chez toi.', 'Donne des nouvelles à quelqu’un de ta famille.', 'Les racines et les souvenirs comptent plus que d’habitude aujourd’hui.', 'Rends ton espace un peu plus douillet.'],
+    ['+Une journée pour le plaisir, le jeu et la créativité.', '+Flirter et sortir, c’est facile aujourd’hui.', '+Fais quelque chose juste parce que c’est amusant.', 'Une idée créative demande à être essayée aujourd’hui.', '+Sors et ris ; aujourd’hui, ça compte comme productif.'],
+    ['L’accent est mis sur le travail, la routine et la santé.', 'Le bon moment pour vider ta liste de tâches.', 'Un peu d’ordre aujourd’hui apporte beaucoup de calme.', 'Les petites habitudes font de grandes choses aujourd’hui.', 'Prends soin de ton corps : eau, nourriture, mouvement.'],
+    ['La journée appartient aux autres : partenaires, amis et collègues.', 'Les relations sont au premier plan, alors écoute plus que tu ne parles.', 'Quelqu’un de proche a besoin de ton attention.', 'Aujourd’hui, coopérer t’emmène plus loin qu’agir en solo.', 'Ce que les autres te renvoient aujourd’hui en dit long sur toi.'],
+    ['Une journée pour les conversations profondes et l’argent partagé.', 'Ce qui est sous la surface remonte au jour.', 'Le bon moment pour lâcher quelque chose qui te freine.', 'Une conversation sincère aujourd’hui peut améliorer une relation.', 'Jette un œil aux comptes et obligations communs.'],
+    ['Ton regard porte loin : voyages, études, vue d’ensemble.', 'Le bon moment pour préparer un voyage ou t’inscrire à un cours.', 'Une idée venue d’une source inattendue vaut de l’or aujourd’hui.', 'Lis quelque chose qui élargit ta vision.', 'Parler avec quelqu’un d’une autre culture t’enrichit aujourd’hui.'],
+    ['Carrière et réputation sont au premier plan.', 'Le bon moment pour te montrer à ceux qui décident.', 'Avance vers un objectif à long terme, même d’un petit pas.', 'Tes efforts au travail sont plus visibles que d’habitude aujourd’hui.', 'Demande-toi où tu veux être dans un an.'],
+    ['+Les amis et les groupes apportent une bonne énergie.', '+Le bon moment pour se voir ou pour un projet commun.', 'Ton idée pourrait plaire à tout le groupe.', 'Donne des nouvelles à quelqu’un que tu ne vois plus depuis longtemps.', 'Les envies partagées se réalisent plus facilement aujourd’hui.'],
+    ['-Une journée pour le repos, le retrait et les rêves.', '-Tu as besoin d’un peu de temps pour toi pour recharger tes batteries.', '-Ton intuition est forte ; note tes rêves.', '-Doucement et en silence, c’est le bon rythme aujourd’hui.', '-Le bon moment pour méditer, marcher ou te coucher tôt.'],
+    ['Un cycle touche à sa fin, alors termine ce qui est resté ouvert.', '-Ralentir est malin aujourd’hui, pas paresseux.', 'Prépare le terrain pour un nouveau départ.', 'Range, raye et clos les vieux sujets.', '-Prends ton temps avant de te lancer dans du nouveau.']
+  ],
+  tr: {
+    Sun: {
+      conj: ['+Aujourd’hui, les projecteurs sont sur toi, que ça te plaise ou non.', '+Tu as plus d’énergie que d’habitude ; mets-la dans quelque chose qui t’appartient.', 'Le bon moment pour dire ce que tu veux, clairement et à voix haute.', 'Une journée pour être qui tu es, sans t’excuser.', '+Les gens te remarquent plus facilement aujourd’hui, alors profites-en.', 'Tes objectifs ont le vent en poupe aujourd’hui.'],
+      good: ['Les choses vont dans ton sens sans trop forcer.', 'Aujourd’hui, les gens remarquent plus facilement ce que tu fais bien.', 'Ta confiance est au beau fixe ; utilise-la pour une chose que tu repousses.', 'Te montrer comme tu es est facile, et ça plaît.', 'Une petite réussite aujourd’hui pourrait illuminer toute ta semaine.', 'Un bon moment pour montrer à quelqu’un ce sur quoi tu travailles.'],
+      hard: ['Tu pourrais te heurter à l’ego de quelqu’un, ou au tien.', '-La fatigue arrive plus vite que d’habitude, alors ne t’épuise pas dans les drames des autres.', 'Ce que tu veux et ce qu’on attend de toi ne coïncident pas aujourd’hui. Choisis.', 'Tu n’as pas à prouver à tout le monde que tu as raison aujourd’hui.', '-Si tout semble lent, ne force pas.', 'Quelqu’un pourrait remettre ton plan en question ; écoute, puis décide.']
+    },
+    Moon: {
+      conj: ['Aujourd’hui, les émotions sont à fleur de peau, et c’est normal.', 'Ton intuition est vive, alors fie-toi à ta première impression.', '-Tu as besoin de chaleur et de familier, alors offre-le-toi.', 'Aujourd’hui, tu sens plus facilement ce dont tu as vraiment besoin.', 'Aujourd’hui, ton humeur dépend beaucoup de ton entourage, alors choisis bien ta compagnie.', '-Une soirée à la maison te tente plus que d’habitude aujourd’hui.'],
+      good: ['Ton humeur est calme et tu t’entends facilement avec les gens.', 'Le bon moment pour parler avec quelqu’un de proche.', 'Aujourd’hui, les petites choses améliorent facilement la journée.', 'Comprendre les autres est facile aujourd’hui, alors montre-le.', 'Aujourd’hui, tu te sens bien dans ta peau.', 'Quelqu’un pourrait te faire une jolie surprise aujourd’hui.'],
+      hard: ['Ton humeur peut faire des bonds, alors pas de grande décision à la hâte.', 'Aujourd’hui, les petites choses t’agacent plus que d’habitude.', 'Si quelque chose te dérange, dis-le calmement au lieu de ruminer.', '-Tu as besoin de plus de repos que tu ne le crois aujourd’hui.', 'Ne prends pas à cœur l’humeur des autres.', 'Les émotions parlent fort, mais rien ne t’oblige à les écouter toutes.']
+    },
+    Mercury: {
+      conj: ['Ton esprit va vite : note tes idées avant qu’elles ne s’envolent.', 'Le bon moment pour un message, un appel ou un accord important.', 'Beaucoup de paroles et d’informations, alors garde l’essentiel.', 'Aujourd’hui, tu trouves facilement les bons mots.', 'Ta curiosité est forte ; pose les questions qui t’intéressent.', 'Un bon moment pour étudier ou lire quelque chose de nouveau.'],
+      good: ['Aujourd’hui, tes mots tombent juste.', 'Étudier, planifier et faire de la paperasse te sont faciles.', 'Une conversation pourrait régler quelque chose en suspens depuis longtemps.', 'Aujourd’hui, négociations et accords se passent en douceur.', 'Aujourd’hui, les gens suivent facilement tes explications.', 'Une petite idée née d’une discussion pourrait devenir quelque chose de grand.'],
+      hard: ['Relis ton message deux fois avant de l’envoyer.', 'Aujourd’hui, il est facile de mal comprendre ou qu’on te comprenne mal.', 'Ne signe rien sans vérifier et ne te dispute pas par messages.', 'Vérifie horaires et adresses ; les petites erreurs guettent.', 'Si une discussion tourne en rond, arrête et reprends demain.', 'La technique pourrait faire des siennes, alors sauvegarde ton travail.']
+    },
+    Venus: {
+      conj: ['+Aujourd’hui, ton charme est au sommet et quelqu’un le remarquera.', '+La journée idéale pour quelque chose de beau : amis, musique, bonne table.', '+Tu attires les gens sans effort, alors dis oui à l’invitation.', 'Aujourd’hui, il est facile de voir la beauté des petites choses.', 'Un bon moment pour dire à quelqu’un ce qu’il représente pour toi.', 'Aujourd’hui, ton goût est particulièrement sûr ; fais-lui confiance.'],
+      good: ['Les relations sont fluides, c’est donc le bon moment pour un rendez-vous ou une réconciliation.', 'Aujourd’hui, ton goût est infaillible, pour les choses comme pour les gens.', 'Aujourd’hui, une petite attention vaut plus que d’habitude.', 'Un compliment que tu fais aujourd’hui te reviendra.', 'Aujourd’hui, argent et plaisir sont en équilibre.', 'Quelqu’un veut te faire plaisir aujourd’hui ; laisse-le faire.'],
+      hard: ['Attention aux achats impulsifs ; ton porte-monnaie te remerciera.', 'Un peu de jalousie ou un malentendu pourrait surgir dans une relation.', 'N’attends pas que les autres devinent ce que tu veux ; dis-le.', 'Ne mesure pas l’amour à des détails aujourd’hui ; tout le monde a de mauvais jours.', 'L’envie de confort pourrait te détourner de tes obligations.', 'Si tu as l’impression que quelqu’un t’ignore, demande avant de conclure.']
+    },
+    Mars: {
+      conj: ['+Tu as de l’énergie pour trois ; dirige-la avant qu’elle ne te dirige.', '+La journée idéale pour t’entraîner, déplacer des meubles ou une tâche difficile.', '+Le courage est là, alors utilise-le pour le premier pas.', '+Aujourd’hui, tu te mets facilement en route ; surveille juste ton rythme.', 'Ta patience est plus courte que d’habitude, alors choisis tes combats.', '+Une chose que tu repousses depuis longtemps peut être réglée d’un coup aujourd’hui.'],
+      good: ['+Ce que tu commences aujourd’hui a un bel élan.', '+Tu peux briser une résistance qui te freine depuis longtemps.', '+Un bon moment pour le sport et tout ce qui demande de la détermination.', 'Aujourd’hui, ta détermination donne confiance aux autres.', '+Aujourd’hui, ton corps est en forme ; profites-en.', 'Aujourd’hui, tu finis facilement ce que tu commences.'],
+      hard: ['Tu as la mèche courte, alors compte jusqu’à dix avant de répondre.', 'Ne te presse pas, ni dans la circulation ni dans les discussions.', 'Transforme la colère en mouvement, pas en message.', 'Attention aux blessures pendant le sport ; échauffe-toi bien.', 'Quelqu’un pourrait te provoquer ; rien ne t’oblige à répondre.', 'Aujourd’hui, l’impatience coûte plus qu’elle ne rapporte.']
+    },
+    Jupiter: {
+      conj: ['Aujourd’hui, les occasions arrivent d’elles-mêmes, alors dis oui.', 'L’optimisme est au sommet ; rêve grand, mais note un plan.', 'Un bon moment pour apprendre quelque chose de nouveau ou préparer un voyage.', 'Des portes restées fermées pourraient s’entrouvrir.', 'Aujourd’hui, le sentiment que tout peut s’améliorer est fondé.', 'Aujourd’hui, un grand projet trouve une base solide.', 'Quelqu’un de plus expérimenté pourrait t’ouvrir la voie.', 'Aujourd’hui, croire en toi ouvre de nouvelles possibilités.', 'Une bonne période pour réfléchir à la suite.', 'Aujourd’hui, tu vois plus facilement la vue d’ensemble, et elle est belle.'],
+      good: ['Aujourd’hui, la chance te donne un petit coup de pouce.', 'Quelqu’un pourrait t’offrir son aide ou t’annoncer une bonne nouvelle.', 'Aujourd’hui, la générosité te revient avec intérêts.', 'Ce que tu lances en ce moment grandit facilement.', 'Un bon moment pour demander une augmentation, une chance ou une recommandation.', 'Aujourd’hui, les gens disent plus volontiers oui à tes idées.', 'Un petit investissement en toi rapporte maintenant.', 'Aujourd’hui, ton optimisme est contagieux.', 'Un voyage ou un cours pourrait t’apporter plus que prévu.', 'Aujourd’hui, tu trouves facilement des alliés.'],
+      hard: ['Attention à ne pas promettre plus que tu ne peux tenir.', 'Aujourd’hui, il est facile d’en faire trop, avec la nourriture, l’argent ou les projets.', 'Bonne idée, trop grosse bouchée ; découpe-la en petites étapes.', 'N’achète pas quelque chose juste parce que c’est en promo.', 'Aujourd’hui, trop d’assurance pourrait masquer les détails.', 'Ne dis pas oui à tout ; choisis ce que tu veux vraiment.', 'L’optimisme, c’est bien, mais vérifie les chiffres.', 'Si quelque chose paraît trop beau, demande deux fois.', 'Les grands projets demandent aussi du petit travail ennuyeux.', 'Veille à ce que les attentes des autres ne dépassent pas ce que tu peux faire.']
+    },
+    Saturn: {
+      conj: ['Une journée pour les choses sérieuses et les décisions à long terme.', 'La responsabilité pèse plus que d’habitude, mais tu construis quelque chose de durable.', 'Aujourd’hui, la structure aide ; fais un planning et tiens-le.', 'Cette période demande de la patience, mais récompense la persévérance.', 'Les limites que tu poses maintenant te protégeront longtemps.', 'C’est le moment de régler ce que tu repousses sans cesse.', 'Les résultats arrivent lentement, mais ils restent.', '-Aujourd’hui, moins c’est mieux ; concentre-toi sur une seule chose.', 'Aujourd’hui, une conversation sérieuse peut clarifier beaucoup de choses.', 'Fixe-toi un objectif clair pour ce mois-ci.'],
+      good: ['Aujourd’hui, la patience paie : pas lents, bases solides.', 'Un bon moment pour mettre de l’ordre dans tes obligations et tes échéances.', 'Quelqu’un de plus expérimenté pourrait te donner un conseil utile.', 'L’effort que tu fournis maintenant se verra plus tard.', 'Aujourd’hui, la discipline te vient plus facilement que d’habitude.', 'Les accords conclus aujourd’hui seront solides.', 'Une bonne période pour épargner et planifier.', 'Aujourd’hui, les gens apprécient ta fiabilité.', 'Un vieil engagement pourrait enfin se clore.', 'Aujourd’hui, avec calme et méthode, tu vas loin.'],
+      hard: ['Aujourd’hui, les obstacles sont lents, mais pas permanents.', 'L’impression que tout est plus difficile va passer, alors n’abandonne pas.', 'Ne prends pas en charge les obligations des autres juste parce que personne d’autre ne le fait.', 'Les échéances pressent ; commence par le plus important.', '-N’en demande pas trop à toi-même ; le repos fait partie du travail.', 'Aujourd’hui, une critique peut piquer, mais elle contient du vrai.', 'Si quelque chose prend du retard, ce n’est pas forcément ta faute.', 'Aujourd’hui, les règles ne sont pas de ton côté, alors patiente.', 'Une décision que tu repousses ne deviendra pas plus facile en attendant.', 'Aujourd’hui, l’entêtement ne fait que ralentir les choses.']
+    }
+  },
+  phase: { 0: 'C’est la nouvelle lune, un bon moment pour un nouveau départ ou une nouvelle habitude.', 4: 'C’est la pleine lune : les choses remontent à la surface et l’énergie est forte.' },
+  quiet: ['Aucune influence planétaire forte sur ton thème aujourd’hui, alors la journée est à toi de la façonner.', '-Le ciel ne t’impose rien aujourd’hui ; place à la routine et au repos.', 'Une journée calme sans influence forte ; profites-en pour ce que tu aimes.', 'Aujourd’hui, les planètes te laissent les mains libres.', 'Sans grande influence aujourd’hui, tout dépend de toi.'],
+  todayBody: { Sun: 'Le Soleil', Moon: 'La Lune' }
+};
+Object.assign(I18N.fr.t, {
+  profT: n => `Ton profil : ${n}`, strT: 'Points forts', wkT: 'Attention à', loveT: 'Amour', workT: 'Travail',
+  needTime: 'Pour un horoscope plus détaillé, indique ton heure de naissance. Sans elle, impossible de trouver ton vrai ascendant, et la Lune peut être décalée d’une constellation.'
+});
+I18N.fr.life = {
+  Ari: { p: 'Le Bélier donne le départ dans le ciel. Tu te lances en tête et tu réfléchis en route, et ton enthousiasme entraîne les autres. Tu aimes les défis, les résultats rapides et les réponses franches. Attendre est ton activité la moins aimée.', s: ['courage', 'esprit d’initiative', 'franchise'], w: ['impatience', 'colère facile', 'projets inachevés'], l: 'Ton cœur s’emballe vite et tu le montres ouvertement. Il te faut quelqu’un qui suit le rythme et ne joue pas de jeux.', k: 'Ton fort, c’est de lancer les choses : nouveaux projets, vente, sport, tout ce qui a un coup de pistolet au départ.' },
+  Tau: { p: 'Le Taureau est constant et sensuel. Tu construis lentement et tu gardes ce que tu bâtis. Le confort, la bonne table, la beauté et la fiabilité comptent pour toi, et on te fait confiance parce que tu ne changes pas d’avis chaque semaine.', s: ['patience', 'loyauté', 'sens pratique'], w: ['entêtement', 'résistance au changement', 'possessivité'], l: 'Démarrage lent, fidélité pour toujours. Tu montres ton amour par l’attention, la présence et les petits conforts.', k: 'À l’aise avec l’argent, les matières et les projets longs : finance, artisanat, gastronomie, design.' },
+  Gem: { p: 'Les Gémeaux sont curieux et rapides. Tu collectionnes idées, personnes et faits, et tu les relies plus vite que la plupart. L’ennui est ton ennemi, la conversation ton carburant, et tu vois presque tout sous deux angles.', s: ['curiosité', 'esprit', 'adaptabilité'], w: ['agitation', 'attention dispersée', 'indécision'], l: 'Il te faut un partenaire qui soit aussi un ami et un bon interlocuteur. L’étincelle dans la tête passe en premier.', k: 'Les mots, les réseaux et la variété : médias, enseignement, vente, tout ce qui a beaucoup de pièces mobiles.' },
+  Cnc: { p: 'Le Cancer est le protecteur. Tu sens l’ambiance avant que quiconque ne parle et tu te souviens de tout. La maison, la famille et tes proches passent en premier, et derrière la carapace il y a beaucoup de tendresse.', s: ['empathie', 'loyauté', 'attention aux autres'], w: ['humeur changeante', 'rancune', 'repli dans ta carapace'], l: 'Quand tu te sens en sécurité, tu te donnes entièrement. Il te faut de la chaleur, de la fiabilité et un vrai foyer.', k: 'Soin et mémoire : santé, éducation, hôtellerie, histoire, tout ce qui protège les gens.' },
+  Leo: { p: 'Le Lion est chaleureux et généreux. Tu illumines une pièce et tu aimes que la pièce le remarque. La fierté, la générosité et la loyauté coulent dans tes veines ; tu diriges naturellement et tu protèges les tiens avec force.', s: ['générosité', 'confiance en soi', 'chaleur'], w: ['fierté', 'besoin d’attention', 'entêtement'], l: 'La romance et la générosité te viennent naturellement. Tu veux de l’admiration et tu la rends au centuple.', k: 'Tout ce qui a une scène : direction, spectacle, direction artistique, enseignement.' },
+  Vir: { p: 'La Vierge est l’analyste. Tu remarques des détails qui échappent aux autres et tu aimes les choses bien faites. Tu aides volontiers, sans te vanter, et tu travailles avec précision ; tu montres ton amour en réparant, en améliorant et en prenant soin.', s: ['précision', 'serviabilité', 'fiabilité'], w: ['perfectionnisme', 'inquiétudes', 'autocritique'], l: 'Tu montres ton amour par des actes, pas par des discours. Il te faut quelqu’un qui remarque les petites choses que tu fais.', k: 'Systèmes et qualité : sciences, santé, édition, analyse, tout ce qui demande un œil attentif.' },
+  Lib: { p: 'La Balance est la diplomate. Tu vois tous les côtés, tu tiens à la justice et à la beauté, et tu sais mettre les gens à l’aise. L’harmonie compte pour toi, parfois plus que d’avoir gain de cause.', s: ['sens de la justice', 'charme', 'sens du beau'], w: ['indécision', 'fuite des conflits', 'envie de plaire à tous'], l: 'Le couple est central pour toi. Tu veux l’égalité, l’élégance et le respect mutuel.', k: 'Équilibre et esthétique : droit, design, médiation, diplomatie, relation client.' },
+  Sco: { p: 'Le Scorpion est intense et concentré. Tu vas au fond des choses ou pas du tout, tu vois à travers les apparences et tu gardes bien tes secrets. Ta loyauté va jusqu’au bout, et après chaque crise tu te transformes au lieu de te briser.', s: ['profondeur', 'détermination', 'loyauté'], w: ['jalousie', 'secret', 'pensée tout ou rien'], l: 'Tu aimes totalement et passionnément. La confiance passe avant tout, et tu n’oublies jamais une trahison.', k: 'Recherche et choses cachées : enquêtes, psychologie, médecine, finance, gestion de crise.' },
+  Oph: { p: 'Ophiuchus est le guérisseur et l’outsider. Le zodiaque astrologique a laissé cette constellation de côté, et toi aussi tu te sens souvent un peu hors des cases habituelles. Ce qui t’attire, c’est le savoir, la réparation de ce qui est cassé et la transgression des règles absurdes.', s: ['instinct de guérison', 'curiosité', 'indépendance'], w: ['agitation', 'goût du secret', 'envie de réparer tout le monde autour de toi'], l: 'Tu cherches quelqu’un qui accepte toutes tes facettes. Tu protèges avec force et tu attends de la franchise.', k: 'Soigner et découvrir : médecine, sciences, thérapie, recherche, tout ce qui sort de l’ordinaire.' },
+  Sgr: { p: 'Le Sagittaire est l’explorateur. Tu vises loin, littéralement le centre de la galaxie, et tu aimes la liberté, les voyages et les grandes idées. Ta franchise peut être brusque, et ton optimisme fait tenir les autres debout.', s: ['optimisme', 'franchise', 'goût d’apprendre'], w: ['agitation', 'brusquerie', 'promettre trop'], l: 'Il te faut de la liberté et un partenaire qui soit aussi compagnon d’aventure.', k: 'Grands horizons : voyages, enseignement, édition, sciences, tout ce qui a de la place pour grandir.' },
+  Cap: { p: 'Le Capricorne est le grimpeur. Tu te fixes des objectifs lointains et tu les atteins pas à pas, avec un humour pince-sans-rire en chemin. La responsabilité et l’ambition sont fortes chez toi ; tu gagnes la confiance lentement et tu la gardes.', s: ['discipline', 'sens des responsabilités', 'endurance'], w: ['bourreau de travail', 'pessimisme', 'froideur sous stress'], l: 'Tu prends l’engagement au sérieux. Tu montres ton amour par la stabilité et des projets à long terme.', k: 'Structure et direction : management, ingénierie, droit, tout ce qui se construit sur des années.' },
+  Aqr: { p: 'Le Verseau est l’original. Tu penses en avance sur ton temps, tu tiens à la justice pour tous et tu défends ton indépendance. Tu t’entends bien avec beaucoup de monde, mais tu ne t’ouvres qu’à peu de gens.', s: ['originalité', 'idéalisme', 'indépendance'], w: ['distance émotionnelle', 'entêtement', 'rébellion pour la rébellion'], l: 'L’amitié d’abord. Il te faut de l’espace, de la franchise et un partenaire que ton indépendance ne dérange pas.', k: 'Innovation et collectif : technologie, sciences, militantisme, tout ce qui est nouveau.' },
+  Psc: { p: 'Les Poissons sont les rêveurs. Tu ressens ce que ressentent les autres, tu vis à moitié dans ton imaginaire et tu trouves du sens dans la musique, l’art et les petites gentillesses. Tendresse et intuition sont tes forces, et tu t’adaptes à presque tous les courants.', s: ['empathie', 'imagination', 'intuition'], w: ['fuite de la réalité', 'limites floues', 'absorber l’humeur des autres'], l: 'Romance et dévouement. Il te faut de la tendresse et quelqu’un qui protège ta sensibilité.', k: 'Imagination et soin : art, musique, soin, travail social, tout ce qui touche les gens.' }
+};
+
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
 {
 const $ = id => document.getElementById(id);
@@ -2355,7 +2949,9 @@ function momentInput() {
   const i = MOMENTS.reduce((b, m, k) => dist(m) < dist(MOMENTS[b]) ? k : b, 0), m = MOMENTS[i];
   return { date: m.d, time: m.tm || '12:00', unk: !!m.unk, place: m.place, cust: false, lat: m.lat, lon: m.lon, tz: m.tz, example: true, moment: i };
 }
-let input = store.get('input');
+const remembered = !!store.get('remember');
+if (!remembered) { store.set('input', null); store.set('partner', null); }
+let input = remembered ? store.get('input') : null;
 if (!input || input.example) input = momentInput();
 let result = null;
 const yearCache = {};
@@ -2403,6 +2999,7 @@ function compute() {
 // ---------- Render ----------
 function renderStatic() {
   document.documentElement.lang = lang;
+  if ($('readL')) $('readL').innerHTML = (t('readL') || []).map(x => `<li>${esc(x)}</li>`).join('');
   for (const el of document.querySelectorAll('[data-t]')) { const v = t(el.dataset.t); if (typeof v === 'string') el.textContent = v; }
   for (const el of document.querySelectorAll('[data-ph]')) el.placeholder = t(el.dataset.ph);
   $('langSel').value = lang;
@@ -2436,10 +3033,16 @@ function render() {
     const z = C().con[s];
     const line = z ? esc(z[idx]) : esc(style(s));
     return `<div class="card"><div class="k">${k}</div><span class="big g">${cglyph(s) || '✶' + VS}</span><h3>${esc(cname(s))}</h3>
-      <p><b>${label}:</b> ${line}.</p>${extra ? `<p class="mut small">${extra}</p>` : ''}${z ? `<p class="fact">${esc(z.fact)}</p>` : ''}</div>`;
+      ${idx === 'rise' ? `<p class="mut small rexp"><b>${esc(t('riseSub').charAt(0).toUpperCase() + t('riseSub').slice(1))}.</b> ${esc(t('riseExp'))}</p>` : ''}<p><b>${label}:</b> ${line}.</p>${extra ? `<p class="mut small">${extra}</p>` : ''}${z ? `<p class="fact">${esc(z.fact)}</p>` : ''}</div>`;
   };
   const phaseTxt = `<span class="mrow">${moonSVG(moonLook(r.time.date), 44)}<span>${esc(t('phase')(C().phases[r.phase], r.lit) + (input.unk ? ' ' + t('moonUnc') : ''))}</span></span>`;
   $('cards').innerHTML = card(t('cSun'), sun.con, t('core'), 'ess', '') + card(t('cMoon'), moon.con, t('moonL'), 'moon', phaseTxt) + card(t('cRise'), rise, t('riseL'), 'rise', '');
+  $('needTimeR').hidden = !input.unk; $('needTimeR').textContent = t('needTime') || '';
+  const LF = I18N[lang] && I18N[lang].life, sc = ZOD.includes(sun.con) ? sun.con : (zodAt(r.sectors, sun.lon) || sun.con), lf = LF && LF[sc];
+  $('life').hidden = !lf;
+  if (lf) $('life').innerHTML = `<h2>${esc(t('profT')(cname(sc)))} <span class="g">${cglyph(sc)}</span></h2><p class="lifep">${esc(lf.p)}</p>
+    <div class="lifeg"><div><h3>${esc(t('strT'))}</h3><ul>${lf.s.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>${esc(t('wkT'))}</h3><ul>${lf.w.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+    <div><h3>${esc(t('loveT'))}</h3><p>${esc(lf.l)}</p></div><div><h3>${esc(t('workT'))}</h3><p>${esc(lf.k)}</p></div></div>`;
 
   // do / don't
   const dos = uniq([pick(sun.con, 'do', 0), pick(moon.con, 'do', 1), rise ? pick(rise, 'do', 0) : pick(sun.con, 'do', 1)]);
@@ -2504,10 +3107,12 @@ function drawWheel() {
       if (nfs >= 8) o += `<text x="${f(x2)}" y="${f(y2)}" text-anchor="middle" dominant-baseline="central" font-size="${f(nfs)}" font-family="Inter,sans-serif" fill="${fg}" opacity=".85" transform="rotate(${f(deg)} ${f(x2)} ${f(y2)})">${esc(nm)}</text>`;
     }
   }
-  // rising marker: horizontal tick through both rings, label outside
+  // horizon at birth: the half of the ecliptic below the horizon is shaded, dawn glow at the eastern point (rising constellation)
   if (hasAsc) {
-    o += `<line x1="${f(cx - R0 - S * 0.012)}" y1="${f(cy)}" x2="${f(cx - R3)}" y2="${f(cy)}" stroke="var(--red)" stroke-width="2"/>`;
-    o += `<text x="${f(cx - R0 - S * 0.03)}" y="${f(cy)}" text-anchor="middle" dominant-baseline="central" font-family="Inter,sans-serif" font-size="${f(Math.max(11, S * 0.022))}" fill="var(--red)" transform="rotate(-90 ${f(cx - R0 - S * 0.03)} ${f(cy)})">${esc(t('riseLbl'))}</text>`;
+    o += `<path d="M${f(cx - R0)},${f(cy)} A${f(R0)},${f(R0)} 0 0 0 ${f(cx + R0)},${f(cy)} Z" fill="var(--ink)" opacity=".09"/>`;
+    o += `<line x1="${f(cx - R0)}" y1="${f(cy)}" x2="${f(cx + R0)}" y2="${f(cy)}" stroke="var(--mut)" stroke-width="1" stroke-dasharray="3 4" opacity=".6"/>`;
+    o += `<circle cx="${f(cx - R0)}" cy="${f(cy)}" r="${f(S * 0.04)}" fill="#EF9F27" opacity=".22"/><circle cx="${f(cx - R0)}" cy="${f(cy)}" r="${f(S * 0.016)}" fill="#EF9F27"/>`;
+    o += `<text x="${f(cx - R0)}" y="${f(cy - S * 0.055)}" text-anchor="middle" font-family="Inter,sans-serif" font-size="${f(Math.max(11, S * 0.022))}" fill="#BA7517">${esc(t('riseLbl'))}</text>`;
   }
   // planets: radial tick at true longitude, glyph pushed inward when crowded
   const pts = r.bodies.map(b => ({ b, a: ((ang(b.lon) * 180 / Math.PI) % 360 + 360) % 360 })).sort((p, q) => p.a - q.a);
@@ -2694,18 +3299,61 @@ function renderToday() {
   $('dSub').textContent = sg ? t('dSun')(txtIn(sunC), doy - sg.start + 1, sg.end - sg.start + 1) : '';
   renderTonightMoon(z.ms);
   renderConstTonight();
-  $('dMood').textContent = C().con[moonC] ? t('dMood')(C().con[moonC].moon) : t('dMood2')(style(moonC));
   const nat = [['Sun', result.bodies[0].lon]];
   if (!input.unk) { nat.push(['Moon', result.bodies[1].lon]); if (result.asc) nat.push(['Asc', result.asc.lon]); }
   const list = [];
   for (const b of tb) if (ORB[b.body]) for (const [np, nl] of nat) { const a = aspectOf(b.lon, nl, ORB[b.body]); if (a) list.push({ tb: b.body, np, ...a, w: a.d / ORB[b.body] }); }
   list.sort((p, q) => p.w - q.w);
-  $('dTr').innerHTML = list.length ? list.slice(0, 5).map(x => `<div><b><span class="g">${PLG[x.tb]}${VS}${ASPG[x.k]}${VS}</span> ${esc(pname(x.tb))} ${C().aspn[x.k]} ${C().nat[x.np]}</b> <span class="mut small">${x.d.toFixed(1)}°</span><p>${esc(C().aspv[x.k](C().dom[x.tb]))}</p></div>`).join('') : `<p class="mut">${t('dQuiet')}</p>`;
+  $('dMood').textContent = dailyText(c, list);
+  $('needTimeT').hidden = !input.unk; $('needTimeT').textContent = t('needTime') || '';
+  const HZ = I18N[lang] && I18N[lang].hz;
+  $('dTr').innerHTML = list.length ? list.slice(0, 5).map(x => `<div><b><span class="g">${PLG[x.tb]}${VS}${ASPG[x.k]}${VS}</span> ${HZ ? esc(HZ.lead((HZ.todayBody && HZ.todayBody[x.tb]) || pname(x.tb), x.k, x.np, true)) : `${esc(pname(x.tb))} ${C().aspn[x.k]} ${C().nat[x.np]}`}</b> <span class="mut small">${HZ ? HZ.aspName[x.k] + ' · ' : ''}${fmtN(x.d, 1)}°</span><p>${esc(C().aspv[x.k](C().dom[x.tb]))}</p></div>`).join('') : `<p class="mut">${t('dQuiet')}</p>`;
   $('dNow').innerHTML = tb.map(b => `<li><span class="g">${PLG[b.body]}${VS}</span>${esc(pname(b.body))}<span class="w">${tag(b.con)}</span></li>`).join('');
   const ns = result.bodies[0].con;
   const dos = uniq([pick(moonC, 'do', doy % 2), pick(sunC, 'do', (doy + 1) % 2), pick(ns, 'do', (doy + 1) % 2)]);
   const donts = uniq([pick(moonC, 'dont', doy % 2), pick(sunC, 'dont', (doy + 1) % 2), pick(ns, 'dont', doy % 2)]);
   $('dDD').innerHTML = `<div><h3>${t('doT')}</h3><ul>${dos.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>${t('dontT')}</h3><ul>${donts.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
+}
+// Daily horoscope generator: Moon's place relative to the natal Sun (13-constellation "zones") + strongest personal transits.
+function hashStr(x) { let h = 2166136261; for (let i = 0; i < x.length; i++) { h ^= x.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function zodAt(sectors, lon) { const L = ((lon % 360) + 360) % 360; for (const s of sectors) { const a = s.start, b = s.end; if ((a <= b && L >= a && L < b) || (a > b && (L >= a || L < b))) return s.con; } return null; }
+function dailyText(c, list) {
+  const H = (I18N[lang] && I18N[lang].hz) || I18N.en.hz;
+  const person = input.date + '|' + (input.time || '') + '|' + input.lat;
+  const dayN = Math.round(Date.parse(dayISO + 'T12:00:00Z') / 864e5);
+  let energy = 0;                      // +1 active, -1 quiet; once set, lines of the opposite energy are skipped
+  const openers = new Set();
+  const tagOf = x => x[0] === '+' ? 1 : x[0] === '-' ? -1 : 0, clean = x => /^[+-]/.test(x) ? x.slice(1) : x;
+  const opener = x => clean(x).split(' ').slice(0, 2).join(' ').toLowerCase();
+  // walk the list from a day-rotating start, so the same transit gets a different line each day
+  const pick = (arr, key) => {
+    const start = (dayN + hashStr(person + key)) % arr.length;
+    for (let i = 0; i < arr.length; i++) {
+      const x = arr[(start + i) % arr.length], tg = tagOf(x);
+      if (tg && energy && tg !== energy) continue;
+      if (openers.has(opener(x))) continue;
+      if (tg) energy = tg;
+      openers.add(opener(x)); return clean(x);
+    }
+    return clean(arr[start]);
+  };
+  const moon = c.bodies[1], natSun = result.bodies[0];
+  const mz = zodAt(c.sectors, moon.lon) || moon.con, sz = ZOD.includes(natSun.con) ? natSun.con : (zodAt(result.sectors, natSun.lon) || natSun.con);
+  const steps = (ZOD.indexOf(mz) - ZOD.indexOf(sz) + 13) % 13;
+  const mIn = H.moonIn ? H.moonIn(moon.con, cname(moon.con)) : t('inC')(moon.con, cname(moon.con)).join(' ').replace(/’ /, '’');
+  const out = [H.rel(mIn, steps), pick(H.zone[steps], 'z')];
+  const cls = k => k === 0 ? 'conj' : (k === 1 || k === 3) ? 'good' : 'hard';
+  const used = new Set();
+  for (const x of list) {
+    if (used.size >= 2 || used.has(x.tb) || !H.tr[x.tb]) continue;
+    used.add(x.tb);
+    const P = (H.todayBody && H.todayBody[x.tb]) || pname(x.tb), lead = H.lead(P, x.k, x.np);
+    out.push(lead.charAt(0).toUpperCase() + lead.slice(1), pick(H.tr[x.tb][cls(x.k)], x.tb + x.np + x.k));
+  }
+  if (!used.size) out.push(pick(H.quiet, 'q'));
+  const pa = Astronomy.MoonPhase(c.time), pk = Math.abs(((pa + 180) % 360) - 180) < 10 ? 0 : Math.abs(pa - 180) < 10 ? 4 : -1;
+  if (H.phase[pk]) out.push(H.phase[pk]);
+  return out.join(' ');
 }
 const shiftDay = n => { const [y, m, d] = dayISO.split('-').map(Number); dayISO = isoOf(new Date(y, m - 1, d + n)); renderToday(); };
 $('dPrev').addEventListener('click', () => shiftDay(-1));
@@ -2994,17 +3642,37 @@ $('cGeo').addEventListener('click', () => {
 
 const fmtN = (x, d = 1) => Number(x).toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
 // ---------- Place search (local list + Photon geocoder + offline time-zone lookup) ----------
-const normS = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+const FOLD = { 'đ': 'd', 'Đ': 'd', 'ł': 'l', 'Ł': 'l', 'ø': 'o', 'Ø': 'o', 'ß': 'ss', 'æ': 'ae', 'Æ': 'ae', 'œ': 'oe', 'Œ': 'oe', 'ı': 'i', 'ħ': 'h', 'Ħ': 'h', 'þ': 'th', 'Þ': 'th', 'ð': 'd', 'Ð': 'd' };
+const normS = s => String(s).replace(/[đĐłŁøØßæÆœŒıħĦþÞðÐ]/g, c => FOLD[c]).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+const GEO = {};
+function geoSearch(nq) {
+  const k0 = nq.replace(/[^\p{L}\p{N}]/gu, '').slice(0, 2), key = /^[a-z0-9]{2}$/.test(k0) ? k0 : '_';
+  if (!GEO[key]) GEO[key] = fetch(`/geo/${key}.json`).then(r => r.ok ? r.json() : []).catch(() => []);
+  let cn = null; try { cn = new Intl.DisplayNames([loc()], { type: 'region' }); } catch (e) {}
+  return GEO[key].then(rows => {
+    const out = [];
+    for (const r of rows) {
+      if (!normS(r[0]).startsWith(nq)) continue;
+      let tz = 'UTC'; try { tz = tzlookup(r[1], r[2]); } catch (e) {}
+      const country = cn ? (cn.of(r[3]) || r[3]) : r[3];
+      out.push({ n: [r[0], r[4], country].filter((x, i, a) => x && a.indexOf(x) === i).join(', '), lat: r[1], lon: r[2], tz });
+      if (out.length >= 8) break;
+    }
+    return out;
+  });
+}
 const findCity = v => { const q = normS(v || ''); const c = CITIES.find(c => normS(c.n) === q); return c ? { n: c.n, lat: c.lat, lon: c.lon, tz: c.tz } : null; };
 function placeOf(inp) {
   if (inp.dataset.place) { try { const p = JSON.parse(inp.dataset.place); if (p.n === inp.value) return p; } catch (e) {} }
-  return findCity(inp.value);
+  const c = findCity(inp.value); if (c) return c;
+  if (inp.dataset.first) { try { const p = JSON.parse(inp.dataset.first), v = normS(inp.value.split(',')[0]); if (v.length >= 2 && normS(p.n).startsWith(v)) { inp.value = p.n; return p; } } catch (e) {} }
+  return null;
 }
 function attachAC(inp, onPick) {
   const box = document.createElement('ul'); box.className = 'acl'; box.setAttribute('role', 'listbox'); box.hidden = true;
   inp.parentElement.classList.add('acw'); inp.after(box);
   inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-autocomplete', 'list');
-  let items = [], sel = -1, ctrl = null, timer = null, local = [];
+  let items = [], sel = -1, ctrl = null, timer = null, local = [], seq = 0;
   const show = (list, note) => {
     items = list; sel = -1;
     box.innerHTML = list.map((it, i) => `<li role="option" data-i="${i}"><b>${esc(it.n.split(',')[0])}</b><span>${esc(it.n.split(',').slice(1).join(',').trim())}</span></li>`).join('') + (note ? `<li class="acn">${esc(note)}</li>` : '');
@@ -3015,28 +3683,36 @@ function attachAC(inp, onPick) {
     box.hidden = true; if (onPick) onPick({ n: it.n, lat: it.lat, lon: it.lon, tz: it.tz });
   };
   inp.addEventListener('input', () => {
-    delete inp.dataset.place;
-    const q = inp.value.trim(), nq = normS(q);
-    if (q.length < 2) { show([]); return; }
-    local = CITIES.filter(c => normS(c.n).startsWith(nq)).slice(0, 5).map(c => ({ n: c.n, lat: c.lat, lon: c.lon, tz: c.tz }));
-    show(local, q.length >= 3 ? t('fSearching') : '');
-    clearTimeout(timer);
-    if (q.length < 3) return;
-    timer = setTimeout(() => {
-      if (ctrl) ctrl.abort();
-      ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const pl = ['en', 'de', 'fr'].includes(lang) ? lang : 'default';
-      fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=8&lang=${pl}`, ctrl ? { signal: ctrl.signal } : {})
-        .then(r => r.json()).then(j => {
-          const seen = new Set(local.map(x => normS(x.n)));
-          const remote = (j.features || []).filter(f => f.properties && (f.properties.osm_key === 'place' || f.properties.type === 'city'))
-            .map(f => { const p = f.properties, [lon, lat] = f.geometry.coordinates; let tz = 'UTC'; try { tz = tzlookup(lat, lon); } catch (e) {}
-              return { n: [p.name, p.state, p.country].filter((x, i, a) => x && a.indexOf(x) === i).join(', '), lat: +lat.toFixed(4), lon: +lon.toFixed(4), tz }; })
-            .filter(x => !seen.has(normS(x.n)) && !seen.has(normS(x.n.split(',')[0])));
-          const all = local.concat(remote).slice(0, 8);
-          if (document.activeElement === inp) show(all, all.length ? '' : t('fNoRes'));
-        }).catch(() => { if (document.activeElement === inp) show(local, local.length ? '' : t('fNoRes')); });
-    }, 300);
+    delete inp.dataset.place; delete inp.dataset.first;
+    const q = inp.value.trim(), nq = normS(q.split(',')[0]);
+    clearTimeout(timer); if (ctrl) ctrl.abort();
+    if (nq.length < 2) { show([]); return; }
+    const mine = ++seq;
+    geoSearch(nq).then(geo => {
+      if (mine !== seq) return;
+      const seen = new Set();
+      local = CITIES.filter(c => normS(c.n).startsWith(nq)).map(c => ({ n: c.n, lat: c.lat, lon: c.lon, tz: c.tz })).concat(geo)
+        .filter(x => { const k = normS(x.n.split(',')[0]) + Math.round(x.lat) + Math.round(x.lon); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8);
+      if (local[0]) inp.dataset.first = JSON.stringify(local[0]);
+      if (document.activeElement === inp) show(local, local.length || nq.length < 3 ? '' : t('fSearching'));
+      if (local.length >= 5 || nq.length < 3) return;
+      timer = setTimeout(() => {
+        ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const stop = setTimeout(() => ctrl && ctrl.abort(), 4000);
+        const pl = ['en', 'de', 'fr'].includes(lang) ? lang : 'default';
+        fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=8&lang=${pl}`, ctrl ? { signal: ctrl.signal } : {})
+          .then(r => r.json()).then(j => {
+            clearTimeout(stop); if (mine !== seq) return;
+            const remote = (j.features || []).filter(f => f.properties && f.properties.osm_key === 'place')
+              .map(f => { const p = f.properties, [lon, lat] = f.geometry.coordinates; let tz = 'UTC'; try { tz = tzlookup(lat, lon); } catch (e) {}
+                return { n: [p.name, p.state, p.country].filter((x, i, a) => x && a.indexOf(x) === i).join(', '), lat: +lat.toFixed(4), lon: +lon.toFixed(4), tz }; })
+              .filter(x => { const k = normS(x.n.split(',')[0]) + Math.round(x.lat) + Math.round(x.lon); if (seen.has(k)) return false; seen.add(k); return true; });
+            const all = local.concat(remote).slice(0, 8);
+            if (all[0]) inp.dataset.first = JSON.stringify(all[0]);
+            if (document.activeElement === inp) show(all, all.length ? '' : t('fNoRes'));
+          }).catch(() => { clearTimeout(stop); if (mine === seq && document.activeElement === inp) show(local, local.length ? '' : t('fNoRes')); });
+      }, 300);
+    });
   });
   inp.addEventListener('keydown', e => {
     if (box.hidden || !items.length) return;
@@ -3257,7 +3933,7 @@ $('f').addEventListener('submit', e => {
     if (!c) { err.textContent = t('errPlace'); err.hidden = false; return; }
     Object.assign(next, { place: c.n, lat: c.lat, lon: c.lon, tz: c.tz });
   }
-  input = next; store.set('input', input); domeOff = 0; $('domeOff').value = 0;
+  input = next; store.set('input', $('remember').checked ? input : null); domeOff = 0; $('domeOff').value = 0;
   try { compute(); render(); } catch (ex) { err.textContent = String(ex.message || ex); err.hidden = false; }
 });
 const setLang = x => { lang = I18N[x] ? x : 'en'; store.set('lang', lang); evKey = ''; renderStatic(); render(); };
@@ -3271,6 +3947,20 @@ $('copy').addEventListener('click', () => {
   try { navigator.clipboard.writeText(lines.join('\n')).then(() => done(t('copied')), () => done(t('copyFail'))); } catch (e) { done(t('copyFail')); }
 });
 
+$('remember').checked = remembered;
+$('remember').addEventListener('change', e => { store.set('remember', e.target.checked); store.set('input', e.target.checked && !input.example ? input : null); if (!e.target.checked) store.set('partner', null); });
+$('newChart').addEventListener('click', () => {
+  store.set('input', null); store.set('partner', null); partner = null;
+  input = momentInput(); domeOff = 0; $('domeOff').value = 0; $('err').hidden = true;
+  try { compute(); render(); } catch (ex) {}
+  ['date', 'time', 'place', 'mName', 'mDate', 'mTime', 'mPlace'].forEach(id => { $(id).value = ''; $(id).disabled = false; });
+  $('unk').checked = false; $('cust').checked = false; $('custom').classList.remove('on'); delete $('place').dataset.place;
+  window.scrollTo({ top: 0, behavior: 'smooth' }); $('date').focus();
+});
+$('lat').addEventListener('input', e => {
+  const m = e.target.value.match(/^\s*(-?\d+(?:[.,]\d+)?)\s*[,;\s]\s*(-?\d+(?:[.,]\d+)?)\s*$/);
+  if (m) { e.target.value = m[1].replace(',', '.'); $('lon').value = m[2].replace(',', '.'); }
+});
 fillForm(); fillMatchForm(); renderStatic();
 try { compute(); render(); } catch (ex) { $('err').textContent = String(ex.message || ex); $('err').hidden = false; }
 showTab();

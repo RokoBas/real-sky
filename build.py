@@ -9,7 +9,7 @@ rd = lambda p: open(os.path.join(SRC, p), encoding='utf-8').read()
 LANGS = ['en', 'hr', 'de', 'it', 'es', 'fr']
 i18n = []
 for l in LANGS:
-    for part in (f'{l}.base.js', f'{l}.extra.js', f'{l}.js'):
+    for part in (f'{l}.base.js', f'{l}.extra.js', f'{l}.js', f'{l}.v3.js'):
         p = os.path.join(SRC, 'i18n', part)
         if os.path.exists(p): i18n.append(open(p, encoding='utf-8').read())
 bundle = '\n'.join([rd('core.js'), rd('data.js'), rd('cities.js')] + i18n + [rd('app.js')])
@@ -53,6 +53,7 @@ for sub, rng in [('latin-ext', EXT), ('latin', LAT)]:
 for folder, dest in [('fonts_src', 'fonts'), ('vendor_src', 'vendor'), ('static', '')]:
     for f in os.listdir(os.path.join(ROOT, folder)):
         shutil.copy(os.path.join(ROOT, folder, f), os.path.join(DIST, dest, f))
+shutil.copytree(os.path.join(ROOT, 'geo_src'), os.path.join(DIST, 'geo'), dirs_exist_ok=True)
 files = {'assets/style.css': '\n'.join(font_css) + '\n' + css, 'assets/sky-data.js': sky, 'assets/app.js': bundle}
 ver = {}
 for p, txt in files.items():

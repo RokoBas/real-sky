@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=b9366776">
+<link rel="stylesheet" href="/assets/style.css?v=987ec5bb">
 <title>Real Sky: your horoscope, recalculated from the actual sky</title>
 <meta name="description" content="Enter your birth date, time and place and see where the Sun, Moon and planets really were, using official IAU constellations, Ophiuchus included. Sky map, eclipses, planets tonight and more.">
 <link rel="canonical" href="https://real-sky.netlify.app/">
@@ -40,6 +40,7 @@
 
 <section class="band hero"><div class="wrap">
   <h1 id="headline">&nbsp;</h1>
+  <div class="explain"><div class="ex1"><b data-t="exT1"></b><p data-t="exD1"></p></div><div class="ex2"><b data-t="exT2"></b><p data-t="exD2"></p></div></div>
   <div class="whorow"><p class="who" id="who"></p><button class="btn ghost sm" type="button" data-story="sky" data-t="stBtn">Share as story</button><button class="btn ghost sm" type="button" id="exBtn" data-t="exBtn">Save chart image</button></div>
   <form id="f" novalidate>
     <label><span data-t="fDate">Date of birth</span><input type="date" id="date" min="1800-01-01" max="2100-12-31" required></label>
@@ -47,13 +48,16 @@
     <label><span data-t="fPlace">Place of birth</span><input id="place" autocomplete="off" spellcheck="false" data-ph="fPlaceHint"></label>
     <button class="btn" type="submit" data-t="fGo">Show my sky</button>
     <div id="custom">
-      <label><span data-t="fLat">Latitude °N</span><input id="lat" type="number" step="0.01" min="-90" max="90"></label>
-      <label><span data-t="fLon">Longitude °E</span><input id="lon" type="number" step="0.01" min="-180" max="180"></label>
+      <label><span data-t="fLat">Latitude °N</span><input id="lat" type="text" inputmode="decimal" autocomplete="off"></label>
+      <label><span data-t="fLon">Longitude °E</span><input id="lon" type="text" inputmode="decimal" autocomplete="off"></label>
       <label><span data-t="fTz">Time zone</span><select id="tz"></select></label>
+      <p class="note coordhint" data-t="fCoordHint"></p>
     </div>
     <div class="opts">
       <label class="chk"><input type="checkbox" id="unk"><span data-t="fUnk">I don’t know my birth time</span></label>
       <label class="chk"><input type="checkbox" id="cust"><span data-t="fCust">Place not listed: enter coordinates</span></label>
+      <label class="chk"><input type="checkbox" id="remember"><span data-t="fRemember">Remember my details on this device</span></label>
+      <button class="btn ghost sm" type="button" id="newChart" data-t="fNew">New chart</button>
       <span class="note" id="tzinfo"></span>
     </div>
     <p class="err" id="err" hidden></p>
@@ -74,6 +78,7 @@
   <div>
     <div class="fig spin"><svg id="wheel" role="img" aria-label="Sky wheel"></svg></div>
     <div class="legend"><span class="lo" data-t="lgOld">Tropical signs, equal 30°</span><span class="lr" data-t="lgReal">IAU constellations, true widths</span><span class="ls" data-t="lgSun">The Sun’s constellation</span></div>
+    <div class="howread"><h3 data-t="readT"></h3><ol id="readL"></ol></div>
   </div>
   <div>
     <h2 data-t="tblTitle">The whole sky at your birth</h2>
@@ -83,7 +88,9 @@
 </div></section>
 
 <section class="band panel" id="p-reading" role="tabpanel" hidden><div class="wrap">
+  <p class="needtime" id="needTimeR" hidden></p>
   <div class="cards" id="cards"></div>
+  <section class="life" id="life" hidden></section>
   <div class="dd" id="dd"></div>
   <section class="enc" id="encBirth"></section>
   <h2 data-t="plTitle">Your planets</h2>
@@ -109,6 +116,7 @@
   <div class="daybar"><button type="button" class="btn ghost" id="dPrev" aria-label="Previous day">‹</button><input type="date" id="dDate" aria-label="Day"><button type="button" class="btn ghost" id="dNext" aria-label="Next day">›</button><button type="button" class="btn ghost" id="dNowBtn" data-t="dToday">Today</button></div>
   <h2 id="dHead">&nbsp;</h2>
   <p class="mut" id="dSub"></p>
+  <p class="needtime" id="needTimeT" hidden></p>
   <p class="lead" id="dMood"></p>
   <div class="tonight"><div id="dMoonFig"></div><div><h3 data-t="dMoonT">Tonight’s Moon</h3><p id="dMoonTxt"></p><p class="note" data-t="dMoonNote"></p></div></div>
   <div class="cst">
@@ -210,6 +218,6 @@
 <script src="/vendor/astronomy.browser.min.js"></script>
 <script src="/vendor/tz-lookup.js"></script>
 <script src="/assets/sky-data.js?v=0398b78d"></script>
-<script src="/assets/app.js?v=f9078f6a"></script>
+<script src="/assets/app.js?v=6390bd3a"></script>
 </body>
 </html>

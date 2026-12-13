@@ -21,6 +21,8 @@ python3 build.py     # writes dist/ (site + /<lang>/<constellation>/ pages + sit
 - `src/app.js`, `src/body.html`, `src/style.css` the single-page app
 - `tools/pages.js` static constellation guide pages
 - `static/`, `fonts_src/`, `vendor_src/` copied into `dist/`
+- `geo_src/` offline place search: about 176,000 places from GeoNames (CC BY 4.0), sharded by the first two letters; rebuild with `npm run geo`
+- `src/i18n/*.v3.js` daily-horoscope sentence banks and sign profiles per language. Lines starting with `+` are high-energy, `-` low-energy; the generator never mixes the two in one day's text
 
 Images are hot-linked from ESO and ESA/Hubble (CC BY 4.0, credits shown on each image). To use your own,
 change the `img` entries in `src/data.js` and the `img-src` line in `build.py`'s `_headers`.
