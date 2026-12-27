@@ -75,7 +75,7 @@ I18N.hr.facts = {
 };
 
 I18N.hr.dso = {
-  pleiades: { n: 'Plejade (M45)', ty: 'Otvoreni zvjezdani skup · 444 svjetlosne godine', f: ['Najbliži sjajni zvjezdani skup, nastao prije oko 100 milijuna godina.', 'Većina ljudi vidi šest zvijezda, a pod tamnim nebom vidi se više od desetak. U Japanu se zove Subaru.'], hs: 'Privlačiš ljude: planet ovdje osvjetljava tvoje društvo i tvoj dar da okupiš ekipu.' },
+  pleiades: { n: 'Plejade (M45)', ty: 'Otvoreni zvjezdani skup · 444 svjetlosne godine', f: ['Jedan od najbližih zvjezdanih skupova, nastao prije oko 100 milijuna godina.', 'Većina ljudi vidi šest zvijezda, a pod tamnim nebom vidi se više od desetak. U Japanu se zove Subaru.'], hs: 'Privlačiš ljude: planet ovdje osvjetljava tvoje društvo i tvoj dar da okupiš ekipu.' },
   hyades: { n: 'Hijade i Aldebaran', ty: 'Otvoreni zvjezdani skup · 153 svjetlosne godine', f: ['Najbliži otvoreni skup Zemlji, koji oblikuje slovo V na Bikovoj glavi.', 'Aldebaran nije član skupa: nalazi se ispred njega, na manje od pola udaljenosti.'], hs: 'Pripadaš svojoj ekipi, a opet se ističeš.' },
   crab: { n: 'Rakovica (M1)', ty: 'Ostatak supernove · 6500 svjetlosnih godina', f: ['Ostaci zvijezde čiju su eksploziju kineski astronomi zabilježili 1054.', 'U njezinu središtu pulsar se okrene 30 puta u sekundi.'], hs: 'Preobrazba nakon velikog praska: obnoviš se brže i sjajnije nego što itko očekuje.' },
   m35: { n: 'M35', ty: 'Otvoreni zvjezdani skup · 2800 svjetlosnih godina', f: ['Bogat skup od nekoliko stotina zvijezda kod stopala Blizanaca.', 'U istom vidnom polju teleskopa nalazi se NGC 2158, puno stariji i udaljeniji skup.'], hs: 'Istim pogledom vidiš i detalje i širu sliku.' },

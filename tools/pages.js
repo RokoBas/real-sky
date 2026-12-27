@@ -5,11 +5,11 @@ const A = require(require.resolve('astronomy-engine', { paths: [ROOT, path.join(
 const ctx = { console, Intl, Math, Date }; vm.createContext(ctx);
 const rd = p => fs.readFileSync(path.join(ROOT, 'src', p), 'utf8');
 vm.runInContext(rd('core.js') + '\n' + rd('data.js').replace(/^const /gm, 'var ') + '\nthis.makeCore=makeCore;', ctx);
-for (const l of ['en', 'hr', 'de', 'it', 'es', 'fr']) for (const part of [`${l}.base.js`, `${l}.extra.js`, `${l}.js`, `${l}.v3.js`]) {
+for (const l of ['en', 'hr', 'de', 'it', 'es', 'fr']) for (const part of [`${l}.base.js`, `${l}.extra.js`, `${l}.js`, `${l}.v3.js`, `${l}.v4.js`, `${l}.v5.js`]) {
   const p = path.join(ROOT, 'src', 'i18n', part); if (fs.existsSync(p)) vm.runInContext(fs.readFileSync(p, 'utf8').replace(/^const /gm, 'var '), ctx);
 }
-const { I18N, ZOD, ZINFO, GLY, SIGNS, LANGS, VS } = ctx;
-const Core = ctx.makeCore(A), Y = new Date().getUTCFullYear(), year = Core.sunYear(Y);
+const { I18N, ZOD, ZINFO, GLY, SIGNS, LANGS, VS, objName } = ctx;
+const Core = ctx.makeCore(A), now = new Date(), Y = now.getUTCFullYear() + (now.getUTCMonth() === 11 ? 1 : 0) /* December: already next year */, year = Core.sunYear(Y);
 const sectors = Core.chart(new Date(Date.UTC(Y, 6, 1)), 0, 0).sectors;
 const head = fs.readFileSync(path.join(DIST, 'head-common.html'), 'utf8');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -25,7 +25,8 @@ for (const [lc, lname, locale] of langs) {
     const real = merge(year.real, s)[0], days = real.wrap ? real.end + 1 + (year.days - real.start) : real.end - real.start + 1;
     const si = SIGNS.indexOf(s), trop = si >= 0 ? merge(year.trop, si)[0] : null;
     const sec = sectors.filter(x => x.con === s).reduce((a, x) => a + x.width, 0);
-    const rd2 = L.rd[s] || I18N.en.rd[s];
+    const lf = L.life && L.life[s];
+    const V = L.v4, zi = ZOD.indexOf(s), rd2 = L.rd[s] || I18N.en.rd[s];
     const pct = i => (100 * i / year.days).toFixed(2) + '%';
     const barSeg = (seg, cls) => seg.wrap ? `<i class="${cls}" style="left:0;width:${pct(seg.end + 1)}"></i><i class="${cls}" style="left:${pct(seg.start)};width:${pct(year.days - seg.start)}"></i>` : `<i class="${cls}" style="left:${pct(seg.start)};width:${pct(seg.end - seg.start + 1)}"></i>`;
     const alts = langs.map(([l2]) => `<link rel="alternate" hreflang="${l2}" href="${SITE}/${l2}/${info.slug}/">`).join('\n');
@@ -58,16 +59,17 @@ ${alts}
 </div></section>
 <section class="band" style="padding-top:0"><div class="wrap why">
   <div><h3>${esc(t('pgMyth'))}</h3><p>${esc(Z.myth || I18N.en.con[s].myth)}</p><h3>${esc(t('pgFact'))}</h3><p>${esc(Z.fact)}</p></div>
-  <div><h3>${esc(t('pgStars'))}</h3><p>${esc(info.stars.join(', '))}</p><h3>${esc(t('pgObjs'))}</h3><p>${esc(info.objs.join(' · '))}</p></div>
+  <div><h3>${esc(t('pgStars'))}</h3><p>${esc(info.stars.join(', '))}</p><h3>${esc(t('pgObjs'))}</h3><p>${esc(info.objs.map(o => objName(o, lc)).join(' · '))}</p></div>
 </div></section>
 <section class="band inv"><div class="wrap">
   <h2>${esc(t('pgHoro'))}</h2>
   <div class="cards">
-    <div class="card"><div class="k">${esc(t('pgSunL'))}</div><p><b>${esc(t('core'))}:</b> ${esc(Z.ess)}.</p></div>
-    <div class="card"><div class="k">${esc(t('pgMoonL'))}</div><p><b>${esc(t('moonL'))}:</b> ${esc(Z.moon)}.</p></div>
-    <div class="card"><div class="k">${esc(t('pgRiseL'))}</div><p><b>${esc(t('riseL'))}:</b> ${esc(Z.rise)}.</p></div>
+    <div class="card"><div class="k">${esc(t('pgSunL'))}</div><p>${esc(V.big[zi][0])}</p></div>
+    <div class="card"><div class="k">${esc(t('pgMoonL'))}</div><p>${esc(V.big[zi][1])}</p></div>
+    <div class="card"><div class="k">${esc(t('pgRiseL'))}</div><p>${esc(V.big[zi][2])}</p></div>
   </div>
-  <p style="margin-top:24px"><b>${esc(t('pgStyle'))}:</b> ${esc(rd2.st.join(' · '))}.</p>
+  <ul class="pgpl">${['Mercury', 'Venus', 'Mars'].map((b, i) => `<li><b>${esc(L.pl[b][0])}.</b> ${esc(V.pl3[zi][i])}</li>`).join('')}</ul>
+  ${lf ? `<div class="pglife"><p>${esc(lf.p)}</p><div class="lifeg"><div><h3>${esc(t('strT'))}</h3><ul>${lf.s.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>${esc(t('wkT'))}</h3><ul>${lf.w.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>${esc(t('loveT'))}</h3><p>${esc(lf.l)}</p></div><div><h3>${esc(t('workT'))}</h3><p>${esc(lf.k)}</p></div></div></div>` : ''}
   <div class="dd"><div><h3>${esc(t('doT'))}</h3><ul>${rd2.do.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>${esc(t('dontT'))}</h3><ul>${rd2.dont.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>
   <p><a class="btn" style="background:var(--bg);color:var(--ink)" href="/?lang=${lc}">${esc(t('pgCta'))}</a></p>
 </div></section>

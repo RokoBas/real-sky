@@ -1,0 +1,30 @@
+// More everyday advice per constellation (6 + 6), added to the two of each in rd.
+{ const A = {
+  Ari: [["Be the first to get in touch", "Suggest a plan and don’t wait for one", "Run or walk off the extra energy", "Finish one small thing from yesterday", "Say what you want in one sentence", "Try something you can’t do yet"],
+        ["Interrupt people", "Give up after the first setback", "Decide while you’re angry", "Promise a deadline you won’t make", "Take a joke as an attack", "Skip the warm-up"]],
+  Tau: [["Cook something that takes over half an hour", "Take a walk without headphones", "Check what your subscriptions cost", "Water the plants", "Sleep an hour longer", "Repair something you were about to replace"],
+        ["Refuse an idea only because it’s new", "Shop out of boredom", "Keep quiet when something bothers you", "Stick to a plan that clearly isn’t working", "Put off that appointment", "Eat in front of a screen"]],
+  Gem: [["Ask a question you don’t know the answer to", "Call and leave the typing for later", "Write the idea down before it’s gone", "Read the whole article, not just the headline", "Introduce two people to each other", "Clear out the notes on your phone"],
+        ["Pass on someone else’s secret", "Promise two things for the same hour", "Answer while the other person is talking", "Argue in the comments", "Change the subject when it gets serious", "Take your phone to bed"]],
+  Cnc: [["Look through old photos", "Invite someone for coffee or lunch", "Say what hurt you", "Make a corner that is only yours", "Write down a family story or recipe", "Hug someone"],
+        ["Guess what others think when you could ask", "Reopen an old argument", "Take care of everyone but yourself", "Say “it’s nothing” when it’s something", "Keep things that make you sad", "Cancel plans for no reason"]],
+  Leo: [["Celebrate someone else’s success", "Show someone what you’re working on", "Dance while you tidy up", "Organise a get-together", "Share the credit", "Make something beautiful just for you"],
+        ["Compare yourself with other people’s posts", "Hear advice as an insult", "Take over a conversation that isn’t about you", "Pretend everything is fine", "Spend money to impress", "Sulk when nobody replies"]],
+  Vir: [["Send the thing that’s already good enough", "Cross one task off without doing it", "Thank someone for something small", "Take a break before you need one", "Ask if help is wanted, then help", "Mention one of your own successes"],
+        ["Check the same thing a third time", "Answer a compliment with “it was nothing”", "Fix what works", "Take over a job because you’d do it faster", "Worry in advance", "Skip lunch for work"]],
+  Lib: [["Decide something in five minutes", "Say no without explaining", "Move one thing to make the room nicer", "Help two people make up", "Go to an exhibition or a concert", "Ask yourself before you ask others"],
+        ["Say “I don’t mind” when you do", "Put off an awkward conversation", "Change your opinion to suit the company", "Apologise for someone else’s mistake", "Compare twenty options", "Wait for the perfect moment"]],
+  Sco: [["Close a chapter you know is over", "Ask what you really want to know", "Tell someone you trust them", "Find out how something works inside", "Spend an evening offline", "Forgive something small"],
+        ["Test people when you could ask them", "Punish anyone with silence", "Dig through old messages", "Assume the worst", "Carry a secret that weighs on you", "Keep the anger until tomorrow"]],
+  Oph: [["Ask “how are you?” and wait for the answer", "Fix one thing at home", "Read something outside your field", "Ask for help for yourself, too", "Spend an hour on something pointless", "Check the source before you share"],
+        ["Give advice nobody asked for", "Adopt someone else’s problem", "Break a rule that protects you", "Ignore how tired you are", "Hide what’s bothering you", "Diagnose yourself online"]],
+  Sgr: [["Take a different way home", "Learn to say hello in a new language", "Leave town for a few hours", "Finish the book you’re reading", "Make someone laugh", "Look up a ticket price, just out of curiosity"],
+        ["Tell the truth in the harshest way possible", "Say yes to every invitation", "Be late because “there’s time”", "Run from the boring part", "Convince someone who doesn’t want to be", "Spend your savings on a whim"]],
+  Cap: [["Close the laptop when you said you would", "Celebrate something you’ve finished", "Call someone for no reason", "Hand one task to someone else", "Look over next month’s plan", "Say what you feel, even briefly"],
+        ["Measure the day by output", "Turn down help out of pride", "Work through a headache", "See only what’s missing", "Postpone rest until “things calm down”", "Joke when you could answer"]],
+  Aqr: [["Support a local group or cause", "Turn off notifications for an hour", "Hear out an opinion you disagree with", "Try a new tool or method", "Write to a friend you haven’t heard from", "Change one habit for a week"],
+        ["Object on principle alone", "Explain feelings as if they were a theory", "Vanish from the group chat", "Drop something only because it’s old", "Assume nobody will understand", "Leave worried friends without an answer"]],
+  Psc: [["Write down your dream when you wake up", "Draw or play something badly and enjoy it", "Set one clear boundary", "Spend time near water", "Do a stranger a small favour", "Pay a bill before it’s due"],
+        ["Say yes when you mean no", "Watch one more episode when you need sleep", "Rescue someone who doesn’t want it", "Hope the problem solves itself", "Forget to eat because you’re having fun", "Take someone’s silence as your fault"]]
+};
+for (const s in A) { I18N.en.rd[s].do.push(...A[s][0]); I18N.en.rd[s].dont.push(...A[s][1]); } }

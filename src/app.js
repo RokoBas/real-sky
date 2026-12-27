@@ -7,8 +7,8 @@ const Core = makeCore(Astronomy);
 const store = { get(k){ try { return JSON.parse(localStorage.getItem('realsky:' + k)); } catch(e){ return null; } }, set(k, v){ try { localStorage.setItem('realsky:' + k, JSON.stringify(v)); } catch(e){} } };
 const navL = (navigator.language || 'en').slice(0, 2).toLowerCase();
 let lang = store.get('lang') || (LANGS.some(x => x[0] === navL) ? navL : 'en');
-try { const ql = new URLSearchParams(location.search).get('lang'); if (ql && I18N[ql]) lang = ql; } catch (e) {}
-if (!I18N[lang]) lang = 'en';
+try { const ql = new URLSearchParams(location.search).get('lang'); if (ql && Object.hasOwn(I18N, ql)) lang = ql; } catch (e) {}
+if (!Object.hasOwn(I18N, lang)) lang = 'en';
 function momentInput() {
   const doy = d => { const [, m, dd] = d.split('-').map(Number); return (m - 1) * 30.44 + dd; };
   const n = new Date(), today = n.getMonth() * 30.44 + n.getDate();
@@ -17,7 +17,7 @@ function momentInput() {
   return { date: m.d, time: m.tm || '12:00', unk: !!m.unk, place: m.place, cust: false, lat: m.lat, lon: m.lon, tz: m.tz, example: true, moment: i };
 }
 const remembered = !!store.get('remember');
-if (!remembered) { store.set('input', null); store.set('partner', null); }
+if (!remembered) { for (const k of ['input', 'partner', 'here']) store.set(k, null); }
 let input = remembered ? store.get('input') : null;
 if (!input || input.example) input = momentInput();
 let result = null;
@@ -34,7 +34,12 @@ const inParts = s => t('inC')(s, cname(s));
 const joinIn = (p, g, n) => p + (g ? ' ' + g : '') + (/[’']$/.test(p) && !g ? '' : ' ') + n;
 const tagIn = s => joinIn(esc(inParts(s)[0]), cglyph(s) ? `<span class="g">${cglyph(s)}</span>` : '', esc(inParts(s)[1]));
 const txtIn = s => joinIn(inParts(s)[0], cglyph(s), inParts(s)[1]);
-const style = (s, i = 0) => C().rd[s] ? C().rd[s].st[i % 3] : (C().os && C().os[s]) || t('styleGen')(cname(s));
+const V4 = () => C().v4 || I18N.en.v4;
+const onPath = (chart, b) => ZOD.includes(b.con) ? b.con : (zodAt(chart.sectors, b.lon) || 'Psc');   // nearest constellation on the Sun's path
+const keep = (k, v) => store.set(k, $('remember').checked ? v : null);                              // personal data is stored only on request
+
+// ---------- Place search: src/place.js ----------
+const { normS, attachAC, placeOf, findCity } = makePlaces({ esc, t, loc, lang: () => lang });
 
 // ---------- Time zones ----------
 function tzOffsetMin(tz, ms) {
@@ -52,6 +57,16 @@ function zonedToUTC(y, mo, d, h, mi, tz) {
 const fmtOff = m => (m < 0 ? '−' : '+') + String(Math.floor(Math.abs(m) / 60)).padStart(2, '0') + ':' + String(Math.abs(m) % 60).padStart(2, '0');
 
 // ---------- Compute ----------
+const sunYearOf = y => yearCache[y] || (yearCache[y] = Core.sunYear(y));
+// The Sun's whole stay in the constellation of day `doy` (days counted from 1 January of year y), also across New Year.
+function sunStay(y, doy) {
+  const Y0 = sunYearOf(y), s = Y0.real.find(x => doy >= x.start && doy <= x.end); if (!s) return null;
+  let { start, end } = s;
+  if (start === 0) { const q = sunYearOf(y - 1), l = q.real[q.real.length - 1]; if (l.key === s.key) start = l.start - q.days; }
+  if (end === Y0.days - 1) { const f = sunYearOf(y + 1).real[0]; if (f.key === s.key) end = Y0.days + f.end; }
+  return { key: s.key, start, end };
+}
+
 function compute() {
   const [y, mo, d] = input.date.split('-').map(Number);
   const [h, mi] = input.unk || !input.time ? [12, 0] : input.time.split(':').map(Number);
@@ -61,6 +76,23 @@ function compute() {
   const doy = Math.round((Date.UTC(y, mo - 1, d) - Date.UTC(y, 0, 1)) / 864e5);
   const ph = Astronomy.MoonPhase(c.time), ill = Astronomy.Illumination('Moon', c.time).phase_fraction;
   result = { ...c, y, doy, off: z.off, year: yearCache[y], when: new Date(Date.UTC(y, mo - 1, d)), phase: phaseIdx(ph, ill), lit: Math.round(ill * 100) };
+}
+
+// First entry and last exit of a slow planet's passage through constellation `con` around `date`. Retrograde loops that
+// briefly carry it back over the border (gaps up to `gap` days) count as one passage.
+const stayCache = {};
+function planetStay(body, con, date) {
+  const key = body + con + isoOf(date); if (stayCache[key]) return stayCache[key];
+  const obs = new Astronomy.Observer(input.lat, input.lon, 0), step = { Jupiter: 4, Saturn: 8, Uranus: 15, Neptune: 25, Pluto: 25 }[body], gap = { Jupiter: 260, Saturn: 330, Uranus: 400, Neptune: 700, Pluto: 1100 }[body];
+  const inside = ms => { const e = Astronomy.Equator(body, Astronomy.MakeTime(new Date(ms)), obs, false, true); return Astronomy.Constellation(e.ra, e.dec).symbol === con; };
+  const edge = dir => {
+    let a = date.getTime(), b, x = a;
+    for (let i = 0; i < 1500; i++) { x += dir * step * 864e5; if (inside(x)) a = x; else if (Math.abs(x - a) > gap * 864e5) break; }
+    b = a + dir * step * 864e5;
+    while (Math.abs(b - a) > 864e5) { const m = (a + b) / 2; if (inside(m)) a = m; else b = m; }
+    return new Date(a);
+  };
+  return stayCache[key] = [edge(-1), edge(1)];
 }
 
 // ---------- Render ----------
@@ -73,6 +105,7 @@ function renderStatic() {
   $('guides').innerHTML = ZOD.map(s => `<a href="/${lang}/${ZINFO[s].slug}/"><span class="g">${cglyph(s)}</span>${esc(cname(s))}</a>`).join('');
   $('why').innerHTML = C().why.map(([h, p]) => `<div><h3>${h}</h3><p>${p}</p></div>`).join('');
   $('how').innerHTML = C().how.map(p => `<p>${p}</p>`).join('');
+  $('priv').textContent = C().priv || I18N.en.priv;
   $('refs').innerHTML = REFS.map(r => `<li>${r}</li>`).join('');
 }
 
@@ -95,15 +128,14 @@ function render() {
   }).join('');
 
   // big three
-  const card = (k, s, label, idx, extra) => {
+  const card = (k, s, zs, idx, extra) => {
     if (!s) return `<div class="card"><div class="k">${k}</div><span class="big g">?</span><p class="mut">${t('riseNA')}</p></div>`;
-    const z = C().con[s];
-    const line = z ? esc(z[idx]) : esc(style(s));
+    const near = zs !== s ? `<p class="mut small">${esc(V4().near(cname(zs)))}</p>` : '';
     return `<div class="card"><div class="k">${k}</div><span class="big g">${cglyph(s) || '✶' + VS}</span><h3>${esc(cname(s))}</h3>
-      ${idx === 'rise' ? `<p class="mut small rexp"><b>${esc(t('riseSub').charAt(0).toUpperCase() + t('riseSub').slice(1))}.</b> ${esc(t('riseExp'))}</p>` : ''}<p><b>${label}:</b> ${line}.</p>${extra ? `<p class="mut small">${extra}</p>` : ''}${z ? `<p class="fact">${esc(z.fact)}</p>` : ''}</div>`;
+      ${idx === 2 ? `<p class="mut small rexp">${esc(t('riseExp'))}</p>` : ''}<p>${esc(V4().big[ZOD.indexOf(zs)][idx])}</p>${near}${extra ? `<p class="mut small">${extra}</p>` : ''}<p class="fact">${esc(C().con[zs].fact)}</p></div>`;
   };
   const phaseTxt = `<span class="mrow">${moonSVG(moonLook(r.time.date), 44)}<span>${esc(t('phase')(C().phases[r.phase], r.lit) + (input.unk ? ' ' + t('moonUnc') : ''))}</span></span>`;
-  $('cards').innerHTML = card(t('cSun'), sun.con, t('core'), 'ess', '') + card(t('cMoon'), moon.con, t('moonL'), 'moon', phaseTxt) + card(t('cRise'), rise, t('riseL'), 'rise', '');
+  $('cards').innerHTML = card(t('cSun'), sun.con, onPath(r, sun), 0, '') + card(t('cMoon'), moon.con, onPath(r, moon), 1, phaseTxt) + card(t('cRise'), rise, rise && onPath(r, r.asc), 2, '');
   $('needTimeR').hidden = !input.unk; $('needTimeR').textContent = t('needTime') || '';
   const LF = I18N[lang] && I18N[lang].life, sc = ZOD.includes(sun.con) ? sun.con : (zodAt(r.sectors, sun.lon) || sun.con), lf = LF && LF[sc];
   $('life').hidden = !lf;
@@ -112,13 +144,18 @@ function render() {
     <div><h3>${esc(t('loveT'))}</h3><p>${esc(lf.l)}</p></div><div><h3>${esc(t('workT'))}</h3><p>${esc(lf.k)}</p></div></div>`;
 
   // do / don't
-  const dos = uniq([pick(sun.con, 'do', 0), pick(moon.con, 'do', 1), rise ? pick(rise, 'do', 0) : pick(sun.con, 'do', 1)]);
-  const donts = uniq([pick(sun.con, 'dont', 0), pick(moon.con, 'dont', 1), rise ? pick(rise, 'dont', 1) : pick(sun.con, 'dont', 1)]);
+  const who3 = [sun.con, onPath(r, moon), rise ? onPath(r, r.asc) : sun.con], seed3 = input.date + input.time + input.lat;
+  const dos = advice(who3, 'do', seed3), donts = advice(who3, 'dont', seed3);
   $('dd').innerHTML = `<div><h3>${t('doT')}</h3><ul>${dos.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>${t('dontT')}</h3><ul>${donts.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
 
   // planets
-  const seen = {};
-  $('pl').innerHTML = r.bodies.slice(2).map(b => { const i = seen[b.con] = (seen[b.con] ?? -1) + 1; return `<div><span class="g">${PLG[b.body]}${VS}</span><b>${esc(pname(b.body))} · ${tag(b.con)}${GLY[b.con] ? '' : `<span class="tag">${t('offZ')}</span>`}</b><p>${esc(C().lead[b.body])} ${esc(style(b.con, i))}.</p></div>`; }).join('');
+  const FAST = ['Mercury', 'Venus', 'Mars'], pdate = d => d.toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  $('pl').innerHTML = r.bodies.slice(2).map(b => {
+    const f = FAST.indexOf(b.body), zs = onPath(r, b), off = !GLY[b.con]; let txt;
+    if (f >= 0) txt = V4().pl3[ZOD.indexOf(zs)][f] + (off ? ' ' + V4().near(cname(zs)) : '');
+    else { const [a, z] = planetStay(b.body, b.con, r.time.date); txt = V4().gp[b.body] + ' ' + V4().span(pname(b.body), cname(b.con), pdate(a), pdate(z)); }
+    return `<div><span class="g">${PLG[b.body]}${VS}</span><b>${esc(pname(b.body))} · ${tag(b.con)}${off ? `<span class="tag">${t('offZ')}</span>` : ''}</b><p>${esc(txt)}</p></div>`;
+  }).join('');
 
   // calendar
   const Y = r.year, pct = n => (100 * n / Y.days).toFixed(3) + '%';
@@ -207,7 +244,14 @@ const wheelRO = new ResizeObserver(drawWheel); wheelRO.observe(svg);
 
 // ---------- Shared helpers ----------
 const uniq = a => [...new Set(a)];
-const pick = (s, k, i) => C().rd[s] ? C().rd[s][k][i] : C().gen[k];
+// Three pieces of advice: one from each constellation in `cons`. `seed` fixes the choice (a person, or a person and a day);
+// neighbouring days walk through the list, so the same advice returns only after it has been used up.
+const advice = (cons, k, seed, day = 0) => {
+  const out = [], n = {};
+  for (const s of cons) { const L = (C().rd[s] || {})[k]; if (!L) { out.push(C().gen[k]); continue; }
+    n[s] = (n[s] ?? -1) + 1; let i = hashStr(seed + s + k) + day + n[s] * 3; while (out.includes(L[i % L.length])) i++; out.push(L[i % L.length]); }
+  return uniq(out);
+};
 const sep = (a, b) => Math.abs(((a - b) % 360 + 540) % 360 - 180);
 function aspectOf(a, b, orb) {
   const s = sep(a, b); let best = null;
@@ -291,16 +335,6 @@ function paintSky(c, W, H, date, o = {}) {
     c.fillStyle = s.bv < 0 ? `rgba(200,218,255,${sa})` : s.bv < 0.6 ? `rgba(255,255,255,${sa})` : s.bv < 1.1 ? `rgba(255,240,214,${sa})` : `rgba(255,214,176,${sa})`;
     c.beginPath(); c.arc(p[0], p[1], r, 0, 7); c.fill();
   }
-  // constellation and star names
-  c.textBaseline = 'middle'; c.textAlign = 'center'; if (night < 0.5) { c.shadowColor = 'rgba(0,0,30,.55)'; c.shadowBlur = 3; }
-  for (const C of CEN_V) {
-    const h = rotv(M, C.v); if (h[2] < 0.06) continue; const p = P(h), zod = !!GLY[C.k], me = C.k === sunCon;
-    c.font = `${zod ? 600 : 400} ${Math.max(10, 11 * k)}px Inter,sans-serif`;
-    c.fillStyle = me ? acc : `rgba(225,230,255,${zod ? 0.85 : 0.42})`; c.fillText(anyName(C.k), p[0], p[1]);
-  }
-  c.textAlign = 'left'; c.font = `italic ${Math.max(9, 10 * k)}px Inter,sans-serif`;
-  for (const Nm of NAME_V) { const h = rotv(M, Nm.v); if (h[2] < 0.03) continue; const p = P(h); c.fillStyle = `rgba(225,230,255,${0.3 + 0.35 * night})`; c.fillText(Nm.n, p[0] + 6 * k, p[1]); }
-  c.shadowBlur = 0;
   // Sun, Moon (with its real phase and tilt), planets
   const vis = bodies.filter(b => b.p[2] >= 0), boxes = [], fs = Math.max(11, 12 * k);
   const rad = b => (b.b === 'Sun' ? 9 : b.b === 'Moon' ? 10 : 3.2) * k;
@@ -312,14 +346,39 @@ function paintSky(c, W, H, date, o = {}) {
       moonShape(c, x, y, r, Astronomy.Illumination('Moon', tm).phase_fraction, Math.atan2(p2[1] - y, p2[0] - x));
     } else { c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
   }
-  c.font = `600 ${fs}px ${SYMF}`; c.shadowColor = 'rgba(0,0,20,.7)'; c.shadowBlur = 4;
+  c.textBaseline = 'middle'; c.textAlign = 'left'; c.font = `600 ${fs}px ${SYMF}`; c.shadowColor = 'rgba(0,0,20,.7)'; c.shadowBlur = 4;
   for (const b of vis.slice().sort((a, q) => a.p[1] - q.p[1])) {
     const r = rad(b), txt = PLG[b.b] + VS + (S < 450 ? '' : ' ' + pname(b.b)), w = c.measureText(txt).width, h = fs + 2;
     let lx = b.p[0] + r + 5 * k, ly = b.p[1], ok = false;
+    if (Math.hypot(lx + w - cx, ly - cy) > R) lx = b.p[0] - r - 5 * k - w;   // near the edge: label on the left
     for (let i = 0; i < 6 && !ok; i++) { ok = !boxes.some(bx => lx < bx[0] + bx[2] && lx + w > bx[0] && Math.abs(ly - bx[1]) < h); if (!ok) ly += h; }
     if (!ok) continue;
     boxes.push([lx, ly, w]); c.fillStyle = '#fff'; c.fillText(txt, lx, ly);
   }
+  // constellation and star names, most important first; a name that would cover another one moves aside or is left out
+  const taken = boxes.map(b => [b[0], b[1] - fs / 2, b[0] + b[2], b[1] + fs / 2]).concat(vis.map(b => { const r = rad(b) + 1; return [b.p[0] - r, b.p[1] - r, b.p[0] + r, b.p[1] + r]; }));
+  const put = (txt, size, spots) => {
+    const w = c.measureText(txt).width, h = size * 0.55;
+    for (const [x, y] of spots(w, size)) {
+      const q = [x - 2, y - h, x + w + 2, y + h];
+      if ([[q[0], q[1]], [q[2], q[1]], [q[0], q[3]], [q[2], q[3]]].some(([a, b]) => Math.hypot(a - cx, b - cy) > R)) continue;
+      if (taken.some(z => q[0] < z[2] && q[2] > z[0] && q[1] < z[3] && q[3] > z[1])) continue;
+      taken.push(q); c.fillText(txt, x, y); return;
+    }
+  };
+  c.shadowBlur = night < 0.5 ? 3 : 0; c.shadowColor = 'rgba(0,0,30,.55)';
+  const conName = C => {
+    const h = rotv(M, C.v); if (h[2] < 0.06) return; const p = P(h), zod = !!GLY[C.k], me = C.k === sunCon, size = Math.max(10, 11 * k);
+    c.font = `${zod ? 600 : 400} ${size}px Inter,sans-serif`; c.fillStyle = me ? acc : `rgba(225,230,255,${zod ? 0.85 : 0.42})`;
+    put(anyName(C.k), size, (w, z) => [0, 1.2, -1.2, 2.3, -2.3].map(d => [p[0] - w / 2, p[1] + d * z]));
+  };
+  CEN_V.filter(C => C.k === sunCon).forEach(conName); CEN_V.filter(C => C.k !== sunCon && GLY[C.k]).forEach(conName);
+  for (const Nm of NAME_V) {
+    const h = rotv(M, Nm.v); if (h[2] < 0.03) continue; const p = P(h), size = Math.max(9, 10 * k), g = 6 * k;
+    c.font = `italic ${size}px Inter,sans-serif`; c.fillStyle = `rgba(225,230,255,${0.3 + 0.35 * night})`;
+    put(Nm.n, size, (w, z) => [[p[0] + g, p[1]], [p[0] - g - w, p[1]], [p[0] - w / 2, p[1] - 1.1 * z], [p[0] - w / 2, p[1] + 1.2 * z]]);
+  }
+  CEN_V.filter(C => C.k !== sunCon && !GLY[C.k]).forEach(conName);
   c.shadowBlur = 0; c.shadowColor = 'transparent';
   c.restore();
   // horizon and cardinal points (north up, east left: looking up)
@@ -362,7 +421,7 @@ function renderToday() {
   const wd = new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(loc(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).replace(/\.$/, '');
   $('dHead').innerHTML = t('dHead')(esc(wd), tagIn(moonC));
   if (!yearCache[y]) yearCache[y] = Core.sunYear(y);
-  const doy = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 864e5), sg = yearCache[y].real.find(s => doy >= s.start && doy <= s.end);
+  const doy = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 864e5), sg = sunStay(y, doy);
   $('dSub').textContent = sg ? t('dSun')(txtIn(sunC), doy - sg.start + 1, sg.end - sg.start + 1) : '';
   renderTonightMoon(z.ms);
   renderConstTonight();
@@ -373,12 +432,15 @@ function renderToday() {
   list.sort((p, q) => p.w - q.w);
   $('dMood').textContent = dailyText(c, list);
   $('needTimeT').hidden = !input.unk; $('needTimeT').textContent = t('needTime') || '';
-  const HZ = I18N[lang] && I18N[lang].hz;
-  $('dTr').innerHTML = list.length ? list.slice(0, 5).map(x => `<div><b><span class="g">${PLG[x.tb]}${VS}${ASPG[x.k]}${VS}</span> ${HZ ? esc(HZ.lead((HZ.todayBody && HZ.todayBody[x.tb]) || pname(x.tb), x.k, x.np, true)) : `${esc(pname(x.tb))} ${C().aspn[x.k]} ${C().nat[x.np]}`}</b> <span class="mut small">${HZ ? HZ.aspName[x.k] + ' · ' : ''}${fmtN(x.d, 1)}°</span><p>${esc(C().aspv[x.k](C().dom[x.tb]))}</p></div>`).join('') : `<p class="mut">${t('dQuiet')}</p>`;
+  const HZ = C().hz || I18N.en.hz;
+  const mood = $('dMood').textContent, dn = Math.round(Date.parse(dayISO + 'T12:00:00Z') / 864e5);
+  const trLine = x => { const arr = HZ.tr[x.tb][x.k === 0 ? 'conj' : x.k === 1 || x.k === 3 ? 'good' : 'hard'].map(l => l.replace(/^[+-]/, ''));
+    for (let i = 0; i < arr.length; i++) { const l = arr[(dn + hashStr(x.tb + x.np) + i) % arr.length]; if (!mood.includes(l)) return l; } return arr[0]; };
+  $('dTr').innerHTML = list.length ? list.slice(0, 5).map(x => `<div><b><span class="g">${PLG[x.tb]}${VS}${ASPG[x.k]}${VS}</span> ${esc(HZ.lead((HZ.todayBody && HZ.todayBody[x.tb]) || pname(x.tb), x.k, x.np, true))}</b> <span class="mut small">${HZ.aspName[x.k]} · ${fmtN(x.d, 1)}°</span><p>${esc(trLine(x))}</p></div>`).join('') : `<p class="mut">${t('dQuiet')}</p>`;
   $('dNow').innerHTML = tb.map(b => `<li><span class="g">${PLG[b.body]}${VS}</span>${esc(pname(b.body))}<span class="w">${tag(b.con)}</span></li>`).join('');
   const ns = result.bodies[0].con;
-  const dos = uniq([pick(moonC, 'do', doy % 2), pick(sunC, 'do', (doy + 1) % 2), pick(ns, 'do', (doy + 1) % 2)]);
-  const donts = uniq([pick(moonC, 'dont', doy % 2), pick(sunC, 'dont', (doy + 1) % 2), pick(ns, 'dont', doy % 2)]);
+  const day3 = [onPath(c, tb[1]), sunC, ns], seedD = 'd' + input.date + input.time + input.lat;
+  const dos = advice(day3, 'do', seedD, dn), donts = advice(day3, 'dont', seedD, dn);
   $('dDD').innerHTML = `<div><h3>${t('doT')}</h3><ul>${dos.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>${t('dontT')}</h3><ul>${donts.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
 }
 // Daily horoscope generator: Moon's place relative to the natal Sun (13-constellation "zones") + strongest personal transits.
@@ -431,6 +493,8 @@ $('dDate').addEventListener('change', e => { if (e.target.value) { dayISO = e.ta
 // ---------- Match ----------
 let partner = store.get('partner');
 const PAIRS = [['Sun','Sun'],['Moon','Moon'],['Sun','Moon'],['Moon','Sun'],['Venus','Mars'],['Mars','Venus'],['Venus','Venus'],['Mercury','Mercury']];
+const GRP = { Ari: 'F', Leo: 'F', Sgr: 'F', Tau: 'E', Vir: 'E', Cap: 'E', Gem: 'A', Lib: 'A', Aqr: 'A', Cnc: 'W', Sco: 'W', Oph: 'W', Psc: 'W' };
+const AFF = { FF: 4, EE: 4, AA: 4, WW: 4, FA: 4, EW: 4, FE: -1, AW: -1, FW: -3, EA: -3 };   // how the two Sun constellations get along
 function chartFor(inp) {
   const [y, mo, d] = inp.date.split('-').map(Number), [h, mi] = inp.unk || !inp.time ? [12, 0] : inp.time.split(':').map(Number);
   const z = zonedToUTC(y, mo, d, h, mi, inp.tz); return Core.chart(new Date(z.ms), inp.lat, inp.lon);
@@ -450,19 +514,25 @@ function renderMatch() {
     const lum = x => x === 'Sun' || x === 'Moon', orb = lum(pa) && lum(pb) ? 8 : 6, a = aspectOf(get(A, pa).lon, get(B, pb).lon, orb);
     if (!a) continue; const f = 1 - a.d / orb; score += [10, 6, -4, 8, 3][a.k] * f * 1.3; rows.push({ pa, pb, ...a, f });
   }
+  const sa = onPath(A, A.bodies[0]), sb = onPath(B, B.bodies[0]), gk = ['F', 'E', 'A', 'W'].filter(x => x === GRP[sa] || x === GRP[sb]).join('').padEnd(2, GRP[sa]);
+  score += AFF[gk];
   score = Math.max(12, Math.min(98, Math.round(score))); rows.sort((p, q) => q.f - p.f);
-  const label = (pa, pb) => esc(t('mLabel')(pname(pa), pname(pb), pa, pb, partner.name));
   const big = C => [['Sun', C.bodies[0].con], ['Moon', C.bodies[1].con], ['Asc', C.asc ? C.asc.con : null]];
   const ba = big(A), bb = big(B), rowName = {Sun: t('cSun'), Moon: t('cMoon'), Asc: t('cRise')};
   const cell = (s, unk) => s && !unk ? tag(s) : '<span class="mut">?</span>';
-  const verdict = [80, 60, 40, 0].findIndex(v => score >= v), vtext = C().verd[verdict];
-  const plain = (pa, pb) => t('mLabel')(pname(pa), pname(pb), pa, pb, partner.name);
-  lastMatch = { big: ba.map((x, i) => [rowName[x[0]], x[0] !== 'Sun' && input.unk ? null : x[1], x[0] !== 'Sun' && partner.unk ? null : bb[i][1]]), score, a: A.bodies[0].con, b: B.bodies[0].con, nm, verdict: vtext, rows: rows.map(x => [`${PLG[x.pa]}${VS}${ASPG[x.k]}${VS}${PLG[x.pb]}${VS}  ${plain(x.pa, x.pb)}`, `${C().pdom[x.pa + x.pb].replace(/^./, ch => ch.toUpperCase())}: ${C().pvibe[x.k]}.`]) };
+  const V = V4(), vtext = V.verd[[80, 60, 40, 0].findIndex(v => score >= v)], up = x => x.replace(/^./, ch => ch.toUpperCase());
+  const sep = lang === 'fr' ? ' : ' : ': ', topic = x => up(C().pdom[x.pa + x.pb]), who = x => `${t('mYou')}${sep}${pname(x.pa)} · ${nm}${sep}${pname(x.pb)}`, asp = x => (C().hz || I18N.en.hz).aspName[x.k];
+  const said = x => V.link[x.pa + x.pb][x.k === 0 ? 0 : x.k === 1 || x.k === 3 ? 1 : 2];
+  lastMatch = { big: ba.map((x, i) => [rowName[x[0]], x[0] !== 'Sun' && input.unk ? null : x[1], x[0] !== 'Sun' && partner.unk ? null : bb[i][1]]), score, a: A.bodies[0].con, b: B.bodies[0].con, nm, verdict: vtext, rows: rows.map(x => [`${PLG[x.pa]}${VS}${ASPG[x.k]}${VS}${PLG[x.pb]}${VS}  ${topic(x)}`, who(x)]) };
+  const brings = sa === sb ? `<h3>${esc(t('mBoth'))}</h3><p>${esc(V.rel[ZOD.indexOf(sa)])} ${esc(V.same)}</p>`
+    : `<h3>${esc(t('mWho'))}</h3><p><b>${esc(t('mYou'))}.</b> ${esc(V.rel[ZOD.indexOf(sa)])}</p><p><b>${esc(nm)}.</b> ${esc(V.rel[ZOD.indexOf(sb)])}</p>`;
   $('mRes').innerHTML = `<div class="score"><span class="n">${score}%</span><div><h3>${tag(A.bodies[0].con)} × ${tag(B.bodies[0].con)}</h3><p class="mut" style="margin:0">${esc(vtext)}</p></div></div>
-    <table class="stack" style="max-width:640px"><thead><tr><th></th><th>${t('mYou')}</th><th>${esc(nm)}</th></tr></thead><tbody>
+    <div class="mtext">${brings}<h3>${esc(t('mDyn'))}</h3><p>${esc(V.dyn[gk])}</p></div>
+    <h3 class="mh">${esc(t('mLinks'))}</h3>
+    <div class="tr mlinks">${rows.length ? rows.map(x => `<div><b><span class="g">${PLG[x.pa]}${VS}${ASPG[x.k]}${VS}${PLG[x.pb]}${VS}</span> ${esc(topic(x))}</b> <span class="mut small">${esc(who(x))} · ${esc(asp(x))} ${fmtN(x.d, 1)}°</span><p>${esc(said(x))}</p></div>`).join('') : `<p>${esc(t('mNone'))}</p>`}</div>
+    <table class="stack" style="max-width:640px;margin-top:28px"><thead><tr><th></th><th>${t('mYou')}</th><th>${esc(nm)}</th></tr></thead><tbody>
     ${ba.map((x, i) => `<tr><td>${rowName[x[0]]}</td><td>${cell(x[1], x[0] !== 'Sun' && input.unk)}</td><td>${cell(bb[i][1], x[0] !== 'Sun' && partner.unk)}</td></tr>`).join('')}</tbody></table>
-    <div class="tr" style="margin-top:22px">${rows.length ? rows.map(x => `<div><b><span class="g">${PLG[x.pa]}${VS}${ASPG[x.k]}${VS}${PLG[x.pb]}${VS}</span> ${label(x.pa, x.pb)}</b> <span class="mut small">${x.d.toFixed(1)}°</span><p>${esc(C().pdom[x.pa + x.pb].replace(/^./, ch => ch.toUpperCase()))}: ${esc(C().pvibe[x.k])}.</p></div>`).join('') : `<p class="mut">${t('mNone')}</p>`}</div>
-    <div class="actions"><button class="btn" type="button" data-story="match">${t('stBtn')}</button></div><p class="note" style="margin-top:14px">${t('mHow')}</p>`;
+    <div class="actions"><button class="btn" type="button" data-story="match">${t('stBtn')}</button></div><p class="note" style="margin-top:14px">${input.unk || partner.unk ? esc(t('mNoT')) + ' ' : ''}${esc(t('mHow'))}</p>`;
 }
 $('mUnk').addEventListener('change', e => { $('mTime').disabled = e.target.checked; });
 $('mf').addEventListener('submit', e => {
@@ -472,7 +542,7 @@ $('mf').addEventListener('submit', e => {
   const c = placeOf($('mPlace'));
   if (!c) { err.textContent = t('errCity'); err.hidden = false; return; }
   partner = { name: $('mName').value.trim().slice(0, 40), date, time: $('mTime').value, unk: $('mUnk').checked || !$('mTime').value, place: c.n, lat: c.lat, lon: c.lon, tz: c.tz };
-  store.set('partner', partner); renderMatch();
+  keep('partner', partner); renderMatch();
 });
 
 // ---------- Moon appearance ----------
@@ -578,7 +648,7 @@ async function makeStory(kind) {
     c.fillStyle = '#fff'; fitFont(c, cglyph(m.a) + ' ' + cname(m.a) + '  ×  ' + cglyph(m.b) + ' ' + cname(m.b), 920, 64, `${SER},${SAN}`); c.fillText(cglyph(m.a) + ' ' + cname(m.a) + '  ×  ' + cglyph(m.b) + ' ' + cname(m.b), 80, 720);
     c.fillStyle = 'rgba(255,255,255,.7)'; fitFont(c, m.verdict, 920, 48, SER); c.fillText(m.verdict, 80, 800);
     let y = 930;
-    for (const row of m.rows.slice(0, 4)) { c.fillStyle = '#fff'; fitFont(c, row[0], 920, 40, SAN, '600'); c.fillText(row[0], 80, y); c.fillStyle = 'rgba(255,255,255,.7)'; fitFont(c, row[1], 920, 38, SAN); c.fillText(row[1], 80, y + 52); y += 135; }
+    for (const row of m.rows.slice(0, 3)) { c.fillStyle = '#fff'; fitFont(c, row[0], 920, 40, SAN, '600'); c.fillText(row[0], 80, y); c.fillStyle = 'rgba(255,255,255,.7)'; fitFont(c, row[1], 920, 38, SAN); c.fillText(row[1], 80, y + 52); y += 135; }
     y = Math.max(y + 40, 1430);
     c.fillStyle = 'rgba(255,255,255,.25)'; c.fillRect(80, y - 70, 920, 2);
     c.fillStyle = 'rgba(255,255,255,.6)'; c.font = `500 34px ${SAN}`; c.fillText(t('mYou'), 380, y); fitFont(c, m.nm, 300, 34, SAN, '500'); c.fillText(m.nm, 700, y);
@@ -694,103 +764,20 @@ function renderConstTonight() {
   $('cLinks').innerHTML = [t('cL1'), t('cL2'), t('cL3')].map((lab, i) => `<a class="btn ghost sm" href="https://www.google.com/maps/search/${encodeURIComponent(q[i])}" target="_blank" rel="noopener">${esc(lab)}</a>`).join('');
   drawConstSky();
 }
-$('cPlace').addEventListener('change', () => { if (!$('cPlace').value.trim()) { here = null; store.set('here', null); renderConstTonight(); evKey = ''; renderEvents(); } });
-attachAC($('cPlace'), c => { here = { name: c.n, lat: c.lat, lon: c.lon, tz: c.tz }; store.set('here', here); renderConstTonight(); evKey = ''; renderEvents(); });
+$('cPlace').addEventListener('change', () => { if (!$('cPlace').value.trim()) { here = null; keep('here', null); renderConstTonight(); evKey = ''; renderEvents(); } });
+attachAC($('cPlace'), c => { here = { name: c.n, lat: c.lat, lon: c.lon, tz: c.tz }; keep('here', here); renderConstTonight(); evKey = ''; renderEvents(); });
 $('cGeo').addEventListener('click', () => {
   const fail = () => { $('cLocNote').textContent = t('cGeoErr'); };
   try {
     if (!navigator.geolocation) return fail();
     navigator.geolocation.getCurrentPosition(p => {
       let tz = 'UTC'; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) {}
-      here = { name: '', lat: +p.coords.latitude.toFixed(3), lon: +p.coords.longitude.toFixed(3), tz, geo: true }; store.set('here', here); renderConstTonight(); evKey = ''; renderEvents();
+      here = { name: '', lat: +p.coords.latitude.toFixed(3), lon: +p.coords.longitude.toFixed(3), tz, geo: true }; keep('here', here); renderConstTonight(); evKey = ''; renderEvents();
     }, fail, { timeout: 10000, maximumAge: 6e5 });
   } catch (e) { fail(); }
 });
 
 const fmtN = (x, d = 1) => Number(x).toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
-// ---------- Place search (local list + Photon geocoder + offline time-zone lookup) ----------
-const FOLD = { 'đ': 'd', 'Đ': 'd', 'ł': 'l', 'Ł': 'l', 'ø': 'o', 'Ø': 'o', 'ß': 'ss', 'æ': 'ae', 'Æ': 'ae', 'œ': 'oe', 'Œ': 'oe', 'ı': 'i', 'ħ': 'h', 'Ħ': 'h', 'þ': 'th', 'Þ': 'th', 'ð': 'd', 'Ð': 'd' };
-const normS = s => String(s).replace(/[đĐłŁøØßæÆœŒıħĦþÞðÐ]/g, c => FOLD[c]).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
-const GEO = {};
-function geoSearch(nq) {
-  const k0 = nq.replace(/[^\p{L}\p{N}]/gu, '').slice(0, 2), key = /^[a-z0-9]{2}$/.test(k0) ? k0 : '_';
-  if (!GEO[key]) GEO[key] = fetch(`/geo/${key}.json`).then(r => r.ok ? r.json() : []).catch(() => []);
-  let cn = null; try { cn = new Intl.DisplayNames([loc()], { type: 'region' }); } catch (e) {}
-  return GEO[key].then(rows => {
-    const out = [];
-    for (const r of rows) {
-      if (!normS(r[0]).startsWith(nq)) continue;
-      let tz = 'UTC'; try { tz = tzlookup(r[1], r[2]); } catch (e) {}
-      const country = cn ? (cn.of(r[3]) || r[3]) : r[3];
-      out.push({ n: [r[0], r[4], country].filter((x, i, a) => x && a.indexOf(x) === i).join(', '), lat: r[1], lon: r[2], tz });
-      if (out.length >= 8) break;
-    }
-    return out;
-  });
-}
-const findCity = v => { const q = normS(v || ''); const c = CITIES.find(c => normS(c.n) === q); return c ? { n: c.n, lat: c.lat, lon: c.lon, tz: c.tz } : null; };
-function placeOf(inp) {
-  if (inp.dataset.place) { try { const p = JSON.parse(inp.dataset.place); if (p.n === inp.value) return p; } catch (e) {} }
-  const c = findCity(inp.value); if (c) return c;
-  if (inp.dataset.first) { try { const p = JSON.parse(inp.dataset.first), v = normS(inp.value.split(',')[0]); if (v.length >= 2 && normS(p.n).startsWith(v)) { inp.value = p.n; return p; } } catch (e) {} }
-  return null;
-}
-function attachAC(inp, onPick) {
-  const box = document.createElement('ul'); box.className = 'acl'; box.setAttribute('role', 'listbox'); box.hidden = true;
-  inp.parentElement.classList.add('acw'); inp.after(box);
-  inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-autocomplete', 'list');
-  let items = [], sel = -1, ctrl = null, timer = null, local = [], seq = 0;
-  const show = (list, note) => {
-    items = list; sel = -1;
-    box.innerHTML = list.map((it, i) => `<li role="option" data-i="${i}"><b>${esc(it.n.split(',')[0])}</b><span>${esc(it.n.split(',').slice(1).join(',').trim())}</span></li>`).join('') + (note ? `<li class="acn">${esc(note)}</li>` : '');
-    box.hidden = !list.length && !note;
-  };
-  const pick = it => {
-    inp.value = it.n; inp.dataset.place = JSON.stringify({ n: it.n, lat: it.lat, lon: it.lon, tz: it.tz });
-    box.hidden = true; if (onPick) onPick({ n: it.n, lat: it.lat, lon: it.lon, tz: it.tz });
-  };
-  inp.addEventListener('input', () => {
-    delete inp.dataset.place; delete inp.dataset.first;
-    const q = inp.value.trim(), nq = normS(q.split(',')[0]);
-    clearTimeout(timer); if (ctrl) ctrl.abort();
-    if (nq.length < 2) { show([]); return; }
-    const mine = ++seq;
-    geoSearch(nq).then(geo => {
-      if (mine !== seq) return;
-      const seen = new Set();
-      local = CITIES.filter(c => normS(c.n).startsWith(nq)).map(c => ({ n: c.n, lat: c.lat, lon: c.lon, tz: c.tz })).concat(geo)
-        .filter(x => { const k = normS(x.n.split(',')[0]) + Math.round(x.lat) + Math.round(x.lon); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8);
-      if (local[0]) inp.dataset.first = JSON.stringify(local[0]);
-      if (document.activeElement === inp) show(local, local.length || nq.length < 3 ? '' : t('fSearching'));
-      if (local.length >= 5 || nq.length < 3) return;
-      timer = setTimeout(() => {
-        ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const stop = setTimeout(() => ctrl && ctrl.abort(), 4000);
-        const pl = ['en', 'de', 'fr'].includes(lang) ? lang : 'default';
-        fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=8&lang=${pl}`, ctrl ? { signal: ctrl.signal } : {})
-          .then(r => r.json()).then(j => {
-            clearTimeout(stop); if (mine !== seq) return;
-            const remote = (j.features || []).filter(f => f.properties && f.properties.osm_key === 'place')
-              .map(f => { const p = f.properties, [lon, lat] = f.geometry.coordinates; let tz = 'UTC'; try { tz = tzlookup(lat, lon); } catch (e) {}
-                return { n: [p.name, p.state, p.country].filter((x, i, a) => x && a.indexOf(x) === i).join(', '), lat: +lat.toFixed(4), lon: +lon.toFixed(4), tz }; })
-              .filter(x => { const k = normS(x.n.split(',')[0]) + Math.round(x.lat) + Math.round(x.lon); if (seen.has(k)) return false; seen.add(k); return true; });
-            const all = local.concat(remote).slice(0, 8);
-            if (all[0]) inp.dataset.first = JSON.stringify(all[0]);
-            if (document.activeElement === inp) show(all, all.length ? '' : t('fNoRes'));
-          }).catch(() => { clearTimeout(stop); if (mine === seq && document.activeElement === inp) show(local, local.length ? '' : t('fNoRes')); });
-      }, 300);
-    });
-  });
-  inp.addEventListener('keydown', e => {
-    if (box.hidden || !items.length) return;
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; [...box.children].forEach((li, i) => li.classList.toggle('on', i === sel)); }
-    else if (e.key === 'Enter' && sel >= 0) { e.preventDefault(); pick(items[sel]); }
-    else if (e.key === 'Escape') box.hidden = true;
-  });
-  box.addEventListener('mousedown', e => { const li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); pick(items[+li.dataset.i]); } });
-  inp.addEventListener('blur', () => setTimeout(() => { box.hidden = true; }, 150));
-}
-
 // ---------- Shared image modal (stories, chart export) ----------
 async function openImage(cvs, filename) {
   if (!cvs) return;
@@ -872,7 +859,7 @@ function drawChart(cvs, d, bv, label) {
 function encCard(x, when) {
   const D = C().dso[x.d.id] || I18N.en.dso[x.d.id], dd = fmtN(Math.max(0.1, x.sep));
   const bname = pname(x.b), head = x.occ ? t('enOcc')(bname, D.n) : x.d.r > 7 ? t('enTow')(bname, D.n, dd) : t('enNear')(bname, D.n, dd);
-  const pic = x.d.img ? `<a class="encimg" href="${x.d.img[2]}" target="_blank" rel="noopener"><img src="${x.d.img[0]}" alt="${esc(D.n)}" loading="lazy"><span>${esc(t('enImg'))}: ${esc(x.d.img[1])}</span></a>`
+  const pic = x.d.img ? `<a class="encimg" href="${x.d.img[2]}" target="_blank" rel="noopener"><img src="${x.d.img[0]}" alt="${esc(D.n)}" loading="lazy" referrerpolicy="no-referrer"><span>${esc(t('enImg'))}: ${esc(x.d.img[1])}</span></a>`
     : `<div class="encimg"><canvas data-dso="${x.d.id}" data-body="${x.b}"></canvas><span>${esc(t('enChart'))}</span></div>`;
   return `<article class="encc">${pic}<div><p class="small mut">${when ? esc(when) + ' · ' : ''}${esc(D.ty)}</p><h3><span class="g">${PLG[x.b]}${VS}</span> ${esc(head)}</h3>
     <ul class="encf">${D.f.map(f => `<li>${esc(f)}</li>`).join('')}</ul><p class="encm"><b>${esc(t('enMeans'))}:</b> ${esc(D.hs)}</p></div></article>`;
@@ -1015,9 +1002,9 @@ $('copy').addEventListener('click', () => {
 });
 
 $('remember').checked = remembered;
-$('remember').addEventListener('change', e => { store.set('remember', e.target.checked); store.set('input', e.target.checked && !input.example ? input : null); if (!e.target.checked) store.set('partner', null); });
+$('remember').addEventListener('change', e => { store.set('remember', e.target.checked); store.set('input', e.target.checked && !input.example ? input : null); keep('partner', partner); keep('here', here); });
 $('newChart').addEventListener('click', () => {
-  store.set('input', null); store.set('partner', null); partner = null;
+  for (const k of ['input', 'partner', 'here']) store.set(k, null); partner = null; here = null;
   input = momentInput(); domeOff = 0; $('domeOff').value = 0; $('err').hidden = true;
   try { compute(); render(); } catch (ex) {}
   ['date', 'time', 'place', 'mName', 'mDate', 'mTime', 'mPlace'].forEach(id => { $(id).value = ''; $(id).disabled = false; });

@@ -76,7 +76,7 @@ I18N.en.facts = {
 };
 
 I18N.en.dso = {
-  pleiades: { n: 'The Pleiades (M45)', ty: 'Open star cluster · 444 light-years', f: ['The nearest bright star cluster, born about 100 million years ago.', 'Most people see six stars; dark skies reveal more than a dozen. In Japan it is called Subaru.'], hs: 'You draw a crowd: a planet here lights up your social circle and your knack for bringing people together.' },
+  pleiades: { n: 'The Pleiades (M45)', ty: 'Open star cluster · 444 light-years', f: ['One of the nearest star clusters, born about 100 million years ago.', 'Most people see six stars; dark skies reveal more than a dozen. In Japan it is called Subaru.'], hs: 'You draw a crowd: a planet here lights up your social circle and your knack for bringing people together.' },
   hyades: { n: 'The Hyades & Aldebaran', ty: 'Open star cluster · 153 light-years', f: ['The closest open cluster to Earth, shaping the V of the Bull’s face.', 'Aldebaran is not a member: it sits in front, at less than half the distance.'], hs: 'You belong to your crowd and still stand out from it.' },
   crab: { n: 'Crab Nebula (M1)', ty: 'Supernova remnant · 6,500 light-years', f: ['The debris of a star whose explosion Chinese astronomers recorded in 1054.', 'At its heart a pulsar spins 30 times a second.'], hs: 'Transformation after a big bang: you rebuild faster and brighter than anyone expects.' },
   m35: { n: 'M35', ty: 'Open star cluster · 2,800 light-years', f: ['A rich cluster of hundreds of stars at the feet of Gemini.', 'In the same telescope view sits NGC 2158, a far older and more distant cluster.'], hs: 'You see the detail and the big picture in the same glance.' },

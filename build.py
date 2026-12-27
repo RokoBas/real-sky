@@ -9,10 +9,10 @@ rd = lambda p: open(os.path.join(SRC, p), encoding='utf-8').read()
 LANGS = ['en', 'hr', 'de', 'it', 'es', 'fr']
 i18n = []
 for l in LANGS:
-    for part in (f'{l}.base.js', f'{l}.extra.js', f'{l}.js', f'{l}.v3.js'):
+    for part in (f'{l}.base.js', f'{l}.extra.js', f'{l}.js', f'{l}.v3.js', f'{l}.v4.js', f'{l}.v5.js'):
         p = os.path.join(SRC, 'i18n', part)
         if os.path.exists(p): i18n.append(open(p, encoding='utf-8').read())
-bundle = '\n'.join([rd('core.js'), rd('data.js'), rd('cities.js')] + i18n + [rd('app.js')])
+bundle = '\n'.join([rd('core.js'), rd('data.js'), rd('cities.js'), rd('place.js')] + i18n + [rd('app.js')])
 css, body, sky = rd('style.css'), rd('body.html'), rd('sky-data.js')
 TITLE = 'Real Sky: your horoscope, recalculated from the actual sky'
 DESC = ('Enter your birth date, time and place and see where the Sun, Moon and planets really were, '
@@ -120,7 +120,8 @@ open(os.path.join(DIST, '_headers'), 'w').write('''/*
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(self), interest-cohort=()
   X-Frame-Options: DENY
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://cdn.eso.org https://cdn.esahubble.org https://esahubble.org https://storage.noirlab.edu https://assets.science.nasa.gov; connect-src 'self' https://photon.komoot.io; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://cdn.eso.org https://cdn.esahubble.org https://esahubble.org https://storage.noirlab.edu https://assets.science.nasa.gov; connect-src 'self' https://photon.komoot.io; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable

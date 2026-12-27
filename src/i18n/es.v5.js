@@ -1,0 +1,30 @@
+// More everyday advice per constellation (6 + 6), added to the two of each in rd.
+{ const A = {
+  Ari: [["Da tú el primer paso y escribe", "Propón un plan sin esperar el de los demás", "Gasta la energía de sobra corriendo o caminando", "Termina una cosa pequeña de ayer", "Di lo que quieres en una frase", "Prueba algo que aún no sabes hacer"],
+        ["Interrumpir a los demás", "Abandonar al primer tropiezo", "Decidir con enfado", "Prometer un plazo imposible", "Tomarte una broma como un ataque", "Saltarte el calentamiento"]],
+  Tau: [["Cocina algo que lleve más de media hora", "Pasea sin auriculares", "Mira cuánto te cuestan las suscripciones", "Riega las plantas", "Duerme una hora más", "Repara algo en vez de comprarlo nuevo"],
+        ["Rechazar una idea solo porque es nueva", "Comprar por aburrimiento", "Callarte cuando algo te molesta", "Seguir con un plan que no funciona", "Aplazar esa cita", "Comer delante de una pantalla"]],
+  Gem: [["Haz una pregunta cuya respuesta no sepas", "Llama en vez de escribir", "Apunta la idea antes de que se escape", "Lee el artículo entero, no solo el titular", "Presenta a dos personas", "Ordena las notas del móvil"],
+        ["Contar secretos ajenos", "Prometer dos cosas a la misma hora", "Contestar mientras la otra persona habla", "Discutir en los comentarios", "Cambiar de tema cuando se pone serio", "Llevarte el móvil a la cama"]],
+  Cnc: [["Mira fotos antiguas", "Invita a alguien a un café o a comer", "Di lo que te ha dolido", "Hazte un rincón solo tuyo", "Escribe una historia o receta familiar", "Da un abrazo"],
+        ["Adivinar lo que piensan los demás en vez de preguntar", "Reabrir una discusión vieja", "Cuidar de todos menos de ti", "Decir «no es nada» cuando sí lo es", "Guardar cosas que te entristecen", "Cancelar un plan sin motivo"]],
+  Leo: [["Celebra el éxito de otra persona", "Enseña a alguien en qué trabajas", "Baila mientras ordenas", "Organiza una quedada", "Comparte el mérito con el equipo", "Haz algo bonito solo para ti"],
+        ["Compararte con las publicaciones de otros", "Tomarte un consejo como una ofensa", "Acaparar una conversación que no va de ti", "Fingir que todo va bien", "Gastar para impresionar", "Ofenderte si nadie contesta"]],
+  Vir: [["Envía lo que ya está bastante bien", "Tacha una tarea de la lista", "Da las gracias por algo pequeño", "Descansa antes de necesitarlo", "Pregunta si hace falta ayuda y luego ayuda", "Cuenta uno de tus logros"],
+        ["Revisar lo mismo por tercera vez", "Responder a un cumplido con «no ha sido nada»", "Arreglar lo que funciona", "Quedarte con el trabajo ajeno porque tardas menos", "Preocuparte por adelantado", "Saltarte la comida por trabajo"]],
+  Lib: [["Decide algo en cinco minutos", "Di que no sin dar explicaciones", "Mueve una cosa para que la habitación quede mejor", "Ayuda a dos personas a hacer las paces", "Ve a una exposición o a un concierto", "Pregúntate a ti antes que a los demás"],
+        ["Decir «me da igual» cuando no es así", "Aplazar una conversación incómoda", "Cambiar de opinión según la compañía", "Pedir perdón por errores ajenos", "Comparar veinte opciones", "Esperar el momento perfecto"]],
+  Sco: [["Cierra un capítulo que sabes terminado", "Pregunta lo que de verdad quieres saber", "Dile a alguien que confías en él", "Descubre cómo funciona algo por dentro", "Pasa una tarde sin internet", "Perdona algo pequeño"],
+        ["Poner a prueba a la gente en vez de preguntar", "Castigar con el silencio", "Rebuscar en mensajes viejos", "Suponer lo peor", "Cargar con un secreto que te pesa", "Guardar el enfado hasta mañana"]],
+  Oph: [["Pregunta «¿cómo estás?» y espera la respuesta", "Arregla una cosa en casa", "Lee algo fuera de tu campo", "Pide ayuda también para ti", "Dedica una hora a algo sin utilidad", "Comprueba la fuente antes de compartir"],
+        ["Dar consejos que nadie ha pedido", "Hacer tuyo un problema ajeno", "Romper una norma que te protege", "Ignorar tu cansancio", "Ocultar lo que te preocupa", "Diagnosticarte por internet"]],
+  Sgr: [["Vuelve a casa por otro camino", "Aprende a saludar en un idioma nuevo", "Sal de la ciudad unas horas", "Termina el libro que estás leyendo", "Haz reír a alguien", "Mira el precio de un billete, solo por curiosidad"],
+        ["Decir la verdad de la forma más dura", "Aceptar todas las invitaciones", "Llegar tarde porque «hay tiempo»", "Huir de la parte aburrida", "Convencer a quien no quiere", "Gastar tus ahorros en un capricho"]],
+  Cap: [["Cierra el portátil a la hora acordada", "Celebra algo que has terminado", "Llama a alguien sin motivo", "Deja una tarea en manos de otra persona", "Repasa el plan del mes que viene", "Di lo que sientes, aunque sea breve"],
+        ["Medir el día por el rendimiento", "Rechazar ayuda por orgullo", "Trabajar con dolor de cabeza", "Ver solo lo que falta", "Aplazar el descanso hasta «cuando haya calma»", "Bromear en vez de contestar"]],
+  Aqr: [["Apoya a una asociación o causa de tu ciudad", "Apaga las notificaciones durante una hora", "Escucha una opinión que no compartes", "Prueba una herramienta o un método nuevo", "Escribe a una amistad de la que no sabes hace tiempo", "Cambia un hábito durante una semana"],
+        ["Oponerte solo por principio", "Explicar las emociones como una teoría", "Desaparecer del chat de grupo", "Descartar algo solo porque es viejo", "Suponer que nadie te entenderá", "Dejar sin respuesta a quien se preocupa"]],
+  Psc: [["Escribe el sueño nada más despertar", "Dibuja o toca algo mal y disfrútalo", "Pon un límite claro", "Pasa un rato cerca del agua", "Haz un pequeño favor a alguien desconocido", "Paga una factura antes de que venza"],
+        ["Decir sí cuando piensas no", "Ver otro capítulo en vez de dormir", "Rescatar a quien no quiere", "Esperar que el problema se arregle solo", "Olvidarte de comer porque lo pasas bien", "Tomarte el silencio ajeno como culpa tuya"]]
+};
+for (const s in A) { I18N.es.rd[s].do.push(...A[s][0]); I18N.es.rd[s].dont.push(...A[s][1]); } }

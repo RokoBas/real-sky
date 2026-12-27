@@ -1,0 +1,30 @@
+// More everyday advice per constellation (6 + 6), added to the two of each in rd.
+{ const A = {
+  Ari: [["Napravi prvi korak i javi se", "Predloži plan umjesto da čekaš tuđi", "Istrči ili ishodaj višak energije", "Završi jednu sitnicu od jučer", "Reci što želiš u jednoj rečenici", "Isprobaj nešto što još ne znaš"],
+        ["Upadati drugima u riječ", "Odustati nakon prvog zastoja", "Donositi odluku u ljutnji", "Obećati rok koji nećeš stići", "Shvatiti šalu kao napad", "Preskočiti zagrijavanje"]],
+  Tau: [["Skuhaj nešto što traje dulje od pola sata", "Prošeći bez slušalica", "Provjeri koliko trošiš na pretplate", "Zalij biljke", "Odspavaj sat dulje", "Popravi nešto umjesto da kupiš novo"],
+        ["Odbiti prijedlog samo zato što je nov", "Kupovati iz dosade", "Prešutjeti da ti nešto smeta", "Držati se plana koji očito ne radi", "Odgađati pregled ili termin", "Jesti pred ekranom"]],
+  Gem: [["Postavi pitanje na koje ne znaš odgovor", "Nazovi umjesto da tipkaš", "Zapiši ideju prije nego što je zaboraviš", "Pročitaj cijeli članak, ne samo naslov", "Upoznaj nekoga s nekim", "Isprazni bilješke na mobitelu"],
+        ["Prepričavati tuđe tajne", "Obećati dvije stvari u isto vrijeme", "Odgovarati dok drugi još govori", "Raspravljati u komentarima", "Mijenjati temu kad postane ozbiljno", "Uzeti mobitel u krevet"]],
+  Cnc: [["Prelistaj stare fotografije", "Pozovi nekoga na kavu ili ručak", "Reci što te povrijedilo", "Napravi kutak samo za sebe", "Zapiši obiteljsku priču ili recept", "Zagrli nekoga"],
+        ["Pogađati što drugi misle umjesto da pitaš", "Vraćati se na staru svađu", "Brinuti se o svima osim o sebi", "Reći „nije ništa” kad jest", "Čuvati stvari koje te rastužuju", "Otkazati dogovor bez razloga"]],
+  Leo: [["Pohvali tuđi uspjeh", "Pokaži nekome na čemu radiš", "Pleši dok pospremaš", "Organiziraj druženje", "Podijeli zasluge s ekipom", "Napravi nešto lijepo samo zbog sebe"],
+        ["Uspoređivati se s tuđim objavama", "Shvatiti savjet kao uvredu", "Preuzeti razgovor koji nije o tebi", "Glumiti da je sve u redu", "Trošiti da ostaviš dojam", "Uvrijediti se na šutnju"]],
+  Vir: [["Pošalji ono što je već dovoljno dobro", "Prekriži jednu obavezu s popisa", "Zahvali nekome za sitnicu", "Napravi stanku prije nego što ti zatreba", "Pitaj treba li pomoć, pa tek onda pomozi", "Pohvali se jednim svojim uspjehom"],
+        ["Provjeravati isto treći put", "Reći „bilo je i gore” umjesto „hvala”", "Popravljati ono što radi", "Uzeti tuđi posao jer ćeš ga ti brže", "Brinuti se unaprijed", "Preskočiti ručak zbog posla"]],
+  Lib: [["Odluči nešto u pet minuta", "Reci „ne” bez objašnjavanja", "Premjesti jednu stvar da prostor bude ljepši", "Pomiri dvoje ljudi", "Posjeti izložbu ili koncert", "Pitaj sebe prije nego što pitaš druge"],
+        ["Reći „svejedno mi je” kad nije", "Odgađati neugodan razgovor", "Mijenjati mišljenje ovisno o društvu", "Ispričavati se za tuđu pogrešku", "Birati među previše opcija", "Čekati savršen trenutak"]],
+  Sco: [["Zatvori jednu temu za koju znaš da je gotova", "Pitaj ono što te stvarno zanima", "Reci nekome da mu vjeruješ", "Nauči kako nešto radi iznutra", "Provedi večer bez interneta", "Oprosti sitnicu"],
+        ["Testirati ljude umjesto da pitaš", "Kažnjavati šutnjom", "Prekapati po starim porukama", "Pretpostaviti najgore", "Čuvati tajnu koja te opterećuje", "Zadržati ljutnju do sutra"]],
+  Oph: [["Pitaj „kako si?” i pričekaj odgovor", "Popravi jednu stvar u stanu", "Pročitaj nešto izvan svoje struke", "Zatraži pomoć i za sebe", "Iskoristi sat za nešto što nema svrhu", "Provjeri izvor prije nego što podijeliš"],
+        ["Davati savjet koji nitko nije tražio", "Prihvatiti tuđi problem kao svoj", "Kršiti pravilo koje te štiti", "Zanemariti vlastiti umor", "Skrivati što te muči", "Tražiti dijagnozu na internetu"]],
+  Sgr: [["Izaberi drugi put do kuće", "Nauči pozdrav na novom jeziku", "Izađi iz grada na nekoliko sati", "Dovrši knjigu koju čitaš", "Nasmij nekoga", "Pogledaj cijenu karte, samo iz znatiželje"],
+        ["Reći istinu na najgrublji mogući način", "Pristati na sve pozive", "Kasniti jer „ima vremena”", "Bježati od dosadnog posla", "Uvjeravati nekoga tko ne želi", "Trošiti ušteđevinu na hir"]],
+  Cap: [["Zatvori laptop u dogovoreno vrijeme", "Proslavi nešto što je završeno", "Zovi nekoga bez povoda", "Prepusti jedan zadatak drugome", "Pregledaj plan za sljedeći mjesec", "Reci što osjećaš, makar kratko"],
+        ["Mjeriti dan po učinku", "Odbiti pomoć iz ponosa", "Raditi i kad te boli glava", "Gledati samo ono što nedostaje", "Odgađati odmor do „kad bude mirnije”", "Šaliti se umjesto odgovoriti"]],
+  Aqr: [["Podrži udrugu ili akciju u svom gradu", "Isključi obavijesti na sat vremena", "Saslušaj mišljenje s kojim se ne slažeš", "Isprobaj novi alat ili metodu", "Javi se prijatelju kojeg dugo nema", "Promijeni jednu naviku na tjedan dana"],
+        ["Suprotstavljati se samo iz principa", "Objašnjavati osjećaje kao da su teorija", "Nestati iz grupnog razgovora", "Odbaciti staro samo zato što je staro", "Pretpostaviti da te nitko neće razumjeti", "Zaboraviti odgovoriti onima koji brinu"]],
+  Psc: [["Zapiši san čim se probudiš", "Nacrtaj ili odsviraj nešto loše i uživaj", "Postavi jednu jasnu granicu", "Provedi vrijeme uz vodu", "Učini malu uslugu nepoznatoj osobi", "Plati račun prije roka"],
+        ["Reći „da” kad misliš „ne”", "Pobjeći u seriju umjesto na spavanje", "Spašavati nekoga tko to ne želi", "Nadati se da će se problem sam riješiti", "Zaboraviti jesti jer ti je lijepo", "Shvatiti tuđu šutnju kao krivnju"]]
+};
+for (const s in A) { I18N.hr.rd[s].do.push(...A[s][0]); I18N.hr.rd[s].dont.push(...A[s][1]); } }

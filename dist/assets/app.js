@@ -122,6 +122,139 @@ const ZINFO = {
   Psc: { slug: 'pisces', area: 889, stars: ['Alpherg', 'Alrescha', 'Fumalsamakah'], objs: ['M74 Phantom Galaxy', 'Van Maanen’s Star'] }
 };
 
+// Names of the notable objects in the other languages (constellation guides)
+const OBJN = {
+ "hr": {
+  "Teegarden’s Star": "Teegardenova zvijezda",
+  "M45 Pleiades": "Plejade (M45)",
+  "Hyades": "Hijade",
+  "M1 Crab Nebula": "Rakova maglica (M1)",
+  "NGC 2392 Eskimo Nebula": "NGC 2392 (planetarna maglica)",
+  "Geminids radiant": "radijant Geminida",
+  "M44 Beehive": "Jaslice (M44)",
+  "Leo Triplet (M65, M66, NGC 3628)": "Lavov triplet (M65, M66, NGC 3628)",
+  "Leonids radiant": "radijant Leonida",
+  "Virgo Cluster": "skup galaksija u Djevici",
+  "M104 Sombrero": "galaktika Sombrero (M104)",
+  "M6 Butterfly Cluster": "skup Leptir (M6)",
+  "M7 Ptolemy Cluster": "Ptolemejev skup (M7)",
+  "Barnard’s Star": "Barnardova zvijezda",
+  "Kepler’s Supernova (SN 1604)": "Keplerova supernova (SN 1604)",
+  "Pipe Nebula": "maglica Lula",
+  "M8 Lagoon": "maglica Laguna (M8)",
+  "M20 Trifid": "maglica Trifid (M20)",
+  "Algedi double star": "dvojna zvijezda Algedi",
+  "NGC 7293 Helix": "maglica Helix (NGC 7293)",
+  "NGC 7009 Saturn Nebula": "maglica Saturn (NGC 7009)",
+  "M74 Phantom Galaxy": "Fantomska galaktika (M74)",
+  "Van Maanen’s Star": "Van Maanenova zvijezda"
+ },
+ "de": {
+  "Teegarden’s Star": "Teegardens Stern",
+  "M45 Pleiades": "Plejaden (M45)",
+  "Hyades": "Hyaden",
+  "M1 Crab Nebula": "Krebsnebel (M1)",
+  "NGC 2392 Eskimo Nebula": "NGC 2392 (planetarischer Nebel)",
+  "Geminids radiant": "Radiant der Geminiden",
+  "M44 Beehive": "Krippe (M44)",
+  "Leo Triplet (M65, M66, NGC 3628)": "Leo-Triplett (M65, M66, NGC 3628)",
+  "Leonids radiant": "Radiant der Leoniden",
+  "Virgo Cluster": "Virgo-Galaxienhaufen",
+  "M104 Sombrero": "Sombrerogalaxie (M104)",
+  "M6 Butterfly Cluster": "Schmetterlingshaufen (M6)",
+  "M7 Ptolemy Cluster": "Ptolemäus-Haufen (M7)",
+  "Barnard’s Star": "Barnards Stern",
+  "Kepler’s Supernova (SN 1604)": "Keplers Supernova (SN 1604)",
+  "Pipe Nebula": "Pfeifennebel",
+  "M8 Lagoon": "Lagunennebel (M8)",
+  "M20 Trifid": "Trifidnebel (M20)",
+  "Algedi double star": "Doppelstern Algedi",
+  "NGC 7293 Helix": "Helixnebel (NGC 7293)",
+  "NGC 7009 Saturn Nebula": "Saturnnebel (NGC 7009)",
+  "M74 Phantom Galaxy": "Phantomgalaxie (M74)",
+  "Van Maanen’s Star": "Van Maanens Stern"
+ },
+ "it": {
+  "Teegarden’s Star": "Stella di Teegarden",
+  "M45 Pleiades": "Pleiadi (M45)",
+  "Hyades": "Iadi",
+  "M1 Crab Nebula": "Nebulosa del Granchio (M1)",
+  "NGC 2392 Eskimo Nebula": "NGC 2392 (nebulosa planetaria)",
+  "Geminids radiant": "radiante delle Geminidi",
+  "M44 Beehive": "Presepe (M44)",
+  "Leo Triplet (M65, M66, NGC 3628)": "Tripletto del Leone (M65, M66, NGC 3628)",
+  "Leonids radiant": "radiante delle Leonidi",
+  "Virgo Cluster": "Ammasso della Vergine",
+  "M104 Sombrero": "Galassia Sombrero (M104)",
+  "M6 Butterfly Cluster": "Ammasso Farfalla (M6)",
+  "M7 Ptolemy Cluster": "Ammasso di Tolomeo (M7)",
+  "Barnard’s Star": "Stella di Barnard",
+  "Kepler’s Supernova (SN 1604)": "Supernova di Keplero (SN 1604)",
+  "Pipe Nebula": "Nebulosa Pipa",
+  "M8 Lagoon": "Nebulosa Laguna (M8)",
+  "M20 Trifid": "Nebulosa Trifida (M20)",
+  "Algedi double star": "stella doppia Algedi",
+  "NGC 7293 Helix": "Nebulosa Elica (NGC 7293)",
+  "NGC 7009 Saturn Nebula": "Nebulosa Saturno (NGC 7009)",
+  "M74 Phantom Galaxy": "Galassia Fantasma (M74)",
+  "Van Maanen’s Star": "Stella di van Maanen"
+ },
+ "es": {
+  "Teegarden’s Star": "Estrella de Teegarden",
+  "M45 Pleiades": "Pléyades (M45)",
+  "Hyades": "Híades",
+  "M1 Crab Nebula": "Nebulosa del Cangrejo (M1)",
+  "NGC 2392 Eskimo Nebula": "NGC 2392 (nebulosa planetaria)",
+  "Geminids radiant": "radiante de las Gemínidas",
+  "M44 Beehive": "El Pesebre (M44)",
+  "Leo Triplet (M65, M66, NGC 3628)": "Triplete de Leo (M65, M66, NGC 3628)",
+  "Leonids radiant": "radiante de las Leónidas",
+  "Virgo Cluster": "Cúmulo de Virgo",
+  "M104 Sombrero": "Galaxia del Sombrero (M104)",
+  "M6 Butterfly Cluster": "Cúmulo de la Mariposa (M6)",
+  "M7 Ptolemy Cluster": "Cúmulo de Ptolomeo (M7)",
+  "Barnard’s Star": "Estrella de Barnard",
+  "Kepler’s Supernova (SN 1604)": "Supernova de Kepler (SN 1604)",
+  "Pipe Nebula": "Nebulosa de la Pipa",
+  "M8 Lagoon": "Nebulosa de la Laguna (M8)",
+  "M20 Trifid": "Nebulosa Trífida (M20)",
+  "Algedi double star": "estrella doble Algedi",
+  "NGC 7293 Helix": "Nebulosa de la Hélice (NGC 7293)",
+  "NGC 7009 Saturn Nebula": "Nebulosa Saturno (NGC 7009)",
+  "M74 Phantom Galaxy": "Galaxia Fantasma (M74)",
+  "Van Maanen’s Star": "Estrella de Van Maanen"
+ },
+ "fr": {
+  "Teegarden’s Star": "Étoile de Teegarden",
+  "M45 Pleiades": "Pléiades (M45)",
+  "Hyades": "Hyades",
+  "M1 Crab Nebula": "Nébuleuse du Crabe (M1)",
+  "NGC 2392 Eskimo Nebula": "NGC 2392 (nébuleuse planétaire)",
+  "Geminids radiant": "radiant des Géminides",
+  "M44 Beehive": "Amas de la Crèche (M44)",
+  "Leo Triplet (M65, M66, NGC 3628)": "Triplet du Lion (M65, M66, NGC 3628)",
+  "Leonids radiant": "radiant des Léonides",
+  "Virgo Cluster": "Amas de la Vierge",
+  "M104 Sombrero": "Galaxie du Sombrero (M104)",
+  "M6 Butterfly Cluster": "Amas du Papillon (M6)",
+  "M7 Ptolemy Cluster": "Amas de Ptolémée (M7)",
+  "Barnard’s Star": "Étoile de Barnard",
+  "Kepler’s Supernova (SN 1604)": "Supernova de Kepler (SN 1604)",
+  "Pipe Nebula": "Nébuleuse de la Pipe",
+  "M8 Lagoon": "Nébuleuse de la Lagune (M8)",
+  "M20 Trifid": "Nébuleuse Trifide (M20)",
+  "Algedi double star": "étoile double Algedi",
+  "NGC 7293 Helix": "Nébuleuse de l’Hélice (NGC 7293)",
+  "NGC 7009 Saturn Nebula": "Nébuleuse Saturne (NGC 7009)",
+  "M74 Phantom Galaxy": "Galaxie Fantôme (M74)",
+  "Van Maanen’s Star": "Étoile de van Maanen"
+ },
+ "en": {
+  "NGC 2392 Eskimo Nebula": "NGC 2392 (planetary nebula)"
+ }
+};
+const objName = (o, l) => (OBJN[l] && OBJN[l][o]) || o;
+
 // Deep-sky "close encounter" targets. ra/de J2000 degrees, r = encounter radius (deg),
 // sz = apparent half-size (deg) used for Moon occultations, img = ESO / ESA-Hubble image (CC BY 4.0)
 const ESO = id => `https://cdn.eso.org/images/screen/${id}.jpg`, ESAH = id => `https://cdn.esahubble.org/archives/images/screen/${id}.jpg`, NOIR = id => `https://storage.noirlab.edu/media/archives/images/screen/${id}.jpg`;
@@ -168,6 +301,93 @@ const MOMENTS = [
 
 const CITY_RAW = 'Zagreb|45.815|15.982|Europe/Zagreb;Split|43.508|16.440|Europe/Zagreb;Rijeka|45.327|14.442|Europe/Zagreb;Osijek|45.554|18.695|Europe/Zagreb;Zadar|44.119|15.231|Europe/Zagreb;Pula|44.866|13.850|Europe/Zagreb;Dubrovnik|42.650|18.094|Europe/Zagreb;Šibenik|43.735|15.889|Europe/Zagreb;Varaždin|46.304|16.338|Europe/Zagreb;Karlovac|45.487|15.548|Europe/Zagreb;Slavonski Brod|45.160|18.016|Europe/Zagreb;Sisak|45.466|16.378|Europe/Zagreb;Vukovar|45.351|19.002|Europe/Zagreb;Čakovec|46.384|16.434|Europe/Zagreb;Koprivnica|46.163|16.833|Europe/Zagreb;Bjelovar|45.899|16.849|Europe/Zagreb;Požega|45.340|17.685|Europe/Zagreb;Vinkovci|45.288|18.805|Europe/Zagreb;Virovitica|45.832|17.384|Europe/Zagreb;Gospić|44.546|15.375|Europe/Zagreb;Knin|44.041|16.199|Europe/Zagreb;Makarska|43.297|17.018|Europe/Zagreb;Poreč|45.227|13.595|Europe/Zagreb;Rovinj|45.081|13.639|Europe/Zagreb;Velika Gorica|45.713|16.075|Europe/Zagreb;Samobor|45.801|15.711|Europe/Zagreb;Ljubljana|46.056|14.506|Europe/Ljubljana;Maribor|46.554|15.646|Europe/Ljubljana;Sarajevo|43.856|18.413|Europe/Sarajevo;Mostar|43.343|17.808|Europe/Sarajevo;Banja Luka|44.772|17.191|Europe/Sarajevo;Tuzla|44.538|18.676|Europe/Sarajevo;Belgrade|44.787|20.457|Europe/Belgrade;Novi Sad|45.267|19.833|Europe/Belgrade;Podgorica|42.441|19.263|Europe/Podgorica;Skopje|41.997|21.428|Europe/Skopje;Tirana|41.327|19.819|Europe/Tirane;Budapest|47.498|19.040|Europe/Budapest;Vienna|48.208|16.373|Europe/Vienna;Graz|47.071|15.439|Europe/Vienna;Munich|48.137|11.576|Europe/Berlin;Berlin|52.520|13.405|Europe/Berlin;Frankfurt|50.110|8.682|Europe/Berlin;Hamburg|53.551|9.994|Europe/Berlin;Stuttgart|48.776|9.183|Europe/Berlin;Cologne|50.938|6.960|Europe/Berlin;Zurich|47.377|8.541|Europe/Zurich;Geneva|46.204|6.143|Europe/Zurich;Rome|41.903|12.496|Europe/Rome;Milan|45.464|9.190|Europe/Rome;Trieste|45.650|13.777|Europe/Rome;Venice|45.441|12.316|Europe/Rome;Naples|40.852|14.268|Europe/Rome;Paris|48.857|2.352|Europe/Paris;Lyon|45.764|4.836|Europe/Paris;Marseille|43.296|5.370|Europe/Paris;London|51.507|-0.128|Europe/London;Manchester|53.481|-2.243|Europe/London;Edinburgh|55.953|-3.188|Europe/London;Dublin|53.350|-6.260|Europe/Dublin;Madrid|40.417|-3.704|Europe/Madrid;Barcelona|41.385|2.173|Europe/Madrid;Lisbon|38.722|-9.139|Europe/Lisbon;Amsterdam|52.368|4.904|Europe/Amsterdam;Brussels|50.850|4.352|Europe/Brussels;Prague|50.076|14.438|Europe/Prague;Bratislava|48.149|17.107|Europe/Bratislava;Warsaw|52.230|21.012|Europe/Warsaw;Kraków|50.065|19.945|Europe/Warsaw;Copenhagen|55.676|12.568|Europe/Copenhagen;Stockholm|59.329|18.069|Europe/Stockholm;Oslo|59.914|10.752|Europe/Oslo;Helsinki|60.170|24.938|Europe/Helsinki;Reykjavík|64.147|-21.942|Atlantic/Reykjavik;Athens|37.984|23.728|Europe/Athens;Thessaloniki|40.640|22.944|Europe/Athens;Istanbul|41.008|28.978|Europe/Istanbul;Sofia|42.698|23.322|Europe/Sofia;Bucharest|44.426|26.103|Europe/Bucharest;Kyiv|50.450|30.523|Europe/Kyiv;Moscow|55.756|37.617|Europe/Moscow;Tel Aviv|32.085|34.782|Asia/Jerusalem;Cairo|30.044|31.236|Africa/Cairo;Dubai|25.205|55.271|Asia/Dubai;Mumbai|19.076|72.878|Asia/Kolkata;Delhi|28.614|77.209|Asia/Kolkata;Bangkok|13.756|100.502|Asia/Bangkok;Singapore|1.352|103.820|Asia/Singapore;Beijing|39.904|116.407|Asia/Shanghai;Shanghai|31.230|121.474|Asia/Shanghai;Hong Kong|22.320|114.169|Asia/Hong_Kong;Seoul|37.567|126.978|Asia/Seoul;Tokyo|35.676|139.650|Asia/Tokyo;Sydney|-33.869|151.209|Australia/Sydney;Melbourne|-37.814|144.963|Australia/Melbourne;Perth|-31.952|115.861|Australia/Perth;Auckland|-36.848|174.763|Pacific/Auckland;Johannesburg|-26.204|28.047|Africa/Johannesburg;Cape Town|-33.925|18.424|Africa/Johannesburg;Lagos|6.524|3.379|Africa/Lagos;Nairobi|-1.292|36.822|Africa/Nairobi;New York|40.713|-74.006|America/New_York;Boston|42.360|-71.059|America/New_York;Washington DC|38.907|-77.037|America/New_York;Chicago|41.878|-87.630|America/Chicago;Houston|29.760|-95.370|America/Chicago;Denver|39.739|-104.990|America/Denver;Los Angeles|34.052|-118.244|America/Los_Angeles;San Francisco|37.775|-122.419|America/Los_Angeles;Seattle|47.606|-122.332|America/Los_Angeles;Toronto|43.653|-79.383|America/Toronto;Vancouver|49.283|-123.121|America/Vancouver;Montreal|45.502|-73.567|America/Toronto;Mexico City|19.433|-99.133|America/Mexico_City;São Paulo|-23.551|-46.633|America/Sao_Paulo;Rio de Janeiro|-22.907|-43.173|America/Sao_Paulo;Buenos Aires|-34.604|-58.382|America/Argentina/Buenos_Aires;Santiago|-33.449|-70.669|America/Santiago;Lima|-12.046|-77.043|America/Lima;Bogotá|4.711|-74.072|America/Bogota';
 const CITIES = CITY_RAW.split(';').map(s => { const [n, a, o, z] = s.split('|'); return { n, lat: +a, lon: +o, tz: z }; });
+
+// Place search for the Real Sky app: built-in city list, offline GeoNames shards (/geo/xx.json),
+// Photon geocoder as a fallback, offline time-zone lookup (tz-lookup). ctx = { esc, t, loc, lang } from the page.
+function makePlaces(ctx) {
+const FOLD = { 'đ': 'd', 'Đ': 'd', 'ł': 'l', 'Ł': 'l', 'ø': 'o', 'Ø': 'o', 'ß': 'ss', 'æ': 'ae', 'Æ': 'ae', 'œ': 'oe', 'Œ': 'oe', 'ı': 'i', 'ħ': 'h', 'Ħ': 'h', 'þ': 'th', 'Þ': 'th', 'ð': 'd', 'Ð': 'd' };
+const normS = s => String(s).replace(/[đĐłŁøØßæÆœŒıħĦþÞðÐ]/g, c => FOLD[c]).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+const GEO = {};
+function geoSearch(nq) {
+  const k0 = nq.replace(/[^\p{L}\p{N}]/gu, '').slice(0, 2), key = /^[a-z0-9]{2}$/.test(k0) ? k0 : '_';
+  if (!GEO[key]) GEO[key] = fetch(`/geo/${key}.json`).then(r => r.ok ? r.json() : []).catch(() => []);
+  let cn = null; try { cn = new Intl.DisplayNames([ctx.loc()], { type: 'region' }); } catch (e) {}
+  return GEO[key].then(rows => {
+    const out = [];
+    for (const r of rows) {
+      if (!normS(r[0]).startsWith(nq)) continue;
+      let tz = 'UTC'; try { tz = tzlookup(r[1], r[2]); } catch (e) {}
+      const country = cn ? (cn.of(r[3]) || r[3]) : r[3];
+      out.push({ n: [r[0], country].filter(Boolean).join(', '), rg: r[4] !== r[0] ? r[4] : '', lat: r[1], lon: r[2], tz });
+      if (out.length >= 8) break;
+    }
+    return out;
+  });
+}
+const findCity = v => { const q = normS(v || ''); const c = CITIES.find(c => normS(c.n) === q); return c ? { n: c.n, lat: c.lat, lon: c.lon, tz: c.tz } : null; };
+function placeOf(inp) {
+  if (inp.dataset.place) { try { const p = JSON.parse(inp.dataset.place); if (p.n === inp.value) return p; } catch (e) {} }
+  const c = findCity(inp.value); if (c) return c;
+  if (inp.dataset.first) { try { const p = JSON.parse(inp.dataset.first), v = normS(inp.value.split(',')[0]); if (v.length >= 2 && normS(p.n).startsWith(v)) { inp.value = p.n; return p; } } catch (e) {} }
+  return null;
+}
+function attachAC(inp, onPick) {
+  const box = document.createElement('ul'); box.className = 'acl'; box.setAttribute('role', 'listbox'); box.hidden = true;
+  inp.parentElement.classList.add('acw'); inp.after(box);
+  inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-autocomplete', 'list');
+  let items = [], sel = -1, ctrl = null, timer = null, local = [], seq = 0;
+  const show = (list, note) => {
+    items = list; sel = -1;
+    box.innerHTML = list.map((it, i) => `<li role="option" data-i="${i}"><b>${ctx.esc(it.n.split(',')[0])}</b><span>${ctx.esc([it.rg, it.n.split(',').slice(1).join(',').trim()].filter(Boolean).join(', '))}</span></li>`).join('') + (note ? `<li class="acn">${ctx.esc(note)}</li>` : '');
+    box.hidden = !list.length && !note;
+  };
+  const pick = it => {
+    inp.value = it.n; inp.dataset.place = JSON.stringify({ n: it.n, lat: it.lat, lon: it.lon, tz: it.tz });
+    box.hidden = true; if (onPick) onPick({ n: it.n, lat: it.lat, lon: it.lon, tz: it.tz });
+  };
+  inp.addEventListener('input', () => {
+    delete inp.dataset.place; delete inp.dataset.first;
+    const q = inp.value.trim(), nq = normS(q.split(',')[0]);
+    clearTimeout(timer); if (ctrl) ctrl.abort();
+    if (nq.length < 2) { show([]); return; }
+    const mine = ++seq;
+    geoSearch(nq).then(geo => {
+      if (mine !== seq) return;
+      const seen = new Set();
+      local = CITIES.filter(c => normS(c.n).startsWith(nq)).map(c => ({ n: c.n, lat: c.lat, lon: c.lon, tz: c.tz })).concat(geo)
+        .filter(x => { const k = normS(x.n.split(',')[0]) + Math.round(x.lat) + Math.round(x.lon); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8);
+      if (local[0]) inp.dataset.first = JSON.stringify(local[0]);
+      if (document.activeElement === inp) show(local, local.length || nq.length < 3 ? '' : ctx.t('fSearching'));
+      if (local.length >= 5 || nq.length < 3) return;
+      timer = setTimeout(() => {
+        ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const stop = setTimeout(() => ctrl && ctrl.abort(), 4000);
+        const pl = ['en', 'de', 'fr'].includes(ctx.lang()) ? ctx.lang() : 'default';
+        fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=8&lang=${pl}`, ctrl ? { signal: ctrl.signal } : {})
+          .then(r => r.json()).then(j => {
+            clearTimeout(stop); if (mine !== seq) return;
+            const remote = (j.features || []).filter(f => f.properties && f.properties.osm_key === 'place')
+              .map(f => { const p = f.properties, [lon, lat] = f.geometry.coordinates; let tz = 'UTC'; try { tz = tzlookup(lat, lon); } catch (e) {}
+                return { n: [p.name, p.country].filter(Boolean).join(', '), rg: p.state && p.state !== p.name ? p.state : '', lat: +lat.toFixed(4), lon: +lon.toFixed(4), tz }; })
+              .filter(x => { const k = normS(x.n.split(',')[0]) + Math.round(x.lat) + Math.round(x.lon); if (seen.has(k)) return false; seen.add(k); return true; });
+            const all = local.concat(remote).slice(0, 8);
+            if (all[0]) inp.dataset.first = JSON.stringify(all[0]);
+            if (document.activeElement === inp) show(all, all.length ? '' : ctx.t('fNoRes'));
+          }).catch(() => { clearTimeout(stop); if (mine === seq && document.activeElement === inp) show(local, local.length ? '' : ctx.t('fNoRes')); });
+      }, 300);
+    });
+  });
+  inp.addEventListener('keydown', e => {
+    if (box.hidden || !items.length) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; [...box.children].forEach((li, i) => li.classList.toggle('on', i === sel)); }
+    else if (e.key === 'Enter' && sel >= 0) { e.preventDefault(); pick(items[sel]); }
+    else if (e.key === 'Escape') box.hidden = true;
+  });
+  box.addEventListener('mousedown', e => { const li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); pick(items[+li.dataset.i]); } });
+  inp.addEventListener('blur', () => setTimeout(() => { box.hidden = true; }, 150));
+}
+return { normS, attachAC, placeOf, findCity, geoSearch };
+}
 
 I18N.en = {
   t: {
@@ -665,7 +885,7 @@ I18N.en.facts = {
 };
 
 I18N.en.dso = {
-  pleiades: { n: 'The Pleiades (M45)', ty: 'Open star cluster · 444 light-years', f: ['The nearest bright star cluster, born about 100 million years ago.', 'Most people see six stars; dark skies reveal more than a dozen. In Japan it is called Subaru.'], hs: 'You draw a crowd: a planet here lights up your social circle and your knack for bringing people together.' },
+  pleiades: { n: 'The Pleiades (M45)', ty: 'Open star cluster · 444 light-years', f: ['One of the nearest star clusters, born about 100 million years ago.', 'Most people see six stars; dark skies reveal more than a dozen. In Japan it is called Subaru.'], hs: 'You draw a crowd: a planet here lights up your social circle and your knack for bringing people together.' },
   hyades: { n: 'The Hyades & Aldebaran', ty: 'Open star cluster · 153 light-years', f: ['The closest open cluster to Earth, shaping the V of the Bull’s face.', 'Aldebaran is not a member: it sits in front, at less than half the distance.'], hs: 'You belong to your crowd and still stand out from it.' },
   crab: { n: 'Crab Nebula (M1)', ty: 'Supernova remnant · 6,500 light-years', f: ['The debris of a star whose explosion Chinese astronomers recorded in 1054.', 'At its heart a pulsar spins 30 times a second.'], hs: 'Transformation after a big bang: you rebuild faster and brighter than anyone expects.' },
   m35: { n: 'M35', ty: 'Open star cluster · 2,800 light-years', f: ['A rich cluster of hundreds of stars at the feet of Gemini.', 'In the same telescope view sits NGC 2158, a far older and more distant cluster.'], hs: 'You see the detail and the big picture in the same glance.' },
@@ -777,20 +997,154 @@ Object.assign(I18N.en.t, {
   needTime: 'For a more detailed horoscope, add your birth time. Without it we can’t find your rising constellation, and the Moon could be off by up to one constellation.'
 });
 I18N.en.life = {
-  Ari: { p: 'Aries is the starter of the sky. You move first and think on the way, and your enthusiasm gets other people moving too. You like challenges, quick results and honest answers. Waiting is your least favourite activity.', s: ['courage', 'initiative', 'honesty'], w: ['impatience', 'a quick temper', 'unfinished projects'], l: 'You fall fast and show it openly. You need someone who keeps up and does not play games.', k: 'Best at launching things: new projects, sales, sport, anything with a starting gun.' },
-  Tau: { p: 'Taurus is steady and sensual. You build slowly and keep what you build. Comfort, good food, beauty and reliability matter to you, and people trust you because you do not change your mind every week.', s: ['patience', 'loyalty', 'practical sense'], w: ['stubbornness', 'resisting change', 'possessiveness'], l: 'Slow to start, loyal for good. You show love with care, presence and small comforts.', k: 'Good with money, materials and long projects: finance, crafts, food, design.' },
-  Gem: { p: 'Gemini is curious and quick. You collect ideas, people and facts, and connect them faster than most. Boredom is your enemy, conversation your fuel, and you can see both sides of almost anything.', s: ['curiosity', 'wit', 'adaptability'], w: ['restlessness', 'scattered focus', 'indecision'], l: 'You need a partner who is also a friend and a good conversation. The spark in the mind comes first.', k: 'Words, networks and variety: media, teaching, sales, anything with many moving parts.' },
-  Cnc: { p: 'Cancer is the protector. You sense the mood before anyone speaks and you remember everything. Home, family and your people come first, and behind the shell there is a lot of tenderness.', s: ['empathy', 'loyalty', 'care'], w: ['changing moods', 'holding grudges', 'hiding in your shell'], l: 'Once you feel safe, you give yourself fully. You need warmth, reliability and a real home.', k: 'Care and memory: health, education, hospitality, history, anything that protects people.' },
-  Leo: { p: 'Leo is warm and big-hearted. You light up a room and like it when the room notices. Pride, generosity and loyalty run in your blood; you lead naturally and protect your people fiercely.', s: ['generosity', 'confidence', 'warmth'], w: ['pride', 'needing attention', 'stubbornness'], l: 'Romance and generosity come naturally. You want admiration and give it back in full.', k: 'Anything with a stage: leadership, performance, creative direction, teaching.' },
-  Vir: { p: 'Virgo is the analyst. You notice details others miss and like things done properly. You help gladly, do not show off and work precisely, and you show love by fixing, improving and caring.', s: ['precision', 'helpfulness', 'reliability'], w: ['perfectionism', 'worry', 'self-criticism'], l: 'You show love through acts, not speeches. You need someone who notices the small things you do.', k: 'Systems and quality: science, health, editing, analysis, anything that needs a careful eye.' },
-  Lib: { p: 'Libra is the diplomat. You see every side, value fairness and beauty, and know how to put people at ease. Harmony matters to you, sometimes more than getting your own way.', s: ['fairness', 'charm', 'a sense of beauty'], w: ['indecision', 'avoiding conflict', 'people-pleasing'], l: 'Partnership is central for you. You want equality, elegance and mutual respect.', k: 'Balance and aesthetics: law, design, mediation, diplomacy, client work.' },
-  Sco: { p: 'Scorpius is intense and focused. You go deep or not at all, see through pretence and keep your own secrets well. Your loyalty runs to the end, and after every crisis you transform instead of breaking.', s: ['depth', 'determination', 'loyalty'], w: ['jealousy', 'secrecy', 'all-or-nothing thinking'], l: 'You love totally and passionately. Trust comes above everything, and you never forget a betrayal.', k: 'Research and hidden things: investigation, psychology, medicine, finance, crisis work.' },
-  Oph: { p: 'Ophiuchus is the healer and the outsider. Astrology’s zodiac left this constellation out, and you often feel a little outside the usual boxes too. You are drawn to knowledge, to fixing what is broken and to breaking rules that make no sense.', s: ['a healing instinct', 'curiosity', 'independence'], w: ['restlessness', 'secrecy', 'trying to fix everyone around you'], l: 'You look for someone who accepts all your sides. You protect fiercely and expect honesty.', k: 'Healing and discovery: medicine, science, therapy, research, anything unconventional.' },
-  Sgr: { p: 'Sagittarius is the explorer. You aim far, literally at the centre of the galaxy, and you love freedom, travel and big ideas. Your honesty can be blunt, and your optimism keeps other people going.', s: ['optimism', 'honesty', 'a love of learning'], w: ['restlessness', 'bluntness', 'promising too much'], l: 'You need freedom and a partner who is also a fellow adventurer.', k: 'Wide horizons: travel, teaching, publishing, science, anything with room to grow.' },
-  Cap: { p: 'Capricornus is the climber. You set distant goals and reach them step by step, with a dry sense of humour along the way. Responsibility and ambition are strong in you; you earn trust slowly and keep it.', s: ['discipline', 'responsibility', 'endurance'], w: ['workaholism', 'pessimism', 'coldness under stress'], l: 'You take commitment seriously. You show love with stability and long-term plans.', k: 'Structure and leadership: management, engineering, law, anything built over years.' },
-  Aqr: { p: 'Aquarius is the original. You think ahead of your time, care about fairness for everyone and guard your independence. You get on well with many people but open up to few.', s: ['originality', 'idealism', 'independence'], w: ['emotional distance', 'stubbornness', 'rebelling for its own sake'], l: 'Friendship first. You need space, honesty and a partner who is not bothered by your independence.', k: 'Innovation and community: technology, science, activism, anything new.' },
-  Psc: { p: 'Pisces is the dreamer. You feel what others feel, live half in your imagination and find meaning in music, art and small kindnesses. Tenderness and intuition are your strengths, and you adapt to almost any current.', s: ['empathy', 'imagination', 'intuition'], w: ['escaping reality', 'weak boundaries', 'absorbing other people’s moods'], l: 'Romance and devotion. You need tenderness and someone who protects your sensitivity.', k: 'Imagination and care: art, music, healing, social work, anything that touches people.' }
+  Ari: { p: 'Aries is the starter of the sky. You move first and think on the way, and your enthusiasm gets other people moving too. You like challenges, quick results and honest answers. Waiting is your least favourite activity.', s: ['courage', 'initiative', 'honesty'], w: ['impatience', 'a quick temper', 'unfinished projects'], l: 'You fall fast and show it openly. You need someone who keeps up and does not play games.', k: 'You are at your best when something needs to get started. New projects, sales and sport suit you, and so does anything with a clear beginning.' },
+  Tau: { p: 'Taurus is steady and sensual. You build slowly and keep what you build. Comfort, good food, beauty and reliability matter to you, and people trust you because you do not change your mind every week.', s: ['patience', 'loyalty', 'practical sense'], w: ['stubbornness', 'resisting change', 'possessiveness'], l: 'You are slow to start and loyal for good. You show love with care, presence and small comforts.', k: 'You have a good hand for money, materials and long projects, so finance, crafts, food and design all come easily.' },
+  Gem: { p: 'Gemini is curious and quick. You collect ideas, people and facts, and connect them faster than most. Boredom is your enemy, conversation your fuel, and you can see both sides of almost anything.', s: ['curiosity', 'wit', 'adaptability'], w: ['restlessness', 'scattered focus', 'indecision'], l: 'You need a partner who is also a friend and a good conversation. The spark in the mind comes first.', k: 'You need work with plenty of conversation and change. Media, teaching and sales hold your attention longer than routine does.' },
+  Cnc: { p: 'Cancer is the protector. You sense the mood before anyone speaks and you remember everything. Home, family and your people come first, and behind the shell there is a lot of tenderness.', s: ['empathy', 'loyalty', 'care'], w: ['changing moods', 'holding grudges', 'hiding in your shell'], l: 'Once you feel safe, you give yourself fully. You need warmth, reliability and a real home.', k: 'You do well where people are cared for or memories are kept: in health, education, hospitality or history.' },
+  Leo: { p: 'Leo is warm and big-hearted. You light up a room and like it when the room notices. Pride, generosity and loyalty run in your blood; you lead naturally and protect your people fiercely.', s: ['generosity', 'confidence', 'warmth'], w: ['pride', 'needing attention', 'stubbornness'], l: 'Romance and generosity come naturally. You want admiration and give it back in full.', k: 'A visible role suits you, whether you lead a team, perform, teach or set the creative direction.' },
+  Vir: { p: 'Virgo is the analyst. You notice details others miss and like things done properly. You help gladly, do not show off and work precisely, and you show love by fixing, improving and caring.', s: ['precision', 'helpfulness', 'reliability'], w: ['perfectionism', 'worry', 'self-criticism'], l: 'You show love through acts, not speeches. You need someone who notices the small things you do.', k: 'People value you where accuracy matters. Science, health, editing and analysis all need your careful eye.' },
+  Lib: { p: 'Libra is the diplomat. You see every side, value fairness and beauty, and know how to put people at ease. Harmony matters to you, sometimes more than getting your own way.', s: ['fairness', 'charm', 'a sense of beauty'], w: ['indecision', 'avoiding conflict', 'people-pleasing'], l: 'Partnership is central for you. You want equality, elegance and mutual respect.', k: 'You can reconcile different wishes and still care how things look. That helps in law, design, mediation and client work.' },
+  Sco: { p: 'Scorpius is intense and focused. You go deep or not at all, see through pretence and keep your own secrets well. Your loyalty runs to the end, and after every crisis you transform instead of breaking.', s: ['depth', 'determination', 'loyalty'], w: ['jealousy', 'secrecy', 'all-or-nothing thinking'], l: 'You love totally and passionately. Trust comes above everything, and you never forget a betrayal.', k: 'You are drawn to what others miss. Investigation, psychology, medicine and finance offer enough depth, and you stay steady in a crisis.' },
+  Oph: { p: 'Ophiuchus is the healer and the outsider. Astrology’s zodiac left this constellation out, and you often feel a little outside the usual boxes too. You are drawn to knowledge, to fixing what is broken and to breaking rules that make no sense.', s: ['a healing instinct', 'curiosity', 'independence'], w: ['restlessness', 'secrecy', 'trying to fix everyone around you'], l: 'You look for someone who accepts all your sides. You protect fiercely and expect honesty.', k: 'You like finding out what is broken and how to mend it, which makes medicine, science, therapy and research a natural fit.' },
+  Sgr: { p: 'Sagittarius is the explorer. You aim far, literally at the centre of the galaxy, and you love freedom, travel and big ideas. Your honesty can be blunt, and your optimism keeps other people going.', s: ['optimism', 'honesty', 'a love of learning'], w: ['restlessness', 'bluntness', 'promising too much'], l: 'You need freedom and a partner who is also a fellow adventurer.', k: 'Your work has to leave you room to grow. Travel, teaching, publishing and science give you the breadth you look for.' },
+  Cap: { p: 'Capricornus is the climber. You set distant goals and reach them step by step, with a dry sense of humour along the way. Responsibility and ambition are strong in you; you earn trust slowly and keep it.', s: ['discipline', 'responsibility', 'endurance'], w: ['workaholism', 'pessimism', 'coldness under stress'], l: 'You take commitment seriously. You show love with stability and long-term plans.', k: 'You patiently build things that take years. Management, engineering and law reward that persistence.' },
+  Aqr: { p: 'Aquarius is the original. You think ahead of your time, care about fairness for everyone and guard your independence. You get on well with many people but open up to few.', s: ['originality', 'idealism', 'independence'], w: ['emotional distance', 'stubbornness', 'rebelling for its own sake'], l: 'For you, love usually starts as friendship. You need space, honesty and a partner who is not bothered by your independence.', k: 'You care about what is coming next and what helps many people. Technology, science and activism suit you well.' },
+  Psc: { p: 'Pisces is the dreamer. You feel what others feel, live half in your imagination and find meaning in music, art and small kindnesses. Tenderness and intuition are your strengths, and you adapt to almost any current.', s: ['empathy', 'imagination', 'intuition'], w: ['escaping reality', 'weak boundaries', 'absorbing other people’s moods'], l: 'You love romantically and without holding back. You need tenderness and someone who protects your sensitivity.', k: 'You give the most where imagination meets care for others: in art, music, healing or social work.' }
 };
+
+// Full sentences instead of assembled fragments. Lists follow ZOD order: Ari … Psc, Ophiuchus after Scorpius.
+Object.assign(I18N.en.t, {
+  dSun: (c, i, n) => `The Sun is ${c}: day ${i} of the ${n} it spends there.`,
+  hSame: o => `The sky agrees with your horoscope: the Sun really was <span class="real">${o}</span>.`,
+  hDiff: (o, r) => `Your horoscope says <span class="old">${o}</span>. The Sun was actually <span class="real">${r}</span>.`,
+  cHead: c => `Where to find ${c} tonight`, cHide: c => `${c} can’t be seen tonight.`,
+  cNear: 'It is up in the daytime, too close to the Sun to see.',
+  cPlug: c => `Clouds, city lights or the wrong season? Your nearest planetarium, observatory or astronomy club will happily show you ${c}.`,
+  dQuiet: 'No planet makes a close angle with your Sun, Moon or rising point today.',
+  dNote: 'A transit is the angle between a planet today and your Sun, Moon or rising point at birth.',
+  sDay: 'Daytime. The stars are in place, but sunlight hides them.',
+  noon: 'birth time unknown, calculated for noon',
+  moonUnc: 'Without a birth time, the Moon could be up to about 7° away from this position.',
+  riseExp: 'This constellation was rising on the eastern horizon when you were born.',
+  core: 'Your Sun', moonL: 'Your Moon', riseL: 'First impression',
+  mTitle: 'How you match under the real sky', mEmpty: 'Enter someone’s birth details to compare your skies.',
+  mNone: 'Your planets make no close angles. There is no built-in friction and no ready-made roles, so this one is up to you.',
+  mHow: 'The percentage comes from the angles between your Suns, Moons, Mercuries, Venuses and Marses, plus how your two Sun constellations get along. It is for fun and says nothing about a real relationship.',
+  mWho: 'What each of you brings', mBoth: 'What you share', mDyn: 'How you get along', mLinks: 'Links between your charts',
+  mNoT: 'A birth time is missing, so that person’s Moon was left out of the score.',
+  enNear: (b, o, d) => `${b}, ${d}° from ${o}`, enTow: (b, o, d) => `${b} in the direction of ${o} (${d}° away)`,
+  foot: 'The positions are calculated. The horoscopes are just for fun.', privT: 'Privacy'
+});
+I18N.en.how[0] = 'Positions come from Astronomy Engine (Don Cross), an open-source library tested against NOVAS and JPL ephemerides to about an arcminute. Everything is calculated in your browser.';
+I18N.en.priv = 'Birth dates and times stay on your device and are erased when you close the tab, unless you tick “Remember my details”. If a place isn’t in our list, the text you type is sent to Photon (komoot), which looks it up. Photos load directly from ESO, ESA, NASA and NOIRLab. There are no cookies and no tracking.';
+I18N.en.v4 = {
+  near: n => `This constellation is off the Sun’s path, so we read the nearest one on it: ${n}.`,
+  big: [
+    ['You start while everyone else is still discussing it. Finishing is another matter.', 'Your feelings arrive fast and pass fast. You need room to show them right away.', 'You come across as direct and energetic, as if you were already on your way somewhere.'],
+    ['You choose what lasts: people you trust, good food and your own pace.', 'Routine and familiar places calm you. When someone rushes you, you slow down.', 'You come across as calm and reliable, and clearly not easy to move.'],
+    ['You are curious about a bit of everything, and you think best out loud.', 'You only understand a feeling once you have talked about it. Long silences make you restless.', 'You come across as lively and talkative, and you change the subject before others catch up.'],
+    ['You look after your people and remember small things others forgot long ago.', 'You feel safest at home with your own. When something hurts, you withdraw instead of saying so.', 'You come across as gentle and careful, and you open up once you know who you are dealing with.'],
+    ['You bring warmth to a group and like it when your effort is noticed.', 'You need people to tell you they value you, in words and not only by assumption.', 'You come across as confident, and people notice you when you walk in.'],
+    ['You see what is slightly off, and it bothers you until you fix it.', 'Order calms you. When something is on your mind, you start tidying and making lists.', 'You come across as composed and attentive, like someone who read the instructions.'],
+    ['Fairness and good taste matter to you, and you decide only after hearing every side.', 'Arguments wear you out, so you sometimes give in just to keep the peace.', 'You come across as charming and polite. What you really think, people learn later.'],
+    ['You have no interest in the surface. Once you choose something, you go all the way in.', 'You feel strongly and show little. You give trust rarely, and it is hard to win back.', 'You come across as calm and a little mysterious, and people sense there is more.'],
+    ['Curiosity takes you outside the usual boxes, towards anything that needs understanding or fixing.', 'Being able to help calms you. Just don’t forget yourself while doing it.', 'You come across as unusual and a little secretive, so people struggle to place you.'],
+    ['You are always looking at the next trip, idea or plan, and you expect it to turn out well.', 'You need freedom. As soon as someone holds on too tightly, you look for the door.', 'You come across as open and cheerful, and you talk easily with strangers.'],
+    ['You pick the harder goals and reach them patiently, one step at a time.', 'You would rather not discuss feelings. You show you care by doing something useful.', 'You come across as serious at first. Your sense of humour is for those who stay.'],
+    ['You think differently from the people around you, and it doesn’t bother you if they need time to catch up.', 'You need your own space, and you think a feeling through before you show it.', 'You come across as friendly, with a little distance.'],
+    ['You pick up moods and nuances others miss, and your imagination is always on.', 'You absorb other people’s moods easily, so you need regular time alone.', 'You come across as gentle and slightly elsewhere, as if half listening to your own music.']
+  ],
+  pl3: [
+    ['You decide quickly and say what you think, sometimes before the thought is finished.', 'When you like someone, you show it at once and without games.', 'You work best in short, strong bursts. Waiting irritates you.'],
+    ['You think slowly and thoroughly, and you rarely change an opinion once you have it.', 'You love steadily. Reliable people and well-made things attract you.', 'You are slow to start, but you don’t give up. Your anger comes slowly and lasts.'],
+    ['You learn fast, jump between topics and always have one more question.', 'Good conversation wins you over. Boredom cools you faster than an argument.', 'You do several things at once and settle disputes with words.'],
+    ['You remember conversations by the feeling they left, not only by the words.', 'You show love through care: you cook, you call, you remember the date.', 'You approach goals sideways, and you fight hardest when protecting your own.'],
+    ['You speak with conviction and easily get others excited about your idea.', 'You love generously and visibly, and you expect attention in return.', 'Pride drives you. You give most when the result is yours and someone sees it.'],
+    ['You notice mistakes and details, and you like information to be right.', 'You show love in small things that make someone’s day easier.', 'You work neatly and persistently. Half-done jobs bother you.'],
+    ['You weigh both sides before you speak, so decisions sometimes arrive late.', 'In love you look for balance, good manners and someone who is easy to be with.', 'You would rather negotiate than attack, but injustice gets you moving.'],
+    ['You keep asking until you reach the real answer.', 'You love completely or not at all, and trust matters more to you than romance.', 'You have enormous stamina and keep plans to yourself until they are done.'],
+    ['You connect knowledge from different fields and never accept “that’s how it’s done”.', 'Unusual people attract you, and relationships you can learn from.', 'You act when something needs fixing, even if nobody asked.'],
+    ['You see the big picture and speak honestly, sometimes more honestly than is comfortable.', 'You love lightly and with humour. You need someone who will come along on the trip.', 'You get excited easily and leave at once. Small details slow you down.'],
+    ['You think practically: what needs doing, in what order and by when.', 'You are careful in love, but once you commit, you think long-term.', 'You pace yourself for the long run, and get where others gave up.'],
+    ['You reach solutions by unusual routes and like subjects nobody is discussing yet.', 'Love starts as friendship for you, and cools quickly without freedom.', 'An idea moves you, an order doesn’t.'],
+    ['You think in images and impressions, so sensing something is easier than explaining it.', 'You love tenderly and romantically, and sometimes prefer not to see the flaws.', 'You work in waves: far when inspired, barely at all when not.']
+  ],
+  gp: {
+    Jupiter: 'In a horoscope, Jupiter shows where things come to you more easily.', Saturn: 'Saturn shows where you learn patience and responsibility.',
+    Uranus: 'Uranus describes what your generation changed and rebelled against.', Neptune: 'Neptune describes what your generation dreamed about.', Pluto: 'Pluto describes the big upheavals your generation went through.'
+  },
+  span: (p, c, a, b) => `It moved through this constellation from ${a} to ${b}, so you share this position with most people born in that period.`,
+  rel: [
+    'Aries brings initiative and honesty. It needs someone who won’t take a quick remark to heart.',
+    'Taurus brings stability and everyday tenderness. It needs time and dislikes sudden changes.',
+    'Gemini brings conversation, humour and new ideas. It needs company that can keep up.',
+    'Cancer brings care and a sense of home. It needs to know its sensitivity won’t be laughed at.',
+    'Leo brings warmth, fun and generosity. It needs its effort to be noticed.',
+    'Virgo brings attention and practical help. It needs someone who knows its remarks are not attacks.',
+    'Libra brings tact and a feel for others. It needs a partner who asks what it really wants.',
+    'Scorpius brings loyalty and depth. It needs complete honesty, from the start.',
+    'Ophiuchus brings curiosity and a wish to help. It needs someone who looks after it, too.',
+    'Sagittarius brings cheerfulness and adventure. It needs the freedom to go off alone sometimes.',
+    'Capricornus brings reliability and a long-term plan. It needs patience until it relaxes.',
+    'Aquarius brings a fresh view and respect for other people’s freedom. It needs space even when all is well.',
+    'Pisces brings tenderness and imagination. It needs someone who won’t call it oversensitive.'
+  ],
+  same: 'Your Suns are in the same constellation, so you recognise each other quickly. You share the same weak spots too, so it helps if at least one of you knows when to stop.',
+  dyn: {
+    FF: 'You both catch fire quickly over something new, so you are never bored together. Agree on who leads when, or you will end up competing.',
+    FE: 'One of you accelerates, the other checks the fuel. It works well once you see that as sharing the work and not as holding each other back.',
+    FA: 'One of you has the idea, the other starts it at once. You have plenty of energy. What’s missing is someone to finish things.',
+    FW: 'One of you reacts at once, the other first needs to feel what is going on. A slower tone from one and clearer words from the other help a lot.',
+    EE: 'You both value agreements, routine and security, so building something together comes easily. Now and then, do something unplanned on purpose.',
+    EA: 'One of you wants to talk about possibilities, the other wants to know what exactly is happening. It goes best when an idea gets a deadline straight away.',
+    EW: 'One of you gives security, the other warmth. It is a calm and lasting combination, as long as you don’t keep quiet when unhappy.',
+    AA: 'Conversation flows and you rarely run out of topics. Admitting that something is personal and hurts is harder for you.',
+    AW: 'One of you explains feelings, the other lives them. Before giving advice, ask whether a solution is wanted or just someone to listen.',
+    WW: 'You understand each other without many words. You catch each other’s bad moods just as easily, so some time apart helps.'
+  },
+  link: {
+    SunSun: ['Similar things matter to you, so you quickly feel understood.', 'You support each other without much effort and easily find a common direction.', 'You want different things and you both like the last word. Say your agreements out loud.'],
+    MoonMoon: ['You react alike and calm down alike, so everyday life together is pleasant.', 'You easily sense how the other one feels and know when to leave them in peace.', 'When times are hard you need opposite things: one wants to talk, the other wants quiet. It helps to know that in advance.'],
+    SunMoon: ['Your presence makes the other person feel safe.', 'What you do naturally does them good. They relax around you.', 'Your goals and their mood sometimes collide. Ask before you draw a conclusion.'],
+    MoonSun: ['You feel at home with them, even after a long time apart.', 'They cheer you up easily, without trying.', 'They don’t always notice when something has hurt you. Tell them, don’t wait for them to guess.'],
+    VenusMars: ['The attraction is strong and mutual, and you both feel it quickly.', 'They take the initiative just when it suits you, so flirting is easy.', 'The attraction is there, but your pace differs. What is passion for one can be pressure for the other.'],
+    MarsVenus: ['They find your directness attractive, and it shows.', 'Your initiative is welcome, so you don’t have to prove anything.', 'Your enthusiasm is sometimes too much for them. A little patience goes a long way here.'],
+    VenusVenus: ['You like the same things and show affection in similar ways.', 'Your tastes complement each other, from music to how to spend a weekend.', 'You show love differently. It is worth asking what attention really means to the other.'],
+    MercuryMercury: ['You think alike and often finish the same thought.', 'Talking is easy for you and so is agreeing on things.', 'You can take the same sentence in completely different ways. Repeat important things in your own words.']
+  },
+  verd: ['A lot comes easily to you. Look after it and don’t take it for granted.', 'You have a good foundation, and a few differences that keep it interesting.', 'Some things work by themselves, others take effort.', 'You are very different. That can be a strength if you talk openly.']
+};
+
+// More everyday advice per constellation (6 + 6), added to the two of each in rd.
+{ const A = {
+  Ari: [["Be the first to get in touch", "Suggest a plan and don’t wait for one", "Run or walk off the extra energy", "Finish one small thing from yesterday", "Say what you want in one sentence", "Try something you can’t do yet"],
+        ["Interrupt people", "Give up after the first setback", "Decide while you’re angry", "Promise a deadline you won’t make", "Take a joke as an attack", "Skip the warm-up"]],
+  Tau: [["Cook something that takes over half an hour", "Take a walk without headphones", "Check what your subscriptions cost", "Water the plants", "Sleep an hour longer", "Repair something you were about to replace"],
+        ["Refuse an idea only because it’s new", "Shop out of boredom", "Keep quiet when something bothers you", "Stick to a plan that clearly isn’t working", "Put off that appointment", "Eat in front of a screen"]],
+  Gem: [["Ask a question you don’t know the answer to", "Call and leave the typing for later", "Write the idea down before it’s gone", "Read the whole article, not just the headline", "Introduce two people to each other", "Clear out the notes on your phone"],
+        ["Pass on someone else’s secret", "Promise two things for the same hour", "Answer while the other person is talking", "Argue in the comments", "Change the subject when it gets serious", "Take your phone to bed"]],
+  Cnc: [["Look through old photos", "Invite someone for coffee or lunch", "Say what hurt you", "Make a corner that is only yours", "Write down a family story or recipe", "Hug someone"],
+        ["Guess what others think when you could ask", "Reopen an old argument", "Take care of everyone but yourself", "Say “it’s nothing” when it’s something", "Keep things that make you sad", "Cancel plans for no reason"]],
+  Leo: [["Celebrate someone else’s success", "Show someone what you’re working on", "Dance while you tidy up", "Organise a get-together", "Share the credit", "Make something beautiful just for you"],
+        ["Compare yourself with other people’s posts", "Hear advice as an insult", "Take over a conversation that isn’t about you", "Pretend everything is fine", "Spend money to impress", "Sulk when nobody replies"]],
+  Vir: [["Send the thing that’s already good enough", "Cross one task off without doing it", "Thank someone for something small", "Take a break before you need one", "Ask if help is wanted, then help", "Mention one of your own successes"],
+        ["Check the same thing a third time", "Answer a compliment with “it was nothing”", "Fix what works", "Take over a job because you’d do it faster", "Worry in advance", "Skip lunch for work"]],
+  Lib: [["Decide something in five minutes", "Say no without explaining", "Move one thing to make the room nicer", "Help two people make up", "Go to an exhibition or a concert", "Ask yourself before you ask others"],
+        ["Say “I don’t mind” when you do", "Put off an awkward conversation", "Change your opinion to suit the company", "Apologise for someone else’s mistake", "Compare twenty options", "Wait for the perfect moment"]],
+  Sco: [["Close a chapter you know is over", "Ask what you really want to know", "Tell someone you trust them", "Find out how something works inside", "Spend an evening offline", "Forgive something small"],
+        ["Test people when you could ask them", "Punish anyone with silence", "Dig through old messages", "Assume the worst", "Carry a secret that weighs on you", "Keep the anger until tomorrow"]],
+  Oph: [["Ask “how are you?” and wait for the answer", "Fix one thing at home", "Read something outside your field", "Ask for help for yourself, too", "Spend an hour on something pointless", "Check the source before you share"],
+        ["Give advice nobody asked for", "Adopt someone else’s problem", "Break a rule that protects you", "Ignore how tired you are", "Hide what’s bothering you", "Diagnose yourself online"]],
+  Sgr: [["Take a different way home", "Learn to say hello in a new language", "Leave town for a few hours", "Finish the book you’re reading", "Make someone laugh", "Look up a ticket price, just out of curiosity"],
+        ["Tell the truth in the harshest way possible", "Say yes to every invitation", "Be late because “there’s time”", "Run from the boring part", "Convince someone who doesn’t want to be", "Spend your savings on a whim"]],
+  Cap: [["Close the laptop when you said you would", "Celebrate something you’ve finished", "Call someone for no reason", "Hand one task to someone else", "Look over next month’s plan", "Say what you feel, even briefly"],
+        ["Measure the day by output", "Turn down help out of pride", "Work through a headache", "See only what’s missing", "Postpone rest until “things calm down”", "Joke when you could answer"]],
+  Aqr: [["Support a local group or cause", "Turn off notifications for an hour", "Hear out an opinion you disagree with", "Try a new tool or method", "Write to a friend you haven’t heard from", "Change one habit for a week"],
+        ["Object on principle alone", "Explain feelings as if they were a theory", "Vanish from the group chat", "Drop something only because it’s old", "Assume nobody will understand", "Leave worried friends without an answer"]],
+  Psc: [["Write down your dream when you wake up", "Draw or play something badly and enjoy it", "Set one clear boundary", "Spend time near water", "Do a stranger a small favour", "Pay a bill before it’s due"],
+        ["Say yes when you mean no", "Watch one more episode when you need sleep", "Rescue someone who doesn’t want it", "Hope the problem solves itself", "Forget to eat because you’re having fun", "Take someone’s silence as your fault"]]
+};
+for (const s in A) { I18N.en.rd[s].do.push(...A[s][0]); I18N.en.rd[s].dont.push(...A[s][1]); } }
 
 I18N.hr = {
   t: {
@@ -1327,7 +1681,7 @@ I18N.hr.facts = {
 };
 
 I18N.hr.dso = {
-  pleiades: { n: 'Plejade (M45)', ty: 'Otvoreni zvjezdani skup · 444 svjetlosne godine', f: ['Najbliži sjajni zvjezdani skup, nastao prije oko 100 milijuna godina.', 'Većina ljudi vidi šest zvijezda, a pod tamnim nebom vidi se više od desetak. U Japanu se zove Subaru.'], hs: 'Privlačiš ljude: planet ovdje osvjetljava tvoje društvo i tvoj dar da okupiš ekipu.' },
+  pleiades: { n: 'Plejade (M45)', ty: 'Otvoreni zvjezdani skup · 444 svjetlosne godine', f: ['Jedan od najbližih zvjezdanih skupova, nastao prije oko 100 milijuna godina.', 'Većina ljudi vidi šest zvijezda, a pod tamnim nebom vidi se više od desetak. U Japanu se zove Subaru.'], hs: 'Privlačiš ljude: planet ovdje osvjetljava tvoje društvo i tvoj dar da okupiš ekipu.' },
   hyades: { n: 'Hijade i Aldebaran', ty: 'Otvoreni zvjezdani skup · 153 svjetlosne godine', f: ['Najbliži otvoreni skup Zemlji, koji oblikuje slovo V na Bikovoj glavi.', 'Aldebaran nije član skupa: nalazi se ispred njega, na manje od pola udaljenosti.'], hs: 'Pripadaš svojoj ekipi, a opet se ističeš.' },
   crab: { n: 'Rakovica (M1)', ty: 'Ostatak supernove · 6500 svjetlosnih godina', f: ['Ostaci zvijezde čiju su eksploziju kineski astronomi zabilježili 1054.', 'U njezinu središtu pulsar se okrene 30 puta u sekundi.'], hs: 'Preobrazba nakon velikog praska: obnoviš se brže i sjajnije nego što itko očekuje.' },
   m35: { n: 'M35', ty: 'Otvoreni zvjezdani skup · 2800 svjetlosnih godina', f: ['Bogat skup od nekoliko stotina zvijezda kod stopala Blizanaca.', 'U istom vidnom polju teleskopa nalazi se NGC 2158, puno stariji i udaljeniji skup.'], hs: 'Istim pogledom vidiš i detalje i širu sliku.' },
@@ -1441,20 +1795,179 @@ Object.assign(I18N.hr.t, {
   needTime: 'Za detaljniji horoskop upiši vrijeme rođenja. Bez njega ne možemo odrediti tvoj pravi podznak, a Mjesec može biti pomaknut i do jednog zviježđa.'
 });
 I18N.hr.life = {
-  Ari: { p: 'Ovan je pokretač neba. Krećeš prvi i razmišljaš usput, a tvoj zanos pokreće i druge. Voliš izazove, brze rezultate i iskrene odgovore. Čekanje ti je najmrža aktivnost.', s: ['hrabrost', 'inicijativa', 'iskrenost'], w: ['nestrpljivost', 'brza ljutnja', 'nedovršeni projekti'], l: 'Zaljubljuješ se brzo i to otvoreno pokazuješ. Treba ti netko tko drži tempo i ne igra igrice.', k: 'Najbolje ti ide pokretanje: novi projekti, prodaja, sport, sve što ima startni pucanj.' },
-  Tau: { p: 'Bik je postojan i osjetilan. Gradiš polako i čuvaš ono što izgradiš. Važni su ti udobnost, dobra hrana, ljepota i pouzdanost, a ljudi ti vjeruju jer ne mijenjaš mišljenje svaki tjedan.', s: ['strpljenje', 'odanost', 'praktičnost'], w: ['tvrdoglavost', 'otpor promjenama', 'posesivnost'], l: 'Sporo kreneš, ali ostaješ zauvijek. Ljubav pokazuješ brigom, prisutnošću i malim udobnostima.', k: 'Dobro ti idu novac, materijali i dugi projekti: financije, zanati, hrana, dizajn.' },
-  Gem: { p: 'Blizanci su znatiželjni i brzi. Skupljaš ideje, ljude i činjenice i povezuješ ih brže od većine. Dosada ti je neprijatelj, razgovor gorivo, a gotovo svaku stvar vidiš s dvije strane.', s: ['znatiželja', 'duhovitost', 'prilagodljivost'], w: ['nemir', 'raspršena pažnja', 'neodlučnost'], l: 'Trebaš partnera koji je ujedno prijatelj i dobar sugovornik. Iskra u glavi dolazi prva.', k: 'Riječi, mreže i raznolikost: mediji, poučavanje, prodaja, sve što ima puno pokretnih dijelova.' },
-  Cnc: { p: 'Rak je zaštitnik. Raspoloženje osjetiš prije nego itko progovori i pamtiš sve. Dom, obitelj i tvoji ljudi dolaze prvi, a iza oklopa krije se puno nježnosti.', s: ['empatija', 'odanost', 'brižnost'], w: ['promjenjivo raspoloženje', 'pamćenje uvreda', 'povlačenje u oklop'], l: 'Kad se osjećaš sigurno, potpuno se predaješ. Trebaš toplinu, pouzdanost i pravi dom.', k: 'Briga i pamćenje: zdravstvo, obrazovanje, ugostiteljstvo, povijest, sve što štiti ljude.' },
-  Leo: { p: 'Lav je topao i velikodušan. Osvjetljavaš prostoriju i voliš kad prostorija to primijeti. Ponos, velikodušnost i odanost su ti u krvi; prirodno vodiš i žestoko štitiš svoje.', s: ['velikodušnost', 'samopouzdanje', 'toplina'], w: ['ponos', 'potreba za pažnjom', 'tvrdoglavost'], l: 'Romantika i velikodušnost su ti prirodne. Tražiš divljenje i vraćaš ga u punoj mjeri.', k: 'Sve što ima pozornicu: vodstvo, nastupi, kreativno vodstvo, poučavanje.' },
-  Vir: { p: 'Djevica je analitičar. Primjećuješ detalje koje drugi propuste i voliš kad je nešto napravljeno kako treba. Rado pomažeš, ne hvališ se i radiš precizno, a ljubav pokazuješ tako da popravljaš, poboljšavaš i brineš.', s: ['preciznost', 'spremnost na pomoć', 'pouzdanost'], w: ['perfekcionizam', 'brige', 'samokritičnost'], l: 'Ljubav pokazuješ djelima, a ne govorima. Trebaš nekoga tko primijeti sitnice koje radiš.', k: 'Sustavi i kvaliteta: znanost, zdravstvo, uređivanje, analiza, sve što traži pažljivo oko.' },
-  Lib: { p: 'Vaga je diplomat. Vidiš svaku stranu, cijeniš pravednost i ljepotu i znaš ljude opustiti. Sklad ti je važan, ponekad i važniji od toga da bude po tvome.', s: ['pravednost', 'šarm', 'osjećaj za lijepo'], w: ['neodlučnost', 'izbjegavanje sukoba', 'ugađanje drugima'], l: 'Partnerstvo ti je u središtu. Želiš ravnopravnost, eleganciju i međusobno poštovanje.', k: 'Ravnoteža i estetika: pravo, dizajn, posredovanje, diplomacija, rad s klijentima.' },
-  Sco: { p: 'Škorpion je intenzivan i fokusiran. Ideš u dubinu ili nikako, prozireš pretvaranje i dobro čuvaš svoje tajne. Odanost ti je do kraja, a nakon svake krize se preobraziš umjesto da pukneš.', s: ['dubina', 'odlučnost', 'odanost'], w: ['ljubomora', 'tajnovitost', 'razmišljanje „sve ili ništa“'], l: 'Voliš potpuno i strastveno. Povjerenje ti je iznad svega, a izdaju ne zaboravljaš.', k: 'Istraživanje i skrivene stvari: istrage, psihologija, medicina, financije, krizne situacije.' },
-  Oph: { p: 'Zmijonosac je iscjelitelj i autsajder. Astrološki zodijak je ovo zviježđe izostavio, a i ti se često osjećaš malo izvan uobičajenih okvira. Privlače te znanje, popravljanje onoga što je slomljeno i kršenje pravila koja nemaju smisla.', s: ['iscjeliteljski instinkt', 'znatiželja', 'neovisnost'], w: ['nemir', 'tajnovitost', 'želja da popraviš sve oko sebe'], l: 'Tražiš nekoga tko prihvaća sve tvoje strane. Žestoko štitiš i očekuješ iskrenost.', k: 'Liječenje i otkrića: medicina, znanost, terapija, istraživanje, sve neobično.' },
-  Sgr: { p: 'Strijelac je istraživač. Ciljaš daleko, doslovno u središte galaksije, i voliš slobodu, putovanja i velike ideje. Tvoja iskrenost zna biti i gruba, a tvoj optimizam drži druge na nogama.', s: ['optimizam', 'iskrenost', 'ljubav prema učenju'], w: ['nemir', 'grubost', 'obećavanje previše'], l: 'Trebaš slobodu i partnera koji je ujedno suputnik u avanturama.', k: 'Široki horizonti: putovanja, poučavanje, izdavaštvo, znanost, sve što ima prostora za rast.' },
-  Cap: { p: 'Jarac je penjač. Postavljaš daleke ciljeve i dosežeš ih korak po korak, uz suhi humor usput. Odgovornost i ambicija su ti jake, a povjerenje stječeš polako i zadržavaš ga.', s: ['disciplina', 'odgovornost', 'izdržljivost'], w: ['radoholizam', 'pesimizam', 'hladnoća pod stresom'], l: 'Obvezu shvaćaš ozbiljno. Ljubav pokazuješ stabilnošću i dugoročnim planovima.', k: 'Struktura i vodstvo: menadžment, inženjerstvo, pravo, sve što se gradi godinama.' },
-  Aqr: { p: 'Vodenjak je originalac. Razmišljaš ispred svog vremena, brineš o pravednosti za sve i čuvaš svoju neovisnost. S mnogima si u dobrim odnosima, ali se otvaraš rijetkima.', s: ['originalnost', 'idealizam', 'neovisnost'], w: ['emocionalna distanca', 'tvrdoglavost', 'bunt radi bunta'], l: 'Prvo prijateljstvo. Trebaš prostor, iskrenost i partnera kojem tvoja neovisnost ne smeta.', k: 'Inovacije i zajednica: tehnologija, znanost, aktivizam, sve novo.' },
-  Psc: { p: 'Ribe su sanjar. Osjećaš ono što osjećaju drugi, napola živiš u mašti i smisao pronalaziš u glazbi, umjetnosti i malim dobrim djelima. Nježnost i intuicija su ti jake strane, a prilagođavaš se gotovo svakoj struji.', s: ['empatija', 'mašta', 'intuicija'], w: ['bijeg od stvarnosti', 'slabe granice', 'upijanje tuđeg raspoloženja'], l: 'Romantika i predanost. Trebaš nježnost i nekoga tko čuva tvoju osjetljivost.', k: 'Mašta i briga: umjetnost, glazba, liječenje, socijalni rad, sve što dira ljude.' }
+  Ari: { p: 'Ovan je pokretač neba. Krećeš prvi i razmišljaš usput, a tvoj zanos pokreće i druge. Voliš izazove, brze rezultate i iskrene odgovore. Čekanje ti je najmrža aktivnost.', s: ['hrabrost', 'inicijativa', 'iskrenost'], w: ['nestrpljivost', 'brza ljutnja', 'nedovršeni projekti'], l: 'Zaljubljuješ se brzo i to otvoreno pokazuješ. Treba ti netko tko drži tempo i ne igra igrice.', k: 'Najbolje ti ide kad nešto treba pokrenuti. Dobro ti leže novi projekti, prodaja, sport i sve što ima jasan početak.' },
+  Tau: { p: 'Bik je postojan i osjetilan. Gradiš polako i čuvaš ono što izgradiš. Važni su ti udobnost, dobra hrana, ljepota i pouzdanost, a ljudi ti vjeruju jer ne mijenjaš mišljenje svaki tjedan.', s: ['strpljenje', 'odanost', 'praktičnost'], w: ['tvrdoglavost', 'otpor promjenama', 'posesivnost'], l: 'Sporo kreneš, ali ostaješ zauvijek. Ljubav pokazuješ brigom, prisutnošću i malim udobnostima.', k: 'Dobro ti ide rad s novcem, materijalima i dugim projektima, pa se lako nađeš u financijama, zanatima, kuhinji ili dizajnu.' },
+  Gem: { p: 'Blizanci su znatiželjni i brzi. Skupljaš ideje, ljude i činjenice i povezuješ ih brže od većine. Dosada ti je neprijatelj, razgovor gorivo, a gotovo svaku stvar vidiš s dvije strane.', s: ['znatiželja', 'duhovitost', 'prilagodljivost'], w: ['nemir', 'raspršena pažnja', 'neodlučnost'], l: 'Trebaš partnera koji je ujedno prijatelj i dobar sugovornik. Iskra u glavi dolazi prva.', k: 'Trebaš posao s puno razgovora i promjena. Mediji, poučavanje i prodaja drže ti pažnju dulje od rutine.' },
+  Cnc: { p: 'Rak je zaštitnik. Raspoloženje osjetiš prije nego itko progovori i pamtiš sve. Dom, obitelj i tvoji ljudi dolaze prvi, a iza oklopa krije se puno nježnosti.', s: ['empatija', 'odanost', 'brižnost'], w: ['promjenjivo raspoloženje', 'pamćenje uvreda', 'povlačenje u oklop'], l: 'Kad se osjećaš sigurno, potpuno se predaješ. Trebaš toplinu, pouzdanost i pravi dom.', k: 'Snalaziš se ondje gdje se brine o ljudima ili čuva sjećanje: u zdravstvu, obrazovanju, ugostiteljstvu ili povijesti.' },
+  Leo: { p: 'Lav je topao i velikodušan. Osvjetljavaš prostoriju i voliš kad prostorija to primijeti. Ponos, velikodušnost i odanost su ti u krvi; prirodno vodiš i žestoko štitiš svoje.', s: ['velikodušnost', 'samopouzdanje', 'toplina'], w: ['ponos', 'potreba za pažnjom', 'tvrdoglavost'], l: 'Romantika i velikodušnost su ti prirodne. Voliš kad ti se dive i to divljenje rado uzvraćaš.', k: 'Dobro ti stoji uloga u kojoj te se vidi, bilo da vodiš tim, nastupaš, poučavaš ili smišljaš kreativni smjer.' },
+  Vir: { p: 'Djevica je analitičar. Primjećuješ detalje koje drugi propuste i voliš kad je nešto napravljeno kako treba. Rado pomažeš, ne hvališ se i radiš precizno, a ljubav pokazuješ tako da popravljaš, poboljšavaš i brineš.', s: ['preciznost', 'spremnost na pomoć', 'pouzdanost'], w: ['perfekcionizam', 'brige', 'samokritičnost'], l: 'Ljubav pokazuješ djelima, a ne govorima. Trebaš nekoga tko primijeti sitnice koje radiš.', k: 'Cijene te tamo gdje je točnost važna. Znanost, zdravstvo, uređivanje i analiza traže upravo tvoje pažljivo oko.' },
+  Lib: { p: 'Vaga je diplomat. Vidiš svaku stranu, cijeniš pravednost i ljepotu i znaš ljude opustiti. Sklad ti je važan, ponekad i važniji od toga da bude po tvome.', s: ['pravednost', 'šarm', 'osjećaj za lijepo'], w: ['neodlučnost', 'izbjegavanje sukoba', 'ugađanje drugima'], l: 'Partnerstvo ti je u središtu. Želiš ravnopravnost, eleganciju i međusobno poštovanje.', k: 'Znaš pomiriti različite želje i pritom paziti na izgled. To ti pomaže u pravu, dizajnu, posredovanju i radu s klijentima.' },
+  Sco: { p: 'Škorpion je intenzivan i fokusiran. Ideš u dubinu ili nikako, prozireš pretvaranje i dobro čuvaš svoje tajne. Odanost ti je do kraja, a nakon svake krize se preobraziš umjesto da pukneš.', s: ['dubina', 'odlučnost', 'odanost'], w: ['ljubomora', 'tajnovitost', 'razmišljanje „sve ili ništa“'], l: 'Voliš potpuno i strastveno. Povjerenje ti je iznad svega, a izdaju ne zaboravljaš.', k: 'Privlači te ono što drugi ne vide. Istrage, psihologija, medicina i financije daju ti dovoljno dubine, a u krizi ostaješ na nogama.' },
+  Oph: { p: 'Zmijonosac je iscjelitelj i autsajder. Astrološki zodijak je ovo zviježđe izostavio, a i ti se često osjećaš malo izvan uobičajenih okvira. Privlače te znanje, popravljanje onoga što je slomljeno i kršenje pravila koja nemaju smisla.', s: ['iscjeliteljski instinkt', 'znatiželja', 'neovisnost'], w: ['nemir', 'tajnovitost', 'želja da popraviš sve oko sebe'], l: 'Tražiš nekoga tko prihvaća sve tvoje strane. Žestoko štitiš i očekuješ iskrenost.', k: 'Voliš otkriti što ne radi i kako to popraviti. Medicina, znanost, terapija i istraživanje zato su ti prirodan izbor.' },
+  Sgr: { p: 'Strijelac je istraživač. Ciljaš daleko, doslovno u središte galaksije, i voliš slobodu, putovanja i velike ideje. Tvoja iskrenost zna biti i gruba, a tvoj optimizam drži druge na nogama.', s: ['optimizam', 'iskrenost', 'ljubav prema učenju'], w: ['nemir', 'grubost', 'obećavanje previše'], l: 'Trebaš slobodu i partnera koji je ujedno suputnik u avanturama.', k: 'Posao ti mora ostaviti prostora za rast. Putovanja, poučavanje, izdavaštvo i znanost daju ti širinu koju tražiš.' },
+  Cap: { p: 'Jarac je penjač. Postavljaš daleke ciljeve i dosežeš ih korak po korak, uz suhi humor usput. Odgovornost i ambicija su ti jake, a povjerenje stječeš polako i zadržavaš ga.', s: ['disciplina', 'odgovornost', 'izdržljivost'], w: ['radoholizam', 'pesimizam', 'hladnoća pod stresom'], l: 'Obvezu shvaćaš ozbiljno. Ljubav pokazuješ stabilnošću i dugoročnim planovima.', k: 'Strpljivo gradiš ono što traje godinama. Vođenje, inženjerstvo i pravo nagrađuju tvoju ustrajnost.' },
+  Aqr: { p: 'Vodenjak je originalac. Razmišljaš ispred svog vremena, brineš o pravednosti za sve i čuvaš svoju neovisnost. S mnogima si u dobrim odnosima, ali se otvaraš rijetkima.', s: ['originalnost', 'idealizam', 'neovisnost'], w: ['emocionalna distanca', 'tvrdoglavost', 'bunt radi bunta'], l: 'Kod tebe ljubav najčešće počinje prijateljstvom. Trebaš prostor, iskrenost i partnera kojem tvoja neovisnost ne smeta.', k: 'Zanima te ono što tek dolazi i što koristi mnogima. Tehnologija, znanost i aktivizam dobro ti odgovaraju.' },
+  Psc: { p: 'Ribe su sanjar. Osjećaš ono što osjećaju drugi, napola živiš u mašti i smisao pronalaziš u glazbi, umjetnosti i malim dobrim djelima. Nježnost i intuicija su ti jake strane, a prilagođavaš se gotovo svakoj struji.', s: ['empatija', 'mašta', 'intuicija'], w: ['bijeg od stvarnosti', 'slabe granice', 'upijanje tuđeg raspoloženja'], l: 'U ljubavi se predaješ romantično i bez zadrške. Trebaš nježnost i nekoga tko čuva tvoju osjetljivost.', k: 'Najviše daješ ondje gdje se spajaju mašta i briga za druge: u umjetnosti, glazbi, liječenju ili socijalnom radu.' }
 };
+
+// Full sentences written for Croatian (not assembled from fragments). Lists follow ZOD order: Ari … Psc, Ophiuchus after Scorpius.
+Object.assign(I18N.hr.t, {
+  inC: (s, n) => ({ Ari: ['u', 'Ovnu'], Tau: ['u', 'Biku'], Gem: ['u', 'Blizancima'], Cnc: ['u', 'Raku'], Leo: ['u', 'Lavu'], Vir: ['u', 'Djevici'], Lib: ['u', 'Vagi'], Sco: ['u', 'Škorpionu'], Oph: ['u', 'Zmijonoscu'], Sgr: ['u', 'Strijelcu'], Cap: ['u', 'Jarcu'], Aqr: ['u', 'Vodenjaku'], Psc: ['u', 'Ribama'] })[s] || ['u zviježđu', n],
+  dSun: (c, i, n) => `Sunce je ${c}. Ondje provodi ${n} dana, a danas je ${i}. dan.`,
+  hSame: o => `Nebo se slaže s horoskopom: Sunce je stvarno bilo <span class="real">${o}</span>.`,
+  hDiff: (o, r) => `Horoskop kaže <span class="old">${o}</span>. Sunce je zapravo bilo <span class="real">${r}</span>.`,
+  cHead: c => `Gdje večeras potražiti zviježđe ${c}?`,
+  cHide: c => `Zviježđe ${c} večeras se ne vidi.`,
+  cNear: 'Na nebu je danju, preblizu Suncu da bi se vidjelo.',
+  cPlugT: 'Ne možeš ga pronaći?',
+  cPlug: c => `Smetaju oblaci, gradska svjetla ili godišnje doba? U najbližem planetariju, zvjezdarnici ili astronomskom društvu rado će ti pokazati zviježđe ${c}.`,
+  dQuiet: 'Danas nijedan planet nije u bliskom kutu s tvojim Suncem, Mjesecom ili podznakom.',
+  dNote: 'Tranzit je kut između današnjeg položaja planeta i položaja Sunca, Mjeseca ili podznaka u trenutku tvog rođenja.',
+  dMoonNote: 'Mjesec je nacrtan pod nagibom pod kojim se vidi iz tvog mjesta.',
+  sDay: 'Dan je. Zvijezde su na svojim mjestima, ali ih zaklanja Sunčeva svjetlost.',
+  noon: 'vrijeme rođenja nepoznato, računato za podne',
+  moonUnc: 'Bez vremena rođenja položaj Mjeseca može odstupati do oko 7°.',
+  riseNA: 'Upiši vrijeme rođenja da izračunamo podznak.',
+  needTime: 'Upiši vrijeme rođenja za potpuniji horoskop. Bez njega ne možemo odrediti pravi podznak, a Mjesec može biti i u susjednom zviježđu.',
+  riseExp: 'To zviježđe izlazilo je na istočnom horizontu u trenutku tvog rođenja.',
+  core: 'Tvoje Sunce', moonL: 'Tvoj Mjesec', riseL: 'Prvi dojam', doT: 'Probaj ovo', dontT: 'Nemoj',
+  readL: ['Vanjski prsten: 12 tropskih znakova, svaki točno 30°.', 'Unutarnji prsten: 13 pravih zviježđa, svako široko koliko stvarno jest.', 'Obojeni dio: zviježđe u kojem je bilo Sunce na dan tvog rođenja.', 'Zatamnjena donja polovica: nebo ispod horizonta u trenutku tvog rođenja. Narančasta točka lijevo je istok, gdje je izlazio tvoj pravi podznak. Oboje se vidi samo ako upišeš vrijeme rođenja.', 'Krugići: Sunce, Mjesec i planeti na stvarnim položajima. Dodirni ih ili prijeđi mišem za detalje.'],
+  mTitle: 'Kako se slažete prema pravom nebu', mEmpty: 'Upiši podatke o rođenju druge osobe i usporedi vaša neba.',
+  mNone: 'Vaši planeti nisu ni u jednom bliskom kutu. Nema velikih trenja ni unaprijed zadanih uloga, pa odnos ovisi o vama.',
+  mHow: 'Postotak se računa iz kutova između vaših Sunaca, Mjeseca, Merkura, Venera i Marsova te iz toga kako se slažu vaša Sunčeva zviježđa. Služi za zabavu i ne govori ništa o stvarnom odnosu.',
+  mWho: 'Što svatko od vas donosi', mBoth: 'Što vam je zajedničko', mDyn: 'Kako se slažete', mLinks: 'Veze između vaših karata',
+  mNoT: 'Nedostaje vrijeme rođenja, pa Mjesec te osobe nije uračunat u rezultat.',
+  evNot: 'Večeras se ne vidi jer je preblizu Suncu ili ispod horizonta.',
+  enNear: (b, o, d) => `${b}, ${d}° od objekta: ${o}`, enTow: (b, o, d) => `${b} u smjeru objekta: ${o} (${d}°)`,
+  share: (r, m, a) => `Moje pravo nebo: Sunce ${r}, Mjesec ${m}${a ? `, podznak ${a}` : ''}.`,
+  cUpDusk: 'Vidi se čim padne mrak.', cUpDawn: 'Vidi se i u zoru.', evAll: 'Vidi se većinu noći',
+  foot: 'Položaji nebeskih tijela su izračunati, a horoskopi služe samo za zabavu.',
+  privT: 'Privatnost'
+});
+I18N.hr.how[0] = 'Položaje računa Astronomy Engine (Don Cross), biblioteka otvorenog koda provjerena prema NOVAS-u i JPL-ovim efemeridama na razini kutne minute. Sve se računa u tvom pregledniku.';
+I18N.hr.priv = 'Datum i vrijeme rođenja ne napuštaju tvoj uređaj i brišu se kad zatvoriš karticu, osim ako uključiš „Zapamti moje podatke”. Ako upisano mjesto nije na našem popisu, upisani tekst šalje se servisu Photon (komoot) koji ga pretražuje. Fotografije se učitavaju izravno sa stranica ESO-a, ESA-e, NASA-e i NOIRLaba. Nema kolačića ni praćenja.';
+I18N.hr.v4 = {
+  near: n => `Ovo zviježđe nije na Sunčevoj putanji, pa čitamo najbliže koje jest: ${n}.`,
+  big: [
+    ['Ti si osoba koja krene dok drugi još raspravljaju. Završavanje je druga priča.', 'Emocije ti dođu naglo i brzo prođu. Treba ti prostor da ih odmah pokažeš.', 'Djeluješ izravno i energično, kao da već nekamo žuriš.'],
+    ['Biraš ono što traje: provjerene ljude, dobru hranu i vlastiti tempo.', 'Mir ti daju rutina i poznato okruženje. Kad te netko požuruje, samo usporiš.', 'Djeluješ mirno i pouzdano, i odmah se vidi da te nije lako pomaknuti s mjesta.'],
+    ['Zanima te sve pomalo i najbolje razmišljaš naglas, u razgovoru.', 'Osjećaje razumiješ tek kad ih ispričaš. Duga tišina u tebi budi nemir.', 'Djeluješ živahno i pričljivo, a temu mijenjaš prije nego što je drugi pohvataju.'],
+    ['Čuvaš svoje ljude i pamtiš sitnice koje su drugi odavno zaboravili.', 'Najsigurnije ti je doma, među svojima. Kad te nešto povrijedi, povučeš se umjesto da kažeš.', 'Djeluješ blago i oprezno, a otvaraš se tek kad procijeniš s kim imaš posla.'],
+    ['Unosiš toplinu u društvo i voliš kad se tvoj trud primijeti.', 'Treba ti da ti ljudi kažu da te cijene, i to riječima, ne samo podrazumijevanjem.', 'Djeluješ samouvjereno, pa te ljudi primijete čim uđeš.'],
+    ['Vidiš što ne štima i ne da ti mira dok to ne popraviš.', 'Smiruje te red. Kad te nešto muči, počneš čistiti, slagati i praviti popise.', 'Djeluješ sabrano i pažljivo, kao netko tko je pročitao upute.'],
+    ['Važni su ti pravednost i dobar ukus, a odluku doneseš tek kad saslušaš sve strane.', 'Svađe te iscrpljuju, pa ponekad popustiš samo da bude mir.', 'Djeluješ šarmantno i pristojno, a što stvarno misliš, ljudi saznaju tek kasnije.'],
+    ['Ne zanima te površno. U ono što izabereš ideš do kraja.', 'Osjećaš snažno, a pokazuješ malo. Povjerenje daješ rijetko i teško ga vraćaš.', 'Djeluješ mirno i pomalo zagonetno, a ljudi naslute da ne govoriš sve.'],
+    ['Radoznalost te vodi izvan uobičajenih okvira i privlači te sve što treba razumjeti ili popraviti.', 'Smiruje te kad možeš pomoći. Pazi samo da pritom ne zaboraviš na sebe.', 'Djeluješ neobično i pomalo tajanstveno, pa te ljudi teško svrstaju.'],
+    ['Uvijek gledaš prema sljedećem putu, ideji ili planu, i vjeruješ da će ispasti dobro.', 'Treba ti sloboda. Čim osjetiš da te netko steže, počneš gledati prema izlazu.', 'Djeluješ otvoreno i vedro i lako razgovaraš s nepoznatima.'],
+    ['Biraš teže ciljeve i dolaziš do njih strpljivo, korak po korak.', 'O osjećajima radije šutiš nego pričaš, a brigu pokazuješ tako da nešto napraviš.', 'Djeluješ ozbiljno na prvu, a smisao za humor otkriju tek oni koji ostanu.'],
+    ['Razmišljaš drukčije od okoline i ne smeta ti kad te u početku ne razumiju.', 'Treba ti vlastiti prostor. O osjećajima radije razmisliš nego što ih odmah pokažeš.', 'Djeluješ prijateljski, ali s malim odmakom.'],
+    ['Primjećuješ raspoloženja i nijanse koje drugima promaknu, a mašta ti je uvijek uključena.', 'Lako upiješ tuđe raspoloženje, pa ti redovito treba vrijeme nasamo.', 'Djeluješ blago i pomalo odsutno, kao da napola slušaš neku svoju glazbu.']
+  ],
+  pl3: [ // Mercury, Venus, Mars
+    ['Odlučuješ brzo i kažeš što misliš, ponekad i prije nego što dovršiš misao.', 'Kad ti se netko sviđa, to pokažeš odmah i bez igrica.', 'Najbolje radiš u kratkim, snažnim naletima. Čekanje te živcira.'],
+    ['Razmišljaš polako i temeljito, a jednom doneseno mišljenje rijetko mijenjaš.', 'Voliš postojano. Privlače te pouzdani ljudi i lijepe, kvalitetne stvari.', 'Teško kreneš, ali kad kreneš, ne odustaješ. Ljutnja ti dolazi sporo i dugo traje.'],
+    ['Učiš brzo, preskačeš s teme na temu i uvijek imaš još jedno pitanje.', 'Osvaja te dobar razgovor. Dosada ti ubija zaljubljenost brže od svađe.', 'Radiš više stvari odjednom i prepirku rješavaš riječima.'],
+    ['Razgovore pamtiš po osjećaju koji su ostavili, a ne samo po riječima.', 'Ljubav pokazuješ brigom: skuhaš, nazoveš, zapamtiš važan datum.', 'Do cilja ideš zaobilazno, a najodlučnije se boriš kad braniš svoje.'],
+    ['Govoriš uvjerljivo i lako zapališ druge za svoju ideju.', 'Voliš velikodušno i vidljivo, a pažnju očekuješ i zauzvrat.', 'Pokreće te ponos. Daješ najviše kad je rezultat tvoj i kad ga netko vidi.'],
+    ['Primjećuješ greške i detalje i voliš kad je informacija točna.', 'Ljubav pokazuješ sitnicama koje nekome olakšaju dan.', 'Radiš uredno i ustrajno. Smeta ti kad drugi rade napola.'],
+    ['Odvažeš obje strane prije nego što nešto kažeš, pa odluka ponekad kasni.', 'U ljubavi tražiš ravnotežu, lijepe manire i nekoga s kim je ugodno.', 'Radije pregovaraš nego napadaš, ali nepravda te zna pokrenuti.'],
+    ['Pitaš dok ne dođeš do pravog odgovora i teško ti je nešto prešutjeti.', 'Voliš potpuno ili nikako, a povjerenje ti je važnije od romantike.', 'Imaš golemu izdržljivost i ne otkrivaš planove dok nisu gotovi.'],
+    ['Povezuješ znanja iz različitih područja i ne prihvaćaš odgovor „tako se to radi”.', 'Privlače te neobični ljudi i odnosi iz kojih se može nešto naučiti.', 'Djeluješ kad nešto treba popraviti, čak i ako nitko nije pitao.'],
+    ['Vidiš širu sliku i govoriš iskreno, ponekad iskrenije nego što je drugima ugodno.', 'Voliš opušteno i sa smislom za humor. Treba ti netko tko će s tobom na put.', 'Oduševiš se lako i kreneš odmah, a sitni detalji te uspore.'],
+    ['Razmišljaš praktično: što treba napraviti, kojim redom i do kada.', 'U ljubavi si na oprezu, ali kad se vežeš, misliš dugoročno.', 'Trud raspoređuješ na duge staze i zato stigneš tamo gdje drugi odustanu.'],
+    ['Do rješenja dolaziš neuobičajenim putem i voliš teme o kojima drugi još ne pričaju.', 'Ljubav ti počinje prijateljstvom, a bez slobode brzo zahladi.', 'Pokreće te ideja, a ne naredba. Pod prisilom ne radiš ništa.'],
+    ['Misliš u slikama i dojmovima, pa ti je nešto lakše osjetiti nego objasniti.', 'Voliš nježno i romantično, a mane drugih ponekad ne želiš vidjeti.', 'Radiš u valovima: kad te nešto nadahne, ideš daleko, a bez toga teško kreneš.']
+  ],
+  gp: { // slow planets: shared by everyone born around the same time
+    Jupiter: 'Jupiter u horoskopu pokazuje gdje ti stvari lakše idu od ruke.', Saturn: 'Saturn pokazuje gdje učiš strpljenje i odgovornost.',
+    Uranus: 'Uran opisuje što je tvoja generacija mijenjala i protiv čega se bunila.', Neptune: 'Neptun opisuje o čemu je tvoja generacija sanjala.', Pluto: 'Pluton opisuje velike promjene kroz koje je tvoja generacija prošla.'
+  },
+  span: (p, c, a, b) => `Kroz ovo je zviježđe prolazio od ${a} do ${b}, pa taj položaj dijeliš s većinom ljudi rođenih u tom razdoblju.`,
+  rel: [
+    'Ovan u odnos unosi inicijativu i iskrenost. Treba mu netko tko se ne uvrijedi na brzu riječ.',
+    'Bik donosi stabilnost i nježnost u svakodnevici. Treba mu vremena i ne voli nagle promjene.',
+    'Blizanci donose razgovor, humor i nove ideje. Trebaju društvo koje može pratiti njihov tempo.',
+    'Rak donosi brigu i osjećaj doma. Treba mu sigurnost da njegova osjetljivost neće biti ismijana.',
+    'Lav donosi toplinu, zabavu i velikodušnost. Treba mu da se njegov trud primijeti.',
+    'Djevica donosi pažnju i praktičnu pomoć. Treba joj netko tko zna da njezine primjedbe nisu napad.',
+    'Vaga donosi takt i osjećaj za druge. Treba joj partner koji pita što ona stvarno želi.',
+    'Škorpion donosi odanost i dubinu. Treba mu potpuna iskrenost, i to od početka.',
+    'Zmijonosac donosi znatiželju i želju da pomogne. Treba mu netko tko će se pobrinuti i za njega.',
+    'Strijelac donosi vedrinu i pustolovinu. Treba mu sloboda da ponekad ode i sam.',
+    'Jarac donosi pouzdanost i dugoročan plan. Treba mu strpljenje dok se ne opusti.',
+    'Vodenjak donosi svjež pogled i poštovanje tuđe slobode. Treba mu prostor i kad je sve u redu.',
+    'Ribe donose nježnost i maštu. Trebaju nekoga tko im ne kaže da su preosjetljive.'
+  ],
+  same: 'Sunce vam je u istom zviježđu, pa se brzo prepoznajete. Dijelite i iste slabosti, zato je dobro da barem jedna strana zna stati.',
+  dyn: {
+    FF: 'Brzo se zapalite za nešto novo, pa vam zajedno nije dosadno. Dogovorite se tko kada vodi, inače ćete se natjecati.',
+    FE: 'Jedna strana ubrzava, druga provjerava ima li goriva. Kad to shvatite kao podjelu posla, a ne kao kočenje, dobro funkcionirate.',
+    FA: 'Jedna strana smišlja, druga odmah pokreće. Ideja i energije imate dovoljno, a manjka vam netko tko će stvar dovršiti.',
+    FW: 'Jedna strana reagira odmah, druga prvo mora osjetiti što se događa. Pomaže malo sporiji ton s jedne i malo jasnije riječi s druge strane.',
+    EE: 'Cijenite dogovor, rutinu i sigurnost, pa lako gradite nešto zajedničko. Povremeno namjerno napravite nešto neplanirano.',
+    EA: 'Jedna strana želi razgovarati o mogućnostima, druga želi znati što se konkretno radi. Najbolje ide kad ideja odmah dobije rok.',
+    EW: 'Jedna strana daje sigurnost, druga toplinu. To je mirna i izdržljiva kombinacija, sve dok nezadovoljstvo ne prešućujete.',
+    AA: 'Razgovor vam ide sam od sebe i rijetko ostajete bez tema. Teže vam je priznati kad je nešto osobno i kad boli.',
+    AW: 'Jedna strana osjećaje objašnjava, druga ih proživljava. Prije savjeta pitajte treba li druga strana rješenje ili samo slušanje.',
+    WW: 'Razumijete se i bez puno riječi. Isto tako lako se zarazite lošim raspoloženjem druge strane, pa vam treba i malo vremena odvojeno.'
+  },
+  link: { // [conjunction, easy angle, hard angle]
+    SunSun: ['Slične stvari su vam važne, pa brzo osjetite da vas druga strana razumije.', 'Podržavate se bez puno truda i lako pronalazite zajednički smjer.', 'Želite različite stvari i svatko voli imati zadnju riječ. Dogovor treba izgovoriti naglas.'],
+    MoonMoon: ['Slično reagirate i slično se smirujete, pa je zajednička svakodnevica ugodna.', 'Lako osjetite kako je drugoj strani i znate kad treba pustiti na miru.', 'Kad je teško, trebaju vam suprotne stvari: jednoj strani razgovor, drugoj mir. Pomaže da to znate unaprijed.'],
+    SunMoon: ['Tvoja prisutnost drugoj strani daje osjećaj sigurnosti.', 'Ono što radiš prirodno, drugoj strani prija. Uz tebe se lako opusti.', 'Tvoji ciljevi i raspoloženje druge strane ponekad se sudare. Pitaj prije nego što zaključiš.'],
+    MoonSun: ['Uz drugu stranu osjećaš se kao doma, čak i kad se dugo ne vidite.', 'Druga strana te lako razvedri i ne mora se za to truditi.', 'Druga strana ponekad ne primijeti da te nešto pogodilo. Reci to, nemoj čekati da se sjeti.'],
+    VenusMars: ['Privlačnost je jaka i uzajamna, i to se brzo osjeti.', 'Druga strana pokaže inicijativu baš kad ti to odgovara, pa flert ide lako.', 'Privlačnost postoji, ali tempo vam se razlikuje. Ono što je jednoj strani strast, drugoj može biti pritisak.'],
+    MarsVenus: ['Tvoja izravnost drugoj strani je privlačna, i to se vidi.', 'Tvoje inicijative nailaze na dobar prijem, pa se ne moraš posebno dokazivati.', 'Tvoj zanos drugoj strani ponekad je previše. Malo strpljenja ovdje puno znači.'],
+    VenusVenus: ['Volite iste stvari i slično pokazujete nježnost.', 'Ukus vam se dobro nadopunjuje, od glazbe do toga kako provesti vikend.', 'Ljubav pokazujete na različite načine. Vrijedi pitati što drugoj strani zapravo znači pažnja.'],
+    MercuryMercury: ['Razmišljate slično, pa često dovršavate istu misao.', 'Razgovor vam ide glatko i dogovori su jednostavni.', 'Istu rečenicu znate shvatiti sasvim različito. Važne stvari ponovite svojim riječima.']
+  },
+  verd: ['Puno toga vam ide lako. Čuvajte to i ne uzimajte ga zdravo za gotovo.', 'Imate dobru podlogu i pokoju razliku koja odnos drži zanimljivim.', 'Dio stvari vam ide sam od sebe, a oko dijela se treba potruditi.', 'Vrlo ste različiti. To može biti i prednost, ako razgovarate otvoreno.']
+};
+(b => { // small corrections in the daily banks
+  b.Moon.hard[1] = 'Sitnice te danas lakše izbace iz takta nego inače.';
+  b.Mercury.hard[5] = 'Tehnika danas zna zakazati, pa spremi ono na čemu radiš.';
+  b.Mars.conj[0] = '+Energije danas imaš i previše; usmjeri je u jednu stvar.';
+  b.Mars.conj[1] = '+Dobar je dan za trening, selidbu namještaja ili težak zadatak.';
+  b.Jupiter.good[7] = 'Tvoj optimizam danas prelazi i na druge.';
+  b.Venus.conj[2] = '+Ljudi danas rado traže tvoje društvo, pa prihvati poziv.';
+})(I18N.hr.hz.tr);
+I18N.hr.dso.spica.hs = 'Vrijeme žetve: raniji trud sada se isplaćuje.';
+I18N.hr.dso.phantom.hs = 'Tiha prisutnost: najviše utječeš iza kulisa.';
+I18N.hr.dso.saturnneb.hs = 'Lijep završetak: kad pustiš nešto staro, otvara se mjesto za novo.';
+I18N.hr.dso.helix.hs = 'Netko te gleda: posvećuje ti više pažnje nego što misliš.';
+I18N.hr.dso.lagoon.hs = 'Nešto novo tek nastaje. Daj mu vremena prije nego što ga pokažeš.';
+I18N.hr.life.Psc.p = 'Ribe su sanjari. Osjećaš ono što osjećaju drugi, puno vremena provodiš u mašti, a smisao pronalaziš u glazbi, umjetnosti i malim dobrim djelima. Snaga su ti nježnost i intuicija, a prilagodiš se gotovo svakoj situaciji.';
+
+// More everyday advice per constellation (6 + 6), added to the two of each in rd.
+{ const A = {
+  Ari: [["Napravi prvi korak i javi se", "Predloži plan umjesto da čekaš tuđi", "Istrči ili ishodaj višak energije", "Završi jednu sitnicu od jučer", "Reci što želiš u jednoj rečenici", "Isprobaj nešto što još ne znaš"],
+        ["Upadati drugima u riječ", "Odustati nakon prvog zastoja", "Donositi odluku u ljutnji", "Obećati rok koji nećeš stići", "Shvatiti šalu kao napad", "Preskočiti zagrijavanje"]],
+  Tau: [["Skuhaj nešto što traje dulje od pola sata", "Prošeći bez slušalica", "Provjeri koliko trošiš na pretplate", "Zalij biljke", "Odspavaj sat dulje", "Popravi nešto umjesto da kupiš novo"],
+        ["Odbiti prijedlog samo zato što je nov", "Kupovati iz dosade", "Prešutjeti da ti nešto smeta", "Držati se plana koji očito ne radi", "Odgađati pregled ili termin", "Jesti pred ekranom"]],
+  Gem: [["Postavi pitanje na koje ne znaš odgovor", "Nazovi umjesto da tipkaš", "Zapiši ideju prije nego što je zaboraviš", "Pročitaj cijeli članak, ne samo naslov", "Upoznaj nekoga s nekim", "Isprazni bilješke na mobitelu"],
+        ["Prepričavati tuđe tajne", "Obećati dvije stvari u isto vrijeme", "Odgovarati dok drugi još govori", "Raspravljati u komentarima", "Mijenjati temu kad postane ozbiljno", "Uzeti mobitel u krevet"]],
+  Cnc: [["Prelistaj stare fotografije", "Pozovi nekoga na kavu ili ručak", "Reci što te povrijedilo", "Napravi kutak samo za sebe", "Zapiši obiteljsku priču ili recept", "Zagrli nekoga"],
+        ["Pogađati što drugi misle umjesto da pitaš", "Vraćati se na staru svađu", "Brinuti se o svima osim o sebi", "Reći „nije ništa” kad jest", "Čuvati stvari koje te rastužuju", "Otkazati dogovor bez razloga"]],
+  Leo: [["Pohvali tuđi uspjeh", "Pokaži nekome na čemu radiš", "Pleši dok pospremaš", "Organiziraj druženje", "Podijeli zasluge s ekipom", "Napravi nešto lijepo samo zbog sebe"],
+        ["Uspoređivati se s tuđim objavama", "Shvatiti savjet kao uvredu", "Preuzeti razgovor koji nije o tebi", "Glumiti da je sve u redu", "Trošiti da ostaviš dojam", "Uvrijediti se na šutnju"]],
+  Vir: [["Pošalji ono što je već dovoljno dobro", "Prekriži jednu obavezu s popisa", "Zahvali nekome za sitnicu", "Napravi stanku prije nego što ti zatreba", "Pitaj treba li pomoć, pa tek onda pomozi", "Pohvali se jednim svojim uspjehom"],
+        ["Provjeravati isto treći put", "Reći „bilo je i gore” umjesto „hvala”", "Popravljati ono što radi", "Uzeti tuđi posao jer ćeš ga ti brže", "Brinuti se unaprijed", "Preskočiti ručak zbog posla"]],
+  Lib: [["Odluči nešto u pet minuta", "Reci „ne” bez objašnjavanja", "Premjesti jednu stvar da prostor bude ljepši", "Pomiri dvoje ljudi", "Posjeti izložbu ili koncert", "Pitaj sebe prije nego što pitaš druge"],
+        ["Reći „svejedno mi je” kad nije", "Odgađati neugodan razgovor", "Mijenjati mišljenje ovisno o društvu", "Ispričavati se za tuđu pogrešku", "Birati među previše opcija", "Čekati savršen trenutak"]],
+  Sco: [["Zatvori jednu temu za koju znaš da je gotova", "Pitaj ono što te stvarno zanima", "Reci nekome da mu vjeruješ", "Nauči kako nešto radi iznutra", "Provedi večer bez interneta", "Oprosti sitnicu"],
+        ["Testirati ljude umjesto da pitaš", "Kažnjavati šutnjom", "Prekapati po starim porukama", "Pretpostaviti najgore", "Čuvati tajnu koja te opterećuje", "Zadržati ljutnju do sutra"]],
+  Oph: [["Pitaj „kako si?” i pričekaj odgovor", "Popravi jednu stvar u stanu", "Pročitaj nešto izvan svoje struke", "Zatraži pomoć i za sebe", "Iskoristi sat za nešto što nema svrhu", "Provjeri izvor prije nego što podijeliš"],
+        ["Davati savjet koji nitko nije tražio", "Prihvatiti tuđi problem kao svoj", "Kršiti pravilo koje te štiti", "Zanemariti vlastiti umor", "Skrivati što te muči", "Tražiti dijagnozu na internetu"]],
+  Sgr: [["Izaberi drugi put do kuće", "Nauči pozdrav na novom jeziku", "Izađi iz grada na nekoliko sati", "Dovrši knjigu koju čitaš", "Nasmij nekoga", "Pogledaj cijenu karte, samo iz znatiželje"],
+        ["Reći istinu na najgrublji mogući način", "Pristati na sve pozive", "Kasniti jer „ima vremena”", "Bježati od dosadnog posla", "Uvjeravati nekoga tko ne želi", "Trošiti ušteđevinu na hir"]],
+  Cap: [["Zatvori laptop u dogovoreno vrijeme", "Proslavi nešto što je završeno", "Zovi nekoga bez povoda", "Prepusti jedan zadatak drugome", "Pregledaj plan za sljedeći mjesec", "Reci što osjećaš, makar kratko"],
+        ["Mjeriti dan po učinku", "Odbiti pomoć iz ponosa", "Raditi i kad te boli glava", "Gledati samo ono što nedostaje", "Odgađati odmor do „kad bude mirnije”", "Šaliti se umjesto odgovoriti"]],
+  Aqr: [["Podrži udrugu ili akciju u svom gradu", "Isključi obavijesti na sat vremena", "Saslušaj mišljenje s kojim se ne slažeš", "Isprobaj novi alat ili metodu", "Javi se prijatelju kojeg dugo nema", "Promijeni jednu naviku na tjedan dana"],
+        ["Suprotstavljati se samo iz principa", "Objašnjavati osjećaje kao da su teorija", "Nestati iz grupnog razgovora", "Odbaciti staro samo zato što je staro", "Pretpostaviti da te nitko neće razumjeti", "Zaboraviti odgovoriti onima koji brinu"]],
+  Psc: [["Zapiši san čim se probudiš", "Nacrtaj ili odsviraj nešto loše i uživaj", "Postavi jednu jasnu granicu", "Provedi vrijeme uz vodu", "Učini malu uslugu nepoznatoj osobi", "Plati račun prije roka"],
+        ["Reći „da” kad misliš „ne”", "Pobjeći u seriju umjesto na spavanje", "Spašavati nekoga tko to ne želi", "Nadati se da će se problem sam riješiti", "Zaboraviti jesti jer ti je lijepo", "Shvatiti tuđu šutnju kao krivnju"]]
+};
+for (const s in A) { I18N.hr.rd[s].do.push(...A[s][0]); I18N.hr.rd[s].dont.push(...A[s][1]); } }
 
 I18N.de = (() => {
 const DE_DAT = { Ari: ['im', 'Widder'], Tau: ['im', 'Stier'], Gem: ['in den', 'Zwillingen'], Cnc: ['im', 'Krebs'], Leo: ['im', 'Löwen'], Vir: ['in der', 'Jungfrau'], Lib: ['in der', 'Waage'], Sco: ['im', 'Skorpion'], Oph: ['im', 'Schlangenträger'], Sgr: ['im', 'Schützen'], Cap: ['im', 'Steinbock'], Aqr: ['im', 'Wassermann'], Psc: ['in den', 'Fischen'] };
@@ -1705,7 +2218,7 @@ return {
     Neptune: ['Er wurde zuerst mit Mathematik gefunden: vorhergesagt von Le Verrier und 1846 von Galle entdeckt.', 'Galilei sah ihn vermutlich schon 1612 und notierte ihn als Stern.', 'Er hat die schnellsten Winde im Sonnensystem, über 2000 km/h.', 'Ein Neptunjahr dauert etwa 165 Erdjahre.', 'Sein größter Mond Triton umläuft ihn rückwärts und wurde wohl aus dem Kuipergürtel eingefangen.', 'Auf Triton gibt es Stickstoff-Geysire.', 'Nur Voyager 2 hat ihn besucht, 1989.', 'Er strahlt etwa 2,6-mal mehr Energie ab, als er von der Sonne bekommt.', 'Sonnenlicht braucht etwa vier Stunden bis zu ihm.', 'Für das bloße Auge ist er zu schwach; du brauchst ein Fernglas oder Teleskop.']
   },
   dso: {
-    pleiades: { n: 'Die Plejaden (M45)', ty: 'Offener Sternhaufen · 444 Lichtjahre', f: ['Der nächste helle Sternhaufen, entstanden vor etwa 100 Millionen Jahren.', 'Die meisten sehen sechs Sterne; unter dunklem Himmel sind es über ein Dutzend. In Japan heißt er Subaru.'], hs: 'Du ziehst Menschen an: Ein Planet hier bringt deinen Freundeskreis und dein Talent, Leute zusammenzubringen, zum Leuchten.' },
+    pleiades: { n: 'Die Plejaden (M45)', ty: 'Offener Sternhaufen · 444 Lichtjahre', f: ['Einer der nächsten Sternhaufen, entstanden vor etwa 100 Millionen Jahren.', 'Die meisten sehen sechs Sterne; unter dunklem Himmel sind es über ein Dutzend. In Japan heißt er Subaru.'], hs: 'Du ziehst Menschen an: Ein Planet hier bringt deinen Freundeskreis und dein Talent, Leute zusammenzubringen, zum Leuchten.' },
     hyades: { n: 'Die Hyaden & Aldebaran', ty: 'Offener Sternhaufen · 153 Lichtjahre', f: ['Der erdnächste offene Sternhaufen, er bildet das V im Gesicht des Stiers.', 'Aldebaran gehört nicht dazu: Er steht davor, in weniger als halber Entfernung.'], hs: 'Du gehörst zu deinen Leuten und stichst trotzdem heraus.' },
     crab: { n: 'Krebsnebel (M1)', ty: 'Supernovaüberrest · 6500 Lichtjahre', f: ['Die Trümmer eines Sterns, dessen Explosion chinesische Astronomen 1054 aufzeichneten.', 'In seinem Herzen dreht sich ein Pulsar 30-mal pro Sekunde.'], hs: 'Wandlung nach einem großen Knall: Du baust dich schneller und strahlender wieder auf, als alle erwarten.' },
     m35: { n: 'M35', ty: 'Offener Sternhaufen · 2800 Lichtjahre', f: ['Ein reicher Haufen aus Hunderten Sternen zu Füßen der Zwillinge.', 'Im selben Teleskopfeld liegt NGC 2158, ein viel älterer und fernerer Haufen.'], hs: 'Du siehst Detail und großes Bild mit einem Blick.' },
@@ -1811,20 +2324,144 @@ Object.assign(I18N.de.t, {
   needTime: 'Für ein genaueres Horoskop gib deine Geburtszeit ein. Ohne sie können wir deinen wahren Aszendenten nicht bestimmen, und der Mond kann um bis zu ein Sternbild danebenliegen.'
 });
 I18N.de.life = {
-  Ari: { p: 'Der Widder ist der Starter des Himmels. Du gehst als Erstes los und denkst unterwegs nach, und deine Begeisterung bringt auch andere in Bewegung. Du magst Herausforderungen, schnelle Ergebnisse und ehrliche Antworten. Warten ist deine unliebste Beschäftigung.', s: ['Mut', 'Initiative', 'Ehrlichkeit'], w: ['Ungeduld', 'schneller Ärger', 'unfertige Projekte'], l: 'Du verliebst dich schnell und zeigst es offen. Du brauchst jemanden, der Schritt hält und keine Spielchen spielt.', k: 'Am besten im Anstoßen: neue Projekte, Verkauf, Sport, alles mit Startschuss.' },
-  Tau: { p: 'Der Stier ist beständig und sinnlich. Du baust langsam und behältst, was du gebaut hast. Komfort, gutes Essen, Schönheit und Verlässlichkeit sind dir wichtig, und man vertraut dir, weil du deine Meinung nicht jede Woche änderst.', s: ['Geduld', 'Treue', 'praktischer Sinn'], w: ['Sturheit', 'Widerstand gegen Veränderung', 'Besitzdenken'], l: 'Langsamer Start, treu für immer. Du zeigst Liebe durch Fürsorge, Nähe und kleine Annehmlichkeiten.', k: 'Gut mit Geld, Materialien und langen Projekten: Finanzen, Handwerk, Essen, Design.' },
-  Gem: { p: 'Die Zwillinge sind neugierig und schnell. Du sammelst Ideen, Menschen und Fakten und verknüpfst sie schneller als die meisten. Langeweile ist dein Feind, Gespräche sind dein Treibstoff, und fast alles siehst du von zwei Seiten.', s: ['Neugier', 'Witz', 'Anpassungsfähigkeit'], w: ['Unruhe', 'zerstreute Aufmerksamkeit', 'Unentschlossenheit'], l: 'Du brauchst einen Partner, der auch Freund und guter Gesprächspartner ist. Der Funke im Kopf kommt zuerst.', k: 'Worte, Netzwerke und Abwechslung: Medien, Lehre, Verkauf, alles mit vielen beweglichen Teilen.' },
-  Cnc: { p: 'Der Krebs ist der Beschützer. Du spürst die Stimmung, bevor jemand etwas sagt, und vergisst nichts. Zuhause, Familie und deine Leute kommen zuerst, und hinter dem Panzer steckt viel Zärtlichkeit.', s: ['Einfühlungsvermögen', 'Treue', 'Fürsorge'], w: ['wechselnde Launen', 'Nachtragen', 'Rückzug in den Panzer'], l: 'Wenn du dich sicher fühlst, gibst du dich ganz. Du brauchst Wärme, Verlässlichkeit und ein echtes Zuhause.', k: 'Fürsorge und Gedächtnis: Gesundheit, Bildung, Gastgewerbe, Geschichte, alles, was Menschen schützt.' },
-  Leo: { p: 'Der Löwe ist warm und großherzig. Du bringst einen Raum zum Leuchten und magst es, wenn der Raum es bemerkt. Stolz, Großzügigkeit und Treue liegen dir im Blut; du führst ganz natürlich und beschützt deine Leute entschlossen.', s: ['Großzügigkeit', 'Selbstvertrauen', 'Wärme'], w: ['Stolz', 'Bedürfnis nach Aufmerksamkeit', 'Sturheit'], l: 'Romantik und Großzügigkeit liegen dir. Du willst Bewunderung und gibst sie voll zurück.', k: 'Alles mit Bühne: Führung, Auftritte, kreative Leitung, Lehre.' },
-  Vir: { p: 'Die Jungfrau ist die Analytikerin. Du siehst Details, die anderen entgehen, und magst es, wenn etwas ordentlich gemacht ist. Du hilfst gern, gibst nicht an und arbeitest genau, und Liebe zeigst du, indem du reparierst, verbesserst und sorgst.', s: ['Genauigkeit', 'Hilfsbereitschaft', 'Zuverlässigkeit'], w: ['Perfektionismus', 'Sorgen', 'Selbstkritik'], l: 'Du zeigst Liebe durch Taten, nicht durch Reden. Du brauchst jemanden, der die kleinen Dinge bemerkt, die du tust.', k: 'Systeme und Qualität: Wissenschaft, Gesundheit, Lektorat, Analyse, alles, was ein genaues Auge braucht.' },
-  Lib: { p: 'Die Waage ist die Diplomatin. Du siehst jede Seite, schätzt Gerechtigkeit und Schönheit und weißt, wie man Menschen entspannt. Harmonie ist dir wichtig, manchmal wichtiger, als recht zu bekommen.', s: ['Gerechtigkeitssinn', 'Charme', 'Sinn für Schönheit'], w: ['Unentschlossenheit', 'Konflikte meiden', 'es allen recht machen wollen'], l: 'Partnerschaft steht für dich im Mittelpunkt. Du willst Gleichberechtigung, Eleganz und gegenseitigen Respekt.', k: 'Balance und Ästhetik: Recht, Design, Vermittlung, Diplomatie, Arbeit mit Kunden.' },
-  Sco: { p: 'Der Skorpion ist intensiv und fokussiert. Du gehst in die Tiefe oder gar nicht, durchschaust Fassaden und hütest deine eigenen Geheimnisse gut. Deine Treue reicht bis zum Ende, und nach jeder Krise verwandelst du dich, statt zu zerbrechen.', s: ['Tiefe', 'Entschlossenheit', 'Treue'], w: ['Eifersucht', 'Verschlossenheit', 'Alles-oder-nichts-Denken'], l: 'Du liebst ganz und leidenschaftlich. Vertrauen steht über allem, und Verrat vergisst du nie.', k: 'Forschung und Verborgenes: Ermittlungen, Psychologie, Medizin, Finanzen, Krisenarbeit.' },
-  Oph: { p: 'Der Schlangenträger ist Heiler und Außenseiter. Der astrologische Tierkreis hat dieses Sternbild ausgelassen, und auch du fühlst dich oft ein wenig außerhalb der üblichen Schubladen. Dich ziehen Wissen an, das Reparieren von Kaputtem und das Brechen von Regeln, die keinen Sinn ergeben.', s: ['heilender Instinkt', 'Neugier', 'Unabhängigkeit'], w: ['Unruhe', 'Verschlossenheit', 'alle um dich herum reparieren wollen'], l: 'Du suchst jemanden, der all deine Seiten annimmt. Du beschützt entschlossen und erwartest Ehrlichkeit.', k: 'Heilen und Entdecken: Medizin, Wissenschaft, Therapie, Forschung, alles Unkonventionelle.' },
-  Sgr: { p: 'Der Schütze ist der Entdecker. Du zielst weit, wörtlich auf das Zentrum der Galaxis, und liebst Freiheit, Reisen und große Ideen. Deine Ehrlichkeit kann schroff sein, und dein Optimismus hält andere auf den Beinen.', s: ['Optimismus', 'Ehrlichkeit', 'Freude am Lernen'], w: ['Unruhe', 'Schroffheit', 'zu viel versprechen'], l: 'Du brauchst Freiheit und einen Partner, der zugleich Abenteuergefährte ist.', k: 'Weite Horizonte: Reisen, Lehre, Verlagswesen, Wissenschaft, alles mit Raum zum Wachsen.' },
-  Cap: { p: 'Der Steinbock ist der Kletterer. Du setzt dir ferne Ziele und erreichst sie Schritt für Schritt, mit trockenem Humor unterwegs. Verantwortung und Ehrgeiz sind bei dir stark; Vertrauen gewinnst du langsam und behältst es.', s: ['Disziplin', 'Verantwortung', 'Ausdauer'], w: ['Arbeitssucht', 'Pessimismus', 'Kälte unter Stress'], l: 'Du nimmst Bindung ernst. Liebe zeigst du durch Stabilität und langfristige Pläne.', k: 'Struktur und Führung: Management, Ingenieurwesen, Recht, alles, was über Jahre wächst.' },
-  Aqr: { p: 'Der Wassermann ist das Original. Du denkst deiner Zeit voraus, setzt dich für Gerechtigkeit für alle ein und hütest deine Unabhängigkeit. Mit vielen verstehst du dich gut, öffnen tust du dich nur wenigen.', s: ['Originalität', 'Idealismus', 'Unabhängigkeit'], w: ['emotionale Distanz', 'Sturheit', 'Rebellion um der Rebellion willen'], l: 'Freundschaft zuerst. Du brauchst Raum, Ehrlichkeit und einen Partner, den deine Unabhängigkeit nicht stört.', k: 'Innovation und Gemeinschaft: Technik, Wissenschaft, Aktivismus, alles Neue.' },
-  Psc: { p: 'Die Fische sind die Träumer. Du fühlst, was andere fühlen, lebst halb in deiner Fantasie und findest Sinn in Musik, Kunst und kleinen Freundlichkeiten. Zartheit und Intuition sind deine Stärken, und du passt dich fast jeder Strömung an.', s: ['Einfühlungsvermögen', 'Fantasie', 'Intuition'], w: ['Flucht aus der Realität', 'schwache Grenzen', 'fremde Stimmungen aufsaugen'], l: 'Romantik und Hingabe. Du brauchst Zärtlichkeit und jemanden, der deine Empfindsamkeit schützt.', k: 'Fantasie und Fürsorge: Kunst, Musik, Heilen, Sozialarbeit, alles, was Menschen berührt.' }
+  Ari: { p: 'Der Widder ist der Starter des Himmels. Du gehst als Erstes los und denkst unterwegs nach, und deine Begeisterung bringt auch andere in Bewegung. Du magst Herausforderungen, schnelle Ergebnisse und ehrliche Antworten. Warten ist deine unliebste Beschäftigung.', s: ['Mut', 'Initiative', 'Ehrlichkeit'], w: ['Ungeduld', 'schneller Ärger', 'unfertige Projekte'], l: 'Du verliebst dich schnell und zeigst es offen. Du brauchst jemanden, der Schritt hält und keine Spielchen spielt.', k: 'Du bist am besten, wenn etwas ins Rollen kommen soll. Neue Projekte, Verkauf und Sport liegen dir, ebenso alles mit einem klaren Anfang.' },
+  Tau: { p: 'Der Stier ist beständig und sinnlich. Du baust langsam und behältst, was du gebaut hast. Komfort, gutes Essen, Schönheit und Verlässlichkeit sind dir wichtig, und man vertraut dir, weil du deine Meinung nicht jede Woche änderst.', s: ['Geduld', 'Treue', 'praktischer Sinn'], w: ['Sturheit', 'Widerstand gegen Veränderung', 'Besitzdenken'], l: 'Du brauchst Zeit für den Anfang, bleibst dann aber treu. Du zeigst Liebe durch Fürsorge, Nähe und kleine Annehmlichkeiten.', k: 'Du hast ein gutes Händchen für Geld, Materialien und lange Projekte. Finanzen, Handwerk, Küche und Design fallen dir leicht.' },
+  Gem: { p: 'Die Zwillinge sind neugierig und schnell. Du sammelst Ideen, Menschen und Fakten und verknüpfst sie schneller als die meisten. Langeweile ist dein Feind, Gespräche sind dein Treibstoff, und fast alles siehst du von zwei Seiten.', s: ['Neugier', 'Witz', 'Anpassungsfähigkeit'], w: ['Unruhe', 'zerstreute Aufmerksamkeit', 'Unentschlossenheit'], l: 'Du brauchst einen Partner, der auch Freund und guter Gesprächspartner ist. Der Funke im Kopf kommt zuerst.', k: 'Du brauchst eine Arbeit mit vielen Gesprächen und Abwechslung. Medien, Lehre und Verkauf fesseln dich länger als Routine.' },
+  Cnc: { p: 'Der Krebs ist der Beschützer. Du spürst die Stimmung, bevor jemand etwas sagt, und vergisst nichts. Zuhause, Familie und deine Leute kommen zuerst, und hinter dem Panzer steckt viel Zärtlichkeit.', s: ['Einfühlungsvermögen', 'Treue', 'Fürsorge'], w: ['wechselnde Launen', 'Nachtragen', 'Rückzug in den Panzer'], l: 'Wenn du dich sicher fühlst, gibst du dich ganz. Du brauchst Wärme, Verlässlichkeit und ein echtes Zuhause.', k: 'Du bist dort gut, wo man sich um Menschen kümmert oder Erinnerungen bewahrt: im Gesundheitswesen, in der Bildung, im Gastgewerbe oder in der Geschichte.' },
+  Leo: { p: 'Der Löwe ist warm und großherzig. Du bringst einen Raum zum Leuchten und magst es, wenn der Raum es bemerkt. Stolz, Großzügigkeit und Treue liegen dir im Blut; du führst ganz natürlich und beschützt deine Leute entschlossen.', s: ['Großzügigkeit', 'Selbstvertrauen', 'Wärme'], w: ['Stolz', 'Bedürfnis nach Aufmerksamkeit', 'Sturheit'], l: 'Romantik und Großzügigkeit liegen dir. Du willst Bewunderung und gibst sie voll zurück.', k: 'Dir steht eine sichtbare Rolle, ob du ein Team leitest, auftrittst, unterrichtest oder die kreative Richtung vorgibst.' },
+  Vir: { p: 'Die Jungfrau ist die Analytikerin. Du siehst Details, die anderen entgehen, und magst es, wenn etwas ordentlich gemacht ist. Du hilfst gern, gibst nicht an und arbeitest genau, und Liebe zeigst du, indem du reparierst, verbesserst und sorgst.', s: ['Genauigkeit', 'Hilfsbereitschaft', 'Zuverlässigkeit'], w: ['Perfektionismus', 'Sorgen', 'Selbstkritik'], l: 'Du zeigst Liebe durch Taten, nicht durch Reden. Du brauchst jemanden, der die kleinen Dinge bemerkt, die du tust.', k: 'Man schätzt dich dort, wo Genauigkeit zählt. Wissenschaft, Gesundheit, Lektorat und Analyse brauchen dein sorgfältiges Auge.' },
+  Lib: { p: 'Die Waage ist die Diplomatin. Du siehst jede Seite, schätzt Gerechtigkeit und Schönheit und weißt, wie man Menschen entspannt. Harmonie ist dir wichtig, manchmal wichtiger, als recht zu bekommen.', s: ['Gerechtigkeitssinn', 'Charme', 'Sinn für Schönheit'], w: ['Unentschlossenheit', 'Konflikte meiden', 'es allen recht machen wollen'], l: 'Partnerschaft steht für dich im Mittelpunkt. Du willst Gleichberechtigung, Eleganz und gegenseitigen Respekt.', k: 'Du kannst verschiedene Wünsche vereinen und achtest dabei auf die Form. Das hilft dir in Recht, Design, Vermittlung und Kundenarbeit.' },
+  Sco: { p: 'Der Skorpion ist intensiv und fokussiert. Du gehst in die Tiefe oder gar nicht, durchschaust Fassaden und hütest deine eigenen Geheimnisse gut. Deine Treue reicht bis zum Ende, und nach jeder Krise verwandelst du dich, statt zu zerbrechen.', s: ['Tiefe', 'Entschlossenheit', 'Treue'], w: ['Eifersucht', 'Verschlossenheit', 'Alles-oder-nichts-Denken'], l: 'Du liebst ganz und leidenschaftlich. Vertrauen steht über allem, und Verrat vergisst du nie.', k: 'Dich zieht an, was andere übersehen. Ermittlungen, Psychologie, Medizin und Finanzen bieten dir genug Tiefe, und in Krisen bleibst du ruhig.' },
+  Oph: { p: 'Der Schlangenträger ist Heiler und Außenseiter. Der astrologische Tierkreis hat dieses Sternbild ausgelassen, und auch du fühlst dich oft ein wenig außerhalb der üblichen Schubladen. Dich ziehen Wissen an, das Reparieren von Kaputtem und das Brechen von Regeln, die keinen Sinn ergeben.', s: ['heilender Instinkt', 'Neugier', 'Unabhängigkeit'], w: ['Unruhe', 'Verschlossenheit', 'alle um dich herum reparieren wollen'], l: 'Du suchst jemanden, der all deine Seiten annimmt. Du beschützt entschlossen und erwartest Ehrlichkeit.', k: 'Du findest gern heraus, was nicht funktioniert und wie man es heilt. Medizin, Wissenschaft, Therapie und Forschung passen deshalb gut zu dir.' },
+  Sgr: { p: 'Der Schütze ist der Entdecker. Du zielst weit, wörtlich auf das Zentrum der Galaxis, und liebst Freiheit, Reisen und große Ideen. Deine Ehrlichkeit kann schroff sein, und dein Optimismus hält andere auf den Beinen.', s: ['Optimismus', 'Ehrlichkeit', 'Freude am Lernen'], w: ['Unruhe', 'Schroffheit', 'zu viel versprechen'], l: 'Du brauchst Freiheit und einen Partner, der zugleich Abenteuergefährte ist.', k: 'Deine Arbeit muss dir Raum zum Wachsen lassen. Reisen, Lehre, Verlagswesen und Wissenschaft geben dir die Weite, die du suchst.' },
+  Cap: { p: 'Der Steinbock ist der Kletterer. Du setzt dir ferne Ziele und erreichst sie Schritt für Schritt, mit trockenem Humor unterwegs. Verantwortung und Ehrgeiz sind bei dir stark; Vertrauen gewinnst du langsam und behältst es.', s: ['Disziplin', 'Verantwortung', 'Ausdauer'], w: ['Arbeitssucht', 'Pessimismus', 'Kälte unter Stress'], l: 'Du nimmst Bindung ernst. Liebe zeigst du durch Stabilität und langfristige Pläne.', k: 'Du baust geduldig auf, was Jahre braucht. Management, Ingenieurwesen und Recht belohnen deine Ausdauer.' },
+  Aqr: { p: 'Der Wassermann ist das Original. Du denkst deiner Zeit voraus, setzt dich für Gerechtigkeit für alle ein und hütest deine Unabhängigkeit. Mit vielen verstehst du dich gut, öffnen tust du dich nur wenigen.', s: ['Originalität', 'Idealismus', 'Unabhängigkeit'], w: ['emotionale Distanz', 'Sturheit', 'Rebellion um der Rebellion willen'], l: 'Bei dir beginnt Liebe meist als Freundschaft. Du brauchst Raum, Ehrlichkeit und einen Menschen, den deine Unabhängigkeit nicht stört.', k: 'Dich interessiert, was als Nächstes kommt und vielen nützt. Technik, Wissenschaft und Aktivismus passen gut zu dir.' },
+  Psc: { p: 'Die Fische sind die Träumer. Du fühlst, was andere fühlen, lebst halb in deiner Fantasie und findest Sinn in Musik, Kunst und kleinen Freundlichkeiten. Zartheit und Intuition sind deine Stärken, und du passt dich fast jeder Strömung an.', s: ['Einfühlungsvermögen', 'Fantasie', 'Intuition'], w: ['Flucht aus der Realität', 'schwache Grenzen', 'fremde Stimmungen aufsaugen'], l: 'Du liebst romantisch und ohne Vorbehalt. Du brauchst Zärtlichkeit und jemanden, der deine Empfindsamkeit schützt.', k: 'Am meisten gibst du dort, wo Fantasie und Fürsorge zusammenkommen: in Kunst, Musik, Heilberufen oder Sozialarbeit.' }
 };
+
+Object.assign(I18N.de.t, {
+  mTitle: 'Wie ihr unter dem echten Himmel zusammenpasst',
+  mNone: 'Eure Planeten bilden keine engen Winkel. Es gibt weder große Reibung noch fertige Rollen, es liegt also an euch.',
+  mHow: 'Der Prozentwert ergibt sich aus den Winkeln zwischen Sonne, Mond, Merkur, Venus und Mars in beiden Horoskopen und daraus, wie gut eure Sonnen-Sternbilder zusammenpassen. Er dient der Unterhaltung und sagt nichts über eine echte Beziehung aus.',
+  mWho: 'Was ihr jeweils mitbringt', mBoth: 'Was ihr gemeinsam habt', mDyn: 'Wie ihr miteinander auskommt', mLinks: 'Verbindungen zwischen euren Horoskopen',
+  mNoT: 'Eine Geburtszeit fehlt, deshalb wurde der Mond dieser Person nicht mitgerechnet.',
+  core: 'Deine Sonne', moonL: 'Dein Mond', riseL: 'Erster Eindruck', doT: 'Probier das', dontT: 'Lass das lieber',
+  riseExp: 'Dieses Sternbild ging bei deiner Geburt am östlichen Horizont auf.',
+  noon: 'Geburtszeit unbekannt, für 12 Uhr berechnet',
+  dQuiet: 'Heute steht kein Planet in engem Winkel zu deiner Sonne, deinem Mond oder deinem Aszendenten.',
+  dNote: 'Ein Transit ist der Winkel zwischen einem Planeten heute und Sonne, Mond oder Aszendent bei deiner Geburt.',
+  foot: 'Die Positionen sind berechnet. Die Horoskope dienen nur der Unterhaltung.', privT: 'Datenschutz'
+});
+I18N.de.how[0] = 'Die Positionen stammen aus Astronomy Engine (Don Cross), einer Open-Source-Bibliothek, die gegen NOVAS und JPL-Ephemeriden auf etwa eine Bogenminute geprüft ist. Alles wird in deinem Browser berechnet.';
+I18N.de.priv = 'Geburtsdatum und Geburtszeit bleiben auf deinem Gerät und werden gelöscht, wenn du den Tab schließt, außer du aktivierst „Meine Daten auf diesem Gerät speichern“. Steht ein Ort nicht in unserer Liste, wird der eingegebene Text zur Suche an Photon (komoot) gesendet. Fotos werden direkt von ESO, ESA, NASA und NOIRLab geladen. Es gibt keine Cookies und kein Tracking.';
+I18N.de.v4 = {
+  near: n => `Dieses Sternbild liegt nicht auf der Sonnenbahn, deshalb lesen wir das nächstgelegene, das darauf liegt: ${n}.`,
+  big: [
+    ['Du legst los, während andere noch diskutieren. Das Fertigmachen ist ein anderes Thema.', 'Deine Gefühle kommen schnell und gehen schnell. Du brauchst Raum, sie sofort zu zeigen.', 'Du wirkst direkt und energisch, als wärst du schon auf dem Sprung.'],
+    ['Du entscheidest dich für das, was hält: vertraute Menschen, gutes Essen und dein eigenes Tempo.', 'Routine und vertraute Orte beruhigen dich. Wer dich drängt, macht dich nur langsamer.', 'Du wirkst ruhig und verlässlich, und man merkt gleich, dass du dich nicht leicht umstimmen lässt.'],
+    ['Dich interessiert von allem ein bisschen, und du denkst am besten laut, im Gespräch.', 'Ein Gefühl verstehst du erst, wenn du darüber gesprochen hast. Lange Stille macht dich unruhig.', 'Du wirkst lebhaft und gesprächig und wechselst das Thema, bevor andere hinterherkommen.'],
+    ['Du passt auf deine Leute auf und merkst dir Kleinigkeiten, die andere längst vergessen haben.', 'Am sichersten fühlst du dich zu Hause. Wenn dich etwas verletzt, ziehst du dich zurück, statt es zu sagen.', 'Du wirkst sanft und vorsichtig und öffnest dich erst, wenn du dein Gegenüber einschätzen kannst.'],
+    ['Du bringst Wärme in jede Runde und freust dich, wenn man deine Mühe bemerkt.', 'Du möchtest hören, dass man dich schätzt. Stillschweigend vorausgesetzt reicht dir nicht.', 'Du wirkst selbstbewusst und fällst auf, sobald du den Raum betrittst.'],
+    ['Du siehst, was nicht ganz stimmt, und es lässt dir keine Ruhe, bis es behoben ist.', 'Ordnung beruhigt dich. Wenn dich etwas beschäftigt, fängst du an aufzuräumen und Listen zu schreiben.', 'Du wirkst gefasst und aufmerksam, wie jemand, der die Anleitung gelesen hat.'],
+    ['Fairness und guter Geschmack sind dir wichtig, und du entscheidest erst, wenn du alle Seiten gehört hast.', 'Streit kostet dich Kraft, deshalb gibst du manchmal nur um des Friedens willen nach.', 'Du wirkst charmant und höflich. Was du wirklich denkst, erfährt man erst später.'],
+    ['Oberflächliches interessiert dich nicht. Wofür du dich entscheidest, das ziehst du ganz durch.', 'Du fühlst stark und zeigst wenig. Vertrauen schenkst du selten, und es ist schwer zurückzugewinnen.', 'Du wirkst ruhig und etwas geheimnisvoll, und man ahnt, dass da mehr ist.'],
+    ['Deine Neugier führt dich über die üblichen Grenzen hinaus, zu allem, was man verstehen oder reparieren kann.', 'Es beruhigt dich, helfen zu können. Vergiss dich dabei nur nicht selbst.', 'Du wirkst ungewöhnlich und etwas verschlossen, deshalb können andere dich schwer einordnen.'],
+    ['Du denkst immer schon an die nächste Reise, Idee oder den nächsten Plan und rechnest damit, dass es gut ausgeht.', 'Du brauchst Freiheit. Sobald dich jemand zu fest hält, suchst du den Ausgang.', 'Du wirkst offen und fröhlich und kommst leicht mit Fremden ins Gespräch.'],
+    ['Du wählst die schwierigeren Ziele und erreichst sie geduldig, Schritt für Schritt.', 'Über Gefühle sprichst du ungern. Dass dir jemand wichtig ist, zeigst du durch Taten.', 'Du wirkst zunächst ernst. Deinen Humor entdeckt, wer bleibt.'],
+    ['Du denkst anders als dein Umfeld, und es stört dich nicht, wenn andere dafür etwas Zeit brauchen.', 'Du brauchst deinen eigenen Raum und denkst über ein Gefühl nach, bevor du es zeigst.', 'Du wirkst freundlich, mit ein wenig Abstand.'],
+    ['Du spürst Stimmungen und Zwischentöne, die anderen entgehen, und deine Fantasie macht nie Pause.', 'Du nimmst die Stimmung anderer leicht an, deshalb brauchst du regelmäßig Zeit für dich.', 'Du wirkst sanft und ein wenig abwesend, als würdest du nebenbei deiner eigenen Musik lauschen.']
+  ],
+  pl3: [
+    ['Du entscheidest schnell und sagst, was du denkst, manchmal bevor der Gedanke fertig ist.', 'Wenn dir jemand gefällt, zeigst du es sofort und ohne Spielchen.', 'Am besten arbeitest du in kurzen, kräftigen Schüben. Warten nervt dich.'],
+    ['Du denkst langsam und gründlich und änderst eine Meinung nur selten.', 'Du liebst beständig. Verlässliche Menschen und gut gemachte Dinge ziehen dich an.', 'Du kommst langsam in Gang, gibst dann aber nicht auf. Dein Ärger kommt spät und hält lange an.'],
+    ['Du lernst schnell, springst zwischen Themen und hast immer noch eine Frage.', 'Ein gutes Gespräch gewinnt dich. Langeweile kühlt dich schneller ab als ein Streit.', 'Du machst mehreres gleichzeitig und klärst Konflikte mit Worten.'],
+    ['Von Gesprächen bleibt dir vor allem das Gefühl in Erinnerung, nicht nur der Wortlaut.', 'Liebe zeigst du durch Fürsorge: Du kochst, rufst an und vergisst kein wichtiges Datum.', 'Du näherst dich Zielen auf Umwegen und kämpfst am stärksten, wenn du deine Leute schützt.'],
+    ['Du sprichst überzeugend und begeisterst andere leicht für deine Idee.', 'Du liebst großzügig und sichtbar und wünschst dir ebenso viel Aufmerksamkeit.', 'Dein Stolz treibt dich an. Am meisten gibst du, wenn das Ergebnis deins ist und jemand es sieht.'],
+    ['Dir fallen Fehler und Details auf, und Informationen sollen für dich stimmen.', 'Liebe zeigst du in Kleinigkeiten, die jemandem den Tag erleichtern.', 'Du arbeitest ordentlich und ausdauernd. Halbe Sachen stören dich.'],
+    ['Du wägst beide Seiten ab, bevor du etwas sagst, deshalb kommen Entscheidungen manchmal spät.', 'In der Liebe suchst du Gleichgewicht, gute Umgangsformen und jemanden, mit dem es leicht ist.', 'Du verhandelst lieber, als anzugreifen, aber Ungerechtigkeit bringt dich in Bewegung.'],
+    ['Du fragst weiter, bis du die eigentliche Antwort hast.', 'Du liebst ganz oder gar nicht, und Vertrauen ist dir wichtiger als Romantik.', 'Du hast enorme Ausdauer und verrätst Pläne erst, wenn sie fertig sind.'],
+    ['Du verbindest Wissen aus verschiedenen Gebieten und gibst dich nie mit „das macht man eben so“ zufrieden.', 'Dich ziehen ungewöhnliche Menschen an und Beziehungen, aus denen man etwas lernt.', 'Du handelst, wenn etwas repariert werden muss, auch wenn niemand gefragt hat.'],
+    ['Du siehst das große Ganze und sprichst ehrlich, manchmal ehrlicher, als es angenehm ist.', 'Du liebst unbeschwert und mit Humor. Du brauchst jemanden, der mit dir auf Reisen geht.', 'Du bist schnell begeistert und sofort unterwegs. Kleine Details bremsen dich.'],
+    ['Du denkst praktisch: was zu tun ist, in welcher Reihenfolge und bis wann.', 'In der Liebe bist du vorsichtig, aber wenn du dich bindest, denkst du langfristig.', 'Du teilst dir die Kraft für lange Strecken ein und kommst an, wo andere aufgegeben haben.'],
+    ['Du findest Lösungen auf ungewohnten Wegen und magst Themen, über die noch niemand spricht.', 'Liebe beginnt bei dir als Freundschaft und kühlt ohne Freiheit schnell ab.', 'Dich bewegt eine Idee, kein Befehl.'],
+    ['Du denkst in Bildern und Eindrücken, deshalb spürst du manches leichter, als du es erklären kannst.', 'Du liebst zärtlich und romantisch und übersiehst Schwächen manchmal lieber.', 'Du arbeitest in Wellen: Mit Inspiration kommst du weit, ohne sie kaum vom Fleck.']
+  ],
+  gp: {
+    Jupiter: 'Jupiter zeigt im Horoskop, wo dir Dinge leichter gelingen.', Saturn: 'Saturn zeigt, wo du Geduld und Verantwortung lernst.',
+    Uranus: 'Uranus beschreibt, was deine Generation verändert hat und wogegen sie sich aufgelehnt hat.', Neptune: 'Neptun beschreibt, wovon deine Generation geträumt hat.', Pluto: 'Pluto beschreibt die großen Umbrüche, die deine Generation erlebt hat.'
+  },
+  span: (p, c, a, b) => `Dieses Sternbild durchquerte er vom ${a} bis zum ${b}. Diese Position teilst du mit den meisten, die in dieser Zeit geboren wurden.`,
+  rel: [
+    'Der Widder bringt Initiative und Ehrlichkeit mit. Er braucht jemanden, der ein schnelles Wort nicht übel nimmt.',
+    'Der Stier bringt Beständigkeit und Zärtlichkeit im Alltag mit. Er braucht Zeit und mag keine plötzlichen Änderungen.',
+    'Die Zwillinge bringen Gespräche, Humor und neue Ideen mit. Sie brauchen Gesellschaft, die ihr Tempo mithält.',
+    'Der Krebs bringt Fürsorge und ein Gefühl von Zuhause mit. Er muss wissen, dass niemand über seine Empfindsamkeit lacht.',
+    'Der Löwe bringt Wärme, Spaß und Großzügigkeit mit. Er braucht jemanden, der seine Mühe bemerkt.',
+    'Die Jungfrau bringt Aufmerksamkeit und praktische Hilfe mit. Sie braucht jemanden, der ihre Hinweise nicht als Angriff versteht.',
+    'Die Waage bringt Takt und Gespür für andere mit. Sie braucht jemanden, der fragt, was sie selbst eigentlich möchte.',
+    'Der Skorpion bringt Treue und Tiefe mit. Er braucht völlige Ehrlichkeit, und zwar von Anfang an.',
+    'Der Schlangenträger bringt Neugier und Hilfsbereitschaft mit. Er braucht jemanden, der sich auch um ihn kümmert.',
+    'Der Schütze bringt gute Laune und Abenteuer mit. Er braucht die Freiheit, manchmal allein loszuziehen.',
+    'Der Steinbock bringt Verlässlichkeit und einen langfristigen Plan mit. Er braucht Geduld, bis er sich entspannt.',
+    'Der Wassermann bringt einen frischen Blick und Respekt vor der Freiheit anderer mit. Er braucht Raum, auch wenn alles gut läuft.',
+    'Die Fische bringen Zärtlichkeit und Fantasie mit. Sie brauchen jemanden, der sie nicht für überempfindlich hält.'
+  ],
+  same: 'Eure Sonne steht im selben Sternbild, deshalb erkennt ihr euch schnell ineinander wieder. Ihr teilt auch dieselben Schwächen, also ist es gut, wenn wenigstens eine Seite aufhören kann.',
+  dyn: {
+    FF: 'Ihr seid beide schnell Feuer und Flamme, langweilig wird es also nicht. Sprecht ab, wer wann führt, sonst wird es ein Wettkampf.',
+    FE: 'Eine Seite gibt Gas, die andere schaut auf die Tankanzeige. Das klappt gut, sobald ihr es als Arbeitsteilung seht und nicht als Bremse.',
+    FA: 'Eine Seite hat die Idee, die andere fängt sofort an. An Energie fehlt es euch nicht, eher an jemandem, der die Sache zu Ende bringt.',
+    FW: 'Eine Seite reagiert sofort, die andere muss erst spüren, was los ist. Ein ruhigerer Ton hier und klarere Worte dort helfen viel.',
+    EE: 'Euch beiden sind Absprachen, Routine und Sicherheit wichtig, deshalb baut ihr leicht etwas Gemeinsames auf. Macht ab und zu absichtlich etwas Ungeplantes.',
+    EA: 'Eine Seite möchte über Möglichkeiten reden, die andere wissen, was konkret passiert. Am besten bekommt jede Idee gleich einen Termin.',
+    EW: 'Eine Seite gibt Sicherheit, die andere Wärme. Das ist eine ruhige und haltbare Mischung, solange ihr Unzufriedenheit nicht verschweigt.',
+    AA: 'Das Gespräch läuft von selbst, und die Themen gehen euch selten aus. Schwerer fällt es euch zuzugeben, dass etwas persönlich ist und wehtut.',
+    AW: 'Eine Seite erklärt Gefühle, die andere lebt sie. Fragt vor einem Rat, ob eine Lösung gewünscht ist oder nur jemand, der zuhört.',
+    WW: 'Ihr versteht euch ohne viele Worte. Genauso leicht steckt ihr euch mit schlechter Laune an, deshalb tut etwas Zeit getrennt gut.'
+  },
+  link: {
+    SunSun: ['Euch sind ähnliche Dinge wichtig, deshalb fühlt ihr euch schnell verstanden.', 'Ihr unterstützt euch ohne große Mühe und findet leicht eine gemeinsame Richtung.', 'Ihr wollt Verschiedenes und habt beide gern das letzte Wort. Sprecht Absprachen laut aus.'],
+    MoonMoon: ['Ihr reagiert ähnlich und beruhigt euch ähnlich, das macht den Alltag angenehm.', 'Ihr spürt leicht, wie es der anderen Person geht, und wisst, wann sie Ruhe braucht.', 'In schweren Zeiten braucht ihr Gegensätzliches: Eine Seite will reden, die andere Ruhe. Gut, wenn ihr das vorher wisst.'],
+    SunMoon: ['Deine Gegenwart gibt der anderen Person Sicherheit.', 'Was du ganz selbstverständlich tust, tut der anderen Person gut. Bei dir kann sie sich entspannen.', 'Deine Ziele und die Stimmung der anderen Person geraten manchmal aneinander. Frag nach, bevor du Schlüsse ziehst.'],
+    MoonSun: ['Bei der anderen Person fühlst du dich zu Hause, auch nach langer Pause.', 'Die andere Person muntert dich leicht auf, ohne sich anzustrengen.', 'Die andere Person merkt nicht immer, wenn dich etwas getroffen hat. Sag es, statt darauf zu warten.'],
+    VenusMars: ['Die Anziehung ist stark und gegenseitig, und ihr spürt sie beide schnell.', 'Die andere Person ergreift die Initiative genau dann, wenn es dir passt. Flirten fällt euch leicht.', 'Die Anziehung ist da, aber euer Tempo ist verschieden. Was für eine Seite Leidenschaft ist, kann für die andere Druck sein.'],
+    MarsVenus: ['Deine direkte Art wirkt anziehend, und das merkt man.', 'Deine Initiative kommt gut an, du musst also nichts beweisen.', 'Deine Begeisterung ist der anderen Person manchmal zu viel. Etwas Geduld bewirkt hier viel.'],
+    VenusVenus: ['Ihr mögt dieselben Dinge und zeigt Zuneigung auf ähnliche Weise.', 'Eure Vorlieben ergänzen sich gut, von der Musik bis zum Wochenende.', 'Ihr zeigt Liebe unterschiedlich. Fragt ruhig nach, was Aufmerksamkeit für die andere Person bedeutet.'],
+    MercuryMercury: ['Ihr denkt ähnlich und führt oft denselben Gedanken zu Ende.', 'Reden fällt euch leicht, und Absprachen sind schnell getroffen.', 'Denselben Satz könnt ihr völlig verschieden verstehen. Wiederholt Wichtiges in eigenen Worten.']
+  },
+  verd: ['Vieles fällt euch leicht. Pflegt das und nehmt es nicht als selbstverständlich hin.', 'Ihr habt eine gute Grundlage und ein paar Unterschiede, die es spannend halten.', 'Manches läuft von selbst, für anderes müsst ihr etwas tun.', 'Ihr seid sehr verschieden. Das kann eine Stärke sein, wenn ihr offen redet.']
+};
+
+// More everyday advice per constellation (6 + 6), added to the two of each in rd.
+{ const A = {
+  Ari: [["Melde dich als Erstes", "Schlag selbst einen Plan vor", "Lauf überschüssige Energie ab", "Bring eine Kleinigkeit von gestern zu Ende", "Sag in einem Satz, was du willst", "Probier etwas, das du noch nicht kannst"],
+        ["Anderen ins Wort fallen", "Nach dem ersten Rückschlag aufgeben", "Im Ärger entscheiden", "Einen Termin zusagen, den du nicht schaffst", "Einen Witz als Angriff verstehen", "Das Aufwärmen auslassen"]],
+  Tau: [["Koch etwas, das länger als eine halbe Stunde braucht", "Geh ohne Kopfhörer spazieren", "Prüf, was deine Abos kosten", "Gieß die Pflanzen", "Schlaf eine Stunde länger", "Reparier etwas, statt es neu zu kaufen"],
+        ["Eine Idee ablehnen, nur weil sie neu ist", "Aus Langeweile einkaufen", "Schweigen, wenn dich etwas stört", "An einem Plan festhalten, der nicht funktioniert", "Den Arzttermin aufschieben", "Vor dem Bildschirm essen"]],
+  Gem: [["Stell eine Frage, deren Antwort du nicht kennst", "Ruf an, statt zu tippen", "Schreib die Idee auf, bevor sie weg ist", "Lies den ganzen Artikel, nicht nur die Überschrift", "Mach zwei Leute miteinander bekannt", "Räum die Notizen auf dem Handy auf"],
+        ["Fremde Geheimnisse weitererzählen", "Zwei Dinge für dieselbe Stunde zusagen", "Antworten, während andere noch reden", "In Kommentaren streiten", "Das Thema wechseln, wenn es ernst wird", "Das Handy mit ins Bett nehmen"]],
+  Cnc: [["Schau alte Fotos an", "Lad jemanden zum Kaffee oder Essen ein", "Sag, was dich verletzt hat", "Richte dir eine eigene Ecke ein", "Schreib eine Familiengeschichte oder ein Rezept auf", "Umarme jemanden"],
+        ["Raten, was andere denken, statt zu fragen", "Einen alten Streit aufwärmen", "Dich um alle kümmern außer um dich", "„Ist nichts“ sagen, wenn doch etwas ist", "Dinge aufheben, die dich traurig machen", "Grundlos absagen"]],
+  Leo: [["Freu dich über den Erfolg anderer", "Zeig jemandem, woran du arbeitest", "Tanz beim Aufräumen", "Organisier ein Treffen", "Teile das Lob mit dem Team", "Mach etwas Schönes nur für dich"],
+        ["Dich mit den Posts anderer vergleichen", "Einen Rat als Beleidigung hören", "Ein Gespräch übernehmen, in dem es nicht um dich geht", "So tun, als wäre alles gut", "Geld ausgeben, um Eindruck zu machen", "Schmollen, wenn niemand antwortet"]],
+  Vir: [["Schick ab, was schon gut genug ist", "Streich eine Aufgabe von der Liste", "Bedank dich für eine Kleinigkeit", "Mach Pause, bevor du sie brauchst", "Frag erst, ob Hilfe erwünscht ist", "Erzähl von einem eigenen Erfolg"],
+        ["Dasselbe zum dritten Mal prüfen", "Ein Kompliment mit „war doch nichts“ abtun", "Reparieren, was funktioniert", "Eine Aufgabe übernehmen, weil du schneller bist", "Dir im Voraus Sorgen machen", "Das Mittagessen wegen der Arbeit auslassen"]],
+  Lib: [["Entscheide etwas in fünf Minuten", "Sag Nein, ohne es zu erklären", "Stell eine Sache um, damit der Raum schöner wird", "Hilf zweien, sich zu versöhnen", "Besuch eine Ausstellung oder ein Konzert", "Frag erst dich, dann die anderen"],
+        ["„Mir egal“ sagen, wenn es das nicht ist", "Ein unangenehmes Gespräch aufschieben", "Deine Meinung der Runde anpassen", "Dich für fremde Fehler entschuldigen", "Zwanzig Optionen vergleichen", "Auf den perfekten Moment warten"]],
+  Sco: [["Schließ ein Kapitel, das längst vorbei ist", "Frag, was du wirklich wissen willst", "Sag jemandem, dass du ihm vertraust", "Finde heraus, wie etwas innen funktioniert", "Verbring einen Abend offline", "Verzeih eine Kleinigkeit"],
+        ["Menschen testen, statt zu fragen", "Mit Schweigen strafen", "In alten Nachrichten wühlen", "Vom Schlimmsten ausgehen", "Ein Geheimnis tragen, das dich belastet", "Den Ärger bis morgen aufheben"]],
+  Oph: [["Frag „Wie geht’s?“ und warte die Antwort ab", "Reparier eine Sache zu Hause", "Lies etwas außerhalb deines Fachs", "Bitte auch für dich um Hilfe", "Verbring eine Stunde mit etwas Zwecklosem", "Prüf die Quelle, bevor du etwas teilst"],
+        ["Ungefragt Rat geben", "Fremde Probleme zu deinen machen", "Eine Regel brechen, die dich schützt", "Deine Müdigkeit übergehen", "Verbergen, was dich beschäftigt", "Dir online selbst Diagnosen stellen"]],
+  Sgr: [["Nimm einen anderen Heimweg", "Lern „Hallo“ in einer neuen Sprache", "Fahr für ein paar Stunden raus", "Lies dein Buch zu Ende", "Bring jemanden zum Lachen", "Schau nach einem Ticketpreis, nur aus Neugier"],
+        ["Die Wahrheit so hart wie möglich sagen", "Jede Einladung annehmen", "Zu spät kommen, weil „noch Zeit ist“", "Vor dem langweiligen Teil weglaufen", "Jemanden überreden, der nicht will", "Dein Erspartes für eine Laune ausgeben"]],
+  Cap: [["Klapp den Laptop zur vereinbarten Zeit zu", "Feier etwas, das du geschafft hast", "Ruf jemanden ohne Anlass an", "Gib eine Aufgabe ab", "Geh den Plan für nächsten Monat durch", "Sag, was du fühlst, auch wenn es kurz ist"],
+        ["Den Tag nur an der Leistung messen", "Hilfe aus Stolz ablehnen", "Mit Kopfschmerzen weiterarbeiten", "Nur sehen, was fehlt", "Erholung aufschieben, „bis es ruhiger wird“", "Einen Witz machen, statt zu antworten"]],
+  Aqr: [["Unterstütz einen Verein oder eine Aktion vor Ort", "Schalte eine Stunde lang Benachrichtigungen aus", "Hör dir eine Meinung an, die du nicht teilst", "Probier ein neues Werkzeug oder eine neue Methode", "Schreib einem Freund, von dem du lange nichts gehört hast", "Ändere eine Woche lang eine Gewohnheit"],
+        ["Nur aus Prinzip widersprechen", "Gefühle wie eine Theorie erklären", "Aus dem Gruppenchat verschwinden", "Etwas verwerfen, nur weil es alt ist", "Annehmen, dass dich niemand versteht", "Besorgte Freunde ohne Antwort lassen"]],
+  Psc: [["Schreib deinen Traum gleich nach dem Aufwachen auf", "Mal oder spiel etwas schlecht und hab Spaß daran", "Setz eine klare Grenze", "Verbring Zeit am Wasser", "Tu einer fremden Person einen kleinen Gefallen", "Bezahl eine Rechnung vor der Frist"],
+        ["Ja sagen, wenn du Nein meinst", "Noch eine Folge schauen, statt zu schlafen", "Jemanden retten, der das nicht will", "Hoffen, dass sich das Problem von selbst löst", "Vor lauter Freude das Essen vergessen", "Das Schweigen anderer als deine Schuld sehen"]]
+};
+for (const s in A) { I18N.de.rd[s].do.push(...A[s][0]); I18N.de.rd[s].dont.push(...A[s][1]); } }
 
 I18N.it = (() => {
 const FEM = { Moon: 1, Venus: 1 };
@@ -2073,7 +2710,7 @@ return {
     Neptune: ['Fu trovato prima con la matematica: previsto da Le Verrier e avvistato da Galle nel 1846.', 'Probabilmente Galileo lo vide nel 1612 e lo annotò come una stella.', 'Ha i venti più veloci del Sistema solare, oltre 2000 km/h.', 'Un anno nettuniano dura circa 165 anni terrestri.', 'La sua luna più grande, Tritone, gira al contrario ed è stata probabilmente catturata dalla Fascia di Kuiper.', 'Su Tritone ci sono geyser di azoto.', 'Solo la Voyager 2 lo ha visitato, nel 1989.', 'Emette circa 2,6 volte più energia di quanta ne riceva dal Sole.', 'La luce del Sole impiega circa quattro ore a raggiungerlo.', 'È troppo debole per l’occhio nudo: serve un binocolo o un telescopio.']
   },
   dso: {
-    pleiades: { n: 'Le Pleiadi (M45)', ty: 'Ammasso aperto · 444 anni luce', f: ['L’ammasso luminoso più vicino, nato circa 100 milioni di anni fa.', 'Quasi tutti vedono sei stelle; sotto cieli bui se ne contano più di una dozzina. In Giappone si chiama Subaru.'], hs: 'Attiri le persone: un pianeta qui accende la tua cerchia di amici e il tuo talento nel riunire la gente.' },
+    pleiades: { n: 'Le Pleiadi (M45)', ty: 'Ammasso aperto · 444 anni luce', f: ['Uno degli ammassi stellari più vicini, nato circa 100 milioni di anni fa.', 'Quasi tutti vedono sei stelle; sotto cieli bui se ne contano più di una dozzina. In Giappone si chiama Subaru.'], hs: 'Attiri le persone: un pianeta qui accende la tua cerchia di amici e il tuo talento nel riunire la gente.' },
     hyades: { n: 'Le Iadi e Aldebaran', ty: 'Ammasso aperto · 153 anni luce', f: ['L’ammasso aperto più vicino alla Terra, forma la V del muso del Toro.', 'Aldebaran non ne fa parte: sta davanti, a meno della metà della distanza.'], hs: 'Appartieni al tuo gruppo e allo stesso tempo spicchi.' },
     crab: { n: 'Nebulosa del Granchio (M1)', ty: 'Resto di supernova · 6500 anni luce', f: ['I resti di una stella la cui esplosione fu registrata dagli astronomi cinesi nel 1054.', 'Al suo centro una pulsar ruota 30 volte al secondo.'], hs: 'Trasformazione dopo un grande botto: ti ricostruisci più in fretta e più brillante di quanto chiunque si aspetti.' },
     m35: { n: 'M35', ty: 'Ammasso aperto · 2800 anni luce', f: ['Un ricco ammasso di centinaia di stelle ai piedi dei Gemelli.', 'Nello stesso campo del telescopio c’è NGC 2158, un ammasso molto più vecchio e lontano.'], hs: 'Vedi il dettaglio e il quadro generale con un solo sguardo.' },
@@ -2179,20 +2816,144 @@ Object.assign(I18N.it.t, {
   needTime: 'Per un oroscopo più dettagliato inserisci l’ora di nascita. Senza di essa non possiamo trovare il tuo vero ascendente, e la Luna potrebbe essere spostata fino a una costellazione.'
 });
 I18N.it.life = {
-  Ari: { p: 'L’Ariete è chi dà il via nel cielo. Parti in testa e pensi strada facendo, e il tuo entusiasmo mette in moto anche gli altri. Ami le sfide, i risultati rapidi e le risposte sincere. Aspettare è la tua attività meno amata.', s: ['coraggio', 'iniziativa', 'sincerità'], w: ['impazienza', 'rabbia facile', 'progetti lasciati a metà'], l: 'Ti innamori in fretta e lo mostri apertamente. Ti serve qualcuno che tenga il passo e non faccia giochetti.', k: 'Il meglio nel far partire le cose: nuovi progetti, vendite, sport, tutto ciò che ha un colpo di pistola alla partenza.' },
-  Tau: { p: 'Il Toro è costante e sensuale. Costruisci piano e conservi ciò che costruisci. Comodità, buon cibo, bellezza e affidabilità contano per te, e la gente si fida perché non cambi idea ogni settimana.', s: ['pazienza', 'lealtà', 'senso pratico'], w: ['testardaggine', 'resistenza al cambiamento', 'possessività'], l: 'Partenza lenta, fedeltà per sempre. Mostri amore con cura, presenza e piccole comodità.', k: 'Bravura con soldi, materiali e progetti lunghi: finanza, artigianato, cibo, design.' },
-  Gem: { p: 'I Gemelli sono curiosi e veloci. Raccogli idee, persone e fatti e li colleghi più in fretta di quasi tutti. La noia è la tua nemica, la conversazione il tuo carburante, e vedi quasi ogni cosa da due lati.', s: ['curiosità', 'spirito', 'adattabilità'], w: ['irrequietezza', 'attenzione dispersa', 'indecisione'], l: 'Ti serve un partner che sia anche amico e buon interlocutore. La scintilla nella testa viene prima.', k: 'Parole, reti e varietà: media, insegnamento, vendite, tutto ciò che ha molte parti in movimento.' },
-  Cnc: { p: 'Il Cancro è il protettore. Senti l’umore prima che qualcuno parli e ricordi tutto. Casa, famiglia e la tua gente vengono prima, e dietro il guscio c’è tanta tenerezza.', s: ['empatia', 'lealtà', 'premura'], w: ['umore variabile', 'rancori', 'chiusura nel guscio'], l: 'Quando ti senti al sicuro, ti doni completamente. Ti servono calore, affidabilità e una vera casa.', k: 'Cura e memoria: salute, istruzione, ospitalità, storia, tutto ciò che protegge le persone.' },
-  Leo: { p: 'Il Leone è caloroso e generoso. Illumini una stanza e ti piace quando la stanza se ne accorge. Orgoglio, generosità e lealtà ti scorrono nel sangue; guidi in modo naturale e proteggi i tuoi con forza.', s: ['generosità', 'fiducia in sé', 'calore'], w: ['orgoglio', 'bisogno di attenzione', 'testardaggine'], l: 'Romanticismo e generosità ti vengono naturali. Vuoi ammirazione e la restituisci per intero.', k: 'Tutto ciò che ha un palco: guida, spettacolo, direzione creativa, insegnamento.' },
-  Vir: { p: 'La Vergine è l’analista. Noti dettagli che agli altri sfuggono e ti piace quando le cose sono fatte bene. Aiuti volentieri, non ti vanti e lavori con precisione, e mostri amore aggiustando, migliorando e prendendoti cura.', s: ['precisione', 'disponibilità', 'affidabilità'], w: ['perfezionismo', 'preoccupazioni', 'autocritica'], l: 'Mostri amore con i fatti, non con i discorsi. Ti serve qualcuno che noti le piccole cose che fai.', k: 'Sistemi e qualità: scienza, salute, revisione, analisi, tutto ciò che richiede un occhio attento.' },
-  Lib: { p: 'La Bilancia è la diplomatica. Vedi ogni lato, apprezzi giustizia e bellezza e sai mettere la gente a proprio agio. L’armonia conta per te, a volte più dell’avere ragione.', s: ['senso di giustizia', 'fascino', 'senso del bello'], w: ['indecisione', 'evitare i conflitti', 'voler accontentare tutti'], l: 'La coppia per te è centrale. Vuoi parità, eleganza e rispetto reciproco.', k: 'Equilibrio ed estetica: diritto, design, mediazione, diplomazia, lavoro con i clienti.' },
-  Sco: { p: 'Lo Scorpione è intenso e concentrato. Vai in profondità o per niente, vedi oltre le apparenze e custodisci bene i tuoi segreti. La tua lealtà arriva fino in fondo, e dopo ogni crisi ti trasformi invece di spezzarti.', s: ['profondità', 'determinazione', 'lealtà'], w: ['gelosia', 'riservatezza eccessiva', 'pensiero tutto o niente'], l: 'Ami in modo totale e appassionato. La fiducia viene prima di tutto, e un tradimento non lo dimentichi.', k: 'Ricerca e cose nascoste: indagini, psicologia, medicina, finanza, gestione delle crisi.' },
-  Oph: { p: 'L’Ofiuco è il guaritore e l’outsider. Lo zodiaco astrologico ha lasciato fuori questa costellazione, e anche tu spesso ti senti un po’ fuori dagli schemi. Ti attirano il sapere, aggiustare ciò che è rotto e infrangere le regole senza senso.', s: ['istinto di cura', 'curiosità', 'indipendenza'], w: ['irrequietezza', 'segretezza', 'voler aggiustare tutti intorno a te'], l: 'Cerchi qualcuno che accetti tutti i tuoi lati. Proteggi con forza e pretendi sincerità.', k: 'Cura e scoperta: medicina, scienza, terapia, ricerca, tutto ciò che è fuori dal comune.' },
-  Sgr: { p: 'Il Sagittario è l’esploratore. Miri lontano, letteralmente al centro della galassia, e ami libertà, viaggi e grandi idee. La tua sincerità può essere brusca, e il tuo ottimismo tiene in piedi gli altri.', s: ['ottimismo', 'sincerità', 'amore per lo studio'], w: ['irrequietezza', 'modi bruschi', 'promettere troppo'], l: 'Ti servono libertà e un partner che sia anche compagno d’avventura.', k: 'Orizzonti ampi: viaggi, insegnamento, editoria, scienza, tutto ciò che ha spazio per crescere.' },
-  Cap: { p: 'Il Capricorno è lo scalatore. Ti dai obiettivi lontani e li raggiungi passo dopo passo, con un umorismo asciutto lungo la strada. Responsabilità e ambizione sono forti in te; la fiducia la conquisti piano e la mantieni.', s: ['disciplina', 'responsabilità', 'resistenza'], w: ['stacanovismo', 'pessimismo', 'freddezza sotto stress'], l: 'Prendi l’impegno sul serio. Mostri amore con stabilità e progetti a lungo termine.', k: 'Struttura e guida: management, ingegneria, diritto, tutto ciò che si costruisce negli anni.' },
-  Aqr: { p: 'L’Acquario è l’originale. Pensi in anticipo sui tempi, tieni alla giustizia per tutti e difendi la tua indipendenza. Vai d’accordo con molti, ma ti apri con pochi.', s: ['originalità', 'idealismo', 'indipendenza'], w: ['distanza emotiva', 'testardaggine', 'ribellione fine a sé stessa'], l: 'Prima l’amicizia. Ti servono spazio, sincerità e un partner a cui la tua indipendenza non pesi.', k: 'Innovazione e comunità: tecnologia, scienza, attivismo, tutto ciò che è nuovo.' },
-  Psc: { p: 'I Pesci sono i sognatori. Senti ciò che sentono gli altri, vivi per metà nell’immaginazione e trovi senso nella musica, nell’arte e nelle piccole gentilezze. Tenerezza e intuito sono i tuoi punti di forza, e ti adatti a quasi ogni corrente.', s: ['empatia', 'immaginazione', 'intuito'], w: ['fuga dalla realtà', 'confini deboli', 'assorbire l’umore altrui'], l: 'Romanticismo e dedizione. Ti servono tenerezza e qualcuno che protegga la tua sensibilità.', k: 'Immaginazione e cura: arte, musica, cura, lavoro sociale, tutto ciò che tocca le persone.' }
+  Ari: { p: 'L’Ariete è chi dà il via nel cielo. Parti in testa e pensi strada facendo, e il tuo entusiasmo mette in moto anche gli altri. Ami le sfide, i risultati rapidi e le risposte sincere. Aspettare è la tua attività meno amata.', s: ['coraggio', 'iniziativa', 'sincerità'], w: ['impazienza', 'rabbia facile', 'progetti lasciati a metà'], l: 'Ti innamori in fretta e lo mostri apertamente. Ti serve qualcuno che tenga il passo e non faccia giochetti.', k: 'Dai il meglio quando c’è qualcosa da avviare. Nuovi progetti, vendite e sport fanno per te, come tutto ciò che ha un inizio chiaro.' },
+  Tau: { p: 'Il Toro è costante e sensuale. Costruisci piano e conservi ciò che costruisci. Comodità, buon cibo, bellezza e affidabilità contano per te, e la gente si fida perché non cambi idea ogni settimana.', s: ['pazienza', 'lealtà', 'senso pratico'], w: ['testardaggine', 'resistenza al cambiamento', 'possessività'], l: 'Parti con calma, ma poi resti fedele. Mostri amore con cura, presenza e piccole comodità.', k: 'Te la cavi bene con i soldi, i materiali e i progetti lunghi: finanza, artigianato, cucina e design ti vengono facili.' },
+  Gem: { p: 'I Gemelli sono curiosi e veloci. Raccogli idee, persone e fatti e li colleghi più in fretta di quasi tutti. La noia è la tua nemica, la conversazione il tuo carburante, e vedi quasi ogni cosa da due lati.', s: ['curiosità', 'spirito', 'adattabilità'], w: ['irrequietezza', 'attenzione dispersa', 'indecisione'], l: 'Ti serve un partner che sia anche amico e buon interlocutore. La scintilla nella testa viene prima.', k: 'Ti serve un lavoro pieno di conversazioni e cambiamenti. Media, insegnamento e vendite catturano la tua attenzione più della routine.' },
+  Cnc: { p: 'Il Cancro è il protettore. Senti l’umore prima che qualcuno parli e ricordi tutto. Casa, famiglia e la tua gente vengono prima, e dietro il guscio c’è tanta tenerezza.', s: ['empatia', 'lealtà', 'premura'], w: ['umore variabile', 'rancori', 'chiusura nel guscio'], l: 'Quando ti senti al sicuro, ti doni completamente. Ti servono calore, affidabilità e una vera casa.', k: 'Lavori bene dove ci si prende cura delle persone o si custodisce la memoria: nella sanità, nell’istruzione, nell’ospitalità o nella storia.' },
+  Leo: { p: 'Il Leone è caloroso e generoso. Illumini una stanza e ti piace quando la stanza se ne accorge. Orgoglio, generosità e lealtà ti scorrono nel sangue; guidi in modo naturale e proteggi i tuoi con forza.', s: ['generosità', 'fiducia in sé', 'calore'], w: ['orgoglio', 'bisogno di attenzione', 'testardaggine'], l: 'Romanticismo e generosità ti vengono naturali. Vuoi ammirazione e la restituisci per intero.', k: 'Ti si addice un ruolo visibile, che si tratti di guidare un gruppo, esibirti, insegnare o dare la direzione creativa.' },
+  Vir: { p: 'La Vergine è l’analista. Noti dettagli che agli altri sfuggono e ti piace quando le cose sono fatte bene. Aiuti volentieri, non ti vanti e lavori con precisione, e mostri amore aggiustando, migliorando e prendendoti cura.', s: ['precisione', 'disponibilità', 'affidabilità'], w: ['perfezionismo', 'preoccupazioni', 'autocritica'], l: 'Mostri amore con i fatti, non con i discorsi. Ti serve qualcuno che noti le piccole cose che fai.', k: 'Ti apprezzano dove conta la precisione. Scienza, sanità, revisione e analisi hanno bisogno del tuo occhio attento.' },
+  Lib: { p: 'La Bilancia è la diplomatica. Vedi ogni lato, apprezzi giustizia e bellezza e sai mettere la gente a proprio agio. L’armonia conta per te, a volte più dell’avere ragione.', s: ['senso di giustizia', 'fascino', 'senso del bello'], w: ['indecisione', 'evitare i conflitti', 'voler accontentare tutti'], l: 'La coppia per te è centrale. Vuoi parità, eleganza e rispetto reciproco.', k: 'Sai conciliare desideri diversi senza trascurare la forma. Questo ti aiuta nel diritto, nel design, nella mediazione e con i clienti.' },
+  Sco: { p: 'Lo Scorpione è intenso e concentrato. Vai in profondità o per niente, vedi oltre le apparenze e custodisci bene i tuoi segreti. La tua lealtà arriva fino in fondo, e dopo ogni crisi ti trasformi invece di spezzarti.', s: ['profondità', 'determinazione', 'lealtà'], w: ['gelosia', 'riservatezza eccessiva', 'pensiero tutto o niente'], l: 'Ami in modo totale e appassionato. La fiducia viene prima di tutto, e un tradimento non lo dimentichi.', k: 'Ti attrae ciò che agli altri sfugge. Indagini, psicologia, medicina e finanza ti offrono profondità, e nelle crisi mantieni la calma.' },
+  Oph: { p: 'L’Ofiuco è il guaritore e l’outsider. Lo zodiaco astrologico ha lasciato fuori questa costellazione, e anche tu spesso ti senti un po’ fuori dagli schemi. Ti attirano il sapere, aggiustare ciò che è rotto e infrangere le regole senza senso.', s: ['istinto di cura', 'curiosità', 'indipendenza'], w: ['irrequietezza', 'segretezza', 'voler aggiustare tutti intorno a te'], l: 'Cerchi qualcuno che accetti tutti i tuoi lati. Proteggi con forza e pretendi sincerità.', k: 'Ti piace capire che cosa non funziona e come rimediare. Per questo medicina, scienza, terapia e ricerca ti sono congeniali.' },
+  Sgr: { p: 'Il Sagittario è l’esploratore. Miri lontano, letteralmente al centro della galassia, e ami libertà, viaggi e grandi idee. La tua sincerità può essere brusca, e il tuo ottimismo tiene in piedi gli altri.', s: ['ottimismo', 'sincerità', 'amore per lo studio'], w: ['irrequietezza', 'modi bruschi', 'promettere troppo'], l: 'Ti servono libertà e un partner che sia anche compagno d’avventura.', k: 'Il tuo lavoro deve lasciarti spazio per crescere. Viaggi, insegnamento, editoria e scienza ti danno l’ampiezza che cerchi.' },
+  Cap: { p: 'Il Capricorno è lo scalatore. Ti dai obiettivi lontani e li raggiungi passo dopo passo, con un umorismo asciutto lungo la strada. Responsabilità e ambizione sono forti in te; la fiducia la conquisti piano e la mantieni.', s: ['disciplina', 'responsabilità', 'resistenza'], w: ['stacanovismo', 'pessimismo', 'freddezza sotto stress'], l: 'Prendi l’impegno sul serio. Mostri amore con stabilità e progetti a lungo termine.', k: 'Costruisci con pazienza ciò che richiede anni. Management, ingegneria e diritto premiano la tua costanza.' },
+  Aqr: { p: 'L’Acquario è l’originale. Pensi in anticipo sui tempi, tieni alla giustizia per tutti e difendi la tua indipendenza. Vai d’accordo con molti, ma ti apri con pochi.', s: ['originalità', 'idealismo', 'indipendenza'], w: ['distanza emotiva', 'testardaggine', 'ribellione fine a sé stessa'], l: 'Per te l’amore nasce di solito dall’amicizia. Ti servono spazio, sincerità e un partner a cui la tua indipendenza non pesi.', k: 'Ti interessa ciò che sta per arrivare e che è utile a molti. Tecnologia, scienza e attivismo fanno per te.' },
+  Psc: { p: 'I Pesci sono i sognatori. Senti ciò che sentono gli altri, vivi per metà nell’immaginazione e trovi senso nella musica, nell’arte e nelle piccole gentilezze. Tenerezza e intuito sono i tuoi punti di forza, e ti adatti a quasi ogni corrente.', s: ['empatia', 'immaginazione', 'intuito'], w: ['fuga dalla realtà', 'confini deboli', 'assorbire l’umore altrui'], l: 'Ami in modo romantico e senza riserve. Ti servono tenerezza e qualcuno che protegga la tua sensibilità.', k: 'Dai di più dove l’immaginazione incontra la cura degli altri: nell’arte, nella musica, nelle professioni di cura o nel sociale.' }
 };
+
+Object.assign(I18N.it.t, {
+  mTitle: 'Come vi trovate secondo il cielo vero',
+  mNone: 'I vostri pianeti non formano angoli stretti. Non ci sono grandi attriti né ruoli già scritti: dipende tutto da voi.',
+  mHow: 'La percentuale nasce dagli angoli tra Sole, Luna, Mercurio, Venere e Marte nei due temi e da come vanno d’accordo le costellazioni dei vostri Soli. È un gioco e non dice nulla su una relazione reale.',
+  mWho: 'Cosa porta ciascuno di voi', mBoth: 'Cosa avete in comune', mDyn: 'Come andate d’accordo', mLinks: 'I legami tra i vostri temi',
+  mNoT: 'Manca un’ora di nascita, quindi la Luna di quella persona non è stata calcolata nel punteggio.',
+  core: 'Il tuo Sole', moonL: 'La tua Luna', riseL: 'Prima impressione', doT: 'Da provare', dontT: 'Da evitare',
+  noon: 'ora di nascita sconosciuta, calcolo fatto per mezzogiorno',
+  dQuiet: 'Oggi nessun pianeta forma un angolo stretto con il tuo Sole, la tua Luna o il tuo ascendente.',
+  dNote: 'Un transito è l’angolo tra un pianeta oggi e il Sole, la Luna o l’ascendente al momento della tua nascita.',
+  foot: 'Le posizioni sono calcolate. Gli oroscopi sono solo per divertimento.', privT: 'Privacy'
+});
+I18N.it.t.riseExp = 'Questa costellazione sorgeva all’orizzonte est al momento della tua nascita.';
+I18N.it.how[0] = 'Le posizioni vengono da Astronomy Engine (Don Cross), una libreria open source verificata con NOVAS e le effemeridi JPL fino a circa un primo d’arco. Tutto viene calcolato nel tuo browser.';
+I18N.it.priv = 'Data e ora di nascita restano sul tuo dispositivo e si cancellano quando chiudi la scheda, a meno che tu non scelga di memorizzare i tuoi dati. Se un luogo non è nel nostro elenco, il testo che scrivi viene inviato a Photon (komoot) per la ricerca. Le foto si caricano direttamente da ESO, ESA, NASA e NOIRLab. Non ci sono cookie né tracciamento.';
+I18N.it.v4 = {
+  near: n => `Questa costellazione è fuori dal percorso del Sole, quindi leggiamo la più vicina che ne fa parte: ${n}.`,
+  big: [
+    ['Tu cominci mentre gli altri ne stanno ancora discutendo. Finire è un’altra storia.', 'Le tue emozioni arrivano in fretta e passano in fretta. Hai bisogno di poterle mostrare subito.', 'Fai un’impressione diretta ed energica, come se stessi già andando da qualche parte.'],
+    ['Scegli ciò che dura: persone fidate, buon cibo e il tuo ritmo.', 'Ti calmano la routine e i luoghi familiari. Se qualcuno ti mette fretta, rallenti.', 'Trasmetti calma e affidabilità, e si capisce subito che non è facile farti cambiare idea.'],
+    ['Ti incuriosisce un po’ di tutto e ragioni meglio ad alta voce, parlando.', 'Capisci un’emozione solo dopo averla raccontata. I lunghi silenzi ti mettono in agitazione.', 'Fai un’impressione vivace e loquace, e cambi argomento prima che gli altri ti raggiungano.'],
+    ['Ti prendi cura della tua gente e ricordi piccole cose che gli altri hanno dimenticato da tempo.', 'A casa, tra i tuoi, ti senti al sicuro. Quando qualcosa ti ferisce, ti chiudi invece di dirlo.', 'Fai un’impressione dolce e prudente, e ti apri quando hai capito chi hai davanti.'],
+    ['Porti calore in ogni gruppo e ti piace che il tuo impegno venga notato.', 'Hai bisogno di sentirti dire che ti apprezzano. Darlo per scontato non basta.', 'Trasmetti sicurezza e si nota subito quando entri in una stanza.'],
+    ['Vedi ciò che non torna e non ti dai pace finché non è a posto.', 'L’ordine ti calma. Quando hai un pensiero in testa, cominci a riordinare e a fare liste.', 'Fai un’impressione composta e attenta, da persona che ha letto le istruzioni.'],
+    ['Per te contano l’equità e il buon gusto, e decidi solo dopo aver ascoltato tutti.', 'Le liti ti sfiniscono, così a volte cedi solo per stare in pace.', 'Fai un’impressione gentile e piena di fascino. Quello che pensi davvero si scopre più tardi.'],
+    ['Ciò che è superficiale non ti interessa. Quando scegli qualcosa, vai fino in fondo.', 'Senti molto e mostri poco. Dai fiducia di rado, e riconquistarla è difficile.', 'Trasmetti calma e un po’ di mistero, e si intuisce che c’è dell’altro.'],
+    ['La curiosità ti porta fuori dagli schemi, verso tutto ciò che va capito o aggiustato.', 'Poter aiutare ti fa stare bene. Solo, non dimenticarti di te.', 'Fai un’impressione insolita e un po’ riservata, e gli altri faticano a inquadrarti.'],
+    ['Guardi sempre al prossimo viaggio, idea o progetto, con la convinzione che andrà bene.', 'Hai bisogno di libertà. Appena qualcuno ti stringe troppo, cerchi l’uscita.', 'Fai un’impressione aperta e allegra, e parli volentieri con chi non conosci.'],
+    ['Scegli gli obiettivi più difficili e li raggiungi con pazienza, un passo alla volta.', 'Parlare di emozioni non ti viene facile. Dimostri affetto facendo qualcosa di utile.', 'All’inizio fai un’impressione seria. Il tuo umorismo lo scopre chi resta.'],
+    ['Pensi in modo diverso da chi ti sta intorno, e non ti pesa se gli altri ci mettono un po’ a capirti.', 'Hai bisogno del tuo spazio e rifletti su un’emozione prima di mostrarla.', 'Fai un’impressione amichevole, con un filo di distanza.'],
+    ['Cogli umori e sfumature che ad altri sfuggono, e la tua fantasia è sempre accesa.', 'Assorbi facilmente l’umore altrui, perciò ti serve regolarmente del tempo per te.', 'Fai un’impressione dolce e un po’ assente, come se ascoltassi una musica tutta tua.']
+  ],
+  pl3: [
+    ['Decidi in fretta e dici quello che pensi, a volte prima di aver finito il pensiero.', 'Quando qualcuno ti piace, lo mostri subito e senza giochetti.', 'Dai il meglio in sprint brevi e intensi. Aspettare ti innervosisce.'],
+    ['Ragioni con calma e a fondo, e cambi idea di rado.', 'Ami con costanza. Ti attraggono le persone affidabili e le cose fatte bene.', 'Parti piano, ma poi non molli. La rabbia arriva tardi e dura a lungo.'],
+    ['Impari in fretta, salti da un tema all’altro e hai sempre un’altra domanda.', 'Ti conquista una bella conversazione. La noia ti raffredda più di un litigio.', 'Fai più cose insieme e risolvi i contrasti con le parole.'],
+    ['Delle conversazioni ricordi soprattutto la sensazione, non solo le parole.', 'Mostri amore prendendoti cura: cucini, telefoni, ricordi le date importanti.', 'Arrivi agli obiettivi per vie traverse, e lotti di più quando difendi i tuoi.'],
+    ['Parli con convinzione e contagi facilmente gli altri con le tue idee.', 'Ami in modo generoso e visibile, e ti aspetti altrettanta attenzione.', 'Ti spinge l’orgoglio. Dai il massimo quando il risultato è tuo e qualcuno lo vede.'],
+    ['Noti errori e dettagli, e vuoi che le informazioni siano esatte.', 'Mostri amore con piccoli gesti che alleggeriscono la giornata altrui.', 'Lavori con ordine e tenacia. Le cose fatte a metà ti danno fastidio.'],
+    ['Pesi entrambe le parti prima di parlare, così le decisioni a volte arrivano tardi.', 'In amore cerchi equilibrio, buone maniere e una persona con cui sia facile stare.', 'Preferisci trattare che attaccare, ma l’ingiustizia ti mette in moto.'],
+    ['Continui a chiedere finché non arrivi alla risposta vera.', 'Ami del tutto o per niente, e la fiducia per te conta più del romanticismo.', 'Hai una resistenza enorme e non riveli i piani finché non sono pronti.'],
+    ['Colleghi conoscenze di campi diversi e non accetti mai un “si fa così”.', 'Ti attraggono le persone fuori dal comune e le relazioni da cui si impara.', 'Agisci quando c’è qualcosa da aggiustare, anche se nessuno te l’ha chiesto.'],
+    ['Vedi il quadro generale e parli con sincerità, a volte più di quanto faccia piacere.', 'Ami con leggerezza e umorismo. Ti serve qualcuno che parta con te.', 'Ti entusiasmi facilmente e parti subito. I piccoli dettagli ti rallentano.'],
+    ['Pensi in modo pratico: cosa fare, in che ordine ed entro quando.', 'In amore vai con prudenza, ma quando ti leghi pensi a lungo termine.', 'Dosi le forze sulla lunga distanza e arrivi dove altri hanno mollato.'],
+    ['Trovi soluzioni per strade insolite e ami i temi di cui ancora nessuno parla.', 'Per te l’amore comincia come amicizia, e senza libertà si raffredda presto.', 'Ti muove un’idea, non un ordine.'],
+    ['Pensi per immagini e impressioni, perciò certe cose le senti meglio di quanto le spieghi.', 'Ami con tenerezza e romanticismo, e a volte preferisci non vedere i difetti.', 'Lavori a ondate: con l’ispirazione vai lontano, senza fatichi a partire.']
+  ],
+  gp: {
+    Jupiter: 'Nell’oroscopo Giove mostra dove le cose ti riescono più facili.', Saturn: 'Saturno mostra dove impari pazienza e responsabilità.',
+    Uranus: 'Urano descrive ciò che la tua generazione ha cambiato e contro cui si è ribellata.', Neptune: 'Nettuno descrive ciò che la tua generazione ha sognato.', Pluto: 'Plutone descrive i grandi sconvolgimenti vissuti dalla tua generazione.'
+  },
+  span: (p, c, a, b) => `Ha attraversato questa costellazione dal ${a} al ${b}: condividi questa posizione con la maggior parte delle persone nate in quel periodo.`,
+  rel: [
+    'L’Ariete porta iniziativa e sincerità. Ha bisogno di qualcuno che non se la prenda per una parola detta in fretta.',
+    'Il Toro porta stabilità e tenerezza quotidiana. Ha bisogno di tempo e non ama i cambiamenti improvvisi.',
+    'I Gemelli portano conversazione, umorismo e idee nuove. Hanno bisogno di chi sappia tenere il loro ritmo.',
+    'Il Cancro porta cura e senso di casa. Ha bisogno di sapere che nessuno riderà della sua sensibilità.',
+    'Il Leone porta calore, allegria e generosità. Ha bisogno che il suo impegno venga notato.',
+    'La Vergine porta attenzione e aiuto concreto. Ha bisogno di chi sappia che le sue osservazioni non sono attacchi.',
+    'La Bilancia porta tatto e attenzione per gli altri. Ha bisogno di qualcuno che le chieda cosa vuole davvero.',
+    'Lo Scorpione porta lealtà e profondità. Ha bisogno di sincerità totale, fin dall’inizio.',
+    'L’Ofiuco porta curiosità e voglia di aiutare. Ha bisogno di qualcuno che si occupi anche di lui.',
+    'Il Sagittario porta allegria e avventura. Ha bisogno della libertà di partire a volte per conto suo.',
+    'Il Capricorno porta affidabilità e un progetto a lungo termine. Ha bisogno di pazienza finché non si rilassa.',
+    'L’Acquario porta uno sguardo nuovo e rispetto per la libertà altrui. Ha bisogno di spazio anche quando va tutto bene.',
+    'I Pesci portano tenerezza e fantasia. Hanno bisogno di qualcuno che non li accusi di essere troppo sensibili.'
+  ],
+  same: 'I vostri Soli sono nella stessa costellazione, quindi vi riconoscete in fretta. Avete anche gli stessi punti deboli: è utile che almeno uno dei due sappia quando fermarsi.',
+  dyn: {
+    FF: 'Vi accendete in fretta per ogni novità, quindi insieme non vi annoiate. Mettetevi d’accordo su chi guida e quando, o finirete per gareggiare.',
+    FE: 'Una parte accelera, l’altra controlla il serbatoio. Funziona bene quando lo vedete come una divisione dei compiti e non come un freno.',
+    FA: 'Una parte ha l’idea, l’altra la mette subito in moto. L’energia non vi manca; vi manca chi porti le cose a termine.',
+    FW: 'Una parte reagisce subito, l’altra deve prima capire cosa sente. Aiutano un tono più calmo da un lato e parole più chiare dall’altro.',
+    EE: 'Per entrambi contano gli accordi, la routine e la sicurezza, quindi costruite facilmente qualcosa insieme. Ogni tanto fate apposta qualcosa di non previsto.',
+    EA: 'Una parte vuole parlare di possibilità, l’altra vuole sapere cosa si fa in concreto. Funziona meglio quando un’idea riceve subito una scadenza.',
+    EW: 'Una parte dà sicurezza, l’altra calore. È una combinazione tranquilla e duratura, purché non nascondiate ciò che non va.',
+    AA: 'La conversazione scorre da sola e raramente restate senza argomenti. Più difficile è ammettere che una cosa è personale e fa male.',
+    AW: 'Una parte spiega le emozioni, l’altra le vive. Prima di dare un consiglio, chiedete se serve una soluzione o solo ascolto.',
+    WW: 'Vi capite senza tante parole. Con la stessa facilità vi contagiate il cattivo umore, quindi un po’ di tempo separati fa bene.'
+  },
+  link: {
+    SunSun: ['Vi stanno a cuore cose simili, quindi vi sentite presto capiti.', 'Vi sostenete senza sforzo e trovate facilmente una direzione comune.', 'Volete cose diverse e a entrambi piace avere l’ultima parola. Gli accordi vanno detti ad alta voce.'],
+    MoonMoon: ['Reagite in modo simile e vi calmate in modo simile, così la vita quotidiana è piacevole.', 'Intuite facilmente come sta l’altra persona e sapete quando lasciarla in pace.', 'Nei momenti difficili vi servono cose opposte: a una parte parlare, all’altra il silenzio. Saperlo prima aiuta.'],
+    SunMoon: ['La tua presenza dà sicurezza all’altra persona.', 'Quello che fai con naturalezza fa bene all’altra persona, che con te si rilassa.', 'I tuoi obiettivi e l’umore dell’altra persona a volte si scontrano. Chiedi prima di trarre conclusioni.'],
+    MoonSun: ['Con l’altra persona ti senti a casa, anche dopo molto tempo.', 'L’altra persona ti tira su con facilità, senza sforzarsi.', 'L’altra persona non sempre si accorge se qualcosa ti ha ferito. Dillo, non aspettare che lo indovini.'],
+    VenusMars: ['L’attrazione è forte e reciproca, e la sentite presto.', 'L’altra persona prende l’iniziativa proprio quando ti fa piacere, quindi flirtare è facile.', 'L’attrazione c’è, ma i vostri tempi sono diversi. Ciò che per uno è passione, per l’altro può essere pressione.'],
+    MarsVenus: ['Il tuo modo diretto attrae l’altra persona, e si vede.', 'Le tue iniziative sono ben accolte, quindi non devi dimostrare nulla.', 'Il tuo slancio a volte è troppo per l’altra persona. Qui un po’ di pazienza vale molto.'],
+    VenusVenus: ['Vi piacciono le stesse cose e mostrate affetto in modo simile.', 'I vostri gusti si completano, dalla musica a come passare il fine settimana.', 'Mostrate l’amore in modi diversi. Vale la pena chiedere cosa significhi davvero attenzione per l’altra persona.'],
+    MercuryMercury: ['Pensate in modo simile e spesso finite lo stesso pensiero.', 'Parlare vi viene facile, e anche mettervi d’accordo.', 'Potete capire la stessa frase in modi del tutto diversi. Ripetete le cose importanti con parole vostre.']
+  },
+  verd: ['Molte cose vi vengono facili. Abbiatene cura e non datele per scontate.', 'Avete una buona base e qualche differenza che tiene vivo l’interesse.', 'Alcune cose vengono da sé, per altre serve impegno.', 'Siete molto diversi. Può essere un punto di forza, se vi parlate con franchezza.']
+};
+
+// More everyday advice per constellation (6 + 6), added to the two of each in rd.
+{ const A = {
+  Ari: [["Fai tu il primo passo e scrivi", "Proponi un piano senza aspettare quello degli altri", "Scarica l’energia in più con una corsa o una camminata", "Finisci una piccola cosa di ieri", "Di’ cosa vuoi in una frase", "Prova qualcosa che non sai ancora fare"],
+        ["Interrompere gli altri", "Mollare al primo intoppo", "Decidere quando hai rabbia addosso", "Promettere una scadenza impossibile", "Prendere una battuta per un attacco", "Saltare il riscaldamento"]],
+  Tau: [["Cucina qualcosa che richieda più di mezz’ora", "Fai una passeggiata senza cuffie", "Controlla quanto costano i tuoi abbonamenti", "Annaffia le piante", "Dormi un’ora in più", "Ripara qualcosa invece di ricomprarla"],
+        ["Rifiutare un’idea solo perché è nuova", "Fare acquisti per noia", "Tacere quando qualcosa ti dà fastidio", "Insistere su un piano che non funziona", "Rimandare quella visita", "Mangiare davanti a uno schermo"]],
+  Gem: [["Fai una domanda di cui non sai la risposta", "Telefona invece di scrivere", "Annota l’idea prima che scappi", "Leggi l’articolo intero, non solo il titolo", "Presenta due persone tra loro", "Fai pulizia tra le note del telefono"],
+        ["Raccontare i segreti altrui", "Promettere due cose per la stessa ora", "Rispondere mentre l’altra persona parla", "Discutere nei commenti", "Cambiare argomento quando si fa serio", "Portare il telefono a letto"]],
+  Cnc: [["Sfoglia vecchie foto", "Invita qualcuno a un caffè o a pranzo", "Di’ cosa ti ha fatto male", "Crea un angolo solo tuo", "Scrivi una storia o una ricetta di famiglia", "Abbraccia qualcuno"],
+        ["Indovinare cosa pensano gli altri invece di chiedere", "Riaprire una vecchia lite", "Occuparti di tutti tranne che di te", "Dire “non è niente” quando non è vero", "Conservare cose che ti rattristano", "Annullare un impegno senza motivo"]],
+  Leo: [["Festeggia il successo di qualcun altro", "Mostra a qualcuno a cosa stai lavorando", "Balla mentre riordini", "Organizza un ritrovo", "Condividi il merito con la squadra", "Fai qualcosa di bello solo per te"],
+        ["Confrontarti con i post degli altri", "Prendere un consiglio per un’offesa", "Monopolizzare una conversazione che non parla di te", "Fingere che vada tutto bene", "Spendere per fare colpo", "Offenderti se nessuno risponde"]],
+  Vir: [["Invia ciò che va già abbastanza bene", "Cancella un’attività dalla lista", "Ringrazia qualcuno per una piccola cosa", "Fai una pausa prima di averne bisogno", "Chiedi se serve aiuto, poi aiuta", "Racconta un tuo successo"],
+        ["Controllare la stessa cosa per la terza volta", "Rispondere a un complimento con “figurati, non è niente”", "Aggiustare ciò che funziona", "Prenderti un lavoro altrui perché fai prima", "Preoccuparti in anticipo", "Saltare il pranzo per lavoro"]],
+  Lib: [["Decidi qualcosa in cinque minuti", "Di’ di no senza spiegare", "Sposta un oggetto per rendere la stanza più bella", "Aiuta due persone a fare pace", "Vai a una mostra o a un concerto", "Chiedi a te prima che agli altri"],
+        ["Dire “per me è uguale” quando non lo è", "Rimandare una conversazione scomoda", "Cambiare opinione secondo la compagnia", "Scusarti per gli errori altrui", "Confrontare venti opzioni", "Aspettare il momento perfetto"]],
+  Sco: [["Chiudi un capitolo che sai già finito", "Chiedi ciò che vuoi davvero sapere", "Di’ a qualcuno che ti fidi", "Scopri come funziona qualcosa all’interno", "Passa una serata offline", "Perdona una piccola cosa"],
+        ["Mettere alla prova le persone invece di chiedere", "Punire con il silenzio", "Frugare tra i vecchi messaggi", "Dare per scontato il peggio", "Tenere un segreto che ti pesa", "Conservare la rabbia fino a domani"]],
+  Oph: [["Chiedi “come stai?” e aspetta la risposta", "Aggiusta una cosa in casa", "Leggi qualcosa fuori dal tuo campo", "Chiedi aiuto anche per te", "Dedica un’ora a qualcosa di inutile", "Controlla la fonte prima di condividere"],
+        ["Dare consigli non richiesti", "Farti carico dei problemi altrui", "Infrangere una regola che ti protegge", "Ignorare la tua stanchezza", "Nascondere ciò che ti preoccupa", "Farti diagnosi su internet"]],
+  Sgr: [["Torna a casa per un’altra strada", "Impara a dire ciao in una nuova lingua", "Esci dalla città per qualche ora", "Finisci il libro che stai leggendo", "Fai ridere qualcuno", "Guarda il prezzo di un biglietto, solo per curiosità"],
+        ["Dire la verità nel modo più duro possibile", "Accettare ogni invito", "Arrivare tardi perché “c’è tempo”", "Scappare dalla parte noiosa", "Convincere chi non vuole", "Spendere i risparmi per un capriccio"]],
+  Cap: [["Chiudi il portatile all’ora stabilita", "Festeggia qualcosa che hai finito", "Chiama qualcuno senza motivo", "Affida un compito a qualcun altro", "Rivedi il piano del prossimo mese", "Di’ cosa provi, anche in breve"],
+        ["Misurare la giornata dal rendimento", "Rifiutare aiuto per orgoglio", "Lavorare con il mal di testa", "Vedere solo ciò che manca", "Rimandare il riposo a “quando sarà più tranquillo”", "Fare una battuta invece di rispondere"]],
+  Aqr: [["Sostieni un’associazione o una causa locale", "Spegni le notifiche per un’ora", "Ascolta un’opinione che non condividi", "Prova uno strumento o un metodo nuovo", "Scrivi a un’amicizia che non senti da tempo", "Cambia un’abitudine per una settimana"],
+        ["Opporti solo per principio", "Spiegare le emozioni come una teoria", "Sparire dalla chat di gruppo", "Scartare qualcosa solo perché è vecchio", "Dare per scontato che nessuno capirà", "Lasciare senza risposta chi si preoccupa"]],
+  Psc: [["Scrivi il sogno appena ti svegli", "Disegna o suona qualcosa male e divertiti", "Metti un confine chiaro", "Passa del tempo vicino all’acqua", "Fai un piccolo favore a una persona sconosciuta", "Paga una bolletta prima della scadenza"],
+        ["Dire sì quando pensi no", "Guardare un altro episodio invece di dormire", "Salvare chi non vuole essere salvato", "Sperare che il problema si risolva da solo", "Dimenticarti di mangiare perché ti diverti", "Prendere il silenzio altrui come colpa tua"]]
+};
+for (const s in A) { I18N.it.rd[s].do.push(...A[s][0]); I18N.it.rd[s].dont.push(...A[s][1]); } }
 
 I18N.es = (() => {
 const FEM = { Moon: 1, Venus: 1 };
@@ -2439,7 +3200,7 @@ return {
     Neptune: ['Se encontró primero con matemáticas: lo predijo Le Verrier y lo avistó Galle en 1846.', 'Galileo probablemente lo vio en 1612 y lo anotó como una estrella.', 'Tiene los vientos más rápidos del sistema solar, de más de 2000 km/h.', 'Un año neptuniano dura unos 165 años terrestres.', 'Su luna más grande, Tritón, orbita al revés y probablemente fue capturada del cinturón de Kuiper.', 'Tritón tiene géiseres de nitrógeno.', 'Solo la Voyager 2 lo ha visitado, en 1989.', 'Emite unas 2,6 veces más energía de la que recibe del Sol.', 'La luz del Sol tarda unas cuatro horas en llegar hasta él.', 'Es demasiado débil para verlo a simple vista; necesitas prismáticos o un telescopio.']
   },
   dso: {
-    pleiades: { n: 'Las Pléyades (M45)', ty: 'Cúmulo abierto · 444 años luz', f: ['El cúmulo brillante más cercano, nacido hace unos 100 millones de años.', 'Casi todo el mundo ve seis estrellas; con cielo oscuro se ven más de una docena. En Japón se llama Subaru.'], hs: 'Atraes a la gente: un planeta aquí ilumina tu círculo social y tu don para reunir a los demás.' },
+    pleiades: { n: 'Las Pléyades (M45)', ty: 'Cúmulo abierto · 444 años luz', f: ['Uno de los cúmulos estelares más cercanos, nacido hace unos 100 millones de años.', 'Casi todo el mundo ve seis estrellas; con cielo oscuro se ven más de una docena. En Japón se llama Subaru.'], hs: 'Atraes a la gente: un planeta aquí ilumina tu círculo social y tu don para reunir a los demás.' },
     hyades: { n: 'Las Híades y Aldebarán', ty: 'Cúmulo abierto · 153 años luz', f: ['El cúmulo abierto más cercano a la Tierra; forma la V de la cara del Toro.', 'Aldebarán no forma parte de él: está delante, a menos de la mitad de distancia.'], hs: 'Perteneces a tu grupo y aun así destacas.' },
     crab: { n: 'Nebulosa del Cangrejo (M1)', ty: 'Remanente de supernova · 6500 años luz', f: ['Los restos de una estrella cuya explosión registraron astrónomos chinos en 1054.', 'En su centro, un púlsar gira 30 veces por segundo.'], hs: 'Transformación tras una gran explosión: te reconstruyes más rápido y con más brillo de lo que nadie espera.' },
     m35: { n: 'M35', ty: 'Cúmulo abierto · 2800 años luz', f: ['Un rico cúmulo de cientos de estrellas a los pies de Géminis.', 'En el mismo campo del telescopio está NGC 2158, un cúmulo mucho más viejo y lejano.'], hs: 'Ves el detalle y el panorama completo de un solo vistazo.' },
@@ -2545,20 +3306,144 @@ Object.assign(I18N.es.t, {
   needTime: 'Para un horóscopo más detallado, introduce tu hora de nacimiento. Sin ella no podemos determinar tu ascendente real, y la Luna podría desviarse hasta una constelación.'
 });
 I18N.es.life = {
-  Ari: { p: 'Aries es quien da la salida en el cielo. Te pones en marcha antes que nadie y piensas por el camino, y tu entusiasmo también mueve a los demás. Te gustan los retos, los resultados rápidos y las respuestas sinceras. Esperar es tu actividad menos querida.', s: ['valor', 'iniciativa', 'sinceridad'], w: ['impaciencia', 'enfado fácil', 'proyectos a medias'], l: 'Te enamoras rápido y lo muestras abiertamente. Necesitas a alguien que siga tu ritmo y no juegue a juegos.', k: 'Lo tuyo es arrancar: proyectos nuevos, ventas, deporte, todo lo que tenga pistoletazo de salida.' },
-  Tau: { p: 'Tauro es constante y sensual. Construyes despacio y conservas lo que construyes. La comodidad, la buena comida, la belleza y la fiabilidad te importan, y la gente confía en ti porque no cambias de opinión cada semana.', s: ['paciencia', 'lealtad', 'sentido práctico'], w: ['terquedad', 'resistencia al cambio', 'posesividad'], l: 'Arranque lento, lealtad para siempre. Muestras el amor con cuidado, presencia y pequeñas comodidades.', k: 'Buena mano con el dinero, los materiales y los proyectos largos: finanzas, oficios, comida, diseño.' },
-  Gem: { p: 'Géminis es curioso y rápido. Coleccionas ideas, personas y datos, y los conectas más rápido que casi nadie. El aburrimiento es tu enemigo, la conversación tu combustible, y casi todo lo ves desde dos lados.', s: ['curiosidad', 'ingenio', 'adaptabilidad'], w: ['inquietud', 'atención dispersa', 'indecisión'], l: 'Necesitas una pareja que también sea amistad y buena conversación. La chispa en la cabeza va primero.', k: 'Palabras, redes y variedad: medios, enseñanza, ventas, todo lo que tenga muchas piezas en movimiento.' },
-  Cnc: { p: 'Cáncer es el protector. Captas el ambiente antes de que nadie hable y lo recuerdas todo. La casa, la familia y tu gente van primero, y detrás del caparazón hay mucha ternura.', s: ['empatía', 'lealtad', 'cuidado'], w: ['cambios de humor', 'guardar rencor', 'esconderte en el caparazón'], l: 'Cuando te sientes a salvo, te entregas por completo. Necesitas calor, fiabilidad y un hogar de verdad.', k: 'Cuidado y memoria: salud, educación, hostelería, historia, todo lo que protege a las personas.' },
-  Leo: { p: 'Leo es cálido y generoso. Iluminas una sala y te gusta que la sala lo note. El orgullo, la generosidad y la lealtad te corren por las venas; lideras de forma natural y proteges a los tuyos con fuerza.', s: ['generosidad', 'confianza en ti', 'calidez'], w: ['orgullo', 'necesidad de atención', 'terquedad'], l: 'El romanticismo y la generosidad te salen solos. Quieres admiración y la devuelves por completo.', k: 'Todo lo que tenga escenario: liderazgo, actuación, dirección creativa, enseñanza.' },
-  Vir: { p: 'Virgo es el analista. Ves detalles que a otros se les escapan y te gusta que las cosas se hagan bien. Ayudas con gusto, no presumes y trabajas con precisión, y muestras el amor arreglando, mejorando y cuidando.', s: ['precisión', 'ganas de ayudar', 'fiabilidad'], w: ['perfeccionismo', 'preocupaciones', 'autocrítica'], l: 'Muestras el amor con hechos, no con discursos. Necesitas a alguien que note los pequeños detalles que haces.', k: 'Sistemas y calidad: ciencia, salud, edición, análisis, todo lo que pida ojo atento.' },
-  Lib: { p: 'Libra es el diplomático. Ves todos los lados, valoras la justicia y la belleza y sabes hacer que la gente se sienta a gusto. La armonía te importa, a veces más que salirte con la tuya.', s: ['sentido de la justicia', 'encanto', 'sentido estético'], w: ['indecisión', 'evitar conflictos', 'querer agradar a todos'], l: 'La pareja es central para ti. Quieres igualdad, elegancia y respeto mutuo.', k: 'Equilibrio y estética: derecho, diseño, mediación, diplomacia, trato con clientes.' },
-  Sco: { p: 'Escorpio es intenso y concentrado. Vas a fondo o no vas, ves más allá de las apariencias y guardas bien tus secretos. Tu lealtad llega hasta el final, y tras cada crisis te transformas en lugar de romperte.', s: ['profundidad', 'determinación', 'lealtad'], w: ['celos', 'hermetismo', 'pensar en todo o nada'], l: 'Amas de forma total y apasionada. La confianza está por encima de todo, y una traición no la olvidas.', k: 'Investigación y lo oculto: investigación, psicología, medicina, finanzas, gestión de crisis.' },
-  Oph: { p: 'Ofiuco es el sanador y el que va por libre. El zodiaco astrológico dejó fuera esta constelación, y tú también sueles sentirte un poco fuera de los moldes. Te atraen el conocimiento, arreglar lo que está roto y romper reglas sin sentido.', s: ['instinto sanador', 'curiosidad', 'independencia'], w: ['inquietud', 'secretismo', 'querer arreglar a todo el mundo'], l: 'Buscas a alguien que acepte todas tus facetas. Proteges con fuerza y esperas sinceridad.', k: 'Sanar y descubrir: medicina, ciencia, terapia, investigación, todo lo poco convencional.' },
-  Sgr: { p: 'Sagitario es el explorador. Apuntas lejos, literalmente al centro de la galaxia, y te encantan la libertad, los viajes y las grandes ideas. Tu sinceridad puede ser brusca, y tu optimismo mantiene en pie a los demás.', s: ['optimismo', 'sinceridad', 'amor por aprender'], w: ['inquietud', 'brusquedad', 'prometer demasiado'], l: 'Necesitas libertad y una pareja que sea también compañía de aventuras.', k: 'Horizontes amplios: viajes, enseñanza, edición, ciencia, todo lo que tenga espacio para crecer.' },
-  Cap: { p: 'Capricornio es el escalador. Te pones metas lejanas y las alcanzas paso a paso, con un humor seco por el camino. La responsabilidad y la ambición son fuertes en ti; ganas la confianza despacio y la conservas.', s: ['disciplina', 'responsabilidad', 'resistencia'], w: ['adicción al trabajo', 'pesimismo', 'frialdad bajo estrés'], l: 'Te tomas el compromiso en serio. Muestras el amor con estabilidad y planes a largo plazo.', k: 'Estructura y liderazgo: gestión, ingeniería, derecho, todo lo que se construye con los años.' },
-  Aqr: { p: 'Acuario es el original. Piensas por delante de tu tiempo, te importa la justicia para todos y defiendes tu independencia. Te llevas bien con mucha gente, pero te abres con pocos.', s: ['originalidad', 'idealismo', 'independencia'], w: ['distancia emocional', 'terquedad', 'rebeldía por rebeldía'], l: 'Primero la amistad. Necesitas espacio, sinceridad y una pareja a la que no le moleste tu independencia.', k: 'Innovación y comunidad: tecnología, ciencia, activismo, todo lo nuevo.' },
-  Psc: { p: 'Piscis es el soñador. Sientes lo que sienten los demás, vives a medias en tu imaginación y encuentras sentido en la música, el arte y los pequeños gestos amables. La ternura y la intuición son tus fortalezas, y te adaptas a casi cualquier corriente.', s: ['empatía', 'imaginación', 'intuición'], w: ['huir de la realidad', 'límites débiles', 'absorber el humor ajeno'], l: 'Romanticismo y entrega. Necesitas ternura y a alguien que proteja tu sensibilidad.', k: 'Imaginación y cuidado: arte, música, sanación, trabajo social, todo lo que toca a las personas.' }
+  Ari: { p: 'Aries es quien da la salida en el cielo. Te pones en marcha antes que nadie y piensas por el camino, y tu entusiasmo también mueve a los demás. Te gustan los retos, los resultados rápidos y las respuestas sinceras. Esperar es tu actividad menos querida.', s: ['valor', 'iniciativa', 'sinceridad'], w: ['impaciencia', 'enfado fácil', 'proyectos a medias'], l: 'Te enamoras rápido y lo muestras abiertamente. Necesitas a alguien que siga tu ritmo y no se ande con juegos.', k: 'Das lo mejor de ti cuando hay que poner algo en marcha. Los proyectos nuevos, las ventas y el deporte van contigo, igual que todo lo que tiene un comienzo claro.' },
+  Tau: { p: 'Tauro es constante y sensual. Construyes despacio y conservas lo que construyes. La comodidad, la buena comida, la belleza y la fiabilidad te importan, y la gente confía en ti porque no cambias de opinión cada semana.', s: ['paciencia', 'lealtad', 'sentido práctico'], w: ['terquedad', 'resistencia al cambio', 'posesividad'], l: 'Te tomas tu tiempo para empezar, pero luego tu lealtad es firme. Muestras el amor con cuidado, presencia y pequeñas comodidades.', k: 'Tienes buena mano para el dinero, los materiales y los proyectos largos: las finanzas, la artesanía, la cocina y el diseño se te dan bien.' },
+  Gem: { p: 'Géminis es curioso y rápido. Coleccionas ideas, personas y datos, y los conectas más rápido que casi nadie. El aburrimiento es tu enemigo, la conversación tu combustible, y casi todo lo ves desde dos lados.', s: ['curiosidad', 'ingenio', 'adaptabilidad'], w: ['inquietud', 'atención dispersa', 'indecisión'], l: 'Necesitas una pareja que también sea amistad y buena conversación. La chispa en la cabeza va primero.', k: 'Necesitas un trabajo con mucha conversación y cambios. Los medios, la enseñanza y las ventas te enganchan más que la rutina.' },
+  Cnc: { p: 'Cáncer es el protector. Captas el ambiente antes de que nadie hable y lo recuerdas todo. La casa, la familia y tu gente van primero, y detrás del caparazón hay mucha ternura.', s: ['empatía', 'lealtad', 'cuidado'], w: ['cambios de humor', 'guardar rencor', 'esconderte en el caparazón'], l: 'Cuando te sientes a salvo, te entregas por completo. Necesitas calor, fiabilidad y un hogar de verdad.', k: 'Se te da bien trabajar donde se cuida a las personas o se guarda la memoria: en la salud, la educación, la hostelería o la historia.' },
+  Leo: { p: 'Leo es cálido y generoso. Iluminas una sala y te gusta que la sala lo note. El orgullo, la generosidad y la lealtad te corren por las venas; lideras de forma natural y proteges a los tuyos con fuerza.', s: ['generosidad', 'confianza en ti', 'calidez'], w: ['orgullo', 'necesidad de atención', 'terquedad'], l: 'El romanticismo y la generosidad te salen solos. Quieres admiración y la devuelves por completo.', k: 'Te sienta bien un papel visible, tanto si diriges un equipo como si actúas, enseñas o marcas la dirección creativa.' },
+  Vir: { p: 'Virgo es el analista. Ves detalles que a otros se les escapan y te gusta que las cosas se hagan bien. Ayudas con gusto, no presumes y trabajas con precisión, y muestras el amor arreglando, mejorando y cuidando.', s: ['precisión', 'ganas de ayudar', 'fiabilidad'], w: ['perfeccionismo', 'preocupaciones', 'autocrítica'], l: 'Muestras el amor con hechos, no con discursos. Necesitas a alguien que note los pequeños detalles que haces.', k: 'Te valoran donde importa la precisión. La ciencia, la salud, la edición y el análisis necesitan tu mirada atenta.' },
+  Lib: { p: 'Libra es el diplomático. Ves todos los lados, valoras la justicia y la belleza y sabes hacer que la gente se sienta a gusto. La armonía te importa, a veces más que salirte con la tuya.', s: ['sentido de la justicia', 'encanto', 'sentido estético'], w: ['indecisión', 'evitar conflictos', 'querer agradar a todos'], l: 'La pareja es central para ti. Quieres igualdad, elegancia y respeto mutuo.', k: 'Sabes conciliar deseos distintos sin descuidar la forma. Eso te ayuda en el derecho, el diseño, la mediación y el trato con clientes.' },
+  Sco: { p: 'Escorpio es intenso y concentrado. Vas a fondo o no vas, ves más allá de las apariencias y guardas bien tus secretos. Tu lealtad llega hasta el final, y tras cada crisis te transformas en lugar de romperte.', s: ['profundidad', 'determinación', 'lealtad'], w: ['celos', 'hermetismo', 'pensar en todo o nada'], l: 'Amas de forma total y apasionada. La confianza está por encima de todo, y una traición no la olvidas.', k: 'Te atrae lo que otros pasan por alto. La investigación, la psicología, la medicina y las finanzas te dan profundidad, y en una crisis mantienes la calma.' },
+  Oph: { p: 'Ofiuco es el sanador y el que va por libre. El zodiaco astrológico dejó fuera esta constelación, y tú también sueles sentirte un poco fuera de los moldes. Te atraen el conocimiento, arreglar lo que está roto y romper reglas sin sentido.', s: ['instinto sanador', 'curiosidad', 'independencia'], w: ['inquietud', 'secretismo', 'querer arreglar a todo el mundo'], l: 'Buscas a alguien que acepte todas tus facetas. Proteges con fuerza y esperas sinceridad.', k: 'Te gusta descubrir qué falla y cómo arreglarlo. Por eso la medicina, la ciencia, la terapia y la investigación encajan contigo.' },
+  Sgr: { p: 'Sagitario es el explorador. Apuntas lejos, literalmente al centro de la galaxia, y te encantan la libertad, los viajes y las grandes ideas. Tu sinceridad puede ser brusca, y tu optimismo mantiene en pie a los demás.', s: ['optimismo', 'sinceridad', 'amor por aprender'], w: ['inquietud', 'brusquedad', 'prometer demasiado'], l: 'Necesitas libertad y una pareja que sea también compañía de aventuras.', k: 'Tu trabajo tiene que dejarte espacio para crecer. Los viajes, la enseñanza, la edición y la ciencia te dan la amplitud que buscas.' },
+  Cap: { p: 'Capricornio es el escalador. Te pones metas lejanas y las alcanzas paso a paso, con un humor seco por el camino. La responsabilidad y la ambición son fuertes en ti; ganas la confianza despacio y la conservas.', s: ['disciplina', 'responsabilidad', 'resistencia'], w: ['adicción al trabajo', 'pesimismo', 'frialdad bajo estrés'], l: 'Te tomas el compromiso en serio. Muestras el amor con estabilidad y planes a largo plazo.', k: 'Construyes con paciencia lo que lleva años. La gestión, la ingeniería y el derecho premian tu constancia.' },
+  Aqr: { p: 'Acuario es el original. Piensas por delante de tu tiempo, te importa la justicia para todos y defiendes tu independencia. Te llevas bien con mucha gente, pero te abres con pocos.', s: ['originalidad', 'idealismo', 'independencia'], w: ['distancia emocional', 'terquedad', 'rebeldía por rebeldía'], l: 'Para ti, el amor suele empezar como amistad. Necesitas espacio, sinceridad y una pareja a la que no le moleste tu independencia.', k: 'Te interesa lo que está por venir y lo que sirve a muchos. La tecnología, la ciencia y el activismo van contigo.' },
+  Psc: { p: 'Piscis es el soñador. Sientes lo que sienten los demás, vives a medias en tu imaginación y encuentras sentido en la música, el arte y los pequeños gestos amables. La ternura y la intuición son tus fortalezas, y te adaptas a casi cualquier corriente.', s: ['empatía', 'imaginación', 'intuición'], w: ['huir de la realidad', 'límites débiles', 'absorber el humor ajeno'], l: 'Amas con romanticismo y sin reservas. Necesitas ternura y a alguien que proteja tu sensibilidad.', k: 'Das más de ti donde la imaginación se une al cuidado de los demás: en el arte, la música, la sanidad o el trabajo social.' }
 };
+
+Object.assign(I18N.es.t, {
+  mTitle: 'Cómo encajáis según el cielo real',
+  mNone: 'Vuestros planetas no forman ángulos cercanos. No hay grandes roces ni papeles repartidos de antemano: depende de vosotros.',
+  mHow: 'El porcentaje sale de los ángulos entre el Sol, la Luna, Mercurio, Venus y Marte de las dos cartas y de cómo se llevan las constelaciones de vuestros Soles. Es un juego y no dice nada de una relación real.',
+  mWho: 'Lo que aporta cada parte', mBoth: 'Lo que tenéis en común', mDyn: 'Cómo os lleváis', mLinks: 'Vínculos entre vuestras cartas',
+  mNoT: 'Falta una hora de nacimiento, así que la Luna de esa persona no cuenta en la puntuación.',
+  core: 'Tu Sol', moonL: 'Tu Luna', riseL: 'Primera impresión', doT: 'Prueba esto', dontT: 'Mejor evitar',
+  riseExp: 'Esta constelación salía por el horizonte este en el momento de tu nacimiento.',
+  noon: 'hora de nacimiento desconocida, calculado para el mediodía',
+  dQuiet: 'Hoy ningún planeta forma un ángulo cercano con tu Sol, tu Luna o tu ascendente.',
+  dNote: 'Un tránsito es el ángulo entre un planeta hoy y el Sol, la Luna o el ascendente en el momento de tu nacimiento.',
+  foot: 'Las posiciones están calculadas. Los horóscopos son solo para entretenerse.', privT: 'Privacidad'
+});
+I18N.es.how[0] = 'Las posiciones salen de Astronomy Engine (Don Cross), una biblioteca de código abierto contrastada con NOVAS y las efemérides del JPL hasta alrededor de un minuto de arco. Todo se calcula en tu navegador.';
+I18N.es.priv = 'La fecha y la hora de nacimiento no salen de tu dispositivo y se borran al cerrar la pestaña, salvo que elijas recordar tus datos. Si un lugar no está en nuestra lista, el texto que escribes se envía a Photon (komoot) para buscarlo. Las fotos se cargan directamente desde ESO, ESA, NASA y NOIRLab. No hay cookies ni seguimiento.';
+I18N.es.v4 = {
+  near: n => `Esta constelación queda fuera del camino del Sol, así que leemos la más cercana que sí está en él: ${n}.`,
+  big: [
+    ['Tú empiezas mientras los demás todavía lo discuten. Terminar es otra historia.', 'Tus emociones llegan rápido y se van rápido. Necesitas poder mostrarlas en el momento.', 'Das una impresión directa y enérgica, como si ya fueras de camino a otra parte.'],
+    ['Eliges lo que dura: gente de confianza, buena comida y tu propio ritmo.', 'Te calman la rutina y los lugares conocidos. Si alguien te mete prisa, vas más despacio.', 'Transmites calma y fiabilidad, y se nota enseguida que no es fácil moverte.'],
+    ['Te interesa un poco de todo y piensas mejor en voz alta, conversando.', 'Entiendes una emoción solo después de contarla. Los silencios largos te inquietan.', 'Das una impresión viva y habladora, y cambias de tema antes de que los demás te alcancen.'],
+    ['Cuidas de los tuyos y recuerdas detalles que otros olvidaron hace tiempo.', 'Donde más a salvo te sientes es en casa. Cuando algo te duele, te encierras en vez de decirlo.', 'Das una impresión suave y prudente, y te abres cuando sabes con quién tratas.'],
+    ['Llevas calidez a cualquier grupo y te gusta que se note tu esfuerzo.', 'Necesitas que te digan que te valoran. Darlo por hecho no basta.', 'Transmites seguridad, y se nota en cuanto entras en una sala.'],
+    ['Ves lo que no encaja y no descansas hasta arreglarlo.', 'El orden te calma. Cuando algo te preocupa, te pones a recoger y a hacer listas.', 'Das una impresión serena y atenta, de alguien que ha leído las instrucciones.'],
+    ['Te importan la justicia y el buen gusto, y decides solo después de escuchar a todos.', 'Las discusiones te agotan, así que a veces cedes solo por tener paz.', 'Das una impresión amable y con encanto. Lo que piensas de verdad se descubre más tarde.'],
+    ['Lo superficial no te interesa. Cuando eliges algo, vas hasta el final.', 'Sientes mucho y muestras poco. Das tu confianza rara vez, y cuesta recuperarla.', 'Transmites calma y algo de misterio, y se intuye que hay más.'],
+    ['La curiosidad te lleva fuera de lo habitual, hacia todo lo que hay que entender o arreglar.', 'Te calma poder ayudar. Eso sí, no te olvides de ti.', 'Das una impresión poco común y algo reservada, y a los demás les cuesta clasificarte.'],
+    ['Siempre miras hacia el próximo viaje, idea o plan, con la confianza de que saldrá bien.', 'Necesitas libertad. En cuanto alguien te aprieta demasiado, buscas la salida.', 'Das una impresión abierta y alegre, y hablas con facilidad con desconocidos.'],
+    ['Eliges las metas más difíciles y las alcanzas con paciencia, paso a paso.', 'Prefieres no hablar de emociones. Demuestras cariño haciendo algo útil.', 'Al principio das una impresión seria. Tu humor lo descubre quien se queda.'],
+    ['Piensas distinto que tu entorno, y no te molesta que tarden un poco en entenderte.', 'Necesitas tu propio espacio y piensas una emoción antes de mostrarla.', 'Das una impresión cordial, con un poco de distancia.'],
+    ['Captas estados de ánimo y matices que a otros se les escapan, y tu imaginación nunca se apaga.', 'Absorbes con facilidad el ánimo ajeno, por eso necesitas ratos a solas.', 'Das una impresión dulce y algo ausente, como si escucharas una música propia.']
+  ],
+  pl3: [
+    ['Decides rápido y dices lo que piensas, a veces antes de terminar la idea.', 'Cuando alguien te gusta, lo muestras enseguida y sin juegos.', 'Rindes mejor en impulsos cortos e intensos. Esperar te irrita.'],
+    ['Piensas despacio y a fondo, y rara vez cambias de opinión.', 'Amas con constancia. Te atraen la gente fiable y las cosas bien hechas.', 'Te cuesta arrancar, pero luego no abandonas. El enfado llega tarde y dura mucho.'],
+    ['Aprendes rápido, saltas de un tema a otro y siempre tienes una pregunta más.', 'Te conquista una buena conversación. El aburrimiento te enfría más que una discusión.', 'Haces varias cosas a la vez y resuelves los conflictos con palabras.'],
+    ['De las conversaciones recuerdas sobre todo la sensación, no solo las palabras.', 'Demuestras amor cuidando: cocinas, llamas, recuerdas las fechas importantes.', 'Llegas a tus metas dando rodeos, y luchas con más fuerza cuando defiendes a los tuyos.'],
+    ['Hablas con convicción y contagias tus ideas con facilidad.', 'Amas de forma generosa y visible, y esperas la misma atención.', 'Te mueve el orgullo. Das lo máximo cuando el resultado es tuyo y alguien lo ve.'],
+    ['Notas errores y detalles, y quieres que la información sea exacta.', 'Demuestras amor con pequeños gestos que alivian el día de alguien.', 'Trabajas con orden y constancia. Te molestan las cosas a medio hacer.'],
+    ['Sopesas las dos partes antes de hablar, así que las decisiones a veces llegan tarde.', 'En el amor buscas equilibrio, buenos modales y alguien con quien sea fácil estar.', 'Prefieres negociar a atacar, pero la injusticia te pone en marcha.'],
+    ['Sigues preguntando hasta llegar a la respuesta de verdad.', 'Amas del todo o nada, y la confianza te importa más que el romanticismo.', 'Tienes una resistencia enorme y no cuentas tus planes hasta que están listos.'],
+    ['Conectas conocimientos de campos distintos y nunca aceptas un «siempre se ha hecho así».', 'Te atraen las personas fuera de lo común y las relaciones de las que se aprende.', 'Actúas cuando hay algo que arreglar, aunque nadie lo haya pedido.'],
+    ['Ves el conjunto y hablas con sinceridad, a veces con más de la que resulta cómoda.', 'Amas con ligereza y humor. Necesitas a alguien que se apunte al viaje.', 'Te entusiasmas con facilidad y sales enseguida. Los pequeños detalles te frenan.'],
+    ['Piensas de forma práctica: qué hay que hacer, en qué orden y para cuándo.', 'En el amor vas con cautela, pero cuando te comprometes piensas a largo plazo.', 'Repartes las fuerzas para distancias largas y llegas donde otros abandonaron.'],
+    ['Encuentras soluciones por caminos poco habituales y te gustan los temas de los que aún nadie habla.', 'Para ti el amor empieza como amistad, y sin libertad se enfría pronto.', 'Te mueve una idea, no una orden.'],
+    ['Piensas en imágenes e impresiones, así que ciertas cosas las sientes mejor de lo que las explicas.', 'Amas con ternura y romanticismo, y a veces prefieres no ver los defectos.', 'Trabajas por oleadas: con inspiración llegas lejos, sin ella te cuesta empezar.']
+  ],
+  gp: {
+    Jupiter: 'En el horóscopo, Júpiter muestra dónde te salen las cosas con más facilidad.', Saturn: 'Saturno muestra dónde aprendes paciencia y responsabilidad.',
+    Uranus: 'Urano describe lo que tu generación cambió y contra lo que se rebeló.', Neptune: 'Neptuno describe lo que soñó tu generación.', Pluto: 'Plutón describe los grandes cambios que vivió tu generación.'
+  },
+  span: (p, c, a, b) => `Recorrió esta constelación del ${a} al ${b}, así que compartes esta posición con la mayoría de la gente nacida en ese periodo.`,
+  rel: [
+    'Aries aporta iniciativa y sinceridad. Necesita a alguien que no se ofenda por una palabra dicha con prisa.',
+    'Tauro aporta estabilidad y ternura en el día a día. Necesita tiempo y no le gustan los cambios bruscos.',
+    'Géminis aporta conversación, humor e ideas nuevas. Necesita compañía que le siga el ritmo.',
+    'Cáncer aporta cuidado y sensación de hogar. Necesita saber que nadie se reirá de su sensibilidad.',
+    'Leo aporta calidez, diversión y generosidad. Necesita que se note su esfuerzo.',
+    'Virgo aporta atención y ayuda práctica. Necesita a alguien que sepa que sus comentarios no son ataques.',
+    'Libra aporta tacto y sensibilidad hacia los demás. Necesita a alguien que le pregunte qué quiere de verdad.',
+    'Escorpio aporta lealtad y profundidad. Necesita sinceridad total, y desde el principio.',
+    'Ofiuco aporta curiosidad y ganas de ayudar. Necesita a alguien que también le cuide.',
+    'Sagitario aporta alegría y aventura. Necesita libertad para irse a veces por su cuenta.',
+    'Capricornio aporta fiabilidad y un plan a largo plazo. Necesita paciencia hasta que se relaja.',
+    'Acuario aporta una mirada fresca y respeto por la libertad ajena. Necesita espacio incluso cuando todo va bien.',
+    'Piscis aporta ternura e imaginación. Necesita a alguien que no le reproche ser demasiado sensible.'
+  ],
+  same: 'Vuestros Soles están en la misma constelación, así que os reconocéis enseguida. También compartís los puntos débiles, por eso conviene que al menos una parte sepa cuándo parar.',
+  dyn: {
+    FF: 'Os encendéis rápido con cualquier novedad, así que no os aburrís. Acordad quién lleva el mando y cuándo, o acabaréis compitiendo.',
+    FE: 'Una parte acelera y la otra mira el depósito. Funciona bien cuando lo veis como un reparto de tareas y no como un freno.',
+    FA: 'Una parte tiene la idea y la otra la pone en marcha al momento. Energía os sobra; os falta quien termine las cosas.',
+    FW: 'Una parte reacciona al instante y la otra necesita antes entender qué siente. Ayudan un tono más pausado por un lado y palabras más claras por el otro.',
+    EE: 'Las dos partes valoráis los acuerdos, la rutina y la seguridad, así que construís cosas en común con facilidad. De vez en cuando, haced algo sin planear.',
+    EA: 'Una parte quiere hablar de posibilidades y la otra quiere saber qué se va a hacer en concreto. Va mejor cuando cada idea recibe enseguida una fecha.',
+    EW: 'Una parte da seguridad y la otra calidez. Es una combinación tranquila y duradera, siempre que no calléis lo que os molesta.',
+    AA: 'La conversación fluye sola y rara vez os quedáis sin temas. Lo que más os cuesta es admitir que algo es personal y duele.',
+    AW: 'Una parte explica las emociones y la otra las vive. Antes de dar un consejo, preguntad si hace falta una solución o solo que alguien escuche.',
+    WW: 'Os entendéis sin muchas palabras. Con la misma facilidad os contagiáis el mal humor, así que viene bien algo de tiempo por separado.'
+  },
+  link: {
+    SunSun: ['Os importan cosas parecidas, así que enseguida sentís que os entienden.', 'Os apoyáis sin esfuerzo y encontráis con facilidad una dirección común.', 'Queréis cosas distintas y a las dos partes os gusta tener la última palabra. Decid los acuerdos en voz alta.'],
+    MoonMoon: ['Reaccionáis parecido y os calmáis parecido, así que el día a día resulta agradable.', 'Notáis con facilidad cómo está la otra persona y sabéis cuándo dejarla tranquila.', 'En los malos momentos necesitáis cosas opuestas: una parte hablar, la otra silencio. Ayuda saberlo de antemano.'],
+    SunMoon: ['Tu presencia da seguridad a la otra persona.', 'Lo que haces con naturalidad le sienta bien a la otra persona, que contigo se relaja.', 'Tus metas y el ánimo de la otra persona a veces chocan. Pregunta antes de sacar conclusiones.'],
+    MoonSun: ['Con la otra persona te sientes en casa, aunque haga mucho que no os veis.', 'La otra persona te anima con facilidad, sin proponérselo.', 'La otra persona no siempre nota que algo te ha dolido. Díselo, no esperes a que lo adivine.'],
+    VenusMars: ['La atracción es fuerte y mutua, y la notáis enseguida.', 'La otra persona toma la iniciativa justo cuando te apetece, así que coquetear es fácil.', 'La atracción está ahí, pero vuestro ritmo es distinto. Lo que para una parte es pasión, para la otra puede ser presión.'],
+    MarsVenus: ['Tu forma directa le atrae a la otra persona, y se nota.', 'Tus iniciativas son bien recibidas, así que no tienes que demostrar nada.', 'Tu entusiasmo a veces es demasiado para la otra persona. Aquí un poco de paciencia vale mucho.'],
+    VenusVenus: ['Os gustan las mismas cosas y mostráis el cariño de forma parecida.', 'Vuestros gustos se complementan, desde la música hasta cómo pasar el fin de semana.', 'Mostráis el amor de maneras distintas. Vale la pena preguntar qué significa de verdad la atención para la otra persona.'],
+    MercuryMercury: ['Pensáis parecido y a menudo termináis la misma idea.', 'Hablar os resulta fácil, y poneros de acuerdo también.', 'Podéis entender la misma frase de formas muy distintas. Repetid lo importante con vuestras propias palabras.']
+  },
+  verd: ['Muchas cosas os salen con facilidad. Cuidadlo y no lo deis por sentado.', 'Tenéis una buena base y alguna diferencia que mantiene el interés.', 'Algunas cosas salen solas y otras piden esfuerzo.', 'Sois muy diferentes. Puede ser una ventaja si habláis con franqueza.']
+};
+
+// More everyday advice per constellation (6 + 6), added to the two of each in rd.
+{ const A = {
+  Ari: [["Da tú el primer paso y escribe", "Propón un plan sin esperar el de los demás", "Gasta la energía de sobra corriendo o caminando", "Termina una cosa pequeña de ayer", "Di lo que quieres en una frase", "Prueba algo que aún no sabes hacer"],
+        ["Interrumpir a los demás", "Abandonar al primer tropiezo", "Decidir con enfado", "Prometer un plazo imposible", "Tomarte una broma como un ataque", "Saltarte el calentamiento"]],
+  Tau: [["Cocina algo que lleve más de media hora", "Pasea sin auriculares", "Mira cuánto te cuestan las suscripciones", "Riega las plantas", "Duerme una hora más", "Repara algo en vez de comprarlo nuevo"],
+        ["Rechazar una idea solo porque es nueva", "Comprar por aburrimiento", "Callarte cuando algo te molesta", "Seguir con un plan que no funciona", "Aplazar esa cita", "Comer delante de una pantalla"]],
+  Gem: [["Haz una pregunta cuya respuesta no sepas", "Llama en vez de escribir", "Apunta la idea antes de que se escape", "Lee el artículo entero, no solo el titular", "Presenta a dos personas", "Ordena las notas del móvil"],
+        ["Contar secretos ajenos", "Prometer dos cosas a la misma hora", "Contestar mientras la otra persona habla", "Discutir en los comentarios", "Cambiar de tema cuando se pone serio", "Llevarte el móvil a la cama"]],
+  Cnc: [["Mira fotos antiguas", "Invita a alguien a un café o a comer", "Di lo que te ha dolido", "Hazte un rincón solo tuyo", "Escribe una historia o receta familiar", "Da un abrazo"],
+        ["Adivinar lo que piensan los demás en vez de preguntar", "Reabrir una discusión vieja", "Cuidar de todos menos de ti", "Decir «no es nada» cuando sí lo es", "Guardar cosas que te entristecen", "Cancelar un plan sin motivo"]],
+  Leo: [["Celebra el éxito de otra persona", "Enseña a alguien en qué trabajas", "Baila mientras ordenas", "Organiza una quedada", "Comparte el mérito con el equipo", "Haz algo bonito solo para ti"],
+        ["Compararte con las publicaciones de otros", "Tomarte un consejo como una ofensa", "Acaparar una conversación que no va de ti", "Fingir que todo va bien", "Gastar para impresionar", "Ofenderte si nadie contesta"]],
+  Vir: [["Envía lo que ya está bastante bien", "Tacha una tarea de la lista", "Da las gracias por algo pequeño", "Descansa antes de necesitarlo", "Pregunta si hace falta ayuda y luego ayuda", "Cuenta uno de tus logros"],
+        ["Revisar lo mismo por tercera vez", "Responder a un cumplido con «no ha sido nada»", "Arreglar lo que funciona", "Quedarte con el trabajo ajeno porque tardas menos", "Preocuparte por adelantado", "Saltarte la comida por trabajo"]],
+  Lib: [["Decide algo en cinco minutos", "Di que no sin dar explicaciones", "Mueve una cosa para que la habitación quede mejor", "Ayuda a dos personas a hacer las paces", "Ve a una exposición o a un concierto", "Pregúntate a ti antes que a los demás"],
+        ["Decir «me da igual» cuando no es así", "Aplazar una conversación incómoda", "Cambiar de opinión según la compañía", "Pedir perdón por errores ajenos", "Comparar veinte opciones", "Esperar el momento perfecto"]],
+  Sco: [["Cierra un capítulo que sabes terminado", "Pregunta lo que de verdad quieres saber", "Dile a alguien que confías en él", "Descubre cómo funciona algo por dentro", "Pasa una tarde sin internet", "Perdona algo pequeño"],
+        ["Poner a prueba a la gente en vez de preguntar", "Castigar con el silencio", "Rebuscar en mensajes viejos", "Suponer lo peor", "Cargar con un secreto que te pesa", "Guardar el enfado hasta mañana"]],
+  Oph: [["Pregunta «¿cómo estás?» y espera la respuesta", "Arregla una cosa en casa", "Lee algo fuera de tu campo", "Pide ayuda también para ti", "Dedica una hora a algo sin utilidad", "Comprueba la fuente antes de compartir"],
+        ["Dar consejos que nadie ha pedido", "Hacer tuyo un problema ajeno", "Romper una norma que te protege", "Ignorar tu cansancio", "Ocultar lo que te preocupa", "Diagnosticarte por internet"]],
+  Sgr: [["Vuelve a casa por otro camino", "Aprende a saludar en un idioma nuevo", "Sal de la ciudad unas horas", "Termina el libro que estás leyendo", "Haz reír a alguien", "Mira el precio de un billete, solo por curiosidad"],
+        ["Decir la verdad de la forma más dura", "Aceptar todas las invitaciones", "Llegar tarde porque «hay tiempo»", "Huir de la parte aburrida", "Convencer a quien no quiere", "Gastar tus ahorros en un capricho"]],
+  Cap: [["Cierra el portátil a la hora acordada", "Celebra algo que has terminado", "Llama a alguien sin motivo", "Deja una tarea en manos de otra persona", "Repasa el plan del mes que viene", "Di lo que sientes, aunque sea breve"],
+        ["Medir el día por el rendimiento", "Rechazar ayuda por orgullo", "Trabajar con dolor de cabeza", "Ver solo lo que falta", "Aplazar el descanso hasta «cuando haya calma»", "Bromear en vez de contestar"]],
+  Aqr: [["Apoya a una asociación o causa de tu ciudad", "Apaga las notificaciones durante una hora", "Escucha una opinión que no compartes", "Prueba una herramienta o un método nuevo", "Escribe a una amistad de la que no sabes hace tiempo", "Cambia un hábito durante una semana"],
+        ["Oponerte solo por principio", "Explicar las emociones como una teoría", "Desaparecer del chat de grupo", "Descartar algo solo porque es viejo", "Suponer que nadie te entenderá", "Dejar sin respuesta a quien se preocupa"]],
+  Psc: [["Escribe el sueño nada más despertar", "Dibuja o toca algo mal y disfrútalo", "Pon un límite claro", "Pasa un rato cerca del agua", "Haz un pequeño favor a alguien desconocido", "Paga una factura antes de que venza"],
+        ["Decir sí cuando piensas no", "Ver otro capítulo en vez de dormir", "Rescatar a quien no quiere", "Esperar que el problema se arregle solo", "Olvidarte de comer porque lo pasas bien", "Tomarte el silencio ajeno como culpa tuya"]]
+};
+for (const s in A) { I18N.es.rd[s].do.push(...A[s][0]); I18N.es.rd[s].dont.push(...A[s][1]); } }
 
 I18N.fr = (() => {
 const FEM = { Moon: 1, Venus: 1 };
@@ -2809,7 +3694,7 @@ return {
     Neptune: ['Elle a d’abord été trouvée par le calcul : prédite par Le Verrier et repérée par Galle en 1846.', 'Galilée l’a probablement vue dès 1612 et l’a notée comme une étoile.', 'Elle a les vents les plus rapides du Système solaire, plus de 2000 km/h.', 'Une année neptunienne dure environ 165 ans terrestres.', 'Sa plus grande lune, Triton, tourne à l’envers et a sans doute été capturée dans la ceinture de Kuiper.', 'Triton a des geysers d’azote.', 'Seule Voyager 2 l’a visitée, en 1989.', 'Elle émet environ 2,6 fois plus d’énergie qu’elle n’en reçoit du Soleil.', 'La lumière du Soleil met environ quatre heures à l’atteindre.', 'Elle est trop faible pour l’œil nu : il faut des jumelles ou un télescope.']
   },
   dso: {
-    pleiades: { n: 'Les Pléiades (M45)', ty: 'Amas ouvert · 444 années-lumière', f: ['L’amas brillant le plus proche, né il y a environ 100 millions d’années.', 'La plupart des gens voient six étoiles ; sous un ciel noir, on en compte plus d’une douzaine. Au Japon, on l’appelle Subaru.'], hs: 'Tu rassembles : une planète ici illumine ton cercle d’amis et ton talent pour réunir les gens.' },
+    pleiades: { n: 'Les Pléiades (M45)', ty: 'Amas ouvert · 444 années-lumière', f: ['L’un des amas d’étoiles les plus proches, né il y a environ 100 millions d’années.', 'La plupart des gens voient six étoiles ; sous un ciel noir, on en compte plus d’une douzaine. Au Japon, on l’appelle Subaru.'], hs: 'Tu rassembles : une planète ici illumine ton cercle d’amis et ton talent pour réunir les gens.' },
     hyades: { n: 'Les Hyades et Aldébaran', ty: 'Amas ouvert · 153 années-lumière', f: ['L’amas ouvert le plus proche de la Terre, il dessine le V de la tête du Taureau.', 'Aldébaran n’en fait pas partie : elle est devant, à moins de la moitié de la distance.'], hs: 'Tu appartiens à ta bande tout en t’en démarquant.' },
     crab: { n: 'Nébuleuse du Crabe (M1)', ty: 'Rémanent de supernova · 6500 années-lumière', f: ['Les débris d’une étoile dont l’explosion a été notée par des astronomes chinois en 1054.', 'En son cœur, un pulsar tourne 30 fois par seconde.'], hs: 'Transformation après un grand boum : tu te reconstruis plus vite et plus brillant qu’on ne l’attend.' },
     m35: { n: 'M35', ty: 'Amas ouvert · 2800 années-lumière', f: ['Un riche amas de centaines d’étoiles aux pieds des Gémeaux.', 'Dans le même champ du télescope se trouve NGC 2158, un amas bien plus vieux et plus lointain.'], hs: 'Tu vois le détail et la vue d’ensemble d’un seul regard.' },
@@ -2916,20 +3801,144 @@ Object.assign(I18N.fr.t, {
   needTime: 'Pour un horoscope plus détaillé, indique ton heure de naissance. Sans elle, impossible de trouver ton vrai ascendant, et la Lune peut être décalée d’une constellation.'
 });
 I18N.fr.life = {
-  Ari: { p: 'Le Bélier donne le départ dans le ciel. Tu te lances en tête et tu réfléchis en route, et ton enthousiasme entraîne les autres. Tu aimes les défis, les résultats rapides et les réponses franches. Attendre est ton activité la moins aimée.', s: ['courage', 'esprit d’initiative', 'franchise'], w: ['impatience', 'colère facile', 'projets inachevés'], l: 'Ton cœur s’emballe vite et tu le montres ouvertement. Il te faut quelqu’un qui suit le rythme et ne joue pas de jeux.', k: 'Ton fort, c’est de lancer les choses : nouveaux projets, vente, sport, tout ce qui a un coup de pistolet au départ.' },
-  Tau: { p: 'Le Taureau est constant et sensuel. Tu construis lentement et tu gardes ce que tu bâtis. Le confort, la bonne table, la beauté et la fiabilité comptent pour toi, et on te fait confiance parce que tu ne changes pas d’avis chaque semaine.', s: ['patience', 'loyauté', 'sens pratique'], w: ['entêtement', 'résistance au changement', 'possessivité'], l: 'Démarrage lent, fidélité pour toujours. Tu montres ton amour par l’attention, la présence et les petits conforts.', k: 'À l’aise avec l’argent, les matières et les projets longs : finance, artisanat, gastronomie, design.' },
-  Gem: { p: 'Les Gémeaux sont curieux et rapides. Tu collectionnes idées, personnes et faits, et tu les relies plus vite que la plupart. L’ennui est ton ennemi, la conversation ton carburant, et tu vois presque tout sous deux angles.', s: ['curiosité', 'esprit', 'adaptabilité'], w: ['agitation', 'attention dispersée', 'indécision'], l: 'Il te faut un partenaire qui soit aussi un ami et un bon interlocuteur. L’étincelle dans la tête passe en premier.', k: 'Les mots, les réseaux et la variété : médias, enseignement, vente, tout ce qui a beaucoup de pièces mobiles.' },
-  Cnc: { p: 'Le Cancer est le protecteur. Tu sens l’ambiance avant que quiconque ne parle et tu te souviens de tout. La maison, la famille et tes proches passent en premier, et derrière la carapace il y a beaucoup de tendresse.', s: ['empathie', 'loyauté', 'attention aux autres'], w: ['humeur changeante', 'rancune', 'repli dans ta carapace'], l: 'Quand tu te sens en sécurité, tu te donnes entièrement. Il te faut de la chaleur, de la fiabilité et un vrai foyer.', k: 'Soin et mémoire : santé, éducation, hôtellerie, histoire, tout ce qui protège les gens.' },
-  Leo: { p: 'Le Lion est chaleureux et généreux. Tu illumines une pièce et tu aimes que la pièce le remarque. La fierté, la générosité et la loyauté coulent dans tes veines ; tu diriges naturellement et tu protèges les tiens avec force.', s: ['générosité', 'confiance en soi', 'chaleur'], w: ['fierté', 'besoin d’attention', 'entêtement'], l: 'La romance et la générosité te viennent naturellement. Tu veux de l’admiration et tu la rends au centuple.', k: 'Tout ce qui a une scène : direction, spectacle, direction artistique, enseignement.' },
-  Vir: { p: 'La Vierge est l’analyste. Tu remarques des détails qui échappent aux autres et tu aimes les choses bien faites. Tu aides volontiers, sans te vanter, et tu travailles avec précision ; tu montres ton amour en réparant, en améliorant et en prenant soin.', s: ['précision', 'serviabilité', 'fiabilité'], w: ['perfectionnisme', 'inquiétudes', 'autocritique'], l: 'Tu montres ton amour par des actes, pas par des discours. Il te faut quelqu’un qui remarque les petites choses que tu fais.', k: 'Systèmes et qualité : sciences, santé, édition, analyse, tout ce qui demande un œil attentif.' },
-  Lib: { p: 'La Balance est la diplomate. Tu vois tous les côtés, tu tiens à la justice et à la beauté, et tu sais mettre les gens à l’aise. L’harmonie compte pour toi, parfois plus que d’avoir gain de cause.', s: ['sens de la justice', 'charme', 'sens du beau'], w: ['indécision', 'fuite des conflits', 'envie de plaire à tous'], l: 'Le couple est central pour toi. Tu veux l’égalité, l’élégance et le respect mutuel.', k: 'Équilibre et esthétique : droit, design, médiation, diplomatie, relation client.' },
-  Sco: { p: 'Le Scorpion est intense et concentré. Tu vas au fond des choses ou pas du tout, tu vois à travers les apparences et tu gardes bien tes secrets. Ta loyauté va jusqu’au bout, et après chaque crise tu te transformes au lieu de te briser.', s: ['profondeur', 'détermination', 'loyauté'], w: ['jalousie', 'secret', 'pensée tout ou rien'], l: 'Tu aimes totalement et passionnément. La confiance passe avant tout, et tu n’oublies jamais une trahison.', k: 'Recherche et choses cachées : enquêtes, psychologie, médecine, finance, gestion de crise.' },
-  Oph: { p: 'Ophiuchus est le guérisseur et l’outsider. Le zodiaque astrologique a laissé cette constellation de côté, et toi aussi tu te sens souvent un peu hors des cases habituelles. Ce qui t’attire, c’est le savoir, la réparation de ce qui est cassé et la transgression des règles absurdes.', s: ['instinct de guérison', 'curiosité', 'indépendance'], w: ['agitation', 'goût du secret', 'envie de réparer tout le monde autour de toi'], l: 'Tu cherches quelqu’un qui accepte toutes tes facettes. Tu protèges avec force et tu attends de la franchise.', k: 'Soigner et découvrir : médecine, sciences, thérapie, recherche, tout ce qui sort de l’ordinaire.' },
-  Sgr: { p: 'Le Sagittaire est l’explorateur. Tu vises loin, littéralement le centre de la galaxie, et tu aimes la liberté, les voyages et les grandes idées. Ta franchise peut être brusque, et ton optimisme fait tenir les autres debout.', s: ['optimisme', 'franchise', 'goût d’apprendre'], w: ['agitation', 'brusquerie', 'promettre trop'], l: 'Il te faut de la liberté et un partenaire qui soit aussi compagnon d’aventure.', k: 'Grands horizons : voyages, enseignement, édition, sciences, tout ce qui a de la place pour grandir.' },
-  Cap: { p: 'Le Capricorne est le grimpeur. Tu te fixes des objectifs lointains et tu les atteins pas à pas, avec un humour pince-sans-rire en chemin. La responsabilité et l’ambition sont fortes chez toi ; tu gagnes la confiance lentement et tu la gardes.', s: ['discipline', 'sens des responsabilités', 'endurance'], w: ['bourreau de travail', 'pessimisme', 'froideur sous stress'], l: 'Tu prends l’engagement au sérieux. Tu montres ton amour par la stabilité et des projets à long terme.', k: 'Structure et direction : management, ingénierie, droit, tout ce qui se construit sur des années.' },
-  Aqr: { p: 'Le Verseau est l’original. Tu penses en avance sur ton temps, tu tiens à la justice pour tous et tu défends ton indépendance. Tu t’entends bien avec beaucoup de monde, mais tu ne t’ouvres qu’à peu de gens.', s: ['originalité', 'idéalisme', 'indépendance'], w: ['distance émotionnelle', 'entêtement', 'rébellion pour la rébellion'], l: 'L’amitié d’abord. Il te faut de l’espace, de la franchise et un partenaire que ton indépendance ne dérange pas.', k: 'Innovation et collectif : technologie, sciences, militantisme, tout ce qui est nouveau.' },
-  Psc: { p: 'Les Poissons sont les rêveurs. Tu ressens ce que ressentent les autres, tu vis à moitié dans ton imaginaire et tu trouves du sens dans la musique, l’art et les petites gentillesses. Tendresse et intuition sont tes forces, et tu t’adaptes à presque tous les courants.', s: ['empathie', 'imagination', 'intuition'], w: ['fuite de la réalité', 'limites floues', 'absorber l’humeur des autres'], l: 'Romance et dévouement. Il te faut de la tendresse et quelqu’un qui protège ta sensibilité.', k: 'Imagination et soin : art, musique, soin, travail social, tout ce qui touche les gens.' }
+  Ari: { p: 'Le Bélier donne le départ dans le ciel. Tu te lances en tête et tu réfléchis en route, et ton enthousiasme entraîne les autres. Tu aimes les défis, les résultats rapides et les réponses franches. Attendre est ton activité la moins aimée.', s: ['courage', 'esprit d’initiative', 'franchise'], w: ['impatience', 'colère facile', 'projets inachevés'], l: 'Ton cœur s’emballe vite et tu le montres ouvertement. Il te faut quelqu’un qui suive le rythme et ne joue pas avec tes sentiments.', k: 'Tu donnes le meilleur de toi quand il faut lancer quelque chose. Les nouveaux projets, la vente et le sport te vont bien, comme tout ce qui a un début clair.' },
+  Tau: { p: 'Le Taureau est constant et sensuel. Tu construis lentement et tu gardes ce que tu bâtis. Le confort, la bonne table, la beauté et la fiabilité comptent pour toi, et on te fait confiance parce que tu ne changes pas d’avis chaque semaine.', s: ['patience', 'loyauté', 'sens pratique'], w: ['entêtement', 'résistance au changement', 'possessivité'], l: 'Tu prends ton temps au début, puis ta fidélité ne bouge plus. Tu montres ton amour par l’attention, la présence et les petits conforts.', k: 'Tu sais t’y prendre avec l’argent, les matières et les projets longs : la finance, l’artisanat, la cuisine et le design te réussissent.' },
+  Gem: { p: 'Les Gémeaux sont curieux et rapides. Tu collectionnes idées, personnes et faits, et tu les relies plus vite que la plupart. L’ennui est ton ennemi, la conversation ton carburant, et tu vois presque tout sous deux angles.', s: ['curiosité', 'esprit', 'adaptabilité'], w: ['agitation', 'attention dispersée', 'indécision'], l: 'Il te faut un partenaire qui soit aussi un ami et un bon interlocuteur. L’étincelle dans la tête passe en premier.', k: 'Il te faut un travail plein d’échanges et de changement. Les médias, l’enseignement et la vente te captivent plus que la routine.' },
+  Cnc: { p: 'Le Cancer est le protecteur. Tu sens l’ambiance avant que quiconque ne parle et tu te souviens de tout. La maison, la famille et tes proches passent en premier, et derrière la carapace il y a beaucoup de tendresse.', s: ['empathie', 'loyauté', 'attention aux autres'], w: ['humeur changeante', 'rancune', 'repli dans ta carapace'], l: 'Quand tu te sens en sécurité, tu te donnes entièrement. Il te faut de la chaleur, de la fiabilité et un vrai foyer.', k: 'Tu te sens à ta place là où l’on prend soin des gens et de la mémoire : dans la santé, l’éducation, l’hôtellerie ou l’histoire.' },
+  Leo: { p: 'Le Lion est chaleureux et généreux. Tu illumines une pièce et tu aimes que la pièce le remarque. La fierté, la générosité et la loyauté coulent dans tes veines ; tu diriges naturellement et tu protèges les tiens avec force.', s: ['générosité', 'confiance en soi', 'chaleur'], w: ['fierté', 'besoin d’attention', 'entêtement'], l: 'La romance et la générosité te viennent naturellement. Tu veux de l’admiration et tu la rends au centuple.', k: 'Un rôle visible te va bien, que ce soit pour diriger une équipe, monter sur scène, enseigner ou donner la direction créative.' },
+  Vir: { p: 'La Vierge est l’analyste. Tu remarques des détails qui échappent aux autres et tu aimes les choses bien faites. Tu aides volontiers, sans te vanter, et tu travailles avec précision ; tu montres ton amour en réparant, en améliorant et en prenant soin.', s: ['précision', 'serviabilité', 'fiabilité'], w: ['perfectionnisme', 'inquiétudes', 'autocritique'], l: 'Tu montres ton amour par des actes, pas par des discours. Il te faut quelqu’un qui remarque les petites choses que tu fais.', k: 'On t’apprécie là où la précision compte. Les sciences, la santé, l’édition et l’analyse ont besoin de ton œil attentif.' },
+  Lib: { p: 'La Balance est la diplomate. Tu vois tous les côtés, tu tiens à la justice et à la beauté, et tu sais mettre les gens à l’aise. L’harmonie compte pour toi, parfois plus que d’avoir gain de cause.', s: ['sens de la justice', 'charme', 'sens du beau'], w: ['indécision', 'fuite des conflits', 'envie de plaire à tous'], l: 'Le couple est central pour toi. Tu veux l’égalité, l’élégance et le respect mutuel.', k: 'Tu sais concilier des envies différentes sans négliger la forme. C’est un atout en droit, en design, en médiation et avec les clients.' },
+  Sco: { p: 'Le Scorpion est intense et concentré. Tu vas au fond des choses ou pas du tout, tu vois à travers les apparences et tu gardes bien tes secrets. Ta loyauté va jusqu’au bout, et après chaque crise tu te transformes au lieu de te briser.', s: ['profondeur', 'détermination', 'loyauté'], w: ['jalousie', 'secret', 'pensée tout ou rien'], l: 'Tu aimes totalement et passionnément. La confiance passe avant tout, et tu n’oublies jamais une trahison.', k: 'Ce qui échappe aux autres t’attire. Les enquêtes, la psychologie, la médecine et la finance t’offrent de la profondeur, et tu gardes ton calme en temps de crise.' },
+  Oph: { p: 'Ophiuchus est le guérisseur et l’outsider. Le zodiaque astrologique a laissé cette constellation de côté, et toi aussi tu te sens souvent un peu hors des cases habituelles. Ce qui t’attire, c’est le savoir, la réparation de ce qui est cassé et la transgression des règles absurdes.', s: ['instinct de guérison', 'curiosité', 'indépendance'], w: ['agitation', 'goût du secret', 'envie de réparer tout le monde autour de toi'], l: 'Tu cherches quelqu’un qui accepte toutes tes facettes. Tu protèges avec force et tu attends de la franchise.', k: 'Tu aimes comprendre ce qui ne va pas et comment y remédier. La médecine, les sciences, la thérapie et la recherche te conviennent donc bien.' },
+  Sgr: { p: 'Le Sagittaire est l’explorateur. Tu vises loin, littéralement le centre de la galaxie, et tu aimes la liberté, les voyages et les grandes idées. Ta franchise peut être brusque, et ton optimisme fait tenir les autres debout.', s: ['optimisme', 'franchise', 'goût d’apprendre'], w: ['agitation', 'brusquerie', 'promettre trop'], l: 'Il te faut de la liberté et un partenaire qui soit aussi compagnon d’aventure.', k: 'Ton travail doit te laisser la place de grandir. Les voyages, l’enseignement, l’édition et les sciences t’apportent l’ampleur que tu cherches.' },
+  Cap: { p: 'Le Capricorne est le grimpeur. Tu te fixes des objectifs lointains et tu les atteins pas à pas, avec un humour pince-sans-rire en chemin. La responsabilité et l’ambition sont fortes chez toi ; tu gagnes la confiance lentement et tu la gardes.', s: ['discipline', 'sens des responsabilités', 'endurance'], w: ['bourreau de travail', 'pessimisme', 'froideur sous stress'], l: 'Tu prends l’engagement au sérieux. Tu montres ton amour par la stabilité et des projets à long terme.', k: 'Tu construis patiemment ce qui demande des années. Le management, l’ingénierie et le droit récompensent ta persévérance.' },
+  Aqr: { p: 'Le Verseau est l’original. Tu penses en avance sur ton temps, tu tiens à la justice pour tous et tu défends ton indépendance. Tu t’entends bien avec beaucoup de monde, mais tu ne t’ouvres qu’à peu de gens.', s: ['originalité', 'idéalisme', 'indépendance'], w: ['distance émotionnelle', 'entêtement', 'rébellion pour la rébellion'], l: 'Chez toi, l’amour commence souvent par l’amitié. Il te faut de l’espace, de la franchise et un partenaire que ton indépendance ne dérange pas.', k: 'Tu t’intéresses à ce qui arrive et à ce qui sert au plus grand nombre. La technologie, les sciences et le militantisme te vont bien.' },
+  Psc: { p: 'Les Poissons sont les rêveurs. Tu ressens ce que ressentent les autres, tu vis à moitié dans ton imaginaire et tu trouves du sens dans la musique, l’art et les petites gentillesses. Tendresse et intuition sont tes forces, et tu t’adaptes à presque tous les courants.', s: ['empathie', 'imagination', 'intuition'], w: ['fuite de la réalité', 'limites floues', 'absorber l’humeur des autres'], l: 'Tu aimes avec romantisme et sans réserve. Il te faut de la tendresse et quelqu’un qui protège ta sensibilité.', k: 'Tu donnes le plus là où l’imagination rencontre le soin des autres : dans l’art, la musique, la santé ou le travail social.' }
 };
+
+Object.assign(I18N.fr.t, {
+  mTitle: 'Votre entente sous le vrai ciel',
+  mNone: 'Vos planètes ne forment aucun angle serré. Pas de grande friction ni de rôles écrits d’avance : tout dépend de vous.',
+  mHow: 'Le pourcentage vient des angles entre le Soleil, la Lune, Mercure, Vénus et Mars des deux thèmes, et de l’entente entre les constellations de vos Soleils. C’est un jeu, qui ne dit rien d’une vraie relation.',
+  mWho: 'Ce que chaque personne apporte', mBoth: 'Ce que vous avez en commun', mDyn: 'Comment vous vous entendez', mLinks: 'Les liens entre vos thèmes',
+  mNoT: 'Il manque une heure de naissance : la Lune de cette personne n’est donc pas comptée dans le score.',
+  core: 'Ton Soleil', moonL: 'Ta Lune', riseL: 'Première impression', doT: 'À essayer', dontT: 'À éviter',
+  riseExp: 'Cette constellation se levait à l’horizon est au moment de ta naissance.',
+  noon: 'heure de naissance inconnue, calcul fait pour midi',
+  dQuiet: 'Aujourd’hui, aucune planète ne forme d’angle serré avec ton Soleil, ta Lune ou ton ascendant.',
+  dNote: 'Un transit est l’angle entre une planète aujourd’hui et le Soleil, la Lune ou l’ascendant au moment de ta naissance.',
+  foot: 'Les positions sont calculées. Les horoscopes sont là pour le plaisir.', privT: 'Vie privée'
+});
+I18N.fr.how[0] = 'Les positions viennent d’Astronomy Engine (Don Cross), une bibliothèque libre vérifiée face à NOVAS et aux éphémérides du JPL à environ une minute d’arc près. Tout est calculé dans ton navigateur.';
+I18N.fr.priv = 'La date et l’heure de naissance restent sur ton appareil et s’effacent quand tu fermes l’onglet, sauf si tu choisis de mémoriser tes données. Si un lieu n’est pas dans notre liste, le texte saisi est envoyé à Photon (komoot) pour la recherche. Les photos se chargent directement depuis l’ESO, l’ESA, la NASA et NOIRLab. Il n’y a ni cookies ni pistage.';
+I18N.fr.v4 = {
+  near: n => `Cette constellation est hors du trajet du Soleil, nous lisons donc la plus proche qui s’y trouve : ${n}.`,
+  big: [
+    ['Tu commences pendant que les autres en discutent encore. Finir, c’est une autre histoire.', 'Tes émotions arrivent vite et repartent vite. Tu as besoin de pouvoir les montrer tout de suite.', 'Tu donnes une impression directe et énergique, comme si tu étais déjà en route.'],
+    ['Tu choisis ce qui dure : des gens de confiance, de bons repas et ton propre rythme.', 'La routine et les lieux familiers t’apaisent. Si quelqu’un te presse, tu ralentis.', 'Tu dégages du calme et de la fiabilité, et on voit vite qu’il n’est pas facile de te faire bouger.'],
+    ['Tu t’intéresses un peu à tout et tu réfléchis mieux à voix haute, en parlant.', 'Tu comprends une émotion seulement après l’avoir racontée. Les longs silences t’agitent.', 'Tu donnes une impression vive et bavarde, et tu changes de sujet avant que les autres suivent.'],
+    ['Tu prends soin des tiens et tu retiens des détails que les autres ont oubliés depuis longtemps.', 'C’est chez toi que tu te sens le plus en sécurité. Quand quelque chose te blesse, tu te replies au lieu de le dire.', 'Tu donnes une impression douce et prudente, et tu t’ouvres une fois que tu sais à qui tu as affaire.'],
+    ['Tu apportes de la chaleur au groupe et tu aimes que l’on remarque tes efforts.', 'Tu as besoin d’entendre qu’on t’apprécie. Le sous-entendu ne suffit pas.', 'Tu dégages de l’assurance, et on te remarque dès que tu entres.'],
+    ['Tu vois ce qui cloche et tu n’as pas de repos avant de l’avoir réglé.', 'L’ordre t’apaise. Quand quelque chose te préoccupe, tu ranges et tu fais des listes.', 'Tu donnes une impression posée et attentive, comme quelqu’un qui a lu le mode d’emploi.'],
+    ['L’équité et le bon goût comptent pour toi, et tu décides seulement après avoir écouté tout le monde.', 'Les disputes t’épuisent, alors tu cèdes parfois juste pour avoir la paix.', 'Tu donnes une impression polie et pleine de charme. Ce que tu penses vraiment, on l’apprend plus tard.'],
+    ['Le superficiel ne t’intéresse pas. Quand tu choisis quelque chose, tu vas jusqu’au bout.', 'Tu ressens beaucoup et tu montres peu. Tu donnes rarement ta confiance, et elle se regagne difficilement.', 'Tu dégages du calme et un peu de mystère, et on devine qu’il y a autre chose.'],
+    ['La curiosité te mène hors des sentiers battus, vers tout ce qu’il faut comprendre ou réparer.', 'Pouvoir aider t’apaise. Pense quand même à toi.', 'Tu donnes une impression singulière et un peu secrète, et les autres peinent à te cerner.'],
+    ['Tu regardes toujours vers le prochain voyage, la prochaine idée ou le prochain projet, avec la conviction que ça ira.', 'Tu as besoin de liberté. Dès qu’on te retient trop fort, tu cherches la sortie.', 'Tu donnes une impression ouverte et gaie, et tu parles facilement à des inconnus.'],
+    ['Tu choisis les objectifs les plus durs et tu les atteins avec patience, pas à pas.', 'Tu préfères ne pas parler d’émotions. Tu montres ton affection en faisant quelque chose d’utile.', 'Au début, tu donnes une impression sérieuse. Ton humour se révèle à ceux qui restent.'],
+    ['Tu penses autrement que ton entourage, et cela ne te gêne pas s’il leur faut un peu de temps.', 'Tu as besoin de ton espace et tu réfléchis à une émotion avant de la montrer.', 'Tu donnes une impression amicale, avec un peu de distance.'],
+    ['Tu perçois des humeurs et des nuances qui échappent aux autres, et ton imagination ne s’éteint jamais.', 'Tu absorbes facilement l’humeur des autres, il te faut donc régulièrement du temps pour toi.', 'Tu donnes une impression douce et un peu absente, comme si tu écoutais ta propre musique.']
+  ],
+  pl3: [
+    ['Tu décides vite et tu dis ce que tu penses, parfois avant d’avoir fini ta pensée.', 'Quand quelqu’un te plaît, tu le montres tout de suite et sans jouer.', 'Tu travailles mieux par élans courts et intenses. Attendre t’agace.'],
+    ['Tu réfléchis lentement et à fond, et tu changes rarement d’avis.', 'Tu aimes avec constance. Les gens fiables et les choses bien faites t’attirent.', 'Tu mets du temps à démarrer, puis tu ne lâches pas. Ta colère vient tard et dure longtemps.'],
+    ['Tu apprends vite, tu sautes d’un sujet à l’autre et tu as toujours une question de plus.', 'Une bonne conversation te séduit. L’ennui te refroidit plus vite qu’une dispute.', 'Tu fais plusieurs choses à la fois et tu règles les conflits par les mots.'],
+    ['Des conversations, tu retiens surtout la sensation, pas seulement les mots.', 'Tu montres ton amour en prenant soin : tu cuisines, tu appelles, tu n’oublies pas les dates.', 'Tu atteins tes buts par des détours, et tu te bats le plus quand tu défends les tiens.'],
+    ['Tu parles avec conviction et tu transmets facilement ton enthousiasme.', 'Tu aimes de façon généreuse et visible, et tu attends autant d’attention en retour.', 'La fierté te porte. Tu donnes le maximum quand le résultat est le tien et qu’on le voit.'],
+    ['Tu remarques les erreurs et les détails, et tu veux des informations exactes.', 'Tu montres ton amour par de petits gestes qui allègent la journée de quelqu’un.', 'Tu travailles avec soin et ténacité. Le travail à moitié fait te dérange.'],
+    ['Tu pèses les deux côtés avant de parler, et les décisions arrivent parfois tard.', 'En amour, tu cherches l’équilibre, de bonnes manières et quelqu’un avec qui tout est simple.', 'Tu préfères négocier qu’attaquer, mais l’injustice te met en mouvement.'],
+    ['Tu poses des questions jusqu’à obtenir la vraie réponse.', 'Tu aimes entièrement ou pas du tout, et la confiance compte plus pour toi que le romantisme.', 'Tu as une endurance énorme et tu gardes tes projets pour toi jusqu’à ce qu’ils soient prêts.'],
+    ['Tu relies des savoirs de domaines différents et tu n’acceptes jamais un « c’est comme ça ».', 'Les gens hors du commun t’attirent, tout comme les relations où l’on apprend.', 'Tu agis quand quelque chose est à réparer, même si personne ne l’a demandé.'],
+    ['Tu vois l’ensemble et tu parles franchement, parfois plus que ce n’est confortable.', 'Tu aimes avec légèreté et humour. Il te faut quelqu’un qui part en voyage avec toi.', 'Tu t’enthousiasmes facilement et tu pars aussitôt. Les petits détails te ralentissent.'],
+    ['Tu penses de façon pratique : quoi faire, dans quel ordre et pour quand.', 'En amour tu avances avec prudence, mais quand tu t’engages, tu vois loin.', 'Tu gères tes forces sur la durée et tu arrives là où d’autres ont abandonné.'],
+    ['Tu trouves des solutions par des chemins inhabituels et tu aimes les sujets dont personne ne parle encore.', 'Chez toi, l’amour commence par l’amitié, et sans liberté il refroidit vite.', 'Une idée te fait bouger, pas un ordre.'],
+    ['Tu penses en images et en impressions : tu sens certaines choses mieux que tu ne les expliques.', 'Tu aimes avec tendresse et romantisme, et tu préfères parfois ne pas voir les défauts.', 'Tu travailles par vagues : avec l’inspiration tu vas loin, sans elle tu démarres difficilement.']
+  ],
+  gp: {
+    Jupiter: 'Dans l’horoscope, Jupiter montre où les choses te viennent plus facilement.', Saturn: 'Saturne montre où tu apprends la patience et la responsabilité.',
+    Uranus: 'Uranus décrit ce que ta génération a changé et contre quoi elle s’est révoltée.', Neptune: 'Neptune décrit ce dont ta génération a rêvé.', Pluto: 'Pluton décrit les grands bouleversements vécus par ta génération.'
+  },
+  span: (p, c, a, b) => `Traversée de cette constellation : ${a} – ${b}. Tu partages cette position avec la plupart des personnes nées à cette période.`,
+  rel: [
+    'Le Bélier apporte de l’initiative et de la franchise. Il lui faut quelqu’un qui ne se vexe pas pour un mot trop rapide.',
+    'Le Taureau apporte de la stabilité et de la tendresse au quotidien. Il lui faut du temps, et il n’aime pas les changements brusques.',
+    'Les Gémeaux apportent la conversation, l’humour et des idées neuves. Il leur faut une compagnie qui suive leur rythme.',
+    'Le Cancer apporte du soin et le sentiment d’être chez soi. Il doit savoir que personne ne rira de sa sensibilité.',
+    'Le Lion apporte de la chaleur, de la joie et de la générosité. Il a besoin que l’on remarque ses efforts.',
+    'La Vierge apporte de l’attention et une aide concrète. Il lui faut quelqu’un qui sache que ses remarques ne sont pas des attaques.',
+    'La Balance apporte du tact et de l’écoute. Il lui faut quelqu’un qui lui demande ce qu’elle veut vraiment.',
+    'Le Scorpion apporte de la loyauté et de la profondeur. Il lui faut une franchise totale, dès le début.',
+    'L’Ophiuchus apporte de la curiosité et l’envie d’aider. Il lui faut quelqu’un qui s’occupe aussi de lui.',
+    'Le Sagittaire apporte de la gaieté et de l’aventure. Il lui faut la liberté de partir parfois de son côté.',
+    'Le Capricorne apporte de la fiabilité et un projet à long terme. Il lui faut de la patience, le temps de se détendre.',
+    'Le Verseau apporte un regard neuf et le respect de la liberté des autres. Il lui faut de l’espace, même quand tout va bien.',
+    'Les Poissons apportent de la tendresse et de l’imagination. Il leur faut quelqu’un qui ne leur reproche pas d’être trop sensibles.'
+  ],
+  same: 'Vos Soleils sont dans la même constellation, vous vous reconnaissez donc vite. Vous partagez aussi les mêmes points faibles : il est utile qu’au moins une personne sache s’arrêter.',
+  dyn: {
+    FF: 'Vous vous enflammez vite pour la nouveauté, vous ne vous ennuyez donc pas. Décidez qui mène et quand, sinon vous finirez en compétition.',
+    FE: 'Une personne accélère, l’autre surveille la jauge. Cela marche bien quand vous y voyez un partage des tâches et non un frein.',
+    FA: 'Une personne a l’idée, l’autre la lance aussitôt. L’énergie ne manque pas ; il manque quelqu’un pour terminer.',
+    FW: 'Une personne réagit tout de suite, l’autre doit d’abord sentir ce qui se passe. Un ton plus calme d’un côté et des mots plus clairs de l’autre aident beaucoup.',
+    EE: 'Les accords, la routine et la sécurité comptent pour vous, et vous construisez facilement ensemble. De temps en temps, faites exprès quelque chose d’imprévu.',
+    EA: 'Une personne veut parler des possibilités, l’autre veut savoir ce qu’on fait concrètement. Tout va mieux quand une idée reçoit aussitôt une date.',
+    EW: 'Une personne apporte la sécurité, l’autre la chaleur. C’est une combinaison calme et durable, tant que vous ne taisez pas ce qui ne va pas.',
+    AA: 'La conversation coule toute seule et vous manquez rarement de sujets. Il vous est plus difficile d’admettre qu’une chose est personnelle et fait mal.',
+    AW: 'Une personne explique les émotions, l’autre les vit. Avant de donner un conseil, demandez s’il faut une solution ou juste une oreille.',
+    WW: 'Vous vous comprenez sans beaucoup de mots. Vous vous transmettez tout aussi facilement la mauvaise humeur, un peu de temps chacun de son côté fait donc du bien.'
+  },
+  link: {
+    SunSun: ['Des choses semblables comptent pour vous, et vous vous sentez vite compris.', 'Vous vous soutenez sans effort et trouvez facilement une direction commune.', 'Vous voulez des choses différentes et vous aimez tous deux avoir le dernier mot. Dites vos accords à voix haute.'],
+    MoonMoon: ['Vous réagissez et vous apaisez de la même façon, le quotidien est donc agréable.', 'Vous sentez facilement comment va l’autre et vous savez quand lui laisser la paix.', 'Dans les moments durs, vous avez besoin de choses opposées : parler pour l’un, le silence pour l’autre. Le savoir à l’avance aide.'],
+    SunMoon: ['Ta présence rassure l’autre personne.', 'Ce que tu fais naturellement fait du bien à l’autre personne, qui se détend avec toi.', 'Tes objectifs et l’humeur de l’autre personne se heurtent parfois. Demande avant de conclure.'],
+    MoonSun: ['Avec l’autre personne, tu te sens chez toi, même après une longue absence.', 'L’autre personne te remonte facilement le moral, sans se forcer.', 'L’autre personne ne remarque pas toujours que quelque chose t’a blessé. Dis-le, n’attends pas qu’elle devine.'],
+    VenusMars: ['L’attirance est forte et réciproque, et elle se sent vite.', 'L’autre personne prend l’initiative juste quand cela te plaît, le flirt est donc facile.', 'L’attirance est là, mais vos rythmes diffèrent. Ce qui est passion pour l’un peut être pression pour l’autre.'],
+    MarsVenus: ['Ta franchise attire l’autre personne, et cela se voit.', 'Tes initiatives sont bien reçues, tu n’as donc rien à prouver.', 'Ton enthousiasme est parfois trop fort pour l’autre personne. Un peu de patience fait ici beaucoup.'],
+    VenusVenus: ['Vous aimez les mêmes choses et montrez votre affection de façon semblable.', 'Vos goûts se complètent, de la musique à la façon de passer le week-end.', 'Vous montrez l’amour différemment. Demandez ce que l’attention veut vraiment dire pour l’autre.'],
+    MercuryMercury: ['Vous pensez de façon semblable et finissez souvent la même idée.', 'Vous parlez facilement et vous mettez vite d’accord.', 'Vous pouvez comprendre la même phrase de façons très différentes. Reformulez l’important avec vos propres mots.']
+  },
+  verd: ['Beaucoup de choses vous viennent facilement. Prenez-en soin et ne les tenez pas pour acquises.', 'Vous avez une bonne base, et quelques différences qui entretiennent l’intérêt.', 'Certaines choses vont toutes seules, d’autres demandent un effort.', 'Vous êtes très différents. Cela peut être une force si vous parlez franchement.']
+};
+
+// More everyday advice per constellation (6 + 6), added to the two of each in rd.
+{ const A = {
+  Ari: [["Fais le premier pas et écris", "Propose un plan sans attendre celui des autres", "Dépense ton trop-plein d’énergie en marchant ou en courant", "Termine une petite chose d’hier", "Dis ce que tu veux en une phrase", "Essaie quelque chose que tu ne sais pas encore faire"],
+        ["Couper la parole", "Abandonner au premier obstacle", "Décider sous le coup de la colère", "Promettre un délai intenable", "Prendre une blague pour une attaque", "Sauter l’échauffement"]],
+  Tau: [["Cuisine un plat qui demande plus d’une demi-heure", "Marche sans écouteurs", "Vérifie ce que coûtent tes abonnements", "Arrose les plantes", "Dors une heure de plus", "Répare quelque chose au lieu de le racheter"],
+        ["Refuser une idée juste parce qu’elle est nouvelle", "Acheter par ennui", "Te taire quand quelque chose te gêne", "T’accrocher à un plan qui ne marche pas", "Repousser ce rendez-vous", "Manger devant un écran"]],
+  Gem: [["Pose une question dont tu ignores la réponse", "Appelle au lieu d’écrire", "Note l’idée avant qu’elle s’échappe", "Lis l’article entier, pas seulement le titre", "Présente deux personnes l’une à l’autre", "Fais le tri dans les notes de ton téléphone"],
+        ["Répéter les secrets des autres", "Promettre deux choses à la même heure", "Répondre pendant que l’autre parle", "Te disputer dans les commentaires", "Changer de sujet quand ça devient sérieux", "Emporter ton téléphone au lit"]],
+  Cnc: [["Regarde de vieilles photos", "Invite quelqu’un à prendre un café ou à déjeuner", "Dis ce qui t’a fait de la peine", "Aménage un coin rien qu’à toi", "Note une histoire ou une recette de famille", "Prends quelqu’un dans tes bras"],
+        ["Deviner ce que pensent les autres au lieu de demander", "Rouvrir une vieille dispute", "T’occuper de tout le monde sauf de toi", "Dire « ce n’est rien » quand c’est faux", "Garder des objets qui te rendent triste", "Annuler sans raison"]],
+  Leo: [["Fête la réussite de quelqu’un d’autre", "Montre à quelqu’un ce sur quoi tu travailles", "Danse en rangeant", "Organise une rencontre", "Partage le mérite avec l’équipe", "Fais quelque chose de beau juste pour toi"],
+        ["Te comparer aux publications des autres", "Prendre un conseil pour une insulte", "Accaparer une conversation qui ne parle pas de toi", "Faire semblant que tout va bien", "Dépenser pour impressionner", "Bouder quand personne ne répond"]],
+  Vir: [["Envoie ce qui est déjà assez bien", "Raye une tâche de la liste", "Remercie quelqu’un pour une petite chose", "Fais une pause avant d’en avoir besoin", "Demande s’il faut de l’aide, puis aide", "Parle d’une de tes réussites"],
+        ["Vérifier la même chose une troisième fois", "Répondre à un compliment par « ce n’est rien »", "Réparer ce qui marche", "Prendre le travail des autres parce que tu vas plus vite", "T’inquiéter d’avance", "Sauter le déjeuner pour le travail"]],
+  Lib: [["Décide quelque chose en cinq minutes", "Dis non sans te justifier", "Déplace un objet pour embellir la pièce", "Aide deux personnes à se réconcilier", "Va voir une exposition ou un concert", "Demande-toi ton avis avant celui des autres"],
+        ["Dire « ça m’est égal » quand c’est faux", "Repousser une conversation gênante", "Changer d’avis selon la compagnie", "T’excuser pour les erreurs des autres", "Comparer vingt options", "Attendre le moment parfait"]],
+  Sco: [["Ferme un chapitre que tu sais terminé", "Demande ce que tu veux vraiment savoir", "Dis à quelqu’un que tu lui fais confiance", "Découvre comment quelque chose fonctionne à l’intérieur", "Passe une soirée hors ligne", "Pardonne une petite chose"],
+        ["Tester les gens au lieu de demander", "Punir par le silence", "Fouiller dans de vieux messages", "Imaginer le pire", "Porter un secret qui te pèse", "Garder ta colère jusqu’à demain"]],
+  Oph: [["Demande « comment ça va ? » et attends la réponse", "Répare une chose chez toi", "Lis quelque chose hors de ton domaine", "Demande aussi de l’aide pour toi", "Passe une heure à faire quelque chose d’inutile", "Vérifie la source avant de partager"],
+        ["Donner des conseils que personne n’a demandés", "Prendre à ton compte le problème d’un autre", "Enfreindre une règle qui te protège", "Ignorer ta fatigue", "Cacher ce qui te préoccupe", "Te diagnostiquer sur internet"]],
+  Sgr: [["Rentre par un autre chemin", "Apprends à dire bonjour dans une nouvelle langue", "Quitte la ville quelques heures", "Termine le livre que tu lis", "Fais rire quelqu’un", "Regarde le prix d’un billet, par simple curiosité"],
+        ["Dire la vérité de la façon la plus dure", "Accepter toutes les invitations", "Arriver en retard parce qu’« il y a le temps »", "Fuir la partie ennuyeuse", "Convaincre quelqu’un qui ne veut pas", "Dépenser tes économies sur un coup de tête"]],
+  Cap: [["Ferme l’ordinateur à l’heure prévue", "Fête quelque chose que tu as terminé", "Appelle quelqu’un sans raison", "Confie une tâche à quelqu’un d’autre", "Relis le plan du mois prochain", "Dis ce que tu ressens, même en deux mots"],
+        ["Mesurer ta journée à ton rendement", "Refuser de l’aide par fierté", "Travailler malgré un mal de tête", "Ne voir que ce qui manque", "Remettre le repos à « quand ce sera plus calme »", "Plaisanter au lieu de répondre"]],
+  Aqr: [["Soutiens une association ou une cause locale", "Coupe les notifications pendant une heure", "Écoute un avis que tu ne partages pas", "Teste un nouvel outil ou une nouvelle méthode", "Écris à une amitié restée longtemps silencieuse", "Change une habitude pendant une semaine"],
+        ["T’opposer par simple principe", "Expliquer les émotions comme une théorie", "Disparaître du groupe de discussion", "Rejeter une chose juste parce qu’elle est ancienne", "Supposer que personne ne comprendra", "Laisser sans réponse ceux qui s’inquiètent"]],
+  Psc: [["Note ton rêve dès le réveil", "Dessine ou joue quelque chose de mal et amuse-toi", "Pose une limite claire", "Passe du temps près de l’eau", "Rends un petit service à une personne inconnue", "Paie une facture avant l’échéance"],
+        ["Dire oui quand tu penses non", "Regarder un épisode de plus au lieu de dormir", "Sauver quelqu’un qui ne le veut pas", "Espérer que le problème se règle tout seul", "Oublier de manger parce que tu t’amuses", "Prendre le silence des autres pour ta faute"]]
+};
+for (const s in A) { I18N.fr.rd[s].do.push(...A[s][0]); I18N.fr.rd[s].dont.push(...A[s][1]); } }
 
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
 {
@@ -2940,8 +3949,8 @@ const Core = makeCore(Astronomy);
 const store = { get(k){ try { return JSON.parse(localStorage.getItem('realsky:' + k)); } catch(e){ return null; } }, set(k, v){ try { localStorage.setItem('realsky:' + k, JSON.stringify(v)); } catch(e){} } };
 const navL = (navigator.language || 'en').slice(0, 2).toLowerCase();
 let lang = store.get('lang') || (LANGS.some(x => x[0] === navL) ? navL : 'en');
-try { const ql = new URLSearchParams(location.search).get('lang'); if (ql && I18N[ql]) lang = ql; } catch (e) {}
-if (!I18N[lang]) lang = 'en';
+try { const ql = new URLSearchParams(location.search).get('lang'); if (ql && Object.hasOwn(I18N, ql)) lang = ql; } catch (e) {}
+if (!Object.hasOwn(I18N, lang)) lang = 'en';
 function momentInput() {
   const doy = d => { const [, m, dd] = d.split('-').map(Number); return (m - 1) * 30.44 + dd; };
   const n = new Date(), today = n.getMonth() * 30.44 + n.getDate();
@@ -2950,7 +3959,7 @@ function momentInput() {
   return { date: m.d, time: m.tm || '12:00', unk: !!m.unk, place: m.place, cust: false, lat: m.lat, lon: m.lon, tz: m.tz, example: true, moment: i };
 }
 const remembered = !!store.get('remember');
-if (!remembered) { store.set('input', null); store.set('partner', null); }
+if (!remembered) { for (const k of ['input', 'partner', 'here']) store.set(k, null); }
 let input = remembered ? store.get('input') : null;
 if (!input || input.example) input = momentInput();
 let result = null;
@@ -2967,7 +3976,12 @@ const inParts = s => t('inC')(s, cname(s));
 const joinIn = (p, g, n) => p + (g ? ' ' + g : '') + (/[’']$/.test(p) && !g ? '' : ' ') + n;
 const tagIn = s => joinIn(esc(inParts(s)[0]), cglyph(s) ? `<span class="g">${cglyph(s)}</span>` : '', esc(inParts(s)[1]));
 const txtIn = s => joinIn(inParts(s)[0], cglyph(s), inParts(s)[1]);
-const style = (s, i = 0) => C().rd[s] ? C().rd[s].st[i % 3] : (C().os && C().os[s]) || t('styleGen')(cname(s));
+const V4 = () => C().v4 || I18N.en.v4;
+const onPath = (chart, b) => ZOD.includes(b.con) ? b.con : (zodAt(chart.sectors, b.lon) || 'Psc');   // nearest constellation on the Sun's path
+const keep = (k, v) => store.set(k, $('remember').checked ? v : null);                              // personal data is stored only on request
+
+// ---------- Place search: src/place.js ----------
+const { normS, attachAC, placeOf, findCity } = makePlaces({ esc, t, loc, lang: () => lang });
 
 // ---------- Time zones ----------
 function tzOffsetMin(tz, ms) {
@@ -2985,6 +3999,16 @@ function zonedToUTC(y, mo, d, h, mi, tz) {
 const fmtOff = m => (m < 0 ? '−' : '+') + String(Math.floor(Math.abs(m) / 60)).padStart(2, '0') + ':' + String(Math.abs(m) % 60).padStart(2, '0');
 
 // ---------- Compute ----------
+const sunYearOf = y => yearCache[y] || (yearCache[y] = Core.sunYear(y));
+// The Sun's whole stay in the constellation of day `doy` (days counted from 1 January of year y), also across New Year.
+function sunStay(y, doy) {
+  const Y0 = sunYearOf(y), s = Y0.real.find(x => doy >= x.start && doy <= x.end); if (!s) return null;
+  let { start, end } = s;
+  if (start === 0) { const q = sunYearOf(y - 1), l = q.real[q.real.length - 1]; if (l.key === s.key) start = l.start - q.days; }
+  if (end === Y0.days - 1) { const f = sunYearOf(y + 1).real[0]; if (f.key === s.key) end = Y0.days + f.end; }
+  return { key: s.key, start, end };
+}
+
 function compute() {
   const [y, mo, d] = input.date.split('-').map(Number);
   const [h, mi] = input.unk || !input.time ? [12, 0] : input.time.split(':').map(Number);
@@ -2994,6 +4018,23 @@ function compute() {
   const doy = Math.round((Date.UTC(y, mo - 1, d) - Date.UTC(y, 0, 1)) / 864e5);
   const ph = Astronomy.MoonPhase(c.time), ill = Astronomy.Illumination('Moon', c.time).phase_fraction;
   result = { ...c, y, doy, off: z.off, year: yearCache[y], when: new Date(Date.UTC(y, mo - 1, d)), phase: phaseIdx(ph, ill), lit: Math.round(ill * 100) };
+}
+
+// First entry and last exit of a slow planet's passage through constellation `con` around `date`. Retrograde loops that
+// briefly carry it back over the border (gaps up to `gap` days) count as one passage.
+const stayCache = {};
+function planetStay(body, con, date) {
+  const key = body + con + isoOf(date); if (stayCache[key]) return stayCache[key];
+  const obs = new Astronomy.Observer(input.lat, input.lon, 0), step = { Jupiter: 4, Saturn: 8, Uranus: 15, Neptune: 25, Pluto: 25 }[body], gap = { Jupiter: 260, Saturn: 330, Uranus: 400, Neptune: 700, Pluto: 1100 }[body];
+  const inside = ms => { const e = Astronomy.Equator(body, Astronomy.MakeTime(new Date(ms)), obs, false, true); return Astronomy.Constellation(e.ra, e.dec).symbol === con; };
+  const edge = dir => {
+    let a = date.getTime(), b, x = a;
+    for (let i = 0; i < 1500; i++) { x += dir * step * 864e5; if (inside(x)) a = x; else if (Math.abs(x - a) > gap * 864e5) break; }
+    b = a + dir * step * 864e5;
+    while (Math.abs(b - a) > 864e5) { const m = (a + b) / 2; if (inside(m)) a = m; else b = m; }
+    return new Date(a);
+  };
+  return stayCache[key] = [edge(-1), edge(1)];
 }
 
 // ---------- Render ----------
@@ -3006,6 +4047,7 @@ function renderStatic() {
   $('guides').innerHTML = ZOD.map(s => `<a href="/${lang}/${ZINFO[s].slug}/"><span class="g">${cglyph(s)}</span>${esc(cname(s))}</a>`).join('');
   $('why').innerHTML = C().why.map(([h, p]) => `<div><h3>${h}</h3><p>${p}</p></div>`).join('');
   $('how').innerHTML = C().how.map(p => `<p>${p}</p>`).join('');
+  $('priv').textContent = C().priv || I18N.en.priv;
   $('refs').innerHTML = REFS.map(r => `<li>${r}</li>`).join('');
 }
 
@@ -3028,15 +4070,14 @@ function render() {
   }).join('');
 
   // big three
-  const card = (k, s, label, idx, extra) => {
+  const card = (k, s, zs, idx, extra) => {
     if (!s) return `<div class="card"><div class="k">${k}</div><span class="big g">?</span><p class="mut">${t('riseNA')}</p></div>`;
-    const z = C().con[s];
-    const line = z ? esc(z[idx]) : esc(style(s));
+    const near = zs !== s ? `<p class="mut small">${esc(V4().near(cname(zs)))}</p>` : '';
     return `<div class="card"><div class="k">${k}</div><span class="big g">${cglyph(s) || '✶' + VS}</span><h3>${esc(cname(s))}</h3>
-      ${idx === 'rise' ? `<p class="mut small rexp"><b>${esc(t('riseSub').charAt(0).toUpperCase() + t('riseSub').slice(1))}.</b> ${esc(t('riseExp'))}</p>` : ''}<p><b>${label}:</b> ${line}.</p>${extra ? `<p class="mut small">${extra}</p>` : ''}${z ? `<p class="fact">${esc(z.fact)}</p>` : ''}</div>`;
+      ${idx === 2 ? `<p class="mut small rexp">${esc(t('riseExp'))}</p>` : ''}<p>${esc(V4().big[ZOD.indexOf(zs)][idx])}</p>${near}${extra ? `<p class="mut small">${extra}</p>` : ''}<p class="fact">${esc(C().con[zs].fact)}</p></div>`;
   };
   const phaseTxt = `<span class="mrow">${moonSVG(moonLook(r.time.date), 44)}<span>${esc(t('phase')(C().phases[r.phase], r.lit) + (input.unk ? ' ' + t('moonUnc') : ''))}</span></span>`;
-  $('cards').innerHTML = card(t('cSun'), sun.con, t('core'), 'ess', '') + card(t('cMoon'), moon.con, t('moonL'), 'moon', phaseTxt) + card(t('cRise'), rise, t('riseL'), 'rise', '');
+  $('cards').innerHTML = card(t('cSun'), sun.con, onPath(r, sun), 0, '') + card(t('cMoon'), moon.con, onPath(r, moon), 1, phaseTxt) + card(t('cRise'), rise, rise && onPath(r, r.asc), 2, '');
   $('needTimeR').hidden = !input.unk; $('needTimeR').textContent = t('needTime') || '';
   const LF = I18N[lang] && I18N[lang].life, sc = ZOD.includes(sun.con) ? sun.con : (zodAt(r.sectors, sun.lon) || sun.con), lf = LF && LF[sc];
   $('life').hidden = !lf;
@@ -3045,13 +4086,18 @@ function render() {
     <div><h3>${esc(t('loveT'))}</h3><p>${esc(lf.l)}</p></div><div><h3>${esc(t('workT'))}</h3><p>${esc(lf.k)}</p></div></div>`;
 
   // do / don't
-  const dos = uniq([pick(sun.con, 'do', 0), pick(moon.con, 'do', 1), rise ? pick(rise, 'do', 0) : pick(sun.con, 'do', 1)]);
-  const donts = uniq([pick(sun.con, 'dont', 0), pick(moon.con, 'dont', 1), rise ? pick(rise, 'dont', 1) : pick(sun.con, 'dont', 1)]);
+  const who3 = [sun.con, onPath(r, moon), rise ? onPath(r, r.asc) : sun.con], seed3 = input.date + input.time + input.lat;
+  const dos = advice(who3, 'do', seed3), donts = advice(who3, 'dont', seed3);
   $('dd').innerHTML = `<div><h3>${t('doT')}</h3><ul>${dos.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>${t('dontT')}</h3><ul>${donts.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
 
   // planets
-  const seen = {};
-  $('pl').innerHTML = r.bodies.slice(2).map(b => { const i = seen[b.con] = (seen[b.con] ?? -1) + 1; return `<div><span class="g">${PLG[b.body]}${VS}</span><b>${esc(pname(b.body))} · ${tag(b.con)}${GLY[b.con] ? '' : `<span class="tag">${t('offZ')}</span>`}</b><p>${esc(C().lead[b.body])} ${esc(style(b.con, i))}.</p></div>`; }).join('');
+  const FAST = ['Mercury', 'Venus', 'Mars'], pdate = d => d.toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  $('pl').innerHTML = r.bodies.slice(2).map(b => {
+    const f = FAST.indexOf(b.body), zs = onPath(r, b), off = !GLY[b.con]; let txt;
+    if (f >= 0) txt = V4().pl3[ZOD.indexOf(zs)][f] + (off ? ' ' + V4().near(cname(zs)) : '');
+    else { const [a, z] = planetStay(b.body, b.con, r.time.date); txt = V4().gp[b.body] + ' ' + V4().span(pname(b.body), cname(b.con), pdate(a), pdate(z)); }
+    return `<div><span class="g">${PLG[b.body]}${VS}</span><b>${esc(pname(b.body))} · ${tag(b.con)}${off ? `<span class="tag">${t('offZ')}</span>` : ''}</b><p>${esc(txt)}</p></div>`;
+  }).join('');
 
   // calendar
   const Y = r.year, pct = n => (100 * n / Y.days).toFixed(3) + '%';
@@ -3140,7 +4186,14 @@ const wheelRO = new ResizeObserver(drawWheel); wheelRO.observe(svg);
 
 // ---------- Shared helpers ----------
 const uniq = a => [...new Set(a)];
-const pick = (s, k, i) => C().rd[s] ? C().rd[s][k][i] : C().gen[k];
+// Three pieces of advice: one from each constellation in `cons`. `seed` fixes the choice (a person, or a person and a day);
+// neighbouring days walk through the list, so the same advice returns only after it has been used up.
+const advice = (cons, k, seed, day = 0) => {
+  const out = [], n = {};
+  for (const s of cons) { const L = (C().rd[s] || {})[k]; if (!L) { out.push(C().gen[k]); continue; }
+    n[s] = (n[s] ?? -1) + 1; let i = hashStr(seed + s + k) + day + n[s] * 3; while (out.includes(L[i % L.length])) i++; out.push(L[i % L.length]); }
+  return uniq(out);
+};
 const sep = (a, b) => Math.abs(((a - b) % 360 + 540) % 360 - 180);
 function aspectOf(a, b, orb) {
   const s = sep(a, b); let best = null;
@@ -3224,16 +4277,6 @@ function paintSky(c, W, H, date, o = {}) {
     c.fillStyle = s.bv < 0 ? `rgba(200,218,255,${sa})` : s.bv < 0.6 ? `rgba(255,255,255,${sa})` : s.bv < 1.1 ? `rgba(255,240,214,${sa})` : `rgba(255,214,176,${sa})`;
     c.beginPath(); c.arc(p[0], p[1], r, 0, 7); c.fill();
   }
-  // constellation and star names
-  c.textBaseline = 'middle'; c.textAlign = 'center'; if (night < 0.5) { c.shadowColor = 'rgba(0,0,30,.55)'; c.shadowBlur = 3; }
-  for (const C of CEN_V) {
-    const h = rotv(M, C.v); if (h[2] < 0.06) continue; const p = P(h), zod = !!GLY[C.k], me = C.k === sunCon;
-    c.font = `${zod ? 600 : 400} ${Math.max(10, 11 * k)}px Inter,sans-serif`;
-    c.fillStyle = me ? acc : `rgba(225,230,255,${zod ? 0.85 : 0.42})`; c.fillText(anyName(C.k), p[0], p[1]);
-  }
-  c.textAlign = 'left'; c.font = `italic ${Math.max(9, 10 * k)}px Inter,sans-serif`;
-  for (const Nm of NAME_V) { const h = rotv(M, Nm.v); if (h[2] < 0.03) continue; const p = P(h); c.fillStyle = `rgba(225,230,255,${0.3 + 0.35 * night})`; c.fillText(Nm.n, p[0] + 6 * k, p[1]); }
-  c.shadowBlur = 0;
   // Sun, Moon (with its real phase and tilt), planets
   const vis = bodies.filter(b => b.p[2] >= 0), boxes = [], fs = Math.max(11, 12 * k);
   const rad = b => (b.b === 'Sun' ? 9 : b.b === 'Moon' ? 10 : 3.2) * k;
@@ -3245,14 +4288,39 @@ function paintSky(c, W, H, date, o = {}) {
       moonShape(c, x, y, r, Astronomy.Illumination('Moon', tm).phase_fraction, Math.atan2(p2[1] - y, p2[0] - x));
     } else { c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
   }
-  c.font = `600 ${fs}px ${SYMF}`; c.shadowColor = 'rgba(0,0,20,.7)'; c.shadowBlur = 4;
+  c.textBaseline = 'middle'; c.textAlign = 'left'; c.font = `600 ${fs}px ${SYMF}`; c.shadowColor = 'rgba(0,0,20,.7)'; c.shadowBlur = 4;
   for (const b of vis.slice().sort((a, q) => a.p[1] - q.p[1])) {
     const r = rad(b), txt = PLG[b.b] + VS + (S < 450 ? '' : ' ' + pname(b.b)), w = c.measureText(txt).width, h = fs + 2;
     let lx = b.p[0] + r + 5 * k, ly = b.p[1], ok = false;
+    if (Math.hypot(lx + w - cx, ly - cy) > R) lx = b.p[0] - r - 5 * k - w;   // near the edge: label on the left
     for (let i = 0; i < 6 && !ok; i++) { ok = !boxes.some(bx => lx < bx[0] + bx[2] && lx + w > bx[0] && Math.abs(ly - bx[1]) < h); if (!ok) ly += h; }
     if (!ok) continue;
     boxes.push([lx, ly, w]); c.fillStyle = '#fff'; c.fillText(txt, lx, ly);
   }
+  // constellation and star names, most important first; a name that would cover another one moves aside or is left out
+  const taken = boxes.map(b => [b[0], b[1] - fs / 2, b[0] + b[2], b[1] + fs / 2]).concat(vis.map(b => { const r = rad(b) + 1; return [b.p[0] - r, b.p[1] - r, b.p[0] + r, b.p[1] + r]; }));
+  const put = (txt, size, spots) => {
+    const w = c.measureText(txt).width, h = size * 0.55;
+    for (const [x, y] of spots(w, size)) {
+      const q = [x - 2, y - h, x + w + 2, y + h];
+      if ([[q[0], q[1]], [q[2], q[1]], [q[0], q[3]], [q[2], q[3]]].some(([a, b]) => Math.hypot(a - cx, b - cy) > R)) continue;
+      if (taken.some(z => q[0] < z[2] && q[2] > z[0] && q[1] < z[3] && q[3] > z[1])) continue;
+      taken.push(q); c.fillText(txt, x, y); return;
+    }
+  };
+  c.shadowBlur = night < 0.5 ? 3 : 0; c.shadowColor = 'rgba(0,0,30,.55)';
+  const conName = C => {
+    const h = rotv(M, C.v); if (h[2] < 0.06) return; const p = P(h), zod = !!GLY[C.k], me = C.k === sunCon, size = Math.max(10, 11 * k);
+    c.font = `${zod ? 600 : 400} ${size}px Inter,sans-serif`; c.fillStyle = me ? acc : `rgba(225,230,255,${zod ? 0.85 : 0.42})`;
+    put(anyName(C.k), size, (w, z) => [0, 1.2, -1.2, 2.3, -2.3].map(d => [p[0] - w / 2, p[1] + d * z]));
+  };
+  CEN_V.filter(C => C.k === sunCon).forEach(conName); CEN_V.filter(C => C.k !== sunCon && GLY[C.k]).forEach(conName);
+  for (const Nm of NAME_V) {
+    const h = rotv(M, Nm.v); if (h[2] < 0.03) continue; const p = P(h), size = Math.max(9, 10 * k), g = 6 * k;
+    c.font = `italic ${size}px Inter,sans-serif`; c.fillStyle = `rgba(225,230,255,${0.3 + 0.35 * night})`;
+    put(Nm.n, size, (w, z) => [[p[0] + g, p[1]], [p[0] - g - w, p[1]], [p[0] - w / 2, p[1] - 1.1 * z], [p[0] - w / 2, p[1] + 1.2 * z]]);
+  }
+  CEN_V.filter(C => C.k !== sunCon && !GLY[C.k]).forEach(conName);
   c.shadowBlur = 0; c.shadowColor = 'transparent';
   c.restore();
   // horizon and cardinal points (north up, east left: looking up)
@@ -3295,7 +4363,7 @@ function renderToday() {
   const wd = new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(loc(), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).replace(/\.$/, '');
   $('dHead').innerHTML = t('dHead')(esc(wd), tagIn(moonC));
   if (!yearCache[y]) yearCache[y] = Core.sunYear(y);
-  const doy = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 864e5), sg = yearCache[y].real.find(s => doy >= s.start && doy <= s.end);
+  const doy = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 864e5), sg = sunStay(y, doy);
   $('dSub').textContent = sg ? t('dSun')(txtIn(sunC), doy - sg.start + 1, sg.end - sg.start + 1) : '';
   renderTonightMoon(z.ms);
   renderConstTonight();
@@ -3306,12 +4374,15 @@ function renderToday() {
   list.sort((p, q) => p.w - q.w);
   $('dMood').textContent = dailyText(c, list);
   $('needTimeT').hidden = !input.unk; $('needTimeT').textContent = t('needTime') || '';
-  const HZ = I18N[lang] && I18N[lang].hz;
-  $('dTr').innerHTML = list.length ? list.slice(0, 5).map(x => `<div><b><span class="g">${PLG[x.tb]}${VS}${ASPG[x.k]}${VS}</span> ${HZ ? esc(HZ.lead((HZ.todayBody && HZ.todayBody[x.tb]) || pname(x.tb), x.k, x.np, true)) : `${esc(pname(x.tb))} ${C().aspn[x.k]} ${C().nat[x.np]}`}</b> <span class="mut small">${HZ ? HZ.aspName[x.k] + ' · ' : ''}${fmtN(x.d, 1)}°</span><p>${esc(C().aspv[x.k](C().dom[x.tb]))}</p></div>`).join('') : `<p class="mut">${t('dQuiet')}</p>`;
+  const HZ = C().hz || I18N.en.hz;
+  const mood = $('dMood').textContent, dn = Math.round(Date.parse(dayISO + 'T12:00:00Z') / 864e5);
+  const trLine = x => { const arr = HZ.tr[x.tb][x.k === 0 ? 'conj' : x.k === 1 || x.k === 3 ? 'good' : 'hard'].map(l => l.replace(/^[+-]/, ''));
+    for (let i = 0; i < arr.length; i++) { const l = arr[(dn + hashStr(x.tb + x.np) + i) % arr.length]; if (!mood.includes(l)) return l; } return arr[0]; };
+  $('dTr').innerHTML = list.length ? list.slice(0, 5).map(x => `<div><b><span class="g">${PLG[x.tb]}${VS}${ASPG[x.k]}${VS}</span> ${esc(HZ.lead((HZ.todayBody && HZ.todayBody[x.tb]) || pname(x.tb), x.k, x.np, true))}</b> <span class="mut small">${HZ.aspName[x.k]} · ${fmtN(x.d, 1)}°</span><p>${esc(trLine(x))}</p></div>`).join('') : `<p class="mut">${t('dQuiet')}</p>`;
   $('dNow').innerHTML = tb.map(b => `<li><span class="g">${PLG[b.body]}${VS}</span>${esc(pname(b.body))}<span class="w">${tag(b.con)}</span></li>`).join('');
   const ns = result.bodies[0].con;
-  const dos = uniq([pick(moonC, 'do', doy % 2), pick(sunC, 'do', (doy + 1) % 2), pick(ns, 'do', (doy + 1) % 2)]);
-  const donts = uniq([pick(moonC, 'dont', doy % 2), pick(sunC, 'dont', (doy + 1) % 2), pick(ns, 'dont', doy % 2)]);
+  const day3 = [onPath(c, tb[1]), sunC, ns], seedD = 'd' + input.date + input.time + input.lat;
+  const dos = advice(day3, 'do', seedD, dn), donts = advice(day3, 'dont', seedD, dn);
   $('dDD').innerHTML = `<div><h3>${t('doT')}</h3><ul>${dos.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h3>${t('dontT')}</h3><ul>${donts.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
 }
 // Daily horoscope generator: Moon's place relative to the natal Sun (13-constellation "zones") + strongest personal transits.
@@ -3364,6 +4435,8 @@ $('dDate').addEventListener('change', e => { if (e.target.value) { dayISO = e.ta
 // ---------- Match ----------
 let partner = store.get('partner');
 const PAIRS = [['Sun','Sun'],['Moon','Moon'],['Sun','Moon'],['Moon','Sun'],['Venus','Mars'],['Mars','Venus'],['Venus','Venus'],['Mercury','Mercury']];
+const GRP = { Ari: 'F', Leo: 'F', Sgr: 'F', Tau: 'E', Vir: 'E', Cap: 'E', Gem: 'A', Lib: 'A', Aqr: 'A', Cnc: 'W', Sco: 'W', Oph: 'W', Psc: 'W' };
+const AFF = { FF: 4, EE: 4, AA: 4, WW: 4, FA: 4, EW: 4, FE: -1, AW: -1, FW: -3, EA: -3 };   // how the two Sun constellations get along
 function chartFor(inp) {
   const [y, mo, d] = inp.date.split('-').map(Number), [h, mi] = inp.unk || !inp.time ? [12, 0] : inp.time.split(':').map(Number);
   const z = zonedToUTC(y, mo, d, h, mi, inp.tz); return Core.chart(new Date(z.ms), inp.lat, inp.lon);
@@ -3383,19 +4456,25 @@ function renderMatch() {
     const lum = x => x === 'Sun' || x === 'Moon', orb = lum(pa) && lum(pb) ? 8 : 6, a = aspectOf(get(A, pa).lon, get(B, pb).lon, orb);
     if (!a) continue; const f = 1 - a.d / orb; score += [10, 6, -4, 8, 3][a.k] * f * 1.3; rows.push({ pa, pb, ...a, f });
   }
+  const sa = onPath(A, A.bodies[0]), sb = onPath(B, B.bodies[0]), gk = ['F', 'E', 'A', 'W'].filter(x => x === GRP[sa] || x === GRP[sb]).join('').padEnd(2, GRP[sa]);
+  score += AFF[gk];
   score = Math.max(12, Math.min(98, Math.round(score))); rows.sort((p, q) => q.f - p.f);
-  const label = (pa, pb) => esc(t('mLabel')(pname(pa), pname(pb), pa, pb, partner.name));
   const big = C => [['Sun', C.bodies[0].con], ['Moon', C.bodies[1].con], ['Asc', C.asc ? C.asc.con : null]];
   const ba = big(A), bb = big(B), rowName = {Sun: t('cSun'), Moon: t('cMoon'), Asc: t('cRise')};
   const cell = (s, unk) => s && !unk ? tag(s) : '<span class="mut">?</span>';
-  const verdict = [80, 60, 40, 0].findIndex(v => score >= v), vtext = C().verd[verdict];
-  const plain = (pa, pb) => t('mLabel')(pname(pa), pname(pb), pa, pb, partner.name);
-  lastMatch = { big: ba.map((x, i) => [rowName[x[0]], x[0] !== 'Sun' && input.unk ? null : x[1], x[0] !== 'Sun' && partner.unk ? null : bb[i][1]]), score, a: A.bodies[0].con, b: B.bodies[0].con, nm, verdict: vtext, rows: rows.map(x => [`${PLG[x.pa]}${VS}${ASPG[x.k]}${VS}${PLG[x.pb]}${VS}  ${plain(x.pa, x.pb)}`, `${C().pdom[x.pa + x.pb].replace(/^./, ch => ch.toUpperCase())}: ${C().pvibe[x.k]}.`]) };
+  const V = V4(), vtext = V.verd[[80, 60, 40, 0].findIndex(v => score >= v)], up = x => x.replace(/^./, ch => ch.toUpperCase());
+  const sep = lang === 'fr' ? ' : ' : ': ', topic = x => up(C().pdom[x.pa + x.pb]), who = x => `${t('mYou')}${sep}${pname(x.pa)} · ${nm}${sep}${pname(x.pb)}`, asp = x => (C().hz || I18N.en.hz).aspName[x.k];
+  const said = x => V.link[x.pa + x.pb][x.k === 0 ? 0 : x.k === 1 || x.k === 3 ? 1 : 2];
+  lastMatch = { big: ba.map((x, i) => [rowName[x[0]], x[0] !== 'Sun' && input.unk ? null : x[1], x[0] !== 'Sun' && partner.unk ? null : bb[i][1]]), score, a: A.bodies[0].con, b: B.bodies[0].con, nm, verdict: vtext, rows: rows.map(x => [`${PLG[x.pa]}${VS}${ASPG[x.k]}${VS}${PLG[x.pb]}${VS}  ${topic(x)}`, who(x)]) };
+  const brings = sa === sb ? `<h3>${esc(t('mBoth'))}</h3><p>${esc(V.rel[ZOD.indexOf(sa)])} ${esc(V.same)}</p>`
+    : `<h3>${esc(t('mWho'))}</h3><p><b>${esc(t('mYou'))}.</b> ${esc(V.rel[ZOD.indexOf(sa)])}</p><p><b>${esc(nm)}.</b> ${esc(V.rel[ZOD.indexOf(sb)])}</p>`;
   $('mRes').innerHTML = `<div class="score"><span class="n">${score}%</span><div><h3>${tag(A.bodies[0].con)} × ${tag(B.bodies[0].con)}</h3><p class="mut" style="margin:0">${esc(vtext)}</p></div></div>
-    <table class="stack" style="max-width:640px"><thead><tr><th></th><th>${t('mYou')}</th><th>${esc(nm)}</th></tr></thead><tbody>
+    <div class="mtext">${brings}<h3>${esc(t('mDyn'))}</h3><p>${esc(V.dyn[gk])}</p></div>
+    <h3 class="mh">${esc(t('mLinks'))}</h3>
+    <div class="tr mlinks">${rows.length ? rows.map(x => `<div><b><span class="g">${PLG[x.pa]}${VS}${ASPG[x.k]}${VS}${PLG[x.pb]}${VS}</span> ${esc(topic(x))}</b> <span class="mut small">${esc(who(x))} · ${esc(asp(x))} ${fmtN(x.d, 1)}°</span><p>${esc(said(x))}</p></div>`).join('') : `<p>${esc(t('mNone'))}</p>`}</div>
+    <table class="stack" style="max-width:640px;margin-top:28px"><thead><tr><th></th><th>${t('mYou')}</th><th>${esc(nm)}</th></tr></thead><tbody>
     ${ba.map((x, i) => `<tr><td>${rowName[x[0]]}</td><td>${cell(x[1], x[0] !== 'Sun' && input.unk)}</td><td>${cell(bb[i][1], x[0] !== 'Sun' && partner.unk)}</td></tr>`).join('')}</tbody></table>
-    <div class="tr" style="margin-top:22px">${rows.length ? rows.map(x => `<div><b><span class="g">${PLG[x.pa]}${VS}${ASPG[x.k]}${VS}${PLG[x.pb]}${VS}</span> ${label(x.pa, x.pb)}</b> <span class="mut small">${x.d.toFixed(1)}°</span><p>${esc(C().pdom[x.pa + x.pb].replace(/^./, ch => ch.toUpperCase()))}: ${esc(C().pvibe[x.k])}.</p></div>`).join('') : `<p class="mut">${t('mNone')}</p>`}</div>
-    <div class="actions"><button class="btn" type="button" data-story="match">${t('stBtn')}</button></div><p class="note" style="margin-top:14px">${t('mHow')}</p>`;
+    <div class="actions"><button class="btn" type="button" data-story="match">${t('stBtn')}</button></div><p class="note" style="margin-top:14px">${input.unk || partner.unk ? esc(t('mNoT')) + ' ' : ''}${esc(t('mHow'))}</p>`;
 }
 $('mUnk').addEventListener('change', e => { $('mTime').disabled = e.target.checked; });
 $('mf').addEventListener('submit', e => {
@@ -3405,7 +4484,7 @@ $('mf').addEventListener('submit', e => {
   const c = placeOf($('mPlace'));
   if (!c) { err.textContent = t('errCity'); err.hidden = false; return; }
   partner = { name: $('mName').value.trim().slice(0, 40), date, time: $('mTime').value, unk: $('mUnk').checked || !$('mTime').value, place: c.n, lat: c.lat, lon: c.lon, tz: c.tz };
-  store.set('partner', partner); renderMatch();
+  keep('partner', partner); renderMatch();
 });
 
 // ---------- Moon appearance ----------
@@ -3511,7 +4590,7 @@ async function makeStory(kind) {
     c.fillStyle = '#fff'; fitFont(c, cglyph(m.a) + ' ' + cname(m.a) + '  ×  ' + cglyph(m.b) + ' ' + cname(m.b), 920, 64, `${SER},${SAN}`); c.fillText(cglyph(m.a) + ' ' + cname(m.a) + '  ×  ' + cglyph(m.b) + ' ' + cname(m.b), 80, 720);
     c.fillStyle = 'rgba(255,255,255,.7)'; fitFont(c, m.verdict, 920, 48, SER); c.fillText(m.verdict, 80, 800);
     let y = 930;
-    for (const row of m.rows.slice(0, 4)) { c.fillStyle = '#fff'; fitFont(c, row[0], 920, 40, SAN, '600'); c.fillText(row[0], 80, y); c.fillStyle = 'rgba(255,255,255,.7)'; fitFont(c, row[1], 920, 38, SAN); c.fillText(row[1], 80, y + 52); y += 135; }
+    for (const row of m.rows.slice(0, 3)) { c.fillStyle = '#fff'; fitFont(c, row[0], 920, 40, SAN, '600'); c.fillText(row[0], 80, y); c.fillStyle = 'rgba(255,255,255,.7)'; fitFont(c, row[1], 920, 38, SAN); c.fillText(row[1], 80, y + 52); y += 135; }
     y = Math.max(y + 40, 1430);
     c.fillStyle = 'rgba(255,255,255,.25)'; c.fillRect(80, y - 70, 920, 2);
     c.fillStyle = 'rgba(255,255,255,.6)'; c.font = `500 34px ${SAN}`; c.fillText(t('mYou'), 380, y); fitFont(c, m.nm, 300, 34, SAN, '500'); c.fillText(m.nm, 700, y);
@@ -3627,103 +4706,20 @@ function renderConstTonight() {
   $('cLinks').innerHTML = [t('cL1'), t('cL2'), t('cL3')].map((lab, i) => `<a class="btn ghost sm" href="https://www.google.com/maps/search/${encodeURIComponent(q[i])}" target="_blank" rel="noopener">${esc(lab)}</a>`).join('');
   drawConstSky();
 }
-$('cPlace').addEventListener('change', () => { if (!$('cPlace').value.trim()) { here = null; store.set('here', null); renderConstTonight(); evKey = ''; renderEvents(); } });
-attachAC($('cPlace'), c => { here = { name: c.n, lat: c.lat, lon: c.lon, tz: c.tz }; store.set('here', here); renderConstTonight(); evKey = ''; renderEvents(); });
+$('cPlace').addEventListener('change', () => { if (!$('cPlace').value.trim()) { here = null; keep('here', null); renderConstTonight(); evKey = ''; renderEvents(); } });
+attachAC($('cPlace'), c => { here = { name: c.n, lat: c.lat, lon: c.lon, tz: c.tz }; keep('here', here); renderConstTonight(); evKey = ''; renderEvents(); });
 $('cGeo').addEventListener('click', () => {
   const fail = () => { $('cLocNote').textContent = t('cGeoErr'); };
   try {
     if (!navigator.geolocation) return fail();
     navigator.geolocation.getCurrentPosition(p => {
       let tz = 'UTC'; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) {}
-      here = { name: '', lat: +p.coords.latitude.toFixed(3), lon: +p.coords.longitude.toFixed(3), tz, geo: true }; store.set('here', here); renderConstTonight(); evKey = ''; renderEvents();
+      here = { name: '', lat: +p.coords.latitude.toFixed(3), lon: +p.coords.longitude.toFixed(3), tz, geo: true }; keep('here', here); renderConstTonight(); evKey = ''; renderEvents();
     }, fail, { timeout: 10000, maximumAge: 6e5 });
   } catch (e) { fail(); }
 });
 
 const fmtN = (x, d = 1) => Number(x).toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
-// ---------- Place search (local list + Photon geocoder + offline time-zone lookup) ----------
-const FOLD = { 'đ': 'd', 'Đ': 'd', 'ł': 'l', 'Ł': 'l', 'ø': 'o', 'Ø': 'o', 'ß': 'ss', 'æ': 'ae', 'Æ': 'ae', 'œ': 'oe', 'Œ': 'oe', 'ı': 'i', 'ħ': 'h', 'Ħ': 'h', 'þ': 'th', 'Þ': 'th', 'ð': 'd', 'Ð': 'd' };
-const normS = s => String(s).replace(/[đĐłŁøØßæÆœŒıħĦþÞðÐ]/g, c => FOLD[c]).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
-const GEO = {};
-function geoSearch(nq) {
-  const k0 = nq.replace(/[^\p{L}\p{N}]/gu, '').slice(0, 2), key = /^[a-z0-9]{2}$/.test(k0) ? k0 : '_';
-  if (!GEO[key]) GEO[key] = fetch(`/geo/${key}.json`).then(r => r.ok ? r.json() : []).catch(() => []);
-  let cn = null; try { cn = new Intl.DisplayNames([loc()], { type: 'region' }); } catch (e) {}
-  return GEO[key].then(rows => {
-    const out = [];
-    for (const r of rows) {
-      if (!normS(r[0]).startsWith(nq)) continue;
-      let tz = 'UTC'; try { tz = tzlookup(r[1], r[2]); } catch (e) {}
-      const country = cn ? (cn.of(r[3]) || r[3]) : r[3];
-      out.push({ n: [r[0], r[4], country].filter((x, i, a) => x && a.indexOf(x) === i).join(', '), lat: r[1], lon: r[2], tz });
-      if (out.length >= 8) break;
-    }
-    return out;
-  });
-}
-const findCity = v => { const q = normS(v || ''); const c = CITIES.find(c => normS(c.n) === q); return c ? { n: c.n, lat: c.lat, lon: c.lon, tz: c.tz } : null; };
-function placeOf(inp) {
-  if (inp.dataset.place) { try { const p = JSON.parse(inp.dataset.place); if (p.n === inp.value) return p; } catch (e) {} }
-  const c = findCity(inp.value); if (c) return c;
-  if (inp.dataset.first) { try { const p = JSON.parse(inp.dataset.first), v = normS(inp.value.split(',')[0]); if (v.length >= 2 && normS(p.n).startsWith(v)) { inp.value = p.n; return p; } } catch (e) {} }
-  return null;
-}
-function attachAC(inp, onPick) {
-  const box = document.createElement('ul'); box.className = 'acl'; box.setAttribute('role', 'listbox'); box.hidden = true;
-  inp.parentElement.classList.add('acw'); inp.after(box);
-  inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-autocomplete', 'list');
-  let items = [], sel = -1, ctrl = null, timer = null, local = [], seq = 0;
-  const show = (list, note) => {
-    items = list; sel = -1;
-    box.innerHTML = list.map((it, i) => `<li role="option" data-i="${i}"><b>${esc(it.n.split(',')[0])}</b><span>${esc(it.n.split(',').slice(1).join(',').trim())}</span></li>`).join('') + (note ? `<li class="acn">${esc(note)}</li>` : '');
-    box.hidden = !list.length && !note;
-  };
-  const pick = it => {
-    inp.value = it.n; inp.dataset.place = JSON.stringify({ n: it.n, lat: it.lat, lon: it.lon, tz: it.tz });
-    box.hidden = true; if (onPick) onPick({ n: it.n, lat: it.lat, lon: it.lon, tz: it.tz });
-  };
-  inp.addEventListener('input', () => {
-    delete inp.dataset.place; delete inp.dataset.first;
-    const q = inp.value.trim(), nq = normS(q.split(',')[0]);
-    clearTimeout(timer); if (ctrl) ctrl.abort();
-    if (nq.length < 2) { show([]); return; }
-    const mine = ++seq;
-    geoSearch(nq).then(geo => {
-      if (mine !== seq) return;
-      const seen = new Set();
-      local = CITIES.filter(c => normS(c.n).startsWith(nq)).map(c => ({ n: c.n, lat: c.lat, lon: c.lon, tz: c.tz })).concat(geo)
-        .filter(x => { const k = normS(x.n.split(',')[0]) + Math.round(x.lat) + Math.round(x.lon); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 8);
-      if (local[0]) inp.dataset.first = JSON.stringify(local[0]);
-      if (document.activeElement === inp) show(local, local.length || nq.length < 3 ? '' : t('fSearching'));
-      if (local.length >= 5 || nq.length < 3) return;
-      timer = setTimeout(() => {
-        ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const stop = setTimeout(() => ctrl && ctrl.abort(), 4000);
-        const pl = ['en', 'de', 'fr'].includes(lang) ? lang : 'default';
-        fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=8&lang=${pl}`, ctrl ? { signal: ctrl.signal } : {})
-          .then(r => r.json()).then(j => {
-            clearTimeout(stop); if (mine !== seq) return;
-            const remote = (j.features || []).filter(f => f.properties && f.properties.osm_key === 'place')
-              .map(f => { const p = f.properties, [lon, lat] = f.geometry.coordinates; let tz = 'UTC'; try { tz = tzlookup(lat, lon); } catch (e) {}
-                return { n: [p.name, p.state, p.country].filter((x, i, a) => x && a.indexOf(x) === i).join(', '), lat: +lat.toFixed(4), lon: +lon.toFixed(4), tz }; })
-              .filter(x => { const k = normS(x.n.split(',')[0]) + Math.round(x.lat) + Math.round(x.lon); if (seen.has(k)) return false; seen.add(k); return true; });
-            const all = local.concat(remote).slice(0, 8);
-            if (all[0]) inp.dataset.first = JSON.stringify(all[0]);
-            if (document.activeElement === inp) show(all, all.length ? '' : t('fNoRes'));
-          }).catch(() => { clearTimeout(stop); if (mine === seq && document.activeElement === inp) show(local, local.length ? '' : t('fNoRes')); });
-      }, 300);
-    });
-  });
-  inp.addEventListener('keydown', e => {
-    if (box.hidden || !items.length) return;
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length; [...box.children].forEach((li, i) => li.classList.toggle('on', i === sel)); }
-    else if (e.key === 'Enter' && sel >= 0) { e.preventDefault(); pick(items[sel]); }
-    else if (e.key === 'Escape') box.hidden = true;
-  });
-  box.addEventListener('mousedown', e => { const li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); pick(items[+li.dataset.i]); } });
-  inp.addEventListener('blur', () => setTimeout(() => { box.hidden = true; }, 150));
-}
-
 // ---------- Shared image modal (stories, chart export) ----------
 async function openImage(cvs, filename) {
   if (!cvs) return;
@@ -3805,7 +4801,7 @@ function drawChart(cvs, d, bv, label) {
 function encCard(x, when) {
   const D = C().dso[x.d.id] || I18N.en.dso[x.d.id], dd = fmtN(Math.max(0.1, x.sep));
   const bname = pname(x.b), head = x.occ ? t('enOcc')(bname, D.n) : x.d.r > 7 ? t('enTow')(bname, D.n, dd) : t('enNear')(bname, D.n, dd);
-  const pic = x.d.img ? `<a class="encimg" href="${x.d.img[2]}" target="_blank" rel="noopener"><img src="${x.d.img[0]}" alt="${esc(D.n)}" loading="lazy"><span>${esc(t('enImg'))}: ${esc(x.d.img[1])}</span></a>`
+  const pic = x.d.img ? `<a class="encimg" href="${x.d.img[2]}" target="_blank" rel="noopener"><img src="${x.d.img[0]}" alt="${esc(D.n)}" loading="lazy" referrerpolicy="no-referrer"><span>${esc(t('enImg'))}: ${esc(x.d.img[1])}</span></a>`
     : `<div class="encimg"><canvas data-dso="${x.d.id}" data-body="${x.b}"></canvas><span>${esc(t('enChart'))}</span></div>`;
   return `<article class="encc">${pic}<div><p class="small mut">${when ? esc(when) + ' · ' : ''}${esc(D.ty)}</p><h3><span class="g">${PLG[x.b]}${VS}</span> ${esc(head)}</h3>
     <ul class="encf">${D.f.map(f => `<li>${esc(f)}</li>`).join('')}</ul><p class="encm"><b>${esc(t('enMeans'))}:</b> ${esc(D.hs)}</p></div></article>`;
@@ -3948,9 +4944,9 @@ $('copy').addEventListener('click', () => {
 });
 
 $('remember').checked = remembered;
-$('remember').addEventListener('change', e => { store.set('remember', e.target.checked); store.set('input', e.target.checked && !input.example ? input : null); if (!e.target.checked) store.set('partner', null); });
+$('remember').addEventListener('change', e => { store.set('remember', e.target.checked); store.set('input', e.target.checked && !input.example ? input : null); keep('partner', partner); keep('here', here); });
 $('newChart').addEventListener('click', () => {
-  store.set('input', null); store.set('partner', null); partner = null;
+  for (const k of ['input', 'partner', 'here']) store.set(k, null); partner = null; here = null;
   input = momentInput(); domeOff = 0; $('domeOff').value = 0; $('err').hidden = true;
   try { compute(); render(); } catch (ex) {}
   ['date', 'time', 'place', 'mName', 'mDate', 'mTime', 'mPlace'].forEach(id => { $(id).value = ''; $(id).disabled = false; });
