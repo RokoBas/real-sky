@@ -3,8 +3,8 @@ Object.assign(I18N.it.t, {
   riseExp: 'La costellazione che, lungo il percorso del Sole, sorgeva all’orizzonte est nel momento della tua nascita: la versione reale dell’ascendente astrologico.',
   fRemember: 'Ricorda i miei dati su questo dispositivo', fNew: 'Nuovo tema',
   fCoordHint: 'Usa i gradi decimali. Nord ed est sono positivi, sud e ovest negativi. Esempio: Đakovo 45.31, 18.41 · New York 40.71, −74.01. Puoi incollare entrambi i numeri nel primo campo.',
-  exT1: 'Segno tropicale (oroscopo dei giornali)', exD1: 'Dodici spicchi uguali da 30°, contati dall’equinozio di marzo. Un calendario, non il cielo.',
-  exT2: 'Costellazione (il cielo vero)', exD2: 'Le vere stelle dietro il Sole: tredici regioni di ampiezza diversa, con i confini ufficiali IAU.',
+  exT1: 'Segno tropicale (oroscopo classico)', exD1: 'Dodici spicchi uguali da 30°, contati dall’equinozio di marzo. Un calendario, non il cielo.',
+  exT2: 'Costellazione (oroscopo reale)', lgOld: 'Segni tropicali, tutti di 30° (oroscopo classico)', lgReal: 'Costellazioni IAU, ampiezze reali (oroscopo reale)', domePlay: '▶ Avvia il cielo', domePause: '❚❚ Pausa', exD2: 'Le vere stelle dietro il Sole: tredici regioni di ampiezza diversa, con i confini ufficiali IAU.',
   readT: 'Come leggere la carta',
   readL: ['Anello esterno: i 12 segni tropicali, ciascuno di 30° esatti.', 'Anello interno: le 13 costellazioni reali, ciascuna larga quanto è davvero.', 'Settore colorato: la costellazione in cui si trovava il Sole alla tua nascita.', 'Metà inferiore ombreggiata: il cielo sotto l’orizzonte alla tua nascita. Il punto arancione a sinistra è l’est, dove sorgeva il tuo vero ascendente. Entrambi compaiono solo se inserisci l’ora di nascita.', 'Cerchi: Sole, Luna e pianeti nelle loro posizioni reali. Tocca o passa sopra per i dettagli. Al centro c’è l’anno.']
 });

@@ -3,8 +3,8 @@ Object.assign(I18N.en.t, {
   riseExp: 'The constellation on the eastern horizon, along the Sun’s path, at the moment you were born: the real-sky version of the astrological ascendant.',
   fRemember: 'Remember my details on this device', fNew: 'New chart',
   fCoordHint: 'Use decimal degrees. North and east are positive, south and west negative. Example: Đakovo 45.31, 18.41 · New York 40.71, −74.01. You can paste both numbers into the first box.',
-  exT1: 'Tropical sign (newspaper horoscope)', exD1: 'Twelve equal 30° slices, counted from the March equinox. A calendar, not the sky.',
-  exT2: 'Constellation (the real sky)', exD2: 'The actual stars behind the Sun: thirteen regions of different widths, with official IAU boundaries.',
+  exT1: 'Tropical sign (classical horoscope)', exD1: 'Twelve equal 30° slices, counted from the March equinox. A calendar, not the sky.',
+  exT2: 'Constellation (real horoscope)', lgOld: 'Tropical signs, equal 30° (classical horoscope)', lgReal: 'IAU constellations, true widths (real horoscope)', domePlay: '▶ Play the sky', domePause: '❚❚ Pause', exD2: 'The actual stars behind the Sun: thirteen regions of different widths, with official IAU boundaries.',
   readT: 'How to read the chart',
   readL: ['Outer ring: the 12 tropical signs, each exactly 30°.', 'Inner ring: the 13 real constellations, each as wide as it really is.', 'Coloured segment: the constellation the Sun was in when you were born.', 'Shaded lower half: the sky below the horizon when you were born. The orange dot on the left is east, where your rising constellation was coming up. Both appear only if you enter a birth time.', 'Circles: the Sun, Moon and planets at their true positions. Tap or hover for details. The year is in the middle.']
 });

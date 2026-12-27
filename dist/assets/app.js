@@ -917,8 +917,8 @@ Object.assign(I18N.en.t, {
   riseExp: 'The constellation on the eastern horizon, along the Sun’s path, at the moment you were born: the real-sky version of the astrological ascendant.',
   fRemember: 'Remember my details on this device', fNew: 'New chart',
   fCoordHint: 'Use decimal degrees. North and east are positive, south and west negative. Example: Đakovo 45.31, 18.41 · New York 40.71, −74.01. You can paste both numbers into the first box.',
-  exT1: 'Tropical sign (newspaper horoscope)', exD1: 'Twelve equal 30° slices, counted from the March equinox. A calendar, not the sky.',
-  exT2: 'Constellation (the real sky)', exD2: 'The actual stars behind the Sun: thirteen regions of different widths, with official IAU boundaries.',
+  exT1: 'Tropical sign (classical horoscope)', exD1: 'Twelve equal 30° slices, counted from the March equinox. A calendar, not the sky.',
+  exT2: 'Constellation (real horoscope)', lgOld: 'Tropical signs, equal 30° (classical horoscope)', lgReal: 'IAU constellations, true widths (real horoscope)', domePlay: '▶ Play the sky', domePause: '❚❚ Pause', exD2: 'The actual stars behind the Sun: thirteen regions of different widths, with official IAU boundaries.',
   readT: 'How to read the chart',
   readL: ['Outer ring: the 12 tropical signs, each exactly 30°.', 'Inner ring: the 13 real constellations, each as wide as it really is.', 'Coloured segment: the constellation the Sun was in when you were born.', 'Shaded lower half: the sky below the horizon when you were born. The orange dot on the left is east, where your rising constellation was coming up. Both appear only if you enter a birth time.', 'Circles: the Sun, Moon and planets at their true positions. Tap or hover for details. The year is in the middle.']
 });
@@ -1714,8 +1714,8 @@ Object.assign(I18N.hr.t, {
   riseExp: 'Zviježđe koje je, na putanji Sunca, izlazilo na istočnom horizontu u trenutku tvog rođenja: astronomska inačica astrološkog podznaka.',
   fRemember: 'Zapamti moje podatke na ovom uređaju', fNew: 'Novi horoskop',
   fCoordHint: 'Koristi decimalne stupnjeve. Sjever i istok su pozitivni, jug i zapad negativni. Primjer: Đakovo 45.31, 18.41 · New York 40.71, −74.01. Oba broja možeš zalijepiti u prvo polje.',
-  exT1: 'Tropski znak (horoskop iz novina)', exD1: 'Dvanaest jednakih dijelova od 30°, brojeno od proljetne ravnodnevice. Kalendar, ne nebo.',
-  exT2: 'Zviježđe (pravo nebo)', exD2: 'Stvarne zvijezde iza Sunca: trinaest područja različite širine, sa službenim granicama IAU.',
+  exT1: 'Tropski znak (klasični horoskop)', exD1: 'Dvanaest jednakih dijelova od 30°, brojeno od proljetne ravnodnevice. Kalendar, ne nebo.',
+  exT2: 'Zviježđe (pravi horoskop)', lgOld: 'Tropski znakovi, jednakih 30° (klasični horoskop)', lgReal: 'IAU zviježđa, stvarne širine (pravi horoskop)', domePlay: '▶ Pokreni nebo', domePause: '❚❚ Pauza', exD2: 'Stvarne zvijezde iza Sunca: trinaest područja različite širine, sa službenim granicama IAU.',
   readT: 'Kako čitati kartu',
   readL: ['Vanjski prsten: 12 tropskih znakova, svaki točno 30°.', 'Unutarnji prsten: 13 pravih zviježđa, svako široko koliko stvarno jest.', 'Obojeni dio: zviježđe u kojem je bilo Sunce kad si se rodio.', 'Zatamnjena donja polovica: nebo ispod horizonta u trenutku tvog rođenja. Narančasta točka lijevo je istok, gdje je izlazio tvoj pravi podznak. Oboje se vidi samo ako upišeš vrijeme rođenja.', 'Krugići: Sunce, Mjesec i planeti na stvarnim položajima. Dodirni ili prijeđi mišem za detalje. U sredini je godina.']
 });
@@ -2246,8 +2246,8 @@ Object.assign(I18N.de.t, {
   riseExp: 'Das Sternbild, das im Moment deiner Geburt entlang der Sonnenbahn am Osthorizont aufging: die echte Version des astrologischen Aszendenten.',
   fRemember: 'Meine Daten auf diesem Gerät speichern', fNew: 'Neues Horoskop',
   fCoordHint: 'Dezimalgrad verwenden. Norden und Osten sind positiv, Süden und Westen negativ. Beispiel: Đakovo 45.31, 18.41 · New York 40.71, −74.01. Du kannst beide Zahlen ins erste Feld einfügen.',
-  exT1: 'Tierkreiszeichen (Horoskop aus der Zeitung)', exD1: 'Zwölf gleiche Abschnitte zu 30°, gezählt vom Frühlingspunkt. Ein Kalender, nicht der Himmel.',
-  exT2: 'Sternbild (der echte Himmel)', exD2: 'Die echten Sterne hinter der Sonne: dreizehn unterschiedlich breite Felder mit offiziellen IAU-Grenzen.',
+  exT1: 'Tierkreiszeichen (klassisches Horoskop)', exD1: 'Zwölf gleiche Abschnitte zu 30°, gezählt vom Frühlingspunkt. Ein Kalender, nicht der Himmel.',
+  exT2: 'Sternbild (echtes Horoskop)', lgOld: 'Tierkreiszeichen, gleich 30° (klassisches Horoskop)', lgReal: 'IAU-Sternbilder, echte Breite (echtes Horoskop)', domePlay: '▶ Himmel abspielen', domePause: '❚❚ Pause', exD2: 'Die echten Sterne hinter der Sonne: dreizehn unterschiedlich breite Felder mit offiziellen IAU-Grenzen.',
   readT: 'So liest du die Karte',
   readL: ['Äußerer Ring: die 12 Tierkreiszeichen, jedes genau 30°.', 'Innerer Ring: die 13 echten Sternbilder, jedes so breit, wie es wirklich ist.', 'Farbiger Abschnitt: das Sternbild, in dem die Sonne bei deiner Geburt stand.', 'Schattierte untere Hälfte: der Himmel unter dem Horizont bei deiner Geburt. Der orange Punkt links ist Osten, wo dein wahrer Aszendent aufging. Beides erscheint nur mit Geburtszeit.', 'Kreise: Sonne, Mond und Planeten an ihren echten Positionen. Tippen oder darüberfahren für Details. In der Mitte steht das Jahr.']
 });
@@ -2738,8 +2738,8 @@ Object.assign(I18N.it.t, {
   riseExp: 'La costellazione che, lungo il percorso del Sole, sorgeva all’orizzonte est nel momento della tua nascita: la versione reale dell’ascendente astrologico.',
   fRemember: 'Ricorda i miei dati su questo dispositivo', fNew: 'Nuovo tema',
   fCoordHint: 'Usa i gradi decimali. Nord ed est sono positivi, sud e ovest negativi. Esempio: Đakovo 45.31, 18.41 · New York 40.71, −74.01. Puoi incollare entrambi i numeri nel primo campo.',
-  exT1: 'Segno tropicale (oroscopo dei giornali)', exD1: 'Dodici spicchi uguali da 30°, contati dall’equinozio di marzo. Un calendario, non il cielo.',
-  exT2: 'Costellazione (il cielo vero)', exD2: 'Le vere stelle dietro il Sole: tredici regioni di ampiezza diversa, con i confini ufficiali IAU.',
+  exT1: 'Segno tropicale (oroscopo classico)', exD1: 'Dodici spicchi uguali da 30°, contati dall’equinozio di marzo. Un calendario, non il cielo.',
+  exT2: 'Costellazione (oroscopo reale)', lgOld: 'Segni tropicali, tutti di 30° (oroscopo classico)', lgReal: 'Costellazioni IAU, ampiezze reali (oroscopo reale)', domePlay: '▶ Avvia il cielo', domePause: '❚❚ Pausa', exD2: 'Le vere stelle dietro il Sole: tredici regioni di ampiezza diversa, con i confini ufficiali IAU.',
   readT: 'Come leggere la carta',
   readL: ['Anello esterno: i 12 segni tropicali, ciascuno di 30° esatti.', 'Anello interno: le 13 costellazioni reali, ciascuna larga quanto è davvero.', 'Settore colorato: la costellazione in cui si trovava il Sole alla tua nascita.', 'Metà inferiore ombreggiata: il cielo sotto l’orizzonte alla tua nascita. Il punto arancione a sinistra è l’est, dove sorgeva il tuo vero ascendente. Entrambi compaiono solo se inserisci l’ora di nascita.', 'Cerchi: Sole, Luna e pianeti nelle loro posizioni reali. Tocca o passa sopra per i dettagli. Al centro c’è l’anno.']
 });
@@ -3228,8 +3228,8 @@ Object.assign(I18N.es.t, {
   riseExp: 'La constelación que, en el camino del Sol, salía por el horizonte este en el momento de tu nacimiento: la versión real del ascendente astrológico.',
   fRemember: 'Recordar mis datos en este dispositivo', fNew: 'Nueva carta',
   fCoordHint: 'Usa grados decimales. Norte y este son positivos; sur y oeste, negativos. Ejemplo: Đakovo 45.31, 18.41 · Nueva York 40.71, −74.01. Puedes pegar ambos números en la primera casilla.',
-  exT1: 'Signo tropical (horóscopo del periódico)', exD1: 'Doce partes iguales de 30°, contadas desde el equinoccio de marzo. Un calendario, no el cielo.',
-  exT2: 'Constelación (el cielo real)', exD2: 'Las estrellas reales detrás del Sol: trece regiones de distinto ancho, con los límites oficiales de la IAU.',
+  exT1: 'Signo tropical (horóscopo clásico)', exD1: 'Doce partes iguales de 30°, contadas desde el equinoccio de marzo. Un calendario, no el cielo.',
+  exT2: 'Constelación (horóscopo real)', lgOld: 'Signos tropicales, todos de 30° (horóscopo clásico)', lgReal: 'Constelaciones de la IAU, anchos reales (horóscopo real)', domePlay: '▶ Mover el cielo', domePause: '❚❚ Pausa', exD2: 'Las estrellas reales detrás del Sol: trece regiones de distinto ancho, con los límites oficiales de la IAU.',
   readT: 'Cómo leer la carta',
   readL: ['Anillo exterior: los 12 signos tropicales, cada uno de 30° exactos.', 'Anillo interior: las 13 constelaciones reales, cada una tan ancha como es en realidad.', 'Sector coloreado: la constelación en la que estaba el Sol cuando naciste.', 'Mitad inferior sombreada: el cielo bajo el horizonte cuando naciste. El punto naranja a la izquierda es el este, por donde salía tu ascendente real. Ambos aparecen solo si introduces la hora de nacimiento.', 'Círculos: el Sol, la Luna y los planetas en sus posiciones reales. Toca o pasa el ratón para ver detalles. En el centro está el año.']
 });
@@ -3722,8 +3722,8 @@ Object.assign(I18N.fr.t, {
   riseExp: 'La constellation qui se levait à l’horizon est, sur le chemin du Soleil, au moment de ta naissance : la version réelle de l’ascendant astrologique.',
   fRemember: 'Mémoriser mes données sur cet appareil', fNew: 'Nouveau thème',
   fCoordHint: 'Utilise des degrés décimaux. Le nord et l’est sont positifs, le sud et l’ouest négatifs. Exemple : Đakovo 45.31, 18.41 · New York 40.71, −74.01. Tu peux coller les deux nombres dans la première case.',
-  exT1: 'Signe tropical (horoscope des journaux)', exD1: 'Douze parts égales de 30°, comptées depuis l’équinoxe de mars. Un calendrier, pas le ciel.',
-  exT2: 'Constellation (le vrai ciel)', exD2: 'Les vraies étoiles derrière le Soleil : treize régions de largeurs différentes, aux limites officielles de l’UAI.',
+  exT1: 'Signe tropical (horoscope classique)', exD1: 'Douze parts égales de 30°, comptées depuis l’équinoxe de mars. Un calendrier, pas le ciel.',
+  exT2: 'Constellation (vrai horoscope)', lgOld: 'Signes tropicaux, tous de 30° (horoscope classique)', lgReal: 'Constellations de l’UAI, largeurs réelles (vrai horoscope)', domePlay: '▶ Animer le ciel', domePause: '❚❚ Pause', exD2: 'Les vraies étoiles derrière le Soleil : treize régions de largeurs différentes, aux limites officielles de l’UAI.',
   readT: 'Comment lire la carte',
   readL: ['Anneau extérieur : les 12 signes tropicaux, chacun de 30° exactement.', 'Anneau intérieur : les 13 vraies constellations, chacune aussi large qu’en réalité.', 'Secteur coloré : la constellation où se trouvait le Soleil à ta naissance.', 'Moitié inférieure ombrée\u00a0: le ciel sous l’horizon à ta naissance. Le point orange à gauche est l’est, où se levait ton vrai ascendant. Les deux n’apparaissent que si tu indiques l’heure de naissance.', 'Cercles : le Soleil, la Lune et les planètes à leurs vraies positions. Touche ou survole pour les détails. L’année est au centre.']
 });
@@ -4055,7 +4055,9 @@ function render() {
   if (!result) return;
   const r = result, sun = r.bodies[0], moon = r.bodies[1];
   const oldS = SIGNS[sun.sign], rise = r.asc && !input.unk ? r.asc.con : null;
+  const h0 = $('headline').innerHTML;
   $('headline').innerHTML = oldS === sun.con ? t('hSame')(tagIn(sun.con)) : t('hDiff')(tag(oldS), tagIn(sun.con));
+  if (h0.length > 20 && h0 !== $('headline').innerHTML) show($('headline'), 10, 500);
   const dstr = r.when.toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const where = input.cust ? `${(+input.lat).toFixed(2)}°, ${(+input.lon).toFixed(2)}°` : input.place;
   const mom = input.example && MOMENTS[input.moment];
@@ -4114,16 +4116,60 @@ function render() {
     const range = k === 'Sgr' && ss.length > 1 ? `${df(ss[0].start)} – ${df(ss[1].end)}` : ss.map(s => `${df(s.start)} – ${df(s.end)}`).join(', ');
     return `<li><span class="g">${cglyph(k)}</span><b>${esc(cname(k))}</b><span>${range}</span><span class="w">${t('days')(n)}</span></li>`;
   }).join('');
-  drawWheel(); drawDome(); renderToday(); renderMatch(); renderPrec(); renderEncBirth(); evKey = ''; renderEvents();
+  if (wheelNow) turnWheel(); drawDome(); renderToday(); renderMatch(); renderPrec(); renderEncBirth(); evKey = ''; renderEvents();
 }
 
 // ---------- Wheel ----------
 const svg = $('wheel');
-function drawWheel() {
+// Motion: everything that moves goes through tween(), which jumps straight to the end when the visitor prefers less motion.
+const calm = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+const ease = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+function tween(ms, step, done) {
+  if (calm() || document.hidden) { step(1); if (done) done(); return () => {}; }
+  let id = 0, t0 = 0, off = false;
+  const tick = now => { if (off) return; t0 = t0 || now; const x = Math.min(1, (now - t0) / ms); step(x); if (x < 1) id = requestAnimationFrame(tick); else if (done) done(); };
+  id = requestAnimationFrame(tick);
+  return () => { off = true; cancelAnimationFrame(id); };
+}
+const show = (el, dy = 8, ms = 420, delay = 0) => { if (el && el.animate && !calm()) el.animate([{ opacity: 0, transform: `translateY(${dy}px)` }, { opacity: 1, transform: 'none' }], { duration: ms, delay, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }); };
+
+// What the wheel shows: the ecliptic longitude at the left edge, every body's longitude and its distance from the centre.
+function wheelView() {
+  const r = result, asc = !!(r.asc && !input.unk), ref = asc ? r.asc.lon : r.bodies[0].lon, v = { ref, asc: asc ? 1 : 0, lon: {}, lv: {}, y: r.y, ms: r.time.date.getTime() };
+  const minSep = svg.clientWidth < 420 ? 13 : 9, placed = [];
+  for (const p of r.bodies.map(b => ({ b, a: ((b.lon - ref) % 360 + 360) % 360 })).sort((p, q) => p.a - q.a)) {
+    let lv = 0; while (lv < 2 && placed.some(q => q.lv === lv && Math.min(Math.abs(q.a - p.a), 360 - Math.abs(q.a - p.a)) < minSep)) lv++;
+    placed.push({ a: p.a, lv }); v.lon[p.b.body] = p.b.lon; v.lv[p.b.body] = lv;
+  }
+  return v;
+}
+let wheelNow = null, wheelStop = null, wheelHold = false;
+// Turn the wheel from what it shows now to the current result: forwards for a later moment, backwards for an earlier one.
+// The zodiac turns with the horizon (one extra full turn when the dates differ by a day or more), the Sun and the fast
+// planets run round the ring, the slow planets take the short way.
+function turnWheel(ms = 1500, always = false) {
+  if (!result || wheelHold) return;
+  if (wheelStop) { wheelStop(); wheelStop = null; }
+  if (svg.clientWidth === 0) { wheelNow = null; return; }
+  const B = wheelView(); let A = wheelNow || { ...B, ref: B.ref - 100, intro: true };
+  const same = A.ms === B.ms && Math.abs(A.ref - B.ref) < 1e-6 && A.asc === B.asc, round = always && (same || A.intro);   // round: nothing to turn to, so make one full turn
+  if (round) A = B;
+  if (same && !round) { drawWheel(); return; }
+  const dt = (B.ms - A.ms) / 864e5, dir = dt < 0 ? -1 : 1, near = (a, b) => ((b - a) % 360 + 540) % 360 - 180, along = (a, b) => dir * (((b - a) * dir % 360 + 360) % 360);
+  const dRef = round ? 360 : A.intro ? 100 : Math.abs(dt) < 0.5 ? near(A.ref, B.ref) : along(A.ref, B.ref) + (Math.abs(dt) >= 1 ? 360 * dir : 0);
+  const d = {}; for (const b in B.lon) d[b] = round ? (['Sun', 'Moon', 'Mercury', 'Venus'].includes(b) ? 360 : 0) : Math.abs(dt) > (b === 'Sun' ? 1 : b === 'Moon' ? 14 : ['Mercury', 'Venus', 'Mars'].includes(b) ? 300 : 1e9) ? along(A.lon[b], B.lon[b]) : near(A.lon[b], B.lon[b]);
+  wheelStop = tween(ms, x => {
+    if (x >= 1) return; const e = ease(x), v = { ref: A.ref + dRef * e, asc: A.asc + (B.asc - A.asc) * e, lon: {}, lv: {}, y: Math.round(A.y + (B.y - A.y) * e), ms: A.ms + (B.ms - A.ms) * e, moving: true };
+    for (const b in B.lon) { v.lon[b] = A.lon[b] + d[b] * e; v.lv[b] = A.lv[b] + (B.lv[b] - A.lv[b]) * e; }
+    drawWheel(v);
+  }, () => { wheelStop = null; drawWheel(null, !A.intro); });
+}
+function drawWheel(view, pulse) {
   if (!result || svg.clientWidth === 0) return;
+  const v = view || wheelView(); wheelNow = v;
   const W = svg.clientWidth, H = svg.clientHeight || W, S = Math.min(W, H), cx = W / 2, cy = H / 2;
   const R0 = S * 0.455, R1 = S * 0.39, R2 = S * 0.38, R3 = S * 0.255, small = S < 420;
-  const r = result, hasAsc = r.asc && !input.unk, ref = hasAsc ? r.asc.lon : r.bodies[0].lon;
+  const r = result, hasAsc = v.asc > 0.01, ref = v.ref;
   const ang = lon => (180 + (lon - ref)) * Math.PI / 180;
   const P = (lon, rad) => [cx + rad * Math.cos(ang(lon)), cy - rad * Math.sin(ang(lon))];
   const f = n => n.toFixed(2);
@@ -4141,7 +4187,7 @@ function drawWheel() {
     o += `<text x="${f(x)}" y="${f(y)}" text-anchor="middle" dominant-baseline="central" class="g" font-size="${f(S * 0.032)}" fill="var(--mut)">${GLY[SIGNS[i]]}${VS}</text>`;
   }
   // inner ring: IAU constellations along the ecliptic
-  const sunCon = r.bodies[0].con;
+  const sunCon = v.moving ? zodAt(r.sectors, v.lon.Sun) : r.bodies[0].con;
   for (const s of r.sectors) {
     const hit = s.con === sunCon, fg = hit ? '#fff' : 'var(--bg)';
     o += `<path d="${arc(s.start, s.end, R2, R3)}" fill="${hit ? 'var(--acc)' : 'var(--ink)'}" stroke="var(--bg)" stroke-width="1.5"/>`;
@@ -4155,33 +4201,30 @@ function drawWheel() {
   }
   // horizon at birth: the half of the ecliptic below the horizon is shaded, dawn glow at the eastern point (rising constellation)
   if (hasAsc) {
+    o += `<g opacity="${f(v.asc)}">`;
     o += `<path d="M${f(cx - R0)},${f(cy)} A${f(R0)},${f(R0)} 0 0 0 ${f(cx + R0)},${f(cy)} Z" fill="var(--ink)" opacity=".09"/>`;
     o += `<line x1="${f(cx - R0)}" y1="${f(cy)}" x2="${f(cx + R0)}" y2="${f(cy)}" stroke="var(--mut)" stroke-width="1" stroke-dasharray="3 4" opacity=".6"/>`;
     o += `<circle cx="${f(cx - R0)}" cy="${f(cy)}" r="${f(S * 0.04)}" fill="#EF9F27" opacity=".22"/><circle cx="${f(cx - R0)}" cy="${f(cy)}" r="${f(S * 0.016)}" fill="#EF9F27"/>`;
-    o += `<text x="${f(cx - R0)}" y="${f(cy - S * 0.055)}" text-anchor="middle" font-family="Inter,sans-serif" font-size="${f(Math.max(11, S * 0.022))}" fill="#BA7517">${esc(t('riseLbl'))}</text>`;
+    o += `<text x="${f(cx - R0)}" y="${f(cy - S * 0.055)}" text-anchor="middle" font-family="Inter,sans-serif" font-size="${f(Math.max(11, S * 0.022))}" fill="#BA7517">${esc(t('riseLbl'))}</text></g>`;
   }
   // planets: radial tick at true longitude, glyph pushed inward when crowded
-  const pts = r.bodies.map(b => ({ b, a: ((ang(b.lon) * 180 / Math.PI) % 360 + 360) % 360 })).sort((p, q) => p.a - q.a);
-  const minSep = small ? 13 : 9, levels = [R3 - S * 0.055, R3 - S * 0.12, R3 - S * 0.185], placed = [];
-  for (const p of pts) {
-    let lv = 0; while (lv < 2 && placed.some(q => q.lv === lv && Math.min(Math.abs(q.a - p.a), 360 - Math.abs(q.a - p.a)) < minSep)) lv++;
-    placed.push({ ...p, lv });
-  }
+  const lvR = l => R3 - S * (0.055 + 0.065 * l), placed = r.bodies.map(b => ({ b, lon: v.lon[b.body], lv: v.lv[b.body] }));
   // two passes: every connector line first, then every glyph, so lines always run underneath the planet circles
   for (const p of placed) {
-    const [tx, ty] = P(p.b.lon, R3), [ix, iy] = P(p.b.lon, levels[p.lv] + S * 0.027);
+    const [tx, ty] = P(p.lon, R3), [ix, iy] = P(p.lon, lvR(p.lv) + S * 0.027);
     o += `<line x1="${f(tx)}" y1="${f(ty)}" x2="${f(ix)}" y2="${f(iy)}" stroke="var(--mut)" stroke-width="1"/>`;
   }
   for (const p of placed) {
-    const [gx, gy] = P(p.b.lon, levels[p.lv]), isSun = p.b.body === 'Sun';
+    const [gx, gy] = P(p.lon, lvR(p.lv)), isSun = p.b.body === 'Sun';
+    if (isSun && pulse) o += `<circle class="sunpulse" cx="${f(gx)}" cy="${f(gy)}" r="${f(S * 0.027)}" fill="var(--acc)"/>`;
     o += `<circle cx="${f(gx)}" cy="${f(gy)}" r="${f(S * 0.027)}" fill="${isSun ? 'var(--acc)' : 'var(--bg)'}" stroke="${isSun ? 'var(--acc)' : 'var(--line)'}"/>`;
     o += `<text x="${f(gx)}" y="${f(gy)}" text-anchor="middle" dominant-baseline="central" class="g" font-size="${f(S * 0.032)}" fill="${isSun ? '#fff' : 'var(--ink)'}"><title>${esc(pname(p.b.body))}: ${esc(cname(p.b.con))}</title>${PLG[p.b.body]}${VS}</text>`;
   }
-  o += `<text x="${f(cx)}" y="${f(cy)}" text-anchor="middle" dominant-baseline="central" font-family="Instrument Serif,serif" font-size="${f(S * 0.055)}" fill="var(--ink)">${r.y}</text>`;
-  if (!hasAsc) o += `<text x="${f(cx)}" y="${f(cy + S * 0.045)}" text-anchor="middle" font-family="Inter,sans-serif" font-size="${f(Math.max(11, S * 0.02))}" fill="var(--mut)">${esc(t('unkLbl'))}</text>`;
+  o += `<text x="${f(cx)}" y="${f(cy)}" text-anchor="middle" dominant-baseline="central" font-family="Instrument Serif,serif" font-size="${f(S * 0.055)}" fill="var(--ink)">${v.y}</text>`;
+  if (!hasAsc && !v.moving) o += `<text x="${f(cx)}" y="${f(cy + S * 0.045)}" text-anchor="middle" font-family="Inter,sans-serif" font-size="${f(Math.max(11, S * 0.02))}" fill="var(--mut)">${esc(t('unkLbl'))}</text>`;
   svg.innerHTML = o;
 }
-const wheelRO = new ResizeObserver(drawWheel); wheelRO.observe(svg);
+const wheelRO = new ResizeObserver(() => { if (wheelStop || wheelHold) return; if (wheelNow) drawWheel(); else turnWheel(1100); }); wheelRO.observe(svg);
 
 
 // ---------- Shared helpers ----------
@@ -4248,7 +4291,7 @@ function paintSky(c, W, H, date, o = {}) {
   const g = c.createRadialGradient(cx, cy, 0, cx, cy, R); g.addColorStop(0, rgb(top)); g.addColorStop(1, rgb(edge)); c.fillStyle = g; c.fillRect(cx - R, cy - R, 2 * R, 2 * R);
   // Milky Way: analytic glow in galactic coordinates, inverse-projected per pixel
   if (night > 0.05) {
-    const N = 180, MG = Astronomy.CombineRotation(Astronomy.Rotation_HOR_EQJ(tm, obs), Astronomy.Rotation_EQJ_GAL()).rot;
+    const N = o.fast ? 90 : 180, MG = Astronomy.CombineRotation(Astronomy.Rotation_HOR_EQJ(tm, obs), Astronomy.Rotation_EQJ_GAL()).rot;
     mwCanvas.width = N; mwCanvas.height = N; const mc = mwCanvas.getContext('2d'), img = mc.createImageData(N, N);
     for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
       const dx = (i + 0.5) / N * 2 - 1, dy = (j + 0.5) / N * 2 - 1, rr = Math.hypot(dx, dy); if (rr > 1.02) continue;
@@ -4304,7 +4347,7 @@ function paintSky(c, W, H, date, o = {}) {
     for (const [x, y] of spots(w, size)) {
       const q = [x - 2, y - h, x + w + 2, y + h];
       if ([[q[0], q[1]], [q[2], q[1]], [q[0], q[3]], [q[2], q[3]]].some(([a, b]) => Math.hypot(a - cx, b - cy) > R)) continue;
-      if (taken.some(z => q[0] < z[2] && q[2] > z[0] && q[1] < z[3] && q[3] > z[1])) continue;
+      if (!o.fast && taken.some(z => q[0] < z[2] && q[2] > z[0] && q[1] < z[3] && q[3] > z[1])) continue;
       taken.push(q); c.fillText(txt, x, y); return;
     }
   };
@@ -4314,6 +4357,7 @@ function paintSky(c, W, H, date, o = {}) {
     c.font = `${zod ? 600 : 400} ${size}px Inter,sans-serif`; c.fillStyle = me ? acc : `rgba(225,230,255,${zod ? 0.85 : 0.42})`;
     put(anyName(C.k), size, (w, z) => [0, 1.2, -1.2, 2.3, -2.3].map(d => [p[0] - w / 2, p[1] + d * z]));
   };
+  if (o.fast) CEN_V.filter(C => GLY[C.k]).forEach(conName); else {
   CEN_V.filter(C => C.k === sunCon).forEach(conName); CEN_V.filter(C => C.k !== sunCon && GLY[C.k]).forEach(conName);
   for (const Nm of NAME_V) {
     const h = rotv(M, Nm.v); if (h[2] < 0.03) continue; const p = P(h), size = Math.max(9, 10 * k), g = 6 * k;
@@ -4321,6 +4365,7 @@ function paintSky(c, W, H, date, o = {}) {
     put(Nm.n, size, (w, z) => [[p[0] + g, p[1]], [p[0] - g - w, p[1]], [p[0] - w / 2, p[1] - 1.1 * z], [p[0] - w / 2, p[1] + 1.2 * z]]);
   }
   CEN_V.filter(C => C.k !== sunCon && !GLY[C.k]).forEach(conName);
+  }
   c.shadowBlur = 0; c.shadowColor = 'transparent';
   c.restore();
   // horizon and cardinal points (north up, east left: looking up)
@@ -4331,24 +4376,39 @@ function paintSky(c, W, H, date, o = {}) {
   return { bodies, sunAlt };
 }
 
-function drawDome() {
+function drawDome(fast) {
+  fast = fast === true;
   if (!result || $('p-dome').hidden || cv.clientWidth === 0) return;
   const dpr = Math.min(2, window.devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight;
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
   const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
   const date = new Date(result.time.date.getTime() + domeOff * 6e4);
-  const { bodies, sunAlt } = paintSky(c, W, H, date, { rf: W < 500 ? 0.44 : 0.46 });
+  const { bodies, sunAlt } = paintSky(c, W, H, date, { rf: W < 500 ? 0.44 : 0.46, fast });
   const when = date.toLocaleString(loc(), { timeZone: input.tz, day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   $('domeWhen').textContent = `${when}. ${sunAlt > 0 ? t('sDay') : sunAlt > -12 ? t('sTwi') : t('sNight')}`;
-  const off = Math.abs(domeOff), hh = Math.floor(off / 60), mm = off % 60;
-  $('domeOffLbl').textContent = domeOff === 0 ? t('sBirth') : t(domeOff > 0 ? 'sAfter' : 'sBefore')(`${hh ? hh + ' h ' : ''}${mm ? mm + ' min' : ''}`.trim());
+  const off = Math.round(Math.abs(domeOff)), hh = Math.floor(off / 60), mm = off % 60;
+  $('domeOffLbl').textContent = off === 0 ? t('sBirth') : t(domeOff > 0 ? 'sAfter' : 'sBefore')(`${hh ? hh + ' h ' : ''}${mm ? mm + ' min' : ''}`.trim());
   const up = bodies.filter(b => b.p[2] > 0).sort((a, b) => b.p[2] - a.p[2]);
   $('domeVis').innerHTML = `<li class="mut small">${t('sUp')}</li>` + (up.length ? up.map(b => `<li><span class="g">${PLG[b.b]}${VS}</span>${esc(pname(b.b))} <span class="mut">· ${esc(anyName(b.con))}</span><span class="w">${Math.round(b.p[2])}°</span></li>`).join('') : `<li class="mut">—</li>`);
 }
 
-const domeRO = new ResizeObserver(drawDome); domeRO.observe(cv);
-$('domeOff').addEventListener('input', e => { domeOff = +e.target.value; drawDome(); });
-$('domeReset').addEventListener('click', () => { domeOff = 0; $('domeOff').value = 0; drawDome(); });
+const domeRO = new ResizeObserver(() => drawDome()); domeRO.observe(cv);
+let domeStop = null, domePlaying = false;
+const domeAt = (m, fast) => { domeOff = m; $('domeOff').value = Math.round(m); drawDome(fast === true); };
+const domeHalt = () => { if (domeStop) { domeStop(); domeStop = null; } if (domePlaying) { domePlaying = false; $('domePlay').textContent = t('domePlay'); } };
+// Slide the sky and the slider together from the shown moment to `to` minutes after birth.
+function domeGlide(to, ms, curve, done) { const from = domeOff; domeStop = tween(ms, x => { if (x < 1) domeAt(from + (to - from) * curve(x), true); }, () => { domeStop = null; domeAt(to); if (done) done(); }); }
+$('domeOff').addEventListener('input', e => { domeHalt(); domeAt(+e.target.value); });
+// On a phone the sky sits above the buttons: bring it back into view before it moves.
+const domeSee = () => { if (cv.getBoundingClientRect().top < 40) cv.parentElement.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' }); };
+$('domeReset').addEventListener('click', () => { domeHalt(); domeSee(); if (domeOff) domeGlide(0, 700 + Math.abs(domeOff) * 1.6, ease); });
+$('domePlay').addEventListener('click', () => {
+  if (domePlaying) { const at = Math.round(domeOff); domeHalt(); domeAt(at); return; }
+  domeHalt(); domeSee(); if (domeOff >= 715) domeOff = -720;
+  if (calm()) { domeAt(Math.min(720, domeOff + 60)); return; }
+  domePlaying = true; $('domePlay').textContent = t('domePause');
+  domeGlide(720, (720 - domeOff) * 14, x => x, domeHalt);
+});
 
 // ---------- Today ----------
 const ORB = {Sun:3,Moon:5,Mercury:3,Venus:3,Mars:3,Jupiter:2,Saturn:2};
@@ -4373,6 +4433,7 @@ function renderToday() {
   for (const b of tb) if (ORB[b.body]) for (const [np, nl] of nat) { const a = aspectOf(b.lon, nl, ORB[b.body]); if (a) list.push({ tb: b.body, np, ...a, w: a.d / ORB[b.body] }); }
   list.sort((p, q) => p.w - q.w);
   $('dMood').textContent = dailyText(c, list);
+  if (!$('p-today').hidden) ['dHead', 'dSub', 'dMood', 'dTr', 'dDD'].forEach((id, i) => show($(id), 8, 420, i * 50));
   $('needTimeT').hidden = !input.unk; $('needTimeT').textContent = t('needTime') || '';
   const HZ = C().hz || I18N.en.hz;
   const mood = $('dMood').textContent, dn = Math.round(Date.parse(dayISO + 'T12:00:00Z') / 864e5);
@@ -4485,6 +4546,11 @@ $('mf').addEventListener('submit', e => {
   if (!c) { err.textContent = t('errCity'); err.hidden = false; return; }
   partner = { name: $('mName').value.trim().slice(0, 40), date, time: $('mTime').value, unk: $('mUnk').checked || !$('mTime').value, place: c.n, lat: c.lat, lon: c.lon, tz: c.tz };
   keep('partner', partner); renderMatch();
+  const n = document.querySelector('#mRes .score .n'); if (!n) return;
+  const goal = parseInt(n.textContent, 10);
+  document.activeElement.blur(); $('mRes').scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' });
+  tween(1100, x => { n.textContent = Math.round(goal * (1 - Math.pow(1 - x, 3))) + '%'; });
+  [...$('mRes').children].forEach((el, i) => show(el, 14, 500, i * 90));
 });
 
 // ---------- Moon appearance ----------
@@ -4895,8 +4961,9 @@ const TABS = ['sky', 'dome', 'reading', 'today', 'events', 'match', 'learn'];
 function showTab() {
   const h0 = location.hash.slice(1), h = h0 === 'calendar' ? 'learn' : h0, cur = TABS.includes(h) ? h : 'sky';
   for (const id of TABS) $('p-' + id).hidden = id !== cur;
+  if (cur !== 'dome') domeHalt();
   for (const a of document.querySelectorAll('.tabs a')) a.setAttribute('aria-selected', a.dataset.tab === cur);
-  if (cur === 'sky') drawWheel(); if (cur === 'dome') drawDome(); if (cur === 'learn') renderPrec(); if (cur === 'today') drawConstSky(); if (cur === 'events') renderEvents();
+  if (cur === 'sky' && !wheelHold) turnWheel(wheelNow ? 1500 : 1100); if (cur === 'dome') drawDome(); if (cur === 'learn') renderPrec(); if (cur === 'today') drawConstSky(); if (cur === 'events') renderEvents();
   const at = document.querySelector('.tabs a[aria-selected=true]'), tw = at && at.parentElement; if (tw) tw.scrollLeft = at.offsetLeft - (tw.clientWidth - at.offsetWidth) / 2;
 }
 window.addEventListener('hashchange', showTab);
@@ -4929,9 +4996,32 @@ $('f').addEventListener('submit', e => {
     if (!c) { err.textContent = t('errPlace'); err.hidden = false; return; }
     Object.assign(next, { place: c.n, lat: c.lat, lon: c.lon, tz: c.tz });
   }
-  input = next; store.set('input', $('remember').checked ? input : null); domeOff = 0; $('domeOff').value = 0;
-  try { compute(); render(); } catch (ex) { err.textContent = String(ex.message || ex); err.hidden = false; }
+  applyInput(next); clearTimeout(liveT);
+  try { wheelHold = true; compute(); render(); } catch (ex) { wheelHold = false; err.textContent = String(ex.message || ex); err.hidden = false; return; }
+  showWheel();
 });
+const applyInput = next => { input = next; store.set('input', $('remember').checked ? input : null); domeHalt(); domeOff = 0; $('domeOff').value = 0; };
+// After "Show my sky": bring the wheel into view, then turn it to the new moment.
+let wheelTimer = 0;
+function showWheel() {
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();   // closes the phone keyboard
+  if ($('p-sky').hidden) { history.pushState(null, '', '#sky'); showTab(); }
+  const fig = $('wheelFig'), wr = $('wheelRes'); wr.innerHTML = $('headline').innerHTML; wr.hidden = false; wr.style.visibility = 'hidden';
+  if (!wheelNow) drawWheel();
+  fig.focus({ preventScroll: true }); fig.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'center' });
+  clearTimeout(wheelTimer);
+  wheelTimer = setTimeout(() => { wheelHold = false; turnWheel(2200, true); wr.style.visibility = ''; show(wr, 10, 600, calm() ? 0 : 1700); }, calm() ? 0 : 550);
+}
+// The wheel also follows the date and time fields while they are being changed.
+let liveT = 0;
+const liveChange = () => { clearTimeout(liveT); liveT = setTimeout(() => {
+  const date = $('date').value, yy = +date.slice(0, 4), time = $('time').value, unk = $('unk').checked || !time;
+  if (!date || yy < 1800 || yy > 2100 || wheelHold || (date === input.date && time === (input.time || '') && unk === !!input.unk)) return;
+  if ($('cust').checked !== !!input.cust || (!input.cust && $('place').value !== input.place)) return;   // place still being edited: wait for the button
+  applyInput({ ...input, date, time, unk, example: false }); $('err').hidden = true;
+  try { compute(); render(); } catch (ex) {}
+}, 600); };
+for (const id of ['date', 'time', 'unk']) $(id).addEventListener('change', liveChange);
 const setLang = x => { lang = I18N[x] ? x : 'en'; store.set('lang', lang); evKey = ''; renderStatic(); render(); };
 $('langSel').innerHTML = LANGS.filter(x => I18N[x[0]]).map(x => `<option value="${x[0]}">${x[1]}</option>`).join('');
 $('langSel').addEventListener('change', e => setLang(e.target.value));

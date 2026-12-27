@@ -3,8 +3,8 @@ Object.assign(I18N.de.t, {
   riseExp: 'Das Sternbild, das im Moment deiner Geburt entlang der Sonnenbahn am Osthorizont aufging: die echte Version des astrologischen Aszendenten.',
   fRemember: 'Meine Daten auf diesem Gerät speichern', fNew: 'Neues Horoskop',
   fCoordHint: 'Dezimalgrad verwenden. Norden und Osten sind positiv, Süden und Westen negativ. Beispiel: Đakovo 45.31, 18.41 · New York 40.71, −74.01. Du kannst beide Zahlen ins erste Feld einfügen.',
-  exT1: 'Tierkreiszeichen (Horoskop aus der Zeitung)', exD1: 'Zwölf gleiche Abschnitte zu 30°, gezählt vom Frühlingspunkt. Ein Kalender, nicht der Himmel.',
-  exT2: 'Sternbild (der echte Himmel)', exD2: 'Die echten Sterne hinter der Sonne: dreizehn unterschiedlich breite Felder mit offiziellen IAU-Grenzen.',
+  exT1: 'Tierkreiszeichen (klassisches Horoskop)', exD1: 'Zwölf gleiche Abschnitte zu 30°, gezählt vom Frühlingspunkt. Ein Kalender, nicht der Himmel.',
+  exT2: 'Sternbild (echtes Horoskop)', lgOld: 'Tierkreiszeichen, gleich 30° (klassisches Horoskop)', lgReal: 'IAU-Sternbilder, echte Breite (echtes Horoskop)', domePlay: '▶ Himmel abspielen', domePause: '❚❚ Pause', exD2: 'Die echten Sterne hinter der Sonne: dreizehn unterschiedlich breite Felder mit offiziellen IAU-Grenzen.',
   readT: 'So liest du die Karte',
   readL: ['Äußerer Ring: die 12 Tierkreiszeichen, jedes genau 30°.', 'Innerer Ring: die 13 echten Sternbilder, jedes so breit, wie es wirklich ist.', 'Farbiger Abschnitt: das Sternbild, in dem die Sonne bei deiner Geburt stand.', 'Schattierte untere Hälfte: der Himmel unter dem Horizont bei deiner Geburt. Der orange Punkt links ist Osten, wo dein wahrer Aszendent aufging. Beides erscheint nur mit Geburtszeit.', 'Kreise: Sonne, Mond und Planeten an ihren echten Positionen. Tippen oder darüberfahren für Details. In der Mitte steht das Jahr.']
 });

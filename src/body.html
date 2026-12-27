@@ -41,7 +41,8 @@
 
 <section class="band panel" id="p-sky" role="tabpanel"><div class="wrap sky">
   <div>
-    <div class="fig spin"><svg id="wheel" role="img" aria-label="Sky wheel"></svg></div>
+    <p class="wheelres" id="wheelRes" aria-live="polite" hidden></p>
+    <div class="fig" id="wheelFig" tabindex="-1"><svg id="wheel" role="img" aria-label="Sky wheel"></svg></div>
     <div class="legend"><span class="lo" data-t="lgOld">Tropical signs, equal 30°</span><span class="lr" data-t="lgReal">IAU constellations, true widths</span><span class="ls" data-t="lgSun">The Sun’s constellation</span></div>
     <div class="howread"><h3 data-t="readT"></h3><ol id="readL"></ol></div>
   </div>
@@ -71,7 +72,7 @@
     <h2 data-t="domeTitle">The sky above you</h2>
     <p class="mut" id="domeWhen"></p>
     <label class="slider"><span id="domeOffLbl"></span><input type="range" id="domeOff" min="-720" max="720" step="5" value="0"></label>
-    <button type="button" class="btn ghost" id="domeReset" data-t="domeReset">Back to birth time</button>
+    <div class="actions domeact"><button type="button" class="btn" id="domePlay" data-t="domePlay">Play the night</button> <button type="button" class="btn ghost" id="domeReset" data-t="domeReset">Back to birth time</button></div>
     <ul class="vis" id="domeVis"></ul>
     <p class="note" style="margin-top:18px" data-t="domeNote"></p>
   </div>
