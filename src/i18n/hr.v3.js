@@ -3,7 +3,7 @@ Object.assign(I18N.hr.t, {
   riseExp: 'Zviježđe koje je, na putanji Sunca, izlazilo na istočnom horizontu u trenutku tvog rođenja: astronomska inačica astrološkog podznaka.',
   fRemember: 'Zapamti moje podatke na ovom uređaju', fNew: 'Novi horoskop',
   fCoordHint: 'Koristi decimalne stupnjeve. Sjever i istok su pozitivni, jug i zapad negativni. Primjer: Đakovo 45.31, 18.41 · New York 40.71, −74.01. Oba broja možeš zalijepiti u prvo polje.',
-  exT1: 'Tropski znak (klasični horoskop)', exD1: 'Dvanaest jednakih dijelova od 30°, brojeno od proljetne ravnodnevice. Kalendar, ne nebo.',
+  tabEvents: 'Nebo večeras', genT: 'Planeti tvoje generacije', genSub: 'Ovi planeti putuju sporo, pa njihove položaje dijeliš s većinom ljudi rođenih u istom razdoblju.', exT1: 'Tropski znak (klasični horoskop)', exD1: 'Dvanaest jednakih dijelova od 30°, brojeno od proljetne ravnodnevice. Kalendar, ne nebo.',
   exT2: 'Zviježđe (pravi horoskop)', lgOld: 'Tropski znakovi, jednakih 30° (klasični horoskop)', lgReal: 'IAU zviježđa, stvarne širine (pravi horoskop)', domePlay: '▶ Pokreni nebo', domePause: '❚❚ Pauza', exD2: 'Stvarne zvijezde iza Sunca: trinaest područja različite širine, sa službenim granicama IAU.',
   readT: 'Kako čitati kartu',
   readL: ['Vanjski prsten: 12 tropskih znakova, svaki točno 30°.', 'Unutarnji prsten: 13 pravih zviježđa, svako široko koliko stvarno jest.', 'Obojeni dio: zviježđe u kojem je bilo Sunce kad si se rodio.', 'Zatamnjena donja polovica: nebo ispod horizonta u trenutku tvog rođenja. Narančasta točka lijevo je istok, gdje je izlazio tvoj pravi podznak. Oboje se vidi samo ako upišeš vrijeme rođenja.', 'Krugići: Sunce, Mjesec i planeti na stvarnim položajima. Dodirni ili prijeđi mišem za detalje. U sredini je godina.']

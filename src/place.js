@@ -38,6 +38,7 @@ function attachAC(inp, onPick) {
     box.hidden = !list.length && !note;
   };
   const pick = it => {
+    seq++; clearTimeout(timer); if (ctrl) ctrl.abort();   // a late answer must not open the list again
     inp.value = it.n; inp.dataset.place = JSON.stringify({ n: it.n, lat: it.lat, lon: it.lon, tz: it.tz });
     box.hidden = true; if (onPick) onPick({ n: it.n, lat: it.lat, lon: it.lon, tz: it.tz });
   };
