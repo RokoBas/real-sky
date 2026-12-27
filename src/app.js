@@ -29,6 +29,7 @@ const latin = s => (typeof CCEN !== 'undefined' && CCEN[s]) ? CCEN[s][2] : s;
 const cname = s => (C().con[s] && C().con[s].n) || (C().cn && C().cn[s]) || latin(s);
 const cglyph = s => GLY[s] ? GLY[s] + VS : '';
 const pname = b => C().pl[b][0];
+const GUIDE = location.protocol === 'file:' ? 'https://real-sky.netlify.app' : '';   // constellation guide pages
 const tag = s => `<span class="g">${cglyph(s)}</span> ${esc(cname(s))}`;
 const inParts = s => t('inC')(s, cname(s));
 const joinIn = (p, g, n) => p + (g ? ' ' + g : '') + (/[’']$/.test(p) && !g ? '' : ' ') + n;
@@ -129,7 +130,7 @@ function render() {
   }).join('');
 
   // a constellation's name links to its guide page
-  const con = k => ZINFO[k] ? `<a class="conl" href="/${lang}/${ZINFO[k].slug}/">${esc(cname(k))}</a>` : esc(cname(k));
+  const con = k => ZINFO[k] ? `<a class="conl" href="${GUIDE}/${lang}/${ZINFO[k].slug}/">${esc(cname(k))}</a>` : esc(cname(k));
   // the Sun leads the reading, the Moon and the rising constellation follow
   const card = (k, s, zs, idx, extra) => {
     if (!s) return `<div class="card"><div class="k">${k}</div><span class="big g">?</span><p class="mut">${t('riseNA')}</p></div>`;
@@ -170,7 +171,7 @@ function render() {
   $('guides').innerHTML = ZOD.filter(k => merged[k]).map(k => {
     const ss = merged[k].slice().sort((a, b) => b.start - a.start), n = ss.reduce((a, s) => a + s.end - s.start + 1, 0);
     const range = k === 'Sgr' && ss.length > 1 ? `${df(ss[0].start)} – ${df(ss[1].end)}` : ss.map(s => `${df(s.start)} – ${df(s.end)}`).join(', ');
-    return `<a href="/${lang}/${ZINFO[k].slug}/"${k === sun.con ? ' class="me"' : ''}><span class="g">${cglyph(k)}</span><span><b>${esc(cname(k))}</b><span class="small mut"><span class="nw">${range}</span> <span class="nw">· ${t('days')(n)}</span></span></span></a>`;
+    return `<a href="${GUIDE}/${lang}/${ZINFO[k].slug}/"${k === sun.con ? ' class="me"' : ''}><span class="g">${cglyph(k)}</span><span><b>${esc(cname(k))}</b><span class="small mut"><span class="nw">${range}</span> <span class="nw">· ${t('days')(n)}</span></span></span></a>`;
   }).join('');
   if (wheelNow) turnWheel(); drawDome(); renderToday(); renderMatch(); renderPrec(); renderEncBirth(); evKey = ''; renderEvents();
 }
@@ -700,10 +701,14 @@ async function makeStory(kind) {
     c.fillStyle = '#fff'; fitFont(c, t('stWas'), 920, 84, SER); c.fillText(t('stWas'), 80, 395);
     c.fillStyle = ACC; fitFont(c, txtIn(sun.con), 920, 120, `${SER},${SAN}`); c.fillText(txtIn(sun.con), 80, 530);
     const sc = document.createElement('canvas'); sc.width = 940; sc.height = 940;
-    paintSky(sc.getContext('2d'), 940, 940, result.time.date, { ink: 'rgba(255,255,255,.85)', mut: 'rgba(255,255,255,.35)', acc: ACC, rf: 0.47 });
+    paintSky(sc.getContext('2d'), 940, 940, result.time.date, { ink: 'rgba(255,255,255,.85)', mut: 'rgba(255,255,255,.35)', acc: ACC, rf: 0.455 });
     c.drawImage(sc, 70, 590);
     const cols = [[t('cSun'), sun.con], [t('cMoon'), result.bodies[1].con], [t('cRise'), result.asc && !input.unk ? result.asc.con : null]];
-    cols.forEach(([lab, s], i) => { const x = 80 + i * 320; c.textAlign = 'left'; c.fillStyle = 'rgba(255,255,255,.6)'; fitFont(c, lab, 290, 34, SAN, '500'); c.fillText(lab, x, 1600); c.fillStyle = '#fff'; fitFont(c, s ? (cglyph(s) + ' ' + cname(s)) : '?', 300, 46, SAN, '600'); c.fillText(s ? (cglyph(s) + ' ' + cname(s)) : '?', x, 1660); });
+// three equal columns centred under the map, one text size for all of them
+    const names = cols.map(([, s]) => s ? (cglyph(s) + ' ' + cname(s)).trim() : '?');
+    const sizeOf = (list, size, w) => Math.min(...list.map(x => { fitFont(c, x, 285, size, SAN, w); return +c.font.match(/([\d.]+)px/)[1]; }));
+    const fl = sizeOf(cols.map(x => x[0]), 34, '500'), fn = sizeOf(names, 46, '600'); c.textAlign = 'center';
+    cols.forEach(([lab], i) => { const x = W / 2 + (i - 1) * 307; c.fillStyle = 'rgba(255,255,255,.6)'; c.font = `500 ${fl}px ${SAN}`; c.fillText(lab, x, 1600); c.fillStyle = '#fff'; c.font = `600 ${fn}px ${SAN}`; c.fillText(names[i], x, 1660); });
   } else {
     const m = lastMatch; if (!m) return null;
     c.textAlign = 'left'; c.fillStyle = '#fff'; fitFont(c, t('stMatch')(m.nm), 920, 80, SER); c.fillText(t('stMatch')(m.nm), 80, 300);
